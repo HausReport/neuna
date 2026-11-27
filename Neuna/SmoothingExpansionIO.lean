@@ -6,7 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.GaussCodeIO
-public import Neuna.SmoothingExpansion
+public import Neuna.SmoothingExpansionValidation
 
 /-!
 # Structural JSON interchange for smoothing expansions
@@ -17,7 +17,8 @@ is shared by all branches and is therefore checked before serialization.
 Schedules remain in input order. Codes normalize cyclic starts, and rows sort
 A-first by fixed-depth binary path index, without relabeling or component sorting.
 
-The shared validator checks state validity, schedule admissibility, the exact
+The pure validator in `Neuna.SmoothingExpansionValidation` checks state validity,
+schedule admissibility, the exact
 branch count, distinct full-depth paths, surviving label sets, and equal ceilings.
 These are structural checks: they do not compute smoothing, verify signs beyond
 mate consistency, repair connectivity, compare polynomials, or authorize moving
@@ -53,31 +54,6 @@ def parsePath (text : String) : Except String SmoothingPath :=
   text.toList.mapM (fun c => if c == 'A' then pure .a else if c == 'B' then pure .b
     else throw "path must contain only A and B")
 
-/--
-Check structural admissibility of a raw expansion without running smoothing.
-Require a valid original state and distinct present schedule labels, exactly
-`2 ^ schedule.length` branches, unique paths of that depth, valid branch states
-with the original ceiling, and exactly the surviving label set in each branch.
-Unique fixed-depth binary paths and the count imply full path coverage.
-Errors identify the first failed check. Connectivity, sign assignments beyond
-well-formedness, circle placement, and actual smoothing results remain unchecked;
-even a structurally valid wrong empty-schedule root can pass.
--/
-def validateExpansion (E : SmoothingExpansion) : Except String Unit := do
-  unless stateWellFormedCheck E.original do throw "invalid original state or allocation ceiling"
-  unless scheduleCheck E.original.diagram E.schedule do throw "invalid smoothing schedule"
-  unless E.branches.length == 2^E.schedule.length do throw "incorrect branch count"
-  let paths := E.branches.map SmoothingBranch.path
-  unless decide paths.Nodup do throw "duplicate branch path"
-  let remaining := (labels E.original.diagram).filter (fun k => !E.schedule.contains k)
-  for b in E.branches do
-    unless b.path.length == E.schedule.length do throw "incorrect branch path length"
-    unless stateWellFormedCheck b.state do throw "invalid branch diagram or allocation ceiling"
-    unless b.state.maxLabelUsed == E.original.maxLabelUsed do
-      throw "branch allocation ceiling differs from original"
-    let present := labels b.state.diagram
-    unless remaining.all present.contains && present.all remaining.contains do
-      throw "branch crossing-label set differs from surviving labels"
 
 /--
 Sort branches by their one-based path index using merge sort.

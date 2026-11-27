@@ -5,8 +5,8 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.LaurentPolynomial
-public import Neuna.SmoothingExpansionIO
+public import Neuna.LaurentPolynomial.Mathlib
+public import Neuna.SmoothingExpansionValidation
 
 /-!
 # Executable reduced Kauffman bracket

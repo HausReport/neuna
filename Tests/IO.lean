@@ -23,7 +23,7 @@ public meta import Examples.SmoothingExpansionExamples
 -- Runtime regression commands are intentional in this test/fixture module.
 set_option linter.hashCommand false
 
-namespace Examples.IOExamples
+namespace Tests.IO
 open Neuna
 open Lean
 
@@ -54,12 +54,12 @@ theorem negative_zero : validateIntegerTokens "[-0]" = .ok () := by decide +kern
 
 -- Native JSON parsing uses partial library functions: runtime guards supplement
 -- the kernel-checked pure-parser and scanner examples above.
-#guard (expansionToJson SmoothingExpansionExamples.linkedExpected).isOk
-#guard match expansionToJsonString SmoothingExpansionExamples.linkedExpected with
+#guard (expansionToJson Examples.SmoothingExpansionExamples.linkedExpected).isOk
+#guard match expansionToJsonString Examples.SmoothingExpansionExamples.linkedExpected with
   | .error _ => false
   | .ok s => match expansionFromJsonString s with
     | .error _ => false
-    | .ok E => decide (E = SmoothingExpansionExamples.linkedExpected)
+    | .ok E => decide (E = Examples.SmoothingExpansionExamples.linkedExpected)
 
 def incorrect : SmoothingExpansion := ⟨⟨[[]],9⟩,[],[⟨[],⟨[[],[]],9⟩⟩]⟩
 #guard match expansionToJsonString incorrect with
@@ -71,4 +71,4 @@ def incorrect : SmoothingExpansion := ⟨⟨[[]],9⟩,[],[⟨[],⟨[[],[]],9⟩�
 #guard !(expansionToJson { incorrect with branches := [] }).isOk
 #guard !(expansionToJson { incorrect with original := ⟨[],9⟩ }).isOk
 #guard !(stateToJson ⟨[[⟨3,.over,.positive⟩,⟨3,.under,.positive⟩]],2⟩).isOk
-end Examples.IOExamples
+end Tests.IO

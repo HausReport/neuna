@@ -10,11 +10,11 @@ public import Neuna.GaussCode
 /-!
 # The crossing-free circle
 
-`Neuna.unknot` is the chosen one-component code `[[]]`. Its structural-validity,
-component-count, and fixed-normalization results record properties of this code.
-They do not recognize arbitrary unknot diagrams or establish a geometric
-classification. The representation and general algorithms live in
-`Neuna.GaussCode`, which does not depend on this catalog entry.
+`Neuna.unknot` is the chosen one-component code `[[]]`. Its structural-validity and
+component-count results record properties of this code. They do not recognize arbitrary unknot
+diagrams or establish a geometric classification. Concrete normalization regression tests live
+in `Tests.Knots`. The representation and general algorithms live in `Neuna.GaussCode`, which
+does not depend on this catalog entry.
 -/
 
 set_option linter.missingDocs true
@@ -41,11 +41,5 @@ Record that the chosen `unknot` code retains one component despite having
 no encounters. This validates the representation convention, not an unknot test.
 -/
 theorem unknot_has_one_component : unknot.length = 1 := rfl
-
-/--
-Check that normalization fixes the chosen crossing-free circle.
-This concrete equality is not a general normalization-idempotence theorem.
--/
-theorem normalize_unknot : normalize unknot = unknot := by decide
 
 end Neuna

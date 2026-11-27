@@ -12,6 +12,7 @@ public import Neuna.LabelHistory
 public import Neuna.Smoothing
 public import Neuna.SmoothingExpansion
 public import Neuna.GaussCodeIO
+public import Neuna.SmoothingExpansionValidation
 public import Neuna.SmoothingExpansionIO
 public import Neuna.Verifier
 public import Neuna.LaurentPolynomial

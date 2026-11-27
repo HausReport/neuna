@@ -5,8 +5,6 @@ Authors: T.J. Willis
 -/
 module
 
-public import Examples.IOExamples
 public import Examples.ReidemeisterOneExamples
 public import Examples.SmoothingExamples
 public import Examples.SmoothingExpansionExamples
-public import Examples.VerifierExamples

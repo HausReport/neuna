@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.LaurentPolynomial
+public import Neuna.LaurentPolynomial.Basic
 
 /-!
 # Exact Laurent-arithmetic regression tests

@@ -208,7 +208,7 @@ smoothing, repairs connectivity/signs, changes component order/orientation,
 removes circles or compares polynomials. Structurally admissible incorrect
 results, including a wrong empty-schedule root, remain submitted data.
 
-The default build includes `Formal/IOExamples.lean`: 17 kernel-checked concrete
+The default build includes `Tests/IO.lean`: 17 kernel-checked concrete
 parser/scanner theorems plus executable JSON and checked-serialization guards.
 Run from the repository root after `lake build`:
 
@@ -287,7 +287,7 @@ infrastructure or configuration error and emits one JSON result. Incorrect
 submission JSON gives 1; invalid/missing trusted files and unreadable submission
 files give 2. Invalid trusted input takes precedence over any submission defect.
 
-`Formal/VerifierExamples.lean` supplies kernel-checked concrete native proofs
+`Tests/Verifier.lean` supplies kernel-checked concrete native proofs
 and runtime JSON guards. `VerifierInterop.lean` supports the regression harness:
 
 ```bash

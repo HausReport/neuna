@@ -171,7 +171,10 @@ t = A^(-4)
 exponent order, combining duplicates and deleting zero coefficients. Integer
 coefficients and exponents are exact; standard `+`, `-`, `*`, and natural powers
 are available. Its `toMathlib` interpretation is a noncomputable specification,
-while the calculators and printers use only executable sparse arithmetic.
+while the calculators and printers use only executable sparse arithmetic. Import
+`Neuna.LaurentPolynomial.Basic` for the runtime representation and operations, or
+`Neuna.LaurentPolynomial.Mathlib` for the interpretation/proofs as well. The
+`Neuna.LaurentPolynomial` umbrella continues to re-export both layers.
 
 A `JonesPolynomial` stores integer exponents of **`q = sqrt(t)`** in `inSqrtT`.
 This represents links' half-integral `t` exponents without rounding: the
@@ -242,15 +245,19 @@ configured checkout with Lean, Lake, and the project sources available.
 | [`Neuna.Smoothing`](Neuna/Smoothing.lean) | Sign-dependent A/B splicing and reversal-parity correction. |
 | [`Neuna.SmoothingExpansion`](Neuna/SmoothingExpansion.lean) | Ordered schedules, branch paths, and complete final frontiers. |
 | [`Neuna.GaussCodeIO`](Neuna/GaussCodeIO.lean) | Compact code syntax and checked state JSON. |
-| [`Neuna.SmoothingExpansionIO`](Neuna/SmoothingExpansionIO.lean) | Expansion validation, JSON conversion, and file wrappers. |
+| [`Neuna.SmoothingExpansionValidation`](Neuna/SmoothingExpansionValidation.lean) | Pure structural validation, shared by interchange, verification, and evaluation. |
+| [`Neuna.SmoothingExpansionIO`](Neuna/SmoothingExpansionIO.lean) | Expansion JSON conversion and file wrappers. |
 | [`Neuna.Verifier`](Neuna/Verifier.lean) | Trusted-problem validation, reference comparison, and diagnostics. |
-| [`Neuna.LaurentPolynomial`](Neuna/LaurentPolynomial.lean) | Canonical exact sparse arithmetic and its Mathlib interpretation proofs. |
+| [`Neuna.LaurentPolynomial.Basic`](Neuna/LaurentPolynomial/Basic.lean) | Executable canonical sparse arithmetic and storage-invariant proofs. |
+| [`Neuna.LaurentPolynomial.Mathlib`](Neuna/LaurentPolynomial/Mathlib.lean) | Noncomputable Laurent-ring interpretation and arithmetic-refinement proofs. |
 | [`Neuna.Writhe`](Neuna/Writhe.lean) | Crossing-sign sum, checked writhe, and normalization preservation. |
 | [`Neuna.KauffmanBracket`](Neuna/KauffmanBracket.lean) | Full state-sum evaluation with explicit terminal-circle checks. |
 | [`Neuna.JonesPolynomial`](Neuna/JonesPolynomial.lean) | Writhe normalization and exact integer/half-integer Jones powers. |
 
-[Tests/](Tests/) contains standalone regression tests and parser probes.
-[Examples/](Examples/) contains worked examples and their accompanying checks.
+[Tests/](Tests/) contains regression tests and parser probes, including
+[`Tests.IO`](Tests/IO.lean) and [`Tests.Verifier`](Tests/Verifier.lean).
+[Examples/](Examples/) contains worked examples and their accompanying checks;
+the linked-trefoil expansion fixture is shared with the regression suites.
 [CLI/](CLI/) contains the command-line launcher, runner, and verifier fixture bridge.
 
 ## Documentation

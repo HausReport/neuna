@@ -24,9 +24,9 @@ section
 set_option maxHeartbeats 5000000 in
 -- The full eight-branch comparison requires more than the default reduction budget.
 section
-namespace Examples.VerifierExamples
+namespace Tests.Verifier
 open Neuna
-open SmoothingExpansionExamples
+open Examples.SmoothingExpansionExamples
 
 def problem : SmoothingProblem := ⟨linked, [8,7,6]⟩
 def rootProblem : SmoothingProblem := ⟨⟨[[]],9⟩,[]⟩
@@ -86,7 +86,7 @@ theorem cyclic_native : (verifyExpansion ⟨curl,[]⟩ ⟨rotated,[],[⟨[],rota
 #guard match expansionToJsonString wrongRoot with
   | .error _ => false | .ok s => decide (verifyJson rootProblem s = verifyExpansion rootProblem
       wrongRoot)
-end Examples.VerifierExamples
+end Tests.Verifier
 
 end
 end
