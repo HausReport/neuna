@@ -197,7 +197,7 @@ def toLatex (expression : BracketExpression) (outerPrecedence : Nat := 0) :
       if c < 0 then return left ++ " - " ++ toString c.natAbs
       else return left ++ " + " ++ toString c
     | .add a b => return (← a.toLatex 0) ++ " + " ++ (← b.toLatex 0)
-    | .mul a b => return (← a.toLatex 2) ++ "\\," ++ (← b.toLatex 2)
+    | .mul a b => return (← a.toLatex 2) ++ " \\cdot " ++ (← b.toLatex 2)
     | .neg a => return "-" ++ (← a.toLatex 2)
     | .power a n => return (← a.toLatex 4) ++ "^{" ++ toString n ++ "}"
   let body ← renderBody ()

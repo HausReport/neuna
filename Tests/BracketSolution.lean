@@ -59,7 +59,12 @@ def rules (diagram : Diagram) : List BracketSolutionRule :=
 #guard (BracketExpression.neg (.integer (-2))).toLatex.toOption ==
   some "-\\left(-2\\right)"
 #guard (BracketExpression.mul .delta (.add (.aPower 1) (.integer 2))).toLatex.toOption ==
-  some "d\\,\\left(A + 2\\right)"
+  some "d \\cdot \\left(A + 2\\right)"
+
+#guard (BracketExpression.mul (.aPower (-1)) .delta).toLatex.toOption ==
+  some "A^{-1} \\cdot d"
+#guard (BracketExpression.mul .delta (.integer 2)).toLatex.toOption ==
+  some "d \\cdot 2"
 
 /-- A non-knot solution checks generic reuse and Markdown cell escaping. -/
 def generic : Solution String String := ⟨[⟨"a|b", "line1\nline2", ""⟩]⟩
