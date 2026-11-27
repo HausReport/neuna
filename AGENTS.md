@@ -84,3 +84,10 @@ Read this file before making changes and revisit it when the task scope changes.
 - Runtime-only Laurent consumers should import `Neuna.LaurentPolynomial.Basic`; semantic/proof consumers use `.Mathlib`. Keep Mathlib's Laurent ring and ring tactic out of `.Basic`. The complete umbrella and the main `Neuna` root preserve the existing public names.
 - I/O and verifier regression suites are `Tests/IO.lean` and `Tests/Verifier.lean`, under `Tests.IO` and `Tests.Verifier`. Their old `Examples.IOExamples` / `Examples.VerifierExamples` modules were removed. Do not add aliases that reintroduce test dependencies into the example/library roots.
 - The reusable linked-trefoil fixture remains in `Examples.SmoothingExpansionExamples`; tests may import this worked example, but examples must not depend on the test library.
+
+## Pedagogical solutions
+
+- `Neuna/Solution.lean` owns generic expression/reason rows and two-column Markdown rendering, independently of knot theory. These records are presentation data, not proof certificates.
+- `Neuna/BracketExpression.lean` owns the small symbolic AST and formatting/algebra operations; `Neuna/BracketSolution.lean` generates bracket solutions. No text parser is needed.
+- Bracket-rule rows rewrite one selected bracket in left-to-right depth-first order. Keep fresh children for later rows and preserve grouping until the explicit algebra stages. Record rule/location metadata independently of English rendering.
+- Worked usage lives in `Examples/BracketSolutions.lean`; runtime regression checks, including intermediate value preservation, live in `Tests/BracketSolution.lean`. The checked-in positive-curl Markdown is a demonstration artifact; it does not require regenerating API HTML.

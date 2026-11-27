@@ -19,6 +19,7 @@ public import Neuna.LaurentPolynomial
 public import Neuna.Writhe
 public import Neuna.KauffmanBracket
 public import Neuna.JonesPolynomial
+public import Neuna.BracketSolution
 
 /-!
 # Neuna: finite signed Gauss codes and trusted smoothing verification
@@ -27,7 +28,7 @@ This import root re-exports the mathematical data model, structural predicates,
 rotation-only normalization, the named knot/link catalog, reductive R1 operations,
 allocation history, deterministic smoothing/expansion, strict text/JSON interchange,
 verifier API, exact sparse Laurent arithmetic, writhe, bracket evaluation, and
-Jones normalization.
+Jones normalization, and structured pedagogical bracket solutions with Markdown output.
 Component order, orientation, crossing identities, and explicit empty circles are
 significant. Allocation ceilings record lineage separately from surviving labels.
 

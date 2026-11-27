@@ -300,3 +300,50 @@ Copyright (c) **2026 T.J. Willis**.
 Neuna is distributed under the [MIT License](LICENSE). Preserve the copyright and
 permission notice when redistributing copies or substantial portions of the
 software. Dependencies retain their own licenses.
+
+## Pedagogical bracket solutions
+
+`bracketSolution?` produces a structured calculation and its exact final Laurent
+polynomial. `BracketSolution.toMarkdown` renders a two-column table containing
+inline LaTeX and explanations. See the [positive-curl solution](docs/examples/positive-curl-solution.md)
+for a complete example ending in `-A^3`.
+
+```lean
+module
+import Neuna
+meta import Neuna
+
+public def main : IO Unit := do
+  match Neuna.bracketSolution? Neuna.trefoilRight with
+  | .error message => throw (IO.userError message)
+  | .ok solution =>
+    match solution.toMarkdown with
+    | .error message => throw (IO.userError message)
+    | .ok markdown => IO.println markdown
+```
+
+Run a saved example from the checkout with `lake env lean --run FILE.lean`.
+A Markdown viewer with LaTeX support displays the mathematical notation.
+
+Each bracket-rule row changes **one** selected bracket, searching left to right
+and depth first. The generator evaluates a single circle, removes one extra
+circle, or expands the smallest crossing label, in that order of priority.
+Fresh brackets wait until later rows. Nested products and sums retain their
+structure until separately labelled identity simplification, `d` substitution,
+distribution, and Laurent collection stages. Cyclic starts are normalized before
+the initial row. Malformed diagrams and failed steps return errors rather than
+partial solutions. The trace and state-sum calculation grow exponentially with
+the number of crossings; these demonstrations suit small diagrams.
+
+The symbolic vocabulary is integers, signed powers of `A`, `d`, diagram brackets,
+addition, multiplication, negation, and nonnegative powers of expressions.
+There is no text parser. `bracketStateSolution?` also accepts a diagram with an
+allocation ceiling. Each explanation retains a rule and selected syntax path;
+rendering does not erase this structured data.
+
+`Solution Expression Reason` and `SolutionRow Expression Reason` are independent
+of knot theory. Other teaching tools can reuse their Markdown renderer with
+expression and explanation callbacks. These are pedagogical records, not Lean
+proof certificates. Neither generation nor rendering proves general rewrite
+soundness or geometric invariance; regression tests check intermediate values
+against the existing exact bracket calculator on concrete examples.

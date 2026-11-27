@@ -8,3 +8,4 @@ module
 public import Examples.ReidemeisterOneExamples
 public import Examples.SmoothingExamples
 public import Examples.SmoothingExpansionExamples
+public import Examples.BracketSolutions
