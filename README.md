@@ -332,7 +332,8 @@ public def main : IO Unit := do
 Run a saved example from the checkout with `lake env lean --run FILE.lean`.
 A Markdown viewer with LaTeX support displays the mathematical notation.
 
-Output from this sample looks like:
+Output from this sample is shown in the following table.  Note that the table is quite wide.
+
 | Current expression | Explanation |
 | --- | --- |
 | $\left\langle\mathtt{[O1+U2+O3+U1+O2+U3+]}\right\rangle$ | Input (cyclic starting points normalized) |
