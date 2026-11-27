@@ -1,0 +1,482 @@
+\section{Reading a signed Gauss code}\label{sec-code}
+We work with finite diagrams having at least one closed component. A component
+has an orientation, and its code records the encounters made during one
+complete traversal. The encounter after the last entry is the first entry
+again. Component order is part of the representation.
+
+An encounter has three parts, with no intervening characters:
+\[
+\underbrace{\texttt{O}\text{ or }\texttt{U}}_{\text{over or under}}
+\quad\underbrace{k}_{\text{crossing label}}
+\quad\underbrace{\texttt{+}\text{ or }\texttt{-}}_{\text{crossing sign}}.
+\]
+For example, \texttt{O12-} means an overpassing encounter at negative
+crossing 12. Labels are positive decimal integers, without leading zeros.
+Labels belong to crossings and are shared globally across all components.
+
+\paragraph{Signs.}
+Face along the oriented overpassing strand. If the oriented underpassing
+strand points to your left, the crossing is positive; if it points to your
+right, it is negative. The same crossing sign appears at both encounters.
+The sign is not a direction-of-traversal flag.
+
+\paragraph{Brackets and commas.}
+A single component is enclosed in square brackets. Multiple components are
+individually bracketed, separated by commas, and enclosed in outer brackets:
+\begin{align}
+\texttt{[O1+U1+]}&\qquad\text{one component},\notag\\
+\texttt{[[O1+U2+],[O2+U1+]]}&\qquad\text{two components}.\label{eq-hopf}
+\end{align}
+There are no commas between encounters. A code string contains no whitespace;
+its only permitted characters are \texttt{OU0123456789+-[],}.
+Whitespace outside strings in a JSON file is ordinary JSON formatting.
+
+\paragraph{Crossingless components.}
+The string \texttt{[]} represents one crossingless unknot, not zero
+components. The string \texttt{[[],[]]} represents the two-component unlink.
+An empty component may occur anywhere in a component list. Zero-component
+diagrams have no representation in this convention. An optional outer pair of
+brackets around one component is accepted, but standard output omits it:
+\texttt{[[]]} is written \texttt{[]}.
+
+\begin{definition}[Structural validity]\label{def-valid}
+Each crossing label occurs exactly twice in the entire diagram: once as
+\texttt{O} and once as \texttt{U}, with matching signs. Both encounters may
+belong to one component, or they may belong to different components.
+\end{definition}
+Crossings need not be numbered consecutively or in encounter order.
+For example, \texttt{[O9+U9+]} is valid. By contrast, \texttt{[O9+]},
+\texttt{[O9+O9+]}, and \texttt{[O9+U9-]} are invalid.
+
+\clearpage
+\section{Starting points and stable crossing identities}\label{sec-normalize}
+Before any operation, normalize each component as follows:
+\begin{enumerate}
+\item If it contains any overpasses, rotate it to start at the overpass
+with the smallest crossing label.
+\item Otherwise, if it is nonempty, rotate it to start at the underpass
+with the smallest crossing label.
+\item Leave an empty component empty.
+\end{enumerate}
+Overpasses take priority over underpasses, even underpasses with smaller labels.
+For instance, \texttt{[U1+O20-]} rotates to start at \texttt{O20-}.
+For an entirely underpassing component, \texttt{[U9+U3-U17+]} rotates to
+\texttt{[U3-U17+U9+]}. The matching encounters occur elsewhere in the link.
+
+Normalization preserves crossing labels, encounter order cyclically,
+orientation, signs, and component order. Each chosen encounter is unique in
+a valid code. Thus, with labels and orientation fixed, cyclically rotating
+the input does not change its normalized form. Normalization does not identify
+diagrams related by Reidemeister moves.
+
+\paragraph{A label is an identity.}
+Deleting crossing 8 does not rename crossing 9 to crossing 8. In a schedule
+\texttt{[8,7,6]}, the numbers always refer to those original crossings in
+every branch. Gaps are retained. Normalize again after each edit or smoothing,
+without renumbering.
+
+\paragraph{Allocation history.}
+An editing state also carries an integer $M\geq0$, called
+\texttt{max\_label\_used}. It is an allocation ceiling: every label present
+is at most $M$. For a newly supplied code, initialize it to the largest
+present label, or zero when there are no crossings. Explicitly supplied
+history may set it higher, but never below a present label.
+
+Rotation, smoothing, and R1 removal preserve $M$. R1 addition allocates $M+1$
+and advances the ceiling to that value. For example,
+\[
+(\texttt{[O8+U8+]},M=8)
+\longrightarrow(\texttt{[]},M=8)
+\longrightarrow(\texttt{[O9+U9+]},M=9).
+\]
+The history belongs to a particular editing lineage. Separate branches inherit
+it independently; it is not a global counter shared by unrelated diagrams.
+Plain code text cannot record deleted labels. When history must survive a
+save/reload, save both the code and the ceiling.
+
+\paragraph{Encounters, arcs, and indices.}
+Consecutive encounters on one component bound an oriented arc, including the
+last-to-first pair. A crossing label alone need not identify that arc, because
+each crossing is visited twice. Component and encounter positions in our APIs
+are zero based and refer to the normalized input; crossing labels are positive.
+An empty component has one closed arc and no encounter positions.
+
+\paragraph{Writhe.}
+The writhe is the sum of crossing signs, counting each crossing once:
+\[
+w(D)=\#\{+\text{ crossings}\}-\#\{-\text{ crossings}\}.
+\]
+It is zero for a crossingless diagram.
+
+\clearpage
+\section{R1 edits when explicitly requested}\label{sec-r1-contract}
+An R1 edit adds or removes a curl. It is a separate operation, not an
+automatic simplification during a scheduled smoothing expansion.
+
+\paragraph{Removal.}
+For a specified crossing $k$, removal is possible exactly when its two
+encounters lie on the same component and are cyclically adjacent. Either
+sign and either over/under order are allowed. Remove both encounters, keep
+the component even if it becomes empty, and normalize. All surviving labels,
+strand statuses and signs remain unchanged; the allocation ceiling is retained.
+A missing crossing, an intercomponent crossing, or nonadjacent encounters do
+not define an allowed removal.
+
+\paragraph{Addition.}
+Specify a component, an oriented adjacent pair of encounter positions
+$b\longrightarrow c$, an encounter order, and a twist sign $s\in\{+,-\}$.
+The position $c$ must immediately follow $b$ cyclically. Let $K=M+1$.
+Insert the chosen pair after $b$:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+First encounter & Sign & Inserted pair \\
+\midrule
+\texttt{O} & $+$ & \texttt{OK+UK+} \\
+\texttt{U} & $+$ & \texttt{UK+OK+} \\
+\texttt{O} & $-$ & \texttt{OK-UK-} \\
+\texttt{U} & $-$ & \texttt{UK-OK-} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \texttt{K} stands for the decimal representation of the fresh label.
+For last-to-first insertion, append the pair after the old last encounter,
+then normalize. Set the new allocation ceiling to $K$.
+
+For an empty component, omit both encounter positions (\texttt{None} in the
+Python interface); its sole arc receives the new pair. For a nonempty
+component, both positions are required. Nonadjacent or nonexistent positions
+do not define an allowed addition.
+
+\paragraph{Orientation is not the twist sign.}
+Reversing both branches of a self-crossing preserves its sign. Reversing the
+traversal of \texttt{OK+UK+}, for example, gives \texttt{UK+OK+}, not a
+negative crossing. Accordingly, direction along the insertion arc does not
+determine the sign: encounter order and twist sign are separate inputs.
+
+\clearpage
+\section{What A and B smoothings mean}\label{sec-smoothing}
+In branch names, \textbf{A} denotes A-smoothing and \textbf{B} denotes
+$A^{-1}$-smoothing. The letter B is a choice label, not a new polynomial
+variable and not a minus sign.
+
+\paragraph{Local endpoint convention.}
+Place endpoints $1,2,3,4$ clockwise, starting at the upper left:
+\[
+\begin{array}{ccc}1&&2\\&\times&\\4&&3\end{array}
+\qquad
+\begin{array}{ll}
+\text{original overpass:}&1\text{--}3,\\
+\text{original underpass:}&2\text{--}4.
+\end{array}
+\]
+A-smoothing joins $1$--$2$ and $4$--$3$.
+B-smoothing joins $1$--$4$ and $2$--$3$.
+These pairings specify the convention; use them together with the crossing-sign
+definition in Section~\ref{sec-code}.
+
+\paragraph{Preserve or reverse.}
+With our oriented code representation, the local pairing is implemented
+using the following table:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Sign of the crossing removed & A-smoothing & B-smoothing \\
+\midrule
+$+$ & Preserve & Reverse \\
+$-$ & Reverse & Preserve \\
+\bottomrule
+\end{tabular}
+\end{center}
+``Preserve'' and ``Reverse'' refer to the traversal recipes on the next page.
+In a reverse case, precisely the indicated cut segment is traversed in the
+opposite direction. Do not choose an arbitrary segment instead: that may give
+a mathematically related diagram but a different required representation.
+
+\paragraph{Signs at surviving crossings.}
+Record which encounter occurrences belong to the reversed segment. For each
+surviving crossing:
+\begin{itemize}
+\item If exactly one of its two encounters is reversed, flip its sign
+on \emph{both} encounters.
+\item If both or neither encounter is reversed, retain its sign.
+\end{itemize}
+Never interchange \texttt{O} and \texttt{U} merely because a segment reverses.
+Reversal changes traversal order, not which strand passes over the other.
+Apply the sign correction globally, including an encounter outside the reversed
+segment whose mate lies inside it.
+
+\paragraph{Small checks.}
+For \texttt{[O1+U1+]}, A-smoothing produces \texttt{[[],[]]} and B-smoothing
+produces \texttt{[]}. For \texttt{[O1-U1-]}, the results are interchanged.
+The smoothing functions return diagrams only; the factors $A$ and $A^{-1}$
+are attached by the expansion rule.
+
+\clearpage
+\section{The precise splicing recipe}\label{sec-splice}
+Start with normalized component lists. Locate the two encounters of the
+requested crossing by reading components in order and encounters left to right.
+Call the first occurrence $e$ and the second $f$. Remove both occurrences.
+In the following formulas, juxtaposition concatenates lists, and
+$\rev(X)$ reverses the encounter order of list $X$.
+An empty list in a resulting component means a crossingless circle.
+
+\subsection*{Both encounters on one component}
+Write that component uniquely as
+\[
+C=P\,e\,Q\,f\,R.
+\]
+The two cut arcs are $Q$ and $RP$, with the latter following the old component
+through its last/first boundary. Use the preserve/reverse table from
+Section~\ref{sec-smoothing}:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Case & Replacement components, in order & Reversed segment \\
+\midrule
+Preserve & $[\,Q,\ RP\,]$ & none \\
+Reverse & $[\,Q\,\rev(RP)\,]$ & $RP$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the outer square brackets in the table denote a list of components,
+not encounter tokens. The preserve case gives two components, even if one or
+both cut arcs are empty. The reverse case gives one component. Put these
+replacement components at the old component's position. All other components
+retain their relative order.
+
+\subsection*{Encounters on different components}
+The component containing $e$ comes earlier in the component list. Write
+\[
+C_i=P\,e\,Q,\qquad C_j=R\,f\,S,\qquad i<j.
+\]
+The cut arcs are $QP$ and $SR$:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Case & Replacement component & Reversed segment \\
+\midrule
+Preserve & $QP\,SR$ & none \\
+Reverse & $QP\,\rev(SR)$ & $SR$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both cases merge the two components into one. Place the result at position
+$i$ and remove the old component at position $j$. Intervening and other
+unaffected components retain their relative order.
+
+\subsection*{Finish the operation}
+Apply the sign correction from Section~\ref{sec-smoothing}, then normalize
+each resulting component by its minimum-label overpass (or underpass fallback).
+Retain empty components, all surviving crossing labels, and the allocation
+ceiling. The requested label is the only label deleted.
+
+For example, A-smoothing crossing 1 of
+\texttt{[O1-O2+U1-O3-U2+U3-]} gives
+\texttt{[O2-U3-U2-O3-]}. Only one encounter of crossing 2 lies on the reversed
+arc, so both signs of crossing 2 flip. Both encounters of crossing 3 reverse,
+so its sign stays negative.
+
+\clearpage
+\section{Schedules and the binary expansion tree}\label{sec-schedule}
+A smoothing schedule is a finite ordered list
+$S=[k_1,\ldots,k_m]$ of distinct positive crossing labels present in the
+original diagram. Labels need not be consecutive or sorted. An absent label,
+a duplicate, zero, a negative entry, or a noninteger entry makes the schedule
+invalid. JSON booleans are not integer labels. Do not silently skip an entry.
+
+At depth $j$, every branch has smoothed exactly $k_1,\ldots,k_j$. Expand
+parents in their existing order, and emit each parent's A child first,
+then its B child. Append that choice letter to the parent's path:
+\[
+\epsilon\ ;\quad A,B\ ;\quad AA,AB,BA,BB\ ;\quad
+AAA,AAB,ABA,ABB,BAA,BAB,BBA,BBB.
+\]
+The path's first letter refers to $k_1$, the second to $k_2$, and so on.
+For \texttt{[8,7,6]}, \texttt{ABA} means A at 8, B at 7, then A at 6.
+
+\begin{center}
+\begin{tikzpicture}[
+  level distance=10mm,
+  level 1/.style={sibling distance=72mm},
+  level 2/.style={sibling distance=36mm},
+  level 3/.style={sibling distance=18mm},
+  every node/.style={font=\small},
+  edge from parent/.style={draw},
+  edge from parent path={(\tikzparentnode.south)--(\tikzchildnode.north)}]
+\node {$\epsilon$}
+ child {node {A}
+   child {node {AA} child {node {AAA}} child {node {AAB}}}
+   child {node {AB} child {node {ABA}} child {node {ABB}}}}
+ child {node {B}
+   child {node {BA} child {node {BAA}} child {node {BAB}}}
+   child {node {BB} child {node {BBA}} child {node {BBB}}}};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Branch identity and coefficient.}
+For a path $p$, let $a(p)$ and $b(p)$ count its A and B choices. Its coefficient
+is $A^{a(p)-b(p)}$, with a positive integer coefficient of 1. In particular:
+\begin{center}
+\begin{tabular}{ccccccccc}
+\toprule
+Position & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+Path & AAA & AAB & ABA & ABB & BAA & BAB & BBA & BBB \\
+Coefficient & $A^3$ & $A$ & $A$ & $A^{-1}$ & $A$ & $A^{-1}$ & $A^{-1}$ & $A^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Equivalently, encode A as 0 and B as 1. At a fixed depth, the path's binary
+value plus one is its one-based position. Positions restart at each depth:
+positions 1 and 2 at depth one are A and B, not AAA and AAB.
+
+\paragraph{Counts and the empty schedule.}
+Depth $m$ has $2^m$ branches; this counts the current leaves, not all earlier
+tree nodes. The empty schedule has one branch, the unchanged
+original diagram, with path $\epsilon$ (the JSON string \texttt{""}) and
+coefficient 1. A crossingless original therefore permits only an empty
+schedule. A full schedule of all $N$ distinct crossings has $2^N$ branches;
+count crossings shared between components only once.
+
+Keep every branch separately, even if two paths produce identical diagrams.
+For a scheduled expansion, do not remove empty circles, perform R1 moves,
+or combine terms unless the task explicitly requests that additional stage.
+
+\clearpage
+\section{Bracket algebra and requested simplifications}\label{sec-algebra}
+Write $\br{D}$ for an unevaluated bracket of a diagram code $D$. Square
+brackets inside it belong to the code; the outer angle brackets are the
+polynomial operation. The bracket rules are
+\begin{align*}
+\br{\texttt{[]}}&=1, &&\text{Rule 1},\\
+\br{L\sqcup\bigcirc}&=d\br{L}\quad(L\text{ nonempty}),&&\text{Rule 2},\\
+\br{D}&=A\br{D_A}+A^{-1}\br{D_B},&&\text{Rule 3},\\
+d&=-A^2-A^{-2}.&&
+\end{align*}
+The union symbol in Rule 2 means an extra disjoint crossingless component,
+not concatenation of encounter lists. Consequently an unlink of $r\geq1$
+components has bracket $d^{r-1}$, not $d^r$.
+
+For schedule $S$ of length $m$, let $D_p$ be the diagram at path $p$. Then
+the requested partial expansion is
+\[
+\boxed{\br{D}=\sum_{p\in\{A,B\}^{m}} A^{a(p)-b(p)}\br{D_p}.}
+\]
+Write actual addition signs between terms. The B choice contributes a factor
+$A^{-1}$, not a negative coefficient. Signs inside encounter tokens are
+crossing signs and are unrelated to the addition signs between summands.
+
+\paragraph{Separate stages.}
+A task asking for the raw scheduled expansion expects all $2^m$ diagram
+brackets, including empty components. If instead it requests Rules 1 and 2,
+remove extra crossingless components one at a time, multiplying by $d$ for
+each; evaluate a remaining single crossingless component as 1.
+Only substitute $d=-A^2-A^{-2}$ when that algebraic stage is requested.
+
+For a positive curl, for example,
+\begin{align*}
+\br{\texttt{[O1+U1+]}}
+ &=A\br{\texttt{[[],[]]}}+A^{-1}\br{\texttt{[]}}\\
+ &=Ad\br{\texttt{[]}}+A^{-1}\\
+ &=Ad+A^{-1}=-A^3.
+\end{align*}
+The first line is the complete one-crossing scheduled expansion; the following
+lines are further requested simplifications.
+
+\paragraph{Like terms.}
+Identical bracket factors may be combined at a collection stage. A matching
+polynomial is not a replacement for a requested intermediate diagram.
+In particular, relocating curls or reordering components is not part of
+the prescribed smoothing recipe, even if the bracket value is unchanged.
+Laurent polynomials have integer coefficients and integer powers of $A$;
+their displayed terms are ordered by decreasing exponent.
+
+\clearpage
+\section{Worked example: linked trefoils}\label{sec-example}
+Use the original code
+\begin{center}\small
+\texttt{[[O1+U2+O3+U8+O7+U1+O2+U3+],[U4-U7+O8+O5-U6-O4-U5-O6-]]}
+\end{center}
+and schedule \texttt{[8,7,6]}. Normalize before the first smoothing and
+after every subsequent smoothing. The second original component rotates to
+start at \texttt{O4-}; no crossing changes its label. The allocation ceiling
+is 8 throughout.
+
+The eight raw branch diagrams, in their required order, are:
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.4}
+\small
+\input{gauss-code-example-table.tex}
+\end{center}
+For example, AAA begins with an empty component. Its placement follows the
+split-component recipe; it must not be silently moved to the end. ABA and
+BAA happen to produce the same code but remain two separately identified terms.
+The three components of BBB also retain the order and orientation prescribed
+by the recipe.
+
+Calling the diagram in row $p$ by the name $D_p$, the expansion is
+\begin{align*}
+\br{D}={}&A^3\br{D_{AAA}}+A\br{D_{AAB}}+A\br{D_{ABA}}
+           +A^{-1}\br{D_{ABB}}\\
+ &+A\br{D_{BAA}}+A^{-1}\br{D_{BAB}}
+           +A^{-1}\br{D_{BBA}}+A^{-3}\br{D_{BBB}}.
+\end{align*}
+If the task subsequently requests evaluation to completion, the result is
+\[
+\begin{split}
+\br{D}={}&A^{16}-A^{12}+2A^8-4A^4+2\\
+         &-4A^{-4}+2A^{-8}-A^{-12}+A^{-16}.
+\end{split}
+\]
+That final polynomial does not replace the eight-row answer when the task
+asks for the third scheduled expansion step.
+
+\clearpage
+\section{Answer contract and JSON format}\label{sec-output}
+A task supplies the original diagram, its allocation ceiling, the schedule,
+and the requested output stage. A raw expansion answer must provide one
+diagram for every A/B path of that depth. Preserve all surviving labels,
+empty components, component order, and orientations specified by the recipes.
+Different cyclic starting points are allowed because normalization fixes them.
+Arbitrary crossing relabeling, component permutations, component reversals,
+and additional Reidemeister moves are not permitted differences for this task.
+
+If an answer is requested as an ordered list of codes, its positions mean
+the A-first path order in Section~\ref{sec-schedule}. If named paths are
+requested, each path identifies its diagram regardless of row presentation
+order. No path may be omitted, repeated, shortened, or lengthened.
+Coefficients are determined by paths, not supplied independently.
+
+For the versioned JSON format, use exactly this envelope; the example below
+is a complete expansion of one positive curl:
+\begin{small}
+\begin{verbatim}
+{
+  "format": "kt.smoothing-expansion",
+  "version": 1,
+  "original": {
+    "code": "[O1+U1+]",
+    "max_label_used": 1
+  },
+  "schedule": [1],
+  "branches": [
+    {"path": "A", "code": "[[],[]]"},
+    {"path": "B", "code": "[]"}
+  ]
+}
+\end{verbatim}
+\end{small}
+The fields \texttt{original.code} and \texttt{original.max\_label\_used}
+must describe the supplied starting state, and \texttt{schedule} must be the
+supplied schedule. Version is the integer 1. Each branch row has exactly
+\texttt{path} and \texttt{code}; it inherits the original allocation ceiling.
+Its crossing-label set is the original set minus the scheduled labels.
+For an empty schedule there is one row with \texttt{"path": ""} and the
+unchanged original diagram code.
+
+Do not add coefficient fields, explanatory prose inside code strings,
+duplicate JSON keys, unknown fields, or nonstandard constants such as
+\texttt{NaN}. A valid code string still contains no spaces or line breaks.
+When an algebraic expansion rather than JSON is requested, use explicit $+$
+signs and the prescribed coefficients from Section~\ref{sec-schedule}.

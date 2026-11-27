@@ -1,0 +1,395 @@
+\clearpage
+\appendix
+\small
+\section{Maintainer notes: formal results and their scope}\label{sec-internal}
+This appendix records our implementation and proof status. It is not needed
+to state a task to a solver. The separate task-specification PDF omits it.
+The mathematical and representation rules in the preceding sections remain
+the answer contract regardless of how answers are checked.
+
+\paragraph{Raw lists and proof-carrying data.}
+Lean represents an encounter by a record containing a natural label, a strand
+status, and a sign. A component is a finite list of encounters and a raw
+diagram is a finite list of components. The unknot is therefore
+\texttt{[[]]} internally, while the single-component text convention prints
+\texttt{[]}. Raw Lean data may have zero components or label zero; its
+well-formed subtype excludes these cases.
+
+Let $E(D)$ concatenate the component encounter lists. For $e=(k,t,s)$ define
+its mate $\overline e=(k,\overline t,s)$, with $\overline O=U$ and
+$\overline U=O$. The Lean predicate requires a nonempty component list and,
+for every present encounter: a positive label, exactly two visits bearing
+that label, and membership of its mate. This is our encoding of
+Definition~\ref{def-valid}.
+
+\begin{theorem}[Checked well-formed examples]
+The unknot, every unlink with a positive number of components, the Hopf code
+in \eqref{eq-hopf}, and the following trefoil codes are well formed:
+\[
+\texttt{[O1+U2+O3+U1+O2+U3+]},\qquad
+\texttt{[U1-O2-U3-O1-U2-O3-]}.
+\]
+\end{theorem}
+\begin{proof}
+Unlinks have no encounters, so only nonemptiness remains. The other examples
+reduce to finite checks of positive labels, counts, and mates.
+\end{proof}
+The example names identify their intended geometric interpretations; the
+theorem checks their code structure, not identification with an embedded knot
+type. Lean also rejects explicit incomplete and conflicting-sign examples.
+
+\begin{theorem}[Checked normalization preservation]
+If $D$ is well formed, so is $\norm(D)$. Normalization preserves component
+count, encounter count, and the multiset of complete encounter records.
+\end{theorem}
+\begin{proof}
+Each component is rotated, so its encounter list is permuted. Every original
+record retains its label, status, and sign. Counts, mate membership, and
+nonemptiness of the component list are preserved.
+\end{proof}
+The general preservation proof applies to the minimum-overpass rule.
+Finite Lean examples exercise that selection, the all-underpass fallback,
+and every cyclic starting point of one component. A general Lean theorem
+that normalization is idempotent or independent of cyclic starting point has
+not yet been proved. The English uniqueness argument in
+Section~\ref{sec-normalize} and Python tests are distinct from that formal claim.
+
+\begin{theorem}[Checked reductive R1 correctness]
+On well-formed input, successful R1 removal returns a well-formed diagram
+with the same number of components and exactly two fewer encounters, hence
+one fewer crossing. Success and refusal agree exactly with the same-component
+cyclic-adjacency criterion of Section~\ref{sec-r1-contract}.
+\end{theorem}
+\begin{proof}
+The ordered-visit check characterizes success. Filtering out the selected
+label removes both visits and no others. Every surviving crossing retains
+its two visits and its mate. Mapping the outer list retains components even
+when empty. Finally apply normalization preservation.
+\end{proof}
+This proves structural correctness of the Lean algorithm. It does not yet
+prove an ambient-isotopy statement about embedded curves.
+
+\begin{theorem}[Checked allocation facts]
+For an editing state satisfying $k\leq M$ at each present encounter,
+label $M+1$ is absent. Successful R1 removal preserves both the ceiling and
+the state validity invariant.
+\end{theorem}
+\begin{proof}
+Present labels are at most $M$. Deletion retains a subset of encounters and
+normalization only rotates them, so the same bound continues to hold.
+Use reductive R1 correctness for structural validity.
+\end{proof}
+These facts establish freshness and history preservation, not a complete
+Lean implementation of R1 addition.
+
+\clearpage
+\section{Maintainer notes: checking answers and implementation map}
+\paragraph{What is implemented.}
+The Python scheduled expander produces the branch table defined in
+Sections~\ref{sec-schedule}--\ref{sec-output}. Both calculated tables and
+JSON submissions populate the same immutable data structure.
+The current comparison uses normalized diagram codes and allocation history,
+with a fixed original state and schedule. It does not infer equivalence under
+component permutation, reversal, relabeling, or Reidemeister moves.
+
+\paragraph{What a successful check establishes.}
+JSON loading checks structure: fields, version, paths, schedule, code
+well-formedness, surviving labels, and inherited ceiling. It does not establish
+that the submitted splice connectivity or signs are correct.
+Comparing with a trusted computed table checks the actual diagram result at
+each path. Equal bracket polynomials alone are insufficient.
+
+An object's self-verification recomputes from the original and schedule
+stored in that object. For a grading task, the expected problem must instead
+come from the task provider; a changed original or schedule must not redefine
+the problem being checked. Evaluating a submitted expression likewise computes
+its value without proving it is the requested expansion.
+
+\paragraph{Remaining mathematical obligations.}
+The endpoint convention, preserve/reverse table, and sign corrections are
+the current smoothing specification. They now have Python and native Lean
+implementations, with concrete cross-language agreement checks. General
+smoothing correctness is not yet proved. A future proof should connect the
+list-splicing implementation to an independently specified endpoint-connectivity model.
+Classical realizability, geometric knot equivalence, and bracket/Jones
+invariance also remain outside the present Lean results. Structural validity
+alone does not establish planarity.
+
+\paragraph{Source map.}
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Specification topic & Owning source \\
+\midrule
+Syntax, normalization, history & \path{signed_gauss.py} \\
+R1 edits & \path{reidemeister.py} \\
+Smoothing recipes and sign parity & \path{smoothing.py} \\
+Schedules, paths, JSON, comparison & \path{smoothing_expansion.py} \\
+Laurent polynomial arithmetic & \path{laurent_polynomial.py} \\
+Symbolic $d$ and brackets & \path{bracket_algebra.py} \\
+Bracket calculation and trace & \path{kauffman_bracket.py}, \path{bracket_trace.py} \\
+Lean validity and normalization & \path{Formal/GaussCode.lean} \\
+Lean R1 and allocation proofs & \path{Formal/ReidemeisterOne.lean} \\
+ & \path{Formal/LabelHistory.lean} \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three paths are relative to \texttt{formal/}; the others are relative
+to the repository root. The example table is generated from
+\path{examples/linked_trefoils_876.json} and checked against a fresh expansion
+before document compilation.
+
+\paragraph{Reproducible checks.}
+Run the Python suite with
+\texttt{/home/haus/.venv/bin/python -m unittest discover} from the repository
+root. Run \texttt{lake build} in \texttt{formal/}. The script
+\path{formal/check_r1_python.py} generates additional kernel-checked equalities
+comparing Python and Lean removal results, histories, and normalization cases.
+These finite checks supplement the universal Lean theorems; they do not prove
+the entire Python implementation correct.
+
+The Lean project pins Lean and Mathlib to \texttt{v4.37.0-rc1}.
+The checked theorem dependencies contain only the standard logical axioms,
+with no admitted proofs. The task-only document intentionally omits this
+implementation and assurance discussion.
+
+\clearpage
+\section{Maintainer notes: native Lean smoothing}
+\paragraph{Executable interface.}
+The module \path{Formal/Smoothing.lean}, within \texttt{GaussCode}, reuses the
+existing encounter, component, diagram and state types. It defines
+\texttt{SmoothingChoice.a} and \texttt{.b}, corresponding to A and B.
+The diagram function \texttt{smooth?} accepts a raw diagram, a natural-number
+crossing label and a choice, returning an optional diagram. Its aliases are
+\texttt{aSmoothing?} and \texttt{bSmoothing?}. The state function
+\texttt{smoothState?} returns an optional diagram state with unchanged ceiling.
+Neither computes polynomial coefficients.
+
+\paragraph{Verified finite input validation.}
+The Boolean checks \texttt{wellFormedCheck} and
+\texttt{stateWellFormedCheck} have general Lean proofs that returning true is
+equivalent to the original \texttt{WellFormed} and \texttt{StateWellFormed}
+predicates. Validation inspects every crossing, not just the requested label.
+Both smoothing entry points return \texttt{none} for malformed diagrams or
+missing labels. The state entry point additionally rejects a ceiling below a
+present label, while allowing a larger recorded ceiling.
+
+The core uses normalization, ordered visits, checked list lookups, explicit
+splice placement, and parity-based global sign correction. It has no calls
+to Python, no geometric simplification, and no crossing renumbering.
+
+\paragraph{Concrete verification.}
+The default build imports \path{Formal/SmoothingExamples.lean}.
+Its 28 named regression theorems cover the four curl cases, positive and
+negative intercomponent crossings, sparse labels, empty-component placement,
+raw cyclic input variations, missing and malformed crossings, and allocation
+history. Sign-correction examples exercise zero, one and two reversed visits,
+including a partner on an otherwise unaffected component. Concrete results
+are proved using ordinary kernel-checked decision procedures.
+
+The deterministic script \path{formal/check_smoothing_python.py} generates
+additional Lean equality proofs from Python expectations. Successful cases
+compare full normalized diagrams and allocation states; expected Python
+input rejections correspond to Lean \texttt{none}. Intermediate linked-trefoil
+diagrams provide further one-step inputs; this script checks individual
+smoothings. It audits the two validation equivalences, named regressions,
+and generated proofs, permitting only the standard logical axioms.
+
+\paragraph{Boundary of this milestone.}
+This is executable implementation plus concrete verification. General theorems
+that smoothing preserves well-formedness, crossing count, labels and history
+are still deferred, as is agreement with an independent endpoint-connectivity
+model. Scheduled expansion and JSON I/O are described below.
+No assertion of geometric knot equivalence follows from these checks alone.
+
+\paragraph{Reproduction.}
+Run \texttt{lake build} from \texttt{formal/}, then, from the repository root:
+\begin{verbatim}
+/home/haus/.venv/bin/python formal/check_smoothing_python.py
+\end{verbatim}
+The existing Python suite and R1 comparison script remain separate regression
+checks. This appendix is omitted from the task-only PDF.
+
+\clearpage
+\section{Maintainer notes: native Lean scheduled expansion}
+\paragraph{Records and interface.}
+The module \path{Formal/SmoothingExpansion.lean} defines
+\texttt{SmoothingPath} as a list of A/B choices,
+\texttt{SmoothingBranch} with fields \texttt{path} and \texttt{state}, and
+\texttt{SmoothingExpansion} with fields \texttt{original}, \texttt{schedule}
+and \texttt{branches}. The records have decidable equality.
+The entry point \texttt{computeExpansion?} takes a diagram state and an ordered
+list of natural-number crossing labels, returning an optional expansion.
+
+\paragraph{Validation and ordering.}
+The complete original state and schedule are checked before expansion, even
+when the schedule is empty. Scheduled labels must be positive, distinct and
+present in the original. No sorting or renumbering occurs. The stored original
+is normalized and retains its allocation ceiling. Every level emits the A child
+then the B child of each parent, giving AAA, AAB, ABA, ABB, BAA, BAB, BBA, BBB
+at depth three. Any child failure rejects the entire expansion.
+
+\paragraph{Branch meaning.}
+The derived integer \texttt{exponent} is the number of A choices minus the
+number of B choices; both counts are converted to integers before subtraction.
+The natural-number \texttt{index} reads A as binary zero and B as binary one,
+then adds one. An empty schedule gives one root branch, with empty path,
+exponent zero and index one. Every state retains its ceiling. Empty components
+and identical diagrams at different paths are kept, without algebraic reduction.
+The output has exponential size in the schedule length.
+
+\paragraph{Concrete verification and limits.}
+The default build includes the examples module:
+\begin{center}
+\path{Formal/SmoothingExpansionExamples.lean}
+\end{center}
+It checks all eight explicit diagrams in the linked-trefoil schedule
+\texttt{[8,7,6]}, their paths and metadata, as well as invalid inputs and
+schedules, empty schedules, sparse labels, raw cyclic starts, history,
+repeated diagrams and atomic failure. These are ordinary kernel-checked proofs.
+The script \path{formal/check_expansion_python.py} additionally compares full
+records and derived metadata against Python on a deterministic finite suite,
+and audits the example and generated theorem dependencies for unauthorized
+axioms. No polynomial equality substitutes for diagram equality.
+
+This milestone supplies executable scheduled expansion and concrete checks.
+General expansion-correctness theorems and an independent geometric interpretation
+remain future work. JSON I/O and submitted-data verification are described below.
+
+\paragraph{Reproduction.}
+After \texttt{lake build} in \texttt{formal/}, run from the repository root:
+\begin{verbatim}
+/home/haus/.venv/bin/python formal/check_expansion_python.py
+\end{verbatim}
+The shareable task contract is unchanged; this appendix appears only in the
+full maintainer document.
+
+\clearpage
+\section{Maintainer notes: native Lean text and JSON I/O}
+\paragraph{Interfaces and checked output.}
+The I/O modules are:
+\begin{center}
+\path{Formal/GaussCodeIO.lean}\quad
+\path{Formal/SmoothingExpansionIO.lean}
+\end{center}
+They provide pure parsing and checked serialization, returning
+\texttt{Except String} results. They reuse the
+existing diagram, state, path and expansion types.
+Code input accepts flat brackets or one optional outer pair for a single
+component; bare encounters are rejected. Labels use positive ASCII decimal
+integers without leading zeros. Structural validity is checked before cyclic
+normalization. Printing rejects malformed diagrams. A standalone state without
+an explicit ceiling uses the maximum present label, or zero for an unlink;
+JSON states must provide the ceiling explicitly.
+
+\paragraph{Strict external loading.}
+The string-level entry points are:
+\begin{center}
+\texttt{stateFromJsonString}\quad\texttt{expansionFromJsonString}
+\end{center}
+A lexical pass tracks quoted strings,
+escaped quotes and backslashes, rejecting fractional or exponent numeric tokens
+outside strings. Native \texttt{Json.parse} then checks JSON grammar, trailing
+input and duplicate decoded object keys. This preserves Python's integer-token
+rule, including acceptance of \texttt{-0} wherever zero is permitted.
+Parsed-tree decoders cannot recover numeric spelling or duplicates lost before
+receiving a tree, and are not substitutes for strict external loading.
+
+\paragraph{Structural validation and preservation.}
+Exact field sets, format and version are enforced. The shared
+\texttt{validateExpansion} checks state validity, schedule validity, branch
+count, unique paths of the required length, surviving label sets and allocation
+ceilings. Binary paths of length $m$, uniqueness and $2^m$ rows imply complete
+coverage without generating expected paths. Serialization rejects malformed
+native records, including branch histories inconsistent with the original.
+It emits version 1 JSON with no derived coefficients or redundant histories.
+
+Loading normalizes cyclic starts and sorts branch rows A first. It never
+recomputes the expansion, repairs signs or connectivity, changes component
+order or orientation, or removes circles. A structurally valid wrong result
+remains submitted data, even for an empty schedule. This is the boundary between
+structural I/O and the mathematical verifier described below.
+
+\paragraph{Filesystem and concrete checks.}
+The thin wrappers \texttt{saveExpansionJson} and \texttt{loadExpansionJson}
+confine filesystem effects to \texttt{IO}. Loading uses the strict string
+decoder; invalid input and filesystem failures raise errors.
+The default build includes \path{Formal/IOExamples.lean}, with 17
+kernel-checked parser/scanner theorems and executable JSON/serialization guards.
+The interoperability harness checks accepted and rejected inputs, all four
+Python/Lean producer--consumer combinations, complete records and histories,
+branch exponents and indices, faithful wrong results, and filesystem roundtrips
+and failures. It audits the pure example theorem dependencies. Native JSON
+parsing is exercised at runtime; no universal parser or I/O proof is claimed.
+
+\paragraph{Reproduction and remaining work.}
+After \texttt{lake build} in \texttt{formal/}, run from the repository root:
+\begin{verbatim}
+/home/haus/.venv/bin/python formal/check_io_python.py
+\end{verbatim}
+The fixture bridge \path{formal/IOInterop.lean} is test infrastructure.
+The mathematical submission verifier is described below; general correctness
+theorems remain future work. The external version 1 contract is unchanged.
+
+\clearpage
+\section{Maintainer notes: native Lean verifier}
+\paragraph{Trusted problem and public API.}
+The module \path{Formal/Verifier.lean} defines \texttt{SmoothingProblem} with
+an original diagram state and ordered schedule supplied independently of the
+answer. Its pure entry points are \texttt{compareExpansions},
+\texttt{verifyExpansion} and \texttt{verifyJson}. The wrapper
+\texttt{verifyFile} reads a file and delegates to JSON verification.
+Native verification uses no serialization, files, subprocesses or Python.
+
+Trusted-problem validation takes precedence over submission decoding or file
+access. Comparison validates its reference before its submission. Invalid
+trusted inputs and references are verifier errors; invalid submissions are
+rejected. Structurally valid submitted originals and schedules must match the
+trusted problem before the expected expansion is computed in Lean.
+
+\paragraph{Matching and results.}
+Comparison normalizes cyclic starts and matches by typed branch path, accepting
+arbitrary row order. It checks full diagram states and allocation ceilings,
+without relabeling, component permutation or reversal, sign repair, circle
+removal or relocation, or polynomial comparison. Diagnostics list mismatching
+paths and expected/submitted normalized states in canonical path order.
+Reference comparison establishes agreement only; verification independently
+computes its reference from the trusted problem.
+
+The result has mutually exclusive accepted, rejected and verifier-error
+statuses. Its Boolean \texttt{accepted} field is derived from the status.
+An unexpected failure to compute the reference is a verifier error. That
+classification is tested directly without injecting a fake smoothing routine.
+
+\paragraph{Command line and interchange.}
+The trusted JSON file contains exactly \texttt{original} and \texttt{schedule};
+the original uses the existing code-state object. Strict JSON decoding and
+integer-token validation are reused. Submitted answers retain version 1 JSON.
+From \texttt{formal/}, build with \texttt{lake build}, then run:
+\begin{verbatim}
+lake exe verify-expansion ../examples/linked_trefoils_problem.json \
+  ../examples/linked_trefoils_876.json
+\end{verbatim}
+Exit codes are 0 for acceptance, 1 for rejection, and 2 for configuration,
+trusted-input or infrastructure error. The executable emits a JSON result
+with status, Boolean acceptance, message and branch mismatches. Malformed
+submission JSON is rejected; unreadable submission files are infrastructure
+errors. The compiled launcher runs the pinned Lean API consumer in the checkout,
+avoiding native compilation of the broad Mathlib import graph. The configured
+checkout and Lean/Lake tools are required; Python is not involved.
+
+\paragraph{Concrete checks and scope.}
+The default build includes 15 kernel-checked native regression theorems in
+\path{Formal/VerifierExamples.lean}, plus executable JSON guards.
+The trusted-problem-anchored Python harness checks native, JSON, file and CLI
+decisions, invalid native objects, wrong problem bindings, alternative cyclic
+starts and row order, allocation histories, and structurally admissible wrong
+results. One rejected circle relocation is independently checked in Python to
+have the same bracket polynomial. The harness also audits theorem dependencies.
+Run from the repository root:
+\begin{verbatim}
+/home/haus/.venv/bin/python formal/check_verifier_python.py
+\end{verbatim}
+This completes the executable Level 1 verifier. Universal soundness and
+completeness, geometric smoothing correctness, and formal JSON/filesystem
+verification remain Level 2 or later work.

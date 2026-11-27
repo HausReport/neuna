@@ -1,0 +1,12 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
+module
+
+public import Tests.check_json_parser
+public import Tests.GaussCode
+public import Tests.LabelHistory
+public import Tests.LaurentPolynomial
+public import Tests.Polynomials

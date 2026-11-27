@@ -1,0 +1,32 @@
+name = "neuna"
+version = "0.1.0"
+license = "MIT"
+keywords = ["math", "knot-theory", "formal-verification"]
+defaultTargets = ["Neuna", "verify-expansion", "Tests", "Examples"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+warningAsError = true
+weak.linter.mathlibStandardSet = true
+# Use MIT in the header rule enabled by mathlibStandardSet.
+weak.linter.style.header.license = "Released under MIT license as described in the file LICENSE."
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "Neuna"
+
+[[lean_lib]]
+name = "Tests"
+
+[[lean_lib]]
+name = "Examples"
+
+[[lean_exe]]
+name = "verify-expansion"
+root = "CLI.VerifyExpansion"

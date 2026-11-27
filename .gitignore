@@ -1,0 +1,34 @@
+# Lean build artifacts and downloaded dependencies
+
+.lake/
+*.olean
+*.ilean
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+/docs/*.aux
+/docs/*.log
+/docs/*.toc
+/docs/*.out
+/docs/*.synctex.gz
+/docs/*.pdf
+/docs/*.fls
+/docs/*.fdb_latexmk
+/docs/*.bbl
+/docs/*.blg
+
+# Generated documentation
+docbuild/.lake/
+
+# Python remnants
+__pycache__/
+.venv/
+
+# Local configuration
+.env
+.vscode
+.vscode/settings.json

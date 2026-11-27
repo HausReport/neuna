@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newcommand{\WF}{\operatorname{WellFormed}}
+\newcommand{\norm}{\operatorname{normalize}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\br}[1]{\left\langle #1\right\rangle}
+\newif\ifmaintainer
+\ifdefined\TaskOnly\maintainerfalse\else\maintainertrue\fi
+\ifmaintainer
+\title{Finite Signed Gauss Codes:\\Representation, Smoothing, and Expansion}
+\else
+\title{Signed Gauss Codes:\\Smoothing Task Specification}
+\fi
+\author{Knot Calculations Project}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\noindent This specification fixes the conventions for code notation, crossing
+identity, component traversal, smoothing, and scheduled bracket expansions.
+It distinguishes a requested intermediate diagram expansion from subsequent
+polynomial simplification. Its examples use the same deterministic conventions
+as its rules.
+\ifmaintainer
+The appendices separately record our formalization and checking status.
+\fi
+\tableofcontents
+\clearpage
+\input{gauss-code-contract.tex}
+\ifmaintainer
+\input{gauss-code-maintainer-notes.tex}
+\fi
+\end{document}

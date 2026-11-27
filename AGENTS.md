@@ -1,0 +1,69 @@
+# Repository guidance
+
+Read this file before making changes and revisit it when the task scope changes.
+
+## Environment and validation
+
+- `lean-toolchain` and `lakefile.toml` pin Lean and Mathlib to v4.37.0-rc1. Preserve those pins unless an upgrade is requested.
+- The default build checks the Neuna library, Examples, Tests, and the verify-expansion launcher. Example theorems and runtime `#guard` checks are part of this validation.
+
+## Layout and namespaces
+
+- `Neuna/` owns the library; its declarations use `namespace Neuna`.
+- `Neuna.lean` is the library import root. Keep examples out of its imports.
+- `Examples/` contains the existing worked examples and their accompanying checks, with `Examples.<file>` namespaces and `open Neuna`. `Examples.lean` imports these files. Place standalone regression tests in `Tests/`.
+- `Tests/check_json_parser.lean` probes the pinned JSON parser; `Tests/GaussCode.lean` and `Tests/LabelHistory.lean` contain extracted regression tests. `Tests.lean` imports these suites.
+- `CLI/VerifyExpansion.lean` is the compiled launcher, which runs `CLI/VerifyExpansionRun.lean` through `lake env lean --run` from this checkout.
+- `CLI/VerifierInterop.lean` and `IOInterop.lean` are fixture bridges with separate `main` functions; check them separately with `lake env lean`.
+- `Sample.lean` is an older standalone scratch example, outside the default targets.
+
+## Scope and documentation
+
+- Preserve the distinction between concrete regression checks and general mathematical correctness proofs. Do not add `sorry` or new axioms to make a build pass.
+- `docs/` contains the mathematical write-up and historical implementation notes. Many paths still refer to the prior `formal` / `Formal` layout and external Python harnesses that are not present here; verify paths before using those commands.
+- All Lean sources use the module system. The default build is warning-free and `warningAsError = true` enforces this for project targets.
+- Library import roots re-export APIs with `public import`. Computational library definitions use `@[expose] public section` so downstream proofs can reduce them. Helpers needed by exposed definitions live in `Neuna.Internal`; they are implementation details despite their required public visibility.
+- `meta import` is needed when imported code executes in runtime guards or via `lean --run`. Preserve it in the CLI runner and fixture bridges; ordinary compilation alone does not verify interpreter execution.
+- Concrete regression files use targeted `import all` for dependency bodies hidden by the module system (Except equality, string conversion and list sorting). Keep these imports in tests/examples, rather than exporting dependency internals from the library.
+- Keep concrete proofs kernel-checked (`decide` / `decide +kernel`); do not replace them with native evaluation. `#guard` remains appropriate for JSON runtime checks.
+- Neuna uses the MIT license in `LICENSE`, copyright 2026 T.J. Willis. Preserve Lean-style copyright/author headers. The header linter is enabled with the project-specific MIT license line. The `#`-command rule remains disabled locally for intentional runtime checks.
+- Scoped heartbeat/recursion limits in verifier examples support full eight-branch concrete reduction. Explain changes to these limits in place.
+- After module/import changes, validate `lake build`, standalone fixture checks and CLI accepted/rejected/error paths from outside the checkout with relative arguments. A small consumer importing only `Neuna` also checks public API visibility.
+
+## API documentation
+
+- Documentation generation is opt-in. Do not refresh generated HTML after ordinary source changes or every successful build. Run it when the user requests a refresh, or when a task specifically requires validating changes to the documentation-generation workflow. Keep source docstrings current independently of HTML generation.
+
+- `docbuild/` is a nested Lake project, separate from the mathematical write-up in `docs/`.
+- Build the HTML API site in WSL with `./docbuild/build.sh` from the repository root. The underlying target is `Neuna:docs`, not plain `lake build` inside `docbuild`.
+- Its package dependency is named `neuna` (the package); its documentation target is `Neuna` (the library).
+- Keep doc-gen4 and the nested toolchain pinned to the parent Lean version. The nested manifest pins generator dependencies; downloaded packages are shared with the parent via `../.lake/packages`.
+- The wrapper defaults `DOCGEN_SRC=file` because this checkout has no Git remote. Do not create a Git repository or invent a remote just to satisfy doc-gen4.
+- Generated HTML is under `docbuild/.lake/build/doc/`. Serve it over HTTP for working search/navigation; see `docbuild/README.md`.
+- Use `MATHLIB_NO_CACHE_ON_UPDATE=1` for nested dependency updates. The initial documentation build includes imported dependencies and can be substantially larger than the normal build.
+- Keep `Neuna/GaussCode.lean` imports narrow (`Mathlib.Data.List.Count` and `Mathlib.Data.List.Rotate`); `Neuna/Verifier.lean` imports `Mathlib.Data.List.Sort` for its comparison routine. Importing all of `Mathlib` unnecessarily expands the documentation dependency graph.
+
+## Documentation standards
+
+- Every explicit declaration in `Neuna/`, including theorems and internal computational helpers, has a docstring. Document structure fields and inductive constructors as well. `linter.missingDocs` is enabled in the library modules.
+- Module docs explain mathematical semantics, representation conventions, invariants, validation boundaries, and failure behavior. Keep them aligned with actual code, rather than historical Python harnesses.
+- For mathematical theorems, explain what the result establishes, its role and hypotheses, and what it does not establish. Do not merely translate its formal statement. In particular, distinguish structural preservation from geometric equivalence, and finite regressions from general cyclic invariance or correctness theorems.
+- Keep dependency source/license headers intact; the project MIT notice does not replace dependency licenses.
+
+## Named knots and regression placement
+
+- `Neuna/GaussCode.lean` owns the general representation, validation, transformations, and universal preservation theorems. Keep named knot/link codes out of it.
+- `Neuna/Knots/{Unknot,Unlink,Hopf,Trefoil}.lean` own the named codes and their validity/count/normalization results. `Neuna/Knots.lean` re-exports the catalog, and the `Neuna` import root exposes it. Existing names such as `Neuna.unknot` stay unchanged.
+- General move, smoothing, allocation-history, and verifier modules must not depend on the knot catalog. Import individual catalog modules explicitly in consumers that need them.
+- Concrete Gauss-code and allocation-history regression tests live in `Tests/GaussCode.lean` and `Tests/LabelHistory.lean`, in the `Tests.GaussCode` and `Tests.LabelHistory` namespaces. The user explicitly prefers regression tests in `Tests/`; keep future extracted tests there. Existing worked examples and their accompanying checks remain in `Examples/`. Keep `Neuna.lean` free of regression-library imports.
+
+## Laurent, bracket, writhe, and Jones calculations
+
+- `Neuna/LaurentPolynomial.lean` implements `SparseLaurent` as a sorted sparse list with proof-enforced descending exponents and nonzero coefficients. Use `ofTerms` to combine duplicates/cancellations. Algebra-specific raw helpers live in `Neuna.LaurentInternal`.
+- Runtime arithmetic is computable; the Mathlib `toMathlib` interpretation and bridge proofs are specification-only. Do not use noncomputable Mathlib arithmetic in the runtime calculator.
+- `Neuna/Writhe.lean` counts signs once per overpass, not twice per encounter pair; `writhe?` rejects malformed input. `writhe` itself is a raw total sum.
+- `Neuna/KauffmanBracket.lean` uses delta = -A^2 - A^(-2), unknot = 1, and a terminal state with c >= 1 circles contributes A^(a-b) delta^(c-1). Do not use natural-number truncation to accept an empty state or count unresolved components as circles. Reject partial expansions.
+- `kauffmanBracket?` computes its reference; `bracketOfExpansion?` only evaluates supplied structurally admissible terminal data and does not verify smoothing history. Polynomial equality must not replace expansion verification.
+- `Neuna/JonesPolynomial.lean` normalizes by (-A^3)^(-writhe), then substitutes t=A^(-4). Store integer exponents of q=sqrt(t)=A^(-2) in `JonesPolynomial.inSqrtT`; this permits half-integral powers of t for links. Exact conversion rejects odd A exponents.
+- The general proofs cover arithmetic interpretation, successful terminal state-sum evaluation, cyclic writhe preservation, and exact Jones conversion. They do not prove geometric invariance, general smoothing correctness, or schedule independence.
+- Polynomial regression suites are in `Tests/LaurentPolynomial.lean` and `Tests/Polynomials.lean`, including kernel-checked known values, complete schedule permutations, malformed/partial inputs, and runtime formatting guards. Keep generated API docs opt-in as above.
