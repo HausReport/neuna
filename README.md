@@ -97,30 +97,37 @@ lake build Tests Examples
 
 ### A small Lean example
 
-Import `Neuna` for the complete public API:
+Generate a step-by-step Kauffman bracket solution for the right trefoil and
+print it as a two-column Markdown table:
 
 ```lean
 module
 import Neuna
+meta import Neuna
 
 open Neuna
 
--- A positive one-crossing curl, with both visits on the same component.
-def curl : Diagram :=
-  [[⟨1, .over, .positive⟩, ⟨1, .under, .positive⟩]]
-
-example : wellFormedCheck curl = true := by decide
-example : aSmoothing? curl 1 = some (unlink 2) := by decide
-example : bSmoothing? curl 1 = some unknot := by decide
-
--- Apply a general preservation theorem to a named code.
-example : WellFormed (normalize trefoilRight) :=
-  normalize_wellFormed trefoilRight_wellFormed
+public def main : IO Unit := do
+  let solution ← match bracketSolution? trefoilRight with
+    | .ok solution => pure solution
+    | .error message => throw (IO.userError message)
+  let markdown ← match solution.toMarkdown with
+    | .ok markdown => pure markdown
+    | .error message => throw (IO.userError message)
+  IO.println markdown
 ```
 
-Save this as `Quickstart.lean` in the repository root and check it with
-`lake env lean Quickstart.lean`. The smoothing equalities check this particular
-curl; the final example applies a general structural-preservation theorem.
+Save this as `Quickstart.lean` in the repository root and run:
+
+```bash
+lake env lean --run Quickstart.lean > trefoil-solution.md
+```
+
+Open `trefoil-solution.md` in a Markdown viewer with LaTeX support. Each row
+shows the current expression and an explanation, rewriting one bracket at a
+time before substituting `d`, distributing, and collecting terms. The final
+bracket polynomial is $-A^{5} - A^{-3} + A^{-7}$.
+The rows are pedagogical calculations, not Lean proof certificates.
 
 For a smaller dependency surface, import the specific module you need. Named
 codes require `Neuna.Knots` or an individual catalog module, such as
@@ -324,6 +331,35 @@ public def main : IO Unit := do
 
 Run a saved example from the checkout with `lake env lean --run FILE.lean`.
 A Markdown viewer with LaTeX support displays the mathematical notation.
+
+Output from this sample looks like:
+| Current expression | Explanation |
+| --- | --- |
+| $\left\langle\mathtt{[O1+U2+O3+U1+O2+U3+]}\right\rangle$ | Input (cyclic starting points normalized) |
+| $= A\,\left\langle\mathtt{[[O3+U2+],[O2+U3+]]}\right\rangle + A^{-1}\,\left\langle\mathtt{[O2-U2-O3-U3-]}\right\rangle$ | Rule 3: smooth crossing 1 in bracket 1; coefficients A and A^(-1) |
+| $= A\,\left(A\,\left\langle\mathtt{[O3+U3+]}\right\rangle + A^{-1}\,\left\langle\mathtt{[O3-U3-]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[O2-U2-O3-U3-]}\right\rangle$ | Rule 3: smooth crossing 2 in bracket 1; coefficients A and A^(-1) |
+| $= A\,\left(A\,\left(A\,\left\langle\mathtt{[[],[]]}\right\rangle + A^{-1}\,\left\langle\mathtt{[]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[O3-U3-]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[O2-U2-O3-U3-]}\right\rangle$ | Rule 3: smooth crossing 3 in bracket 1; coefficients A and A^(-1) |
+| $= A\,\left(A\,\left(A\,d\,\left\langle\mathtt{[]}\right\rangle + A^{-1}\,\left\langle\mathtt{[]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[O3-U3-]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[O2-U2-O3-U3-]}\right\rangle$ | Rule 2: remove one extra circle from bracket 1; multiply by d |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,\left\langle\mathtt{[]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[O3-U3-]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[O2-U2-O3-U3-]}\right\rangle$ | Rule 1: replace bracket 1 by 1 |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left\langle\mathtt{[O3-U3-]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[O2-U2-O3-U3-]}\right\rangle$ | Rule 1: replace bracket 1 by 1 |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,\left\langle\mathtt{[]}\right\rangle + A^{-1}\,\left\langle\mathtt{[[],[]]}\right\rangle\right)\right) + A^{-1}\,\left\langle\mathtt{[O2-U2-O3-U3-]}\right\rangle$ | Rule 3: smooth crossing 3 in bracket 1; coefficients A and A^(-1) |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,\left\langle\mathtt{[[],[]]}\right\rangle\right)\right) + A^{-1}\,\left\langle\mathtt{[O2-U2-O3-U3-]}\right\rangle$ | Rule 1: replace bracket 1 by 1 |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,\left\langle\mathtt{[]}\right\rangle\right)\right) + A^{-1}\,\left\langle\mathtt{[O2-U2-O3-U3-]}\right\rangle$ | Rule 2: remove one extra circle from bracket 1; multiply by d |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left\langle\mathtt{[O2-U2-O3-U3-]}\right\rangle$ | Rule 1: replace bracket 1 by 1 |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left(A\,\left\langle\mathtt{[O3-U3-]}\right\rangle + A^{-1}\,\left\langle\mathtt{[[],[O3-U3-]]}\right\rangle\right)$ | Rule 3: smooth crossing 2 in bracket 1; coefficients A and A^(-1) |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left(A\,\left(A\,\left\langle\mathtt{[]}\right\rangle + A^{-1}\,\left\langle\mathtt{[[],[]]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[[],[O3-U3-]]}\right\rangle\right)$ | Rule 3: smooth crossing 3 in bracket 1; coefficients A and A^(-1) |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left(A\,\left(A\,1 + A^{-1}\,\left\langle\mathtt{[[],[]]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[[],[O3-U3-]]}\right\rangle\right)$ | Rule 1: replace bracket 1 by 1 |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left(A\,\left(A\,1 + A^{-1}\,d\,\left\langle\mathtt{[]}\right\rangle\right) + A^{-1}\,\left\langle\mathtt{[[],[O3-U3-]]}\right\rangle\right)$ | Rule 2: remove one extra circle from bracket 1; multiply by d |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left(A\,\left(A\,1 + A^{-1}\,d\,1\right) + A^{-1}\,\left\langle\mathtt{[[],[O3-U3-]]}\right\rangle\right)$ | Rule 1: replace bracket 1 by 1 |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left(A\,\left(A\,1 + A^{-1}\,d\,1\right) + A^{-1}\,d\,\left\langle\mathtt{[O3-U3-]}\right\rangle\right)$ | Rule 2: remove one extra circle from bracket 1; multiply by d |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left(A\,\left(A\,1 + A^{-1}\,d\,1\right) + A^{-1}\,d\,\left(A\,\left\langle\mathtt{[]}\right\rangle + A^{-1}\,\left\langle\mathtt{[[],[]]}\right\rangle\right)\right)$ | Rule 3: smooth crossing 3 in bracket 1; coefficients A and A^(-1) |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left(A\,\left(A\,1 + A^{-1}\,d\,1\right) + A^{-1}\,d\,\left(A\,1 + A^{-1}\,\left\langle\mathtt{[[],[]]}\right\rangle\right)\right)$ | Rule 1: replace bracket 1 by 1 |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left(A\,\left(A\,1 + A^{-1}\,d\,1\right) + A^{-1}\,d\,\left(A\,1 + A^{-1}\,d\,\left\langle\mathtt{[]}\right\rangle\right)\right)$ | Rule 2: remove one extra circle from bracket 1; multiply by d |
+| $= A\,\left(A\,\left(A\,d\,1 + A^{-1}\,1\right) + A^{-1}\,\left(A\,1 + A^{-1}\,d\,1\right)\right) + A^{-1}\,\left(A\,\left(A\,1 + A^{-1}\,d\,1\right) + A^{-1}\,d\,\left(A\,1 + A^{-1}\,d\,1\right)\right)$ | Rule 1: replace bracket 1 by 1 |
+| $= A\,\left(A\,\left(A\,d + A^{-1}\right) + A^{-1}\,\left(A + A^{-1}\,d\right)\right) + A^{-1}\,\left(A\,\left(A + A^{-1}\,d\right) + A^{-1}\,d\,\left(A + A^{-1}\,d\right)\right)$ | Simplify zero and unit factors |
+| $= A\,\left(A\,\left(A\,\left(-A^{2} - A^{-2}\right) + A^{-1}\right) + A^{-1}\,\left(A + A^{-1}\,\left(-A^{2} - A^{-2}\right)\right)\right) + A^{-1}\,\left(A\,\left(A + A^{-1}\,\left(-A^{2} - A^{-2}\right)\right) + A^{-1}\,\left(-A^{2} - A^{-2}\right)\,\left(A + A^{-1}\,\left(-A^{2} - A^{-2}\right)\right)\right)$ | Substitute d = -A^2 - A^(-2) |
+| $= A\,A\,A\,\left(-A^{2}\right) + A\,A\,A\,\left(-A^{-2}\right) + A\,A\,A^{-1} + A\,A^{-1}\,A + A\,A^{-1}\,A^{-1}\,\left(-A^{2}\right) + A\,A^{-1}\,A^{-1}\,\left(-A^{-2}\right) + A^{-1}\,A\,A + A^{-1}\,A\,A^{-1}\,\left(-A^{2}\right) + A^{-1}\,A\,A^{-1}\,\left(-A^{-2}\right) + A^{-1}\,A^{-1}\,\left(-A^{2}\right)\,A + A^{-1}\,A^{-1}\,\left(-A^{2}\right)\,A^{-1}\,\left(-A^{2}\right) + A^{-1}\,A^{-1}\,\left(-A^{2}\right)\,A^{-1}\,\left(-A^{-2}\right) + A^{-1}\,A^{-1}\,\left(-A^{-2}\right)\,A + A^{-1}\,A^{-1}\,\left(-A^{-2}\right)\,A^{-1}\,\left(-A^{2}\right) + A^{-1}\,A^{-1}\,\left(-A^{-2}\right)\,A^{-1}\,\left(-A^{-2}\right)$ | Distribute products and powers over sums |
+| $= -A^{5} + -A^{-3} + A^{-7}$ | Multiply powers of A and collect like terms |
 
 Each bracket-rule row changes **one** selected bracket, searching left to right
 and depth first. The generator evaluates a single circle, removes one extra
