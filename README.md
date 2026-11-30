@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="nuena-banner.svg"
+       alt="Nuena — Computational Knot Theory in Lean 4"
+       width="100%">
+</p>
+
 # Neuna
 
 **Neuna** is a Lean 4 library for selected aspects of computational knot theory. 
