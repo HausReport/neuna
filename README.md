@@ -4,8 +4,6 @@
        width="100%">
 </p>
 
-# Neuna
-
 **Neuna** is a Lean 4 library for selected aspects of computational knot theory. 
 It provides representations of mathematical knots and links, supports a variety 
 of diagrammatic transformations, computes solutions to knot-theoretic problems, 
