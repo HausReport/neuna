@@ -43,14 +43,19 @@ over and under.
 
 ## Formal proof
 
+The current state of Mathlib makes the geometric proof
+above difficult to formalize.  We take an alternative
+approach that isn't exactly a walk in the park, but is
+doable.
+
 Rather than invoking the Jordan curve theorem, we work
 with the cellular chain complex of the combinatorial map,
 with coefficients in the field of two elements.
 
 1. Since every vertex has even degree, the sum of all
    edges is a 1-cycle.
-2. Connectivity and Euler characteristic 2 imply that
-   the first homology of the chain complex vanishes.
+2. With k graph components, Euler characteristic 2k and the
+   incidence rank bounds imply that first homology vanishes.
 3. Consequently, the sum of all edges is the boundary
    of some collection of faces.
 4. Coloring those faces black and the remaining faces

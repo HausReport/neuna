@@ -14,36 +14,29 @@ namespace QuadDart
 def eulerChar (M : Map4 n) : ℤ :=
   (n : ℤ) - (edgeCount M : ℤ) + (faceCount M : ℤ)
 
-/-- A nonempty connected map whose rotation system
-    describes a spherical embedding. -/
-def IsPlanar (M : Map4 n) : Prop :=
+/-- The original spherical criterion for a single nonempty connected map. -/
+def IsConnectedPlanar (M : Map4 n) : Prop :=
   0 < n ∧ Connected M ∧ eulerChar M = 2
 
-/-
-TODO: edgeCount M = 2 * n.
+/-- Each graph component contributes its own closed surface, including
+its own faces. The empty map is planar. -/
+def IsPlanar (M : Map4 n) : Prop :=
+  eulerChar M = 2 * (graphComponentCount M : ℤ)
 
-TODO: eulerChar M = (faceCount M : ℤ) - (n : ℤ).
+theorem eulerChar_eq (M : Map4 n) : eulerChar M = (faceCount M : ℤ) - n := by
+  rw [eulerChar, edgeCount_eq]
+  omega
 
-TODO: Euler characteristic is always even.
+theorem isPlanar_iff_faceCount (M : Map4 n) :
+    IsPlanar M ↔ faceCount M = n + 2 * graphComponentCount M := by
+  rw [IsPlanar, eulerChar_eq]
+  omega
 
-TODO: A connected nonempty map has eulerChar M ≤ 2.
+theorem isPlanar_iff_connectedPlanar (M : Map4 n) (hn : 0 < n) (hc : Connected M) :
+    IsPlanar M ↔ IsConnectedPlanar M := by
+  simp [IsPlanar, IsConnectedPlanar, hn, hc, graphComponentCount_eq_one M hn hc]
 
-TODO: Define genus for connected nonempty maps.
+@[simp] theorem isPlanar_empty (M : Map4 0) : IsPlanar M := by
+  simp [isPlanar_iff_faceCount, faceCount, faces]
 
-TODO: IsPlanar M iff M is nonempty, connected,
-      and faceCount M = n + 2.
-
-TODO: IsPlanar M iff M is nonempty, connected,
-      and has genus zero.
-
-TODO: Euler characteristic is additive under
-      disjoint union.
--/
-
-/- #eval eulerChar (oppositeMap 1)   -- 0
-#eval eulerChar (adjacentAMap 1)  -- 2
-#eval eulerChar (adjacentBMap 1)  -- 2
-
-#eval eulerChar (oppositeMap 2)   -- 0
-#eval eulerChar (adjacentAMap 2)  -- 4 -/
 end QuadDart
