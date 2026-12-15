@@ -105,6 +105,25 @@ theorem match_cycles {xs ys : List α}
     exact ⟨x, hx', unique_rep p hy (hf x hx') h
       ((he x hx').symm.trans ((mem_cycle p).mp h'))⟩
 
+/-- Reordering a finite invariant seed list only reorders its cycle
+representatives, up to choosing a different point in each orbit. -/
+theorem starts_match [DecidableEq α] {xs ys : List α} (hn : xs.Nodup)
+    (closed : ∀ x ∈ xs, p x ∈ xs) {fuel : ℕ} (hf : xs.length ≤ fuel)
+    (hperm : xs.Perm ys) :
+    ∃ zs, zs.Perm (starts p fuel [] ys) ∧
+      List.Forall₂ p.SameCycle (starts p fuel [] xs) zs := by
+  have hclosed : ∀ y ∈ ys, p y ∈ ys := by
+    intro y hy
+    exact hperm.mem_iff.mp (closed y (hperm.mem_iff.mpr hy))
+  have hlen : ys.length ≤ fuel := by rw [← hperm.length_eq]; exact hf
+  have hx := flatten_perm p hn closed hf
+  have hy := flatten_perm p (hperm.nodup_iff.mp hn) hclosed hlen
+  have hflat :
+      ((starts p fuel [] xs).flatMap (cycle p)).Perm
+        ((starts p fuel [] ys).flatMap (cycle p)) :=
+    hx.trans (hperm.trans hy.symm)
+  exact match_cycles p (hx.nodup_iff.mpr hn) hflat
+
 omit [Finite α] in
 /-- Recover an ordered walk from a list of successors and its endpoint.
 This does not require distinct points or an ambient finiteness assumption. -/
