@@ -2,7 +2,7 @@ name = "neuna"
 version = "0.1.0"
 license = "MIT"
 keywords = ["math", "knot-theory", "formal-verification"]
-defaultTargets = ["Neuna", "verify-expansion", "Tests", "Examples"]
+defaultTargets = ["Neuna", "QuadDart", "verify-expansion", "Tests", "Examples"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -20,6 +20,10 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "Neuna"
+
+[[lean_lib]]
+name = "QuadDart"
+globs = ["QuadDart.*"]
 
 [[lean_lib]]
 name = "Tests"
