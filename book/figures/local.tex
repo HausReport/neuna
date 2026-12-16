@@ -1,0 +1,40 @@
+% !TeX root = ../main.tex
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \x/\a/\s in {0/1/+,4/-1/-}{
+  \begin{scope}[xshift=\x cm]
+  \draw[strand,oriented=.85] (-\a,0)--(\a,0);
+  \draw[crossing,oriented=.85] (0,.85)--(0,-.85);
+  \node[crossing label] at (.53,.48) {$\s 1$};
+  \end{scope}}
+\end{tikzpicture}
+\caption{Positive and negative oriented crossings.}\label{fig:signs}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\draw[strand,face] (0,-.65) .. controls (-1.45,1.17) and (1.45,1.17) .. (0,-.65);
+\node[vertex] at (0,-.65) {};
+\draw[strand,face] (2.4,0) .. controls (3,.7) and (3.8,.7) .. (4.4,0)
+  .. controls (3.8,-.7) and (3,-.7) .. (2.4,0);
+\draw[strand,face] (5.8,-.6)--(7.6,-.6)--(6.7,.7)--cycle;
+\foreach \p in {(2.4,0),(4.4,0),(5.8,-.6),(7.6,-.6),(6.7,.7)}
+  \node[vertex] at \p {};
+\end{tikzpicture}
+\caption{A monogon, a bigon and a triangular face.}\label{fig:faces}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \x/\a/\s in {0/1/A,4/-1/B}{
+  \begin{scope}[xshift=\x cm]
+  \draw[auxiliary] (0,0) circle (.85);
+  \draw[strand] (0,.85) .. controls (0,.22) and (.22*\a,0) .. (.85*\a,0);
+  \draw[strand] (0,-.85) .. controls (0,-.22) and (-.22*\a,0) .. (-.85*\a,0);
+  \foreach \i in {0,90,180,270} \node[boundary point] at (\i:.85) {};
+  \node at (0,-1.2) {$\s$};
+  \end{scope}}
+\end{tikzpicture}
+\caption{The two smoothings of the positive crossing in \cref{fig:signs}.}\label{fig:smooth}
+\end{figure}

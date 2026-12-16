@@ -1,0 +1,47 @@
+% !TeX program = lualatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,twoside,openany]{amsbook}
+\providecommand{\BookMode}{draft} % draft or publication
+\newcommand{\BookEdition}{}
+\newcommand{\BookVersion}{}
+\newcommand{\BookRevision}{}
+\input{preamble}
+\begin{document}
+\frontmatter
+\begingroup\thispagestyle{empty}
+\centering\vspace*{.15\textheight}
+{\Huge Computational Knot Theory\par}
+\medskip\rule{.23\linewidth}{.45pt}\par\bigskip
+{\Large\itshape Combinatorial Representations, Algorithms,\\[4pt]
+and Formal Proofs in Lean 4\par}
+\vspace{3em}
+{\Large T. J. Willis\par}
+\vfill
+\ifdefempty{\BookEdition}{}{\BookEdition\par}
+\ifdefempty{\BookVersion}{}{Version \BookVersion\par}
+\ifdefempty{\BookRevision}{}{Revision \texttt{\BookRevision}\par}
+\ifBookDraft{\small\scshape Working draft\par}\fi
+\vspace*{.07\textheight}
+\clearpage\endgroup
+\tableofcontents
+\input{frontmatter/preface}
+\input{frontmatter/conventions}
+\listoffigures
+\listoftables
+\listofleanlistings
+\mainmatter
+
+\input{chapters/foundations}
+\input{chapters/combinatorial-maps}
+\input{chapters/demonstration}
+\input{chapters/continuity}
+
+
+
+\backmatter
+\printbibliography
+\printindex
+\printindex[notation]
+\printindex[declarations]
+\listofeditorialtasks
+\end{document}

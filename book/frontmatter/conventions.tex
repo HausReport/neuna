@@ -1,0 +1,25 @@
+% !TeX root = ../main.tex
+\chapter*{Conventions}
+We compose permutations from right to left:
+$(p\permcomp q)(x)=p(q(x))$. The set of permutations of $X$ is
+$\Perms{X}$. The natural numbers $\Naturals$ include zero.
+\index[notation]{S@$\Perms{X}$, permutations}
+\index[notation]{N@$\Naturals$, natural numbers}
+
+The plane is viewed from the positive $z$-axis, with $x$ pointing right and
+$y$ pointing up. Ports $0,1,2,3$ run clockwise from north. If $u$ and $v$
+are the oriented tangents to the overpass and underpass, respectively, the
+crossing sign is the sign of $\det(u,v)$. Thus a southbound overpass above
+an eastbound underpass gives a positive crossing. See
+\leanref{QuadDart.Representations.crossingSign_det}.
+\index{crossing!sign}
+
+\section*{Reading the annotations}
+\noindent\verified\ A Lean proof covers the stated claim.\\
+\tested\ A calculation covers the specified inputs.\\
+\classicalresult\ The result is used from the mathematical literature.\\
+\openformalization\ The indicated formal proof is outstanding.\\
+\conjectural\ The assertion is proposed without a proof.
+
+A declaration name identifies a place in the source. Its presence alone
+makes no claim about the scope of a proof.

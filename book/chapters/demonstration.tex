@@ -1,0 +1,130 @@
+% !TeX root = ../main.tex
+\chapter{A first traversal}
+\section{Following a permutation}
+\begin{definition}\label{def:period}
+The \emph{period} of $x$ under a permutation $p$ is the least positive
+integer $r$ for which $p^r(x)=x$, if such an integer exists.
+\end{definition}
+\index{period}\index[notation]{p@$p^r$, iterated permutation}
+\marginnote{A fixed point has period one.}
+\begin{lemma}\label{lem:cancel}
+If $0\le i<j$ and $p^i(x)=p^j(x)$, then $p^{j-i}(x)=x$.
+\end{lemma}
+\begin{proof}
+Apply the inverse of $p^i$ to both sides.
+\end{proof}
+\begin{theorem}\label{thm:period}
+Every point of a finite permutation has period at most the size of the set.
+\end{theorem}
+\begin{proof}
+Let the set have $n$ points. Two of the $n+1$ terms
+$x,p(x),\ldots,p^n(x)$ agree. For their indices $i<j$,
+\cref{lem:cancel} supplies a return, so the least return time satisfies
+\begin{equation}\label{eq:bound}
+  1\le r\le j-i\le n. \qedhere
+\end{equation}
+\end{proof}
+\begin{corollary}\label{cor:distinct}
+The first $r$ points are distinct.
+\end{corollary}
+\begin{proof}
+A repetition would give a smaller positive return time by \cref{lem:cancel}.
+\end{proof}
+\begin{example}\label{ex:cycle}
+For $p=(0\,1\,2\,3)$ the period of $0$ is four.
+\end{example}
+\todo[author=TJW]{Compare with an orbit containing a single point.}
+\begin{exercise}\label{ex:step}
+Find the period of $0$ under $p^2$ in \cref{ex:cycle}.
+\end{exercise}
+\begin{hint}Follow the even powers of $p$.\end{hint}
+\begin{solution}The successive values are $0,2,0$, so the period is two.\end{solution}
+\clearpage
+\section{An executable example}
+In \cref{lst:step} the argument of \lean{twice} advances one place on the
+four ports. The output records a single computation. \tested
+
+\begin{leancode}[caption={Two successive steps},label={lst:step},numbers=left]
+-- ℕ ℤ ℝ α β σ δ   ∀ ∃ → ↔ ↦   ≤ ≥ ≠ ∈ ∉   ∧ ∨ ¬ ∘   ⟨ ⟩ := ⊢
+def twice (p : ℕ → ℕ) : ℕ → ℕ :=
+  fun x ↦ p (p x)
+#eval twice (fun x ↦ (x + 1) % 4) 0
+\end{leancode}
+\begin{leanoutput}
+2
+\end{leanoutput}
+\leaninput[caption={The right trefoil in Neuna},label={lst:external},
+  source={Neuna/Knots/Trefoil.lean},firstline=30,lastline=33]{../Neuna/Knots/Trefoil.lean}
+The declaration \leanref{Neuna.trefoilRight} records the encounters
+in traversal order. The theorem \leanref{Neuna.trefoilRight_wellFormed}
+checks structural validity. In particular, each label appears
+twice. \verified\ This check does not establish chirality.
+\formalize{Link the four-port example to a proof of its period.}
+\begin{table}[htbp]
+\centering
+\caption{Two powers of the port rotation}\label{tab:powers}
+\begin{tabular}{ccccc}\toprule
+$i$ & 0 & 1 & 2 & 3\\\midrule
+$p(i)$ & 1 & 2 & 3 & 0\\
+$p^2(i)$ & 2 & 3 & 0 & 1\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \i/\a in {0/90,1/0,2/-90,3/180}{
+  \draw[dart] (0,0)--(\a:.72);
+  \node at (\a:1) {$\i$};}
+\node[vertex] at (0,0) {};
+\end{tikzpicture}
+\caption{The four darts at a vertex, numbered clockwise.}\label{fig:ports}
+\end{figure}
+\clearpage
+\section{Local pictures}
+\index{dart}\index{face}\index{smoothing}
+The vertical strand in \cref{fig:signs} passes over the horizontal strand.
+The gap records height, while the arrows record orientation. At the positive
+crossing the $A$ choice joins north to east and south to west. The $B$
+choice interchanges the pairings. Compare the traversal test in
+\leanref{Neuna.preservesTraversal}.
+\checkcitation{Locate the corresponding smoothing pictures in Kauffman.}
+\input{figures/local}
+\begin{remark}
+The degree of a face counts boundary steps with multiplicity.
+In \cref{fig:faces}, the shaded regions have degrees one, two and three.
+\end{remark}
+\missingfigure[inline,author=TJW]{Add a face whose boundary traverses one edge twice.}
+\clearpage
+\section{Questions about cycles}
+\begin{proposition}\label{prop:rotate}
+Moving the first entry of a nonempty list to the end preserves its length.
+\end{proposition}
+\begin{proof}
+Writing the list as $x::L$, both lengths equal $1+|L|$.
+\end{proof}
+\begin{conjecture}[Collatz]\label{conj:collatz}
+Starting at any positive integer, repeatedly halve an even value and
+replace an odd value $m$ by $3m+1$. Eventually the value $1$ occurs.
+\end{conjecture}
+\conjectural\ This rule need not be a permutation of a finite set.
+The proof of \cref{thm:period} therefore does not apply.
+\begin{problem}\label{prob:cycle}
+Can the rule in \cref{conj:collatz} have a positive cycle other than
+$1,4,2$ and its rotations?
+\end{problem}
+\sectiontodo{Consider a separate discussion of noninvertible iteration.}
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large,row sep=large]
+ (x_0,\ldots,x_{r-1}) \arrow[r,"\text{rotate}"] \arrow[d,"q"'] &
+ (x_1,\ldots,x_{r-1},x_0) \arrow[d,"q"]\\
+ {[x_0,\ldots,x_{r-1}]} \arrow[r,equal] & {[x_1,\ldots,x_{r-1},x_0]}
+\end{tikzcd}
+\caption{The quotient $q$ from based lists to cyclic words.}\label{fig:quotient}
+\end{figure}
+In \cref{fig:quotient}, brackets identify words that differ by a cyclic
+rotation. Reversal is a separate operation.\index{cyclic word}
+\missingproof[inline]{Supply a formal proof that the length function descends to cyclic words.}
+\openformalization\ The requested proof concerns the quotient map in this
+example. The length calculation above is elementary.
+

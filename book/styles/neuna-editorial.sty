@@ -1,0 +1,36 @@
+\ProvidesPackage{styles/neuna-editorial}[2026/12/15 Editorial and mathematical notes]
+\newif\ifBookDraft
+\ifdefstring{\BookMode}{draft}{\BookDrafttrue}{%
+  \ifdefstring{\BookMode}{publication}{\BookDraftfalse}{%
+  \PackageError{neuna-editorial}{Unknown BookMode}{Use draft or publication}}}
+\renewcommand{\marginfont}{\footnotesize\itshape}
+\definecolor{editorink}{HTML}{77432F}
+\newswitch{ntd}
+\def\editorlistname{Editorial Tasks}
+\let\l@booktask\l@figure
+\newcommand{\listofeditorialtasks}{\ifBookDraft\@starttoc{ntd}\editorlistname\fi}
+\pgfkeys{/booknote/.is family,/booknote,author/.store in=\noteAuthor,
+  inline/.is if=noteInline,inline/.default=true}
+\newif\ifnoteInline
+\newcommand{\booktask}[3]{\ifBookDraft
+  \begingroup\pgfkeys{/booknote,author={},inline=false,#2}%
+  \ifdefempty{\noteAuthor}{\def\noteTitle{#1}}{\edef\noteTitle{#1 (\noteAuthor)}}%
+  \phantomsection
+  \addcontentsline{ntd}{booktask}{\protect\textbf{\noteTitle.} #3}%
+  \ifnoteInline
+    \par\smallskip\noindent{\color{editorink}\small\textbf{\noteTitle.} #3\par}\smallskip
+  \else
+    \marginpar{\raggedright\color{editorink}\footnotesize\sffamily\textbf{\noteTitle.} #3}%
+  \fi\endgroup\fi}
+\newcommand{\todo}[2][]{\booktask{To do}{#1}{#2}}
+\newcommand{\sectiontodo}[2][]{\booktask{Section}{#1}{#2}}
+\newcommand{\missingproof}[2][]{\booktask{Proof}{#1}{#2}}
+\newcommand{\missingfigure}[2][]{\booktask{Figure}{#1}{#2}}
+\newcommand{\checkcitation}[2][]{\booktask{Citation}{#1}{#2}}
+\newcommand{\formalize}[2][]{\booktask{Formalize}{#1}{#2}}
+\newcommand{\bookstatus}[1]{\textnormal{\footnotesize\textsc{[#1]}}}
+\newcommand{\verified}{\bookstatus{formally verified}}
+\newcommand{\tested}{\bookstatus{computationally tested}}
+\newcommand{\classicalresult}{\bookstatus{classical result}}
+\newcommand{\openformalization}{\bookstatus{open formalization}}
+\newcommand{\conjectural}{\bookstatus{conjectural}}

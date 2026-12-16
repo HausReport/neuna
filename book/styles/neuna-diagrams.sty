@@ -1,0 +1,18 @@
+\ProvidesPackage{styles/neuna-diagrams}[2026/12/15 Diagram vocabulary]
+\RequirePackage{tikz,tikz-cd}
+\usetikzlibrary{arrows.meta,decorations.markings,calc,positioning}
+\tikzset{
+  strand/.style={draw=black,line width=.95pt,line cap=round,line join=round},
+  gap/.style={preaction={draw=white,line width=5pt}},
+  crossing/.style={strand,gap},
+  vertex/.style={circle,fill=black,inner sep=1.8pt},
+  dart/.style={strand,-{Stealth[length=4pt]}},
+  oriented/.style={decoration={markings,mark=at position #1 with
+    {\arrow{Stealth[length=5pt,width=4pt]}}},postaction={decorate}},
+  oriented/.default=.75,
+  highlight/.style={draw=black!70,dashed,rounded corners},
+  face/.style={fill=black!14},
+  auxiliary/.style={draw=black!55,thin,densely dashed},
+  boundary point/.style={circle,draw,fill=white,inner sep=1.7pt},
+  crossing label/.style={font=\small,inner sep=2pt}
+}

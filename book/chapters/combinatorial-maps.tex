@@ -1,0 +1,853 @@
+% !TeX root = ../main.tex
+\chapter{Combinatorial Maps}
+\label{chap:combinatorial-maps}
+
+In the preceding chapter, we developed two equivalent
+representations of an undirected multigraph. In the
+second representation, the fundamental objects were
+darts, together with an incidence function and an
+edge involution.
+
+Although this representation determines the incidence
+structure of a graph, it does not specify how the
+incident darts are arranged around a vertex.
+
+To encode this additional information, we introduce
+permutations.
+
+
+\section{Permutations}
+\label{sec:permutations}
+
+\begin{definition}
+\label{def:permutation}
+A \emph{permutation} of a set $X$ is a bijection
+\[
+    p\colon X\longrightarrow X.
+\]
+\end{definition}
+
+\index{permutation}
+
+Since $p$ is bijective, it possesses an inverse
+\[
+    p^{-1}\colon X\longrightarrow X
+\]
+satisfying
+\[
+    p^{-1}\circ p
+    =
+    p\circ p^{-1}
+    =
+    \operatorname{id}_X.
+\]
+
+The identity permutation is defined by
+\[
+    \operatorname{id}_X(x)=x
+\]
+for every $x\in X$.
+
+\begin{definition}
+Let $p$ and $q$ be permutations of a set $X$.
+Their \emph{composition} is the permutation
+\[
+    p\circ q\colon X\longrightarrow X
+\]
+defined by
+\[
+    (p\circ q)(x)=p(q(x)).
+\]
+\end{definition}
+
+\index{permutation!composition}
+\index[notation]{composition@$\circ$, function composition}
+
+\marginnote{Permutations are composed from right
+to left throughout this volume.}
+
+Composition of permutations is associative, but
+need not be commutative.
+
+\begin{example}
+Let $X=\{0,1,2\}$, and let $p$ and $q$ be
+the permutations specified by
+\[
+\begin{array}{c|ccc}
+    x    & 0 & 1 & 2\\ \hline
+    p(x) & 1 & 0 & 2\\
+    q(x) & 0 & 2 & 1
+\end{array}
+\]
+
+Then
+\[
+    (p\circ q)(0)=1,
+\]
+whereas
+\[
+    (q\circ p)(0)=2.
+\]
+
+Hence $p\circ q\ne q\circ p$.
+\end{example}
+
+\begin{definition}
+The set of all permutations of $X$, equipped with
+composition, is called the \emph{symmetric group}
+on $X$, and is denoted by
+\[
+    \mathfrak{S}(X).
+\]
+\end{definition}
+
+\index{symmetric group}
+\index[notation]{symmetric@$\mathfrak{S}(X)$,
+    symmetric group on $X$}
+
+If $X=\{1,2,\ldots,n\}$, we shall also use the
+conventional notation $\mathfrak{S}_n$.
+
+\begin{proposition}
+If $X$ is a finite set with $n$ elements, then
+\[
+    |\mathfrak{S}(X)|=n!.
+\]
+\end{proposition}
+
+\begin{proof}
+Enumerate the elements of $X$ as
+$x_1,\ldots,x_n$.
+
+There are $n$ possible choices for the image of
+$x_1$. Having chosen this image, there remain
+$n-1$ possible choices for the image of $x_2$,
+since a permutation is injective.
+
+Continuing in this manner, we obtain
+\[
+    n(n-1)\cdots 2\cdot 1=n!
+\]
+possible permutations.
+
+For the empty set, there is precisely one
+permutation, in agreement with $0!=1$.
+\end{proof}
+
+\subsection{Powers of a Permutation}
+
+Given a permutation $p$ of $X$, we define its
+nonnegative integer powers recursively by
+\[
+    p^0=\operatorname{id}_X
+\]
+and
+\[
+    p^{n+1}=p\circ p^n.
+\]
+
+Negative powers are defined using the inverse
+permutation:
+\[
+    p^{-n}=(p^{-1})^n.
+\]
+
+Thus $p^k$ is defined for every integer $k$.
+
+\index{permutation!powers}
+\index[notation]{p@$p^k$, iterated permutation}
+
+\begin{proposition}
+Let $p$ be a permutation and let $i,j\in\mathbb{Z}$.
+Then
+\[
+    p^{i+j}=p^i\circ p^j.
+\]
+\end{proposition}
+
+Although arbitrary permutations need not commute,
+powers of a single permutation always commute:
+\[
+    p^i\circ p^j
+    =
+    p^{i+j}
+    =
+    p^{j+i}
+    =
+    p^j\circ p^i.
+\]
+
+This elementary observation will frequently simplify
+our arguments concerning traversal.
+
+
+\section{Orbits and Periodicity}
+\label{sec:permutation-orbits}
+
+A permutation allows us to move repeatedly from one
+element of a set to another.
+
+Beginning at an element $x\in X$, we obtain the
+sequence
+\[
+    x,\ p(x),\ p^2(x),\ p^3(x),\ldots.
+\]
+
+When $X$ is finite, this sequence cannot contain
+infinitely many distinct elements.
+
+\begin{definition}
+\label{def:period}
+The \emph{period} of an element $x$ under a
+permutation $p$ is the least positive integer $r$
+for which
+\[
+    p^r(x)=x,
+\]
+if such an integer exists.
+\end{definition}
+
+\index{period}
+
+\marginnote{The period of a fixed point is one,
+not zero.}
+
+\begin{lemma}
+\label{lem:permutation-cancellation}
+Let $p$ be a permutation. If
+\[
+    p^i(x)=p^j(x)
+\]
+for integers $i<j$, then
+\[
+    p^{j-i}(x)=x.
+\]
+\end{lemma}
+
+\begin{proof}
+Apply $p^{-i}$ to both sides of the assumed
+equality.
+\end{proof}
+
+\begin{theorem}
+\label{thm:finite-permutation-period}
+Let $p$ be a permutation of a finite set $X$.
+Every element of $X$ has a period no greater
+than $|X|$.
+\end{theorem}
+
+\begin{proof}
+Let $n=|X|$ and choose $x\in X$.
+
+Among the $n+1$ elements
+\[
+    x,p(x),p^2(x),\ldots,p^n(x),
+\]
+at least two must be equal.
+
+Thus there exist integers $i,j$ satisfying
+\[
+    0\leq i<j\leq n
+\]
+such that
+\[
+    p^i(x)=p^j(x).
+\]
+
+By \cref{lem:permutation-cancellation},
+\[
+    p^{j-i}(x)=x.
+\]
+
+Consequently, the period $r$ of $x$ exists
+and satisfies
+\[
+    1\leq r\leq j-i\leq n.
+\]
+\end{proof}
+
+The preceding theorem depends essentially upon
+the invertibility of $p$.
+
+An arbitrary function from a finite set to itself
+eventually repeats a value, but need not return
+to its initial value.
+
+\begin{example}
+Let $X=\{0,1,2\}$ and define a function
+$f\colon X\to X$ by
+\[
+    f(0)=1,\qquad f(1)=2,\qquad f(2)=2.
+\]
+
+Starting at zero, repeated application of $f$
+produces
+\[
+    0,1,2,2,2,\ldots.
+\]
+
+The sequence never returns to zero.
+\end{example}
+
+\begin{corollary}
+\label{cor:period-distinct-elements}
+If $x$ has period $r$ under $p$, then the elements
+\[
+    x,p(x),\ldots,p^{r-1}(x)
+\]
+are distinct.
+\end{corollary}
+
+\begin{proof}
+Suppose that
+\[
+    p^i(x)=p^j(x)
+\]
+for some $0\leq i<j<r$.
+
+By \cref{lem:permutation-cancellation},
+\[
+    p^{j-i}(x)=x.
+\]
+
+Since $0<j-i<r$, this contradicts the minimality
+of the period $r$.
+\end{proof}
+
+\begin{definition}
+\label{def:permutation-orbit}
+The \emph{orbit} of an element $x$ under a
+permutation $p$ is the set
+\[
+    \mathcal{O}_p(x)
+    =
+    \{p^k(x)\mid k\in\mathbb{Z}\}.
+\]
+\end{definition}
+
+\index{orbit}
+\index[notation]{orbit@$\mathcal{O}_p(x)$,
+    orbit of $x$ under $p$}
+
+\begin{proposition}
+\label{prop:orbit-period-cardinality}
+If $x$ has finite period $r$, then
+\[
+    \mathcal{O}_p(x)
+    =
+    \{x,p(x),\ldots,p^{r-1}(x)\}.
+\]
+
+In particular,
+\[
+    |\mathcal{O}_p(x)|=r.
+\]
+\end{proposition}
+
+\begin{proof}
+For every integer $k$, there exist integers
+$q$ and $s$ such that
+\[
+    k=qr+s,
+    \qquad
+    0\leq s<r.
+\]
+
+Since $p^r(x)=x$, we have
+\[
+    p^k(x)=p^s(x).
+\]
+
+Thus every element of the orbit occurs among
+the first $r$ iterates of $x$.
+
+By \cref{cor:period-distinct-elements}, these
+$r$ iterates are distinct.
+\end{proof}
+
+\subsection{Orbits as Equivalence Classes}
+
+The notion of an orbit is closely related to the
+notion of connectivity introduced in
+\cref{sec:connectivity}.
+
+\begin{definition}
+For a permutation $p$ of $X$, define a relation
+$\sim_p$ on $X$ by
+\[
+    x\sim_p y
+    \quad\Longleftrightarrow\quad
+    y=p^k(x)
+\]
+for some integer $k$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:orbit-equivalence}
+The relation $\sim_p$ is an equivalence relation.
+Its equivalence classes are precisely the orbits
+of $p$.
+\end{theorem}
+
+\begin{proof}
+Reflexivity follows from
+\[
+    p^0(x)=x.
+\]
+
+For symmetry, suppose that $y=p^k(x)$.
+Then
+\[
+    x=p^{-k}(y).
+\]
+
+For transitivity, suppose that
+\[
+    y=p^i(x)
+    \qquad\text{and}\qquad
+    z=p^j(y).
+\]
+
+Then
+\[
+    z=p^j(p^i(x))=p^{i+j}(x).
+\]
+
+Hence $\sim_p$ is reflexive, symmetric and
+transitive.
+
+The equivalence class of $x$ is
+\[
+    \{y\in X\mid x\sim_p y\},
+\]
+which is precisely $\mathcal{O}_p(x)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:orbit-partition}
+The orbits of a permutation partition its
+underlying set.
+\end{corollary}
+
+\begin{corollary}
+For any two elements $x,y\in X$, either
+\[
+    \mathcal{O}_p(x)=\mathcal{O}_p(y)
+\]
+or
+\[
+    \mathcal{O}_p(x)\cap\mathcal{O}_p(y)
+    =
+    \varnothing.
+\]
+\end{corollary}
+
+\begin{corollary}
+All elements of a finite orbit have the same
+period.
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:orbit-period-cardinality}, the
+period of an element is the cardinality of its
+orbit.
+\end{proof}
+
+An orbit therefore has no distinguished initial
+element. Choosing a different initial element
+changes the sequence by which we enumerate the
+orbit, but does not change the orbit itself.
+
+This distinction will become important when
+we introduce based knot diagrams and Gauss codes.
+
+
+\section{Cycle Decomposition}
+\label{sec:permutation-cycle-decomposition}
+
+The orbit of an element is a set. It does not,
+by itself, record the order in which the elements
+are visited.
+
+A permutation supplies precisely this additional
+information.
+
+\begin{definition}
+\label{def:permutation-cycle}
+Let $x_0,x_1,\ldots,x_{r-1}$ be distinct
+elements of a set $X$, where $r\geq 1$.
+
+The \emph{cycle}
+\[
+    (x_0\,x_1\,\cdots\,x_{r-1})
+\]
+denotes the permutation satisfying
+\[
+    x_i\longmapsto x_{i+1}
+\]
+for $0\leq i<r-1$, and
+\[
+    x_{r-1}\longmapsto x_0,
+\]
+while fixing every element of $X$ not occurring
+in the cycle.
+\end{definition}
+
+\index{cycle!permutation}
+\index{cycle notation}
+
+The number $r$ is called the length of the cycle.
+
+A cycle of length two is called a
+\emph{transposition}.
+
+\index{transposition}
+
+A cycle of length one records a fixed point.
+As a permutation of $X$, it is the identity.
+
+\begin{example}
+The cycle
+\[
+    (0\,1\,2\,3)
+\]
+determines the permutation
+\[
+    0\longmapsto 1\longmapsto 2
+    \longmapsto 3\longmapsto 0.
+\]
+
+The cycle
+\[
+    (2\,3\,0\,1)
+\]
+determines exactly the same permutation.
+
+By contrast,
+\[
+    (0\,3\,2\,1)
+\]
+determines its inverse.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node (a) at (0,1.2) {$0$};
+    \node (b) at (1.2,0) {$1$};
+    \node (c) at (0,-1.2) {$2$};
+    \node (d) at (-1.2,0) {$3$};
+
+    \draw[->,thick] (a) to[bend left=25] (b);
+    \draw[->,thick] (b) to[bend left=25] (c);
+    \draw[->,thick] (c) to[bend left=25] (d);
+    \draw[->,thick] (d) to[bend left=25] (a);
+\end{tikzpicture}
+\caption{The permutation cycle $(0\,1\,2\,3)$.}
+\label{fig:permutation-cycle}
+\end{figure}
+
+Cyclically rotating the entries of a cycle leaves
+the associated permutation unchanged. Reversing
+their order produces the inverse permutation.
+
+\begin{remark}
+A cycle of a permutation and a cycle of a graph,
+as defined in \cref{def:cycle}, are distinct
+mathematical objects.
+
+Nevertheless, the resemblance is more than
+superficial. A permutation cycle can be represented
+by a directed graph having one incoming and one
+outgoing edge at each vertex.
+
+We shall repeatedly exploit this relationship.
+\end{remark}
+
+\subsection{Disjoint Cycles}
+
+Two cycles are said to be disjoint if they contain
+no common elements.
+
+\begin{lemma}
+\label{lem:disjoint-cycles-commute}
+Disjoint cycles commute.
+\end{lemma}
+
+\begin{proof}
+Let $p$ and $q$ be disjoint cycles.
+
+If $x$ occurs in neither cycle, both permutations
+fix $x$.
+
+If $x$ occurs in the cycle $p$, then neither
+$x$ nor $p(x)$ occurs in the cycle $q$. Hence
+\[
+    p(q(x))=p(x)=q(p(x)).
+\]
+
+The corresponding argument applies if $x$
+occurs in the cycle $q$.
+
+Thus
+\[
+    p\circ q=q\circ p.
+\]
+\end{proof}
+
+\begin{theorem}[Cycle Decomposition]
+\label{thm:permutation-cycle-decomposition}
+Every permutation of a finite set can be expressed
+as a product of disjoint cycles.
+
+The decomposition, including its singleton cycles,
+is unique up to the ordering of the cycles and
+cyclic rotation of their entries.
+\end{theorem}
+
+\index{permutation!cycle decomposition}
+
+\begin{proof}
+Let $p$ be a permutation of a finite set $X$.
+
+By \cref{cor:orbit-partition}, its orbits partition
+$X$.
+
+For each orbit $\mathcal{O}$, choose an element
+$x_0\in\mathcal{O}$ and let
+\[
+    r=|\mathcal{O}|.
+\]
+
+By \cref{prop:orbit-period-cardinality},
+\[
+    \mathcal{O}
+    =
+    \{x_0,p(x_0),\ldots,p^{r-1}(x_0)\}.
+\]
+
+The restriction of $p$ to this orbit is described
+by the cycle
+\[
+    (x_0\,p(x_0)\,\cdots\,p^{r-1}(x_0)).
+\]
+
+Extend this cycle to a permutation of $X$ by
+fixing every element outside $\mathcal{O}$.
+
+Since distinct orbits are disjoint, the resulting
+cycles are disjoint. Their product agrees with
+$p$ at every element of $X$.
+
+The decomposition is unique because the orbit
+partition is determined by $p$. Within each orbit,
+the action of $p$ determines the order of successive
+elements.
+
+The only remaining choices are the ordering of
+the cycles and the initial element chosen in each
+cycle.
+\end{proof}
+
+\begin{example}
+Let $X=\{0,1,2,3,4,5,6\}$ and consider the
+permutation
+\[
+    p=(0\,1\,2\,3)(4\,5)(6).
+\]
+
+Its orbits are
+\[
+    \{0,1,2,3\},\qquad
+    \{4,5\},\qquad
+    \{6\}.
+\]
+
+The corresponding periods are four, two and one.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node (a) at (0,1) {$0$};
+    \node (b) at (1,0) {$1$};
+    \node (c) at (0,-1) {$2$};
+    \node (d) at (-1,0) {$3$};
+
+    \draw[->] (a) to[bend left=25] (b);
+    \draw[->] (b) to[bend left=25] (c);
+    \draw[->] (c) to[bend left=25] (d);
+    \draw[->] (d) to[bend left=25] (a);
+
+    \node (e) at (2.7,.65) {$4$};
+    \node (f) at (2.7,-.65) {$5$};
+
+    \draw[->] (e) to[bend left=40] (f);
+    \draw[->] (f) to[bend left=40] (e);
+
+    \node (g) at (4.4,0) {$6$};
+    \draw[->] (g) to[loop above] (g);
+\end{tikzpicture}
+\caption{The three orbits of
+    $(0\,1\,2\,3)(4\,5)(6)$.}
+\label{fig:disjoint-permutation-cycles}
+\end{figure}
+
+\subsection{Counting Cycles}
+
+\begin{definition}
+\label{def:permutation-cycle-count}
+The \emph{cycle count} of a permutation $p$ of a
+finite set $X$ is the number of its distinct
+orbits:
+\[
+    c(p)=|X/{\sim_p}|.
+\]
+\end{definition}
+
+\index{permutation!cycle count}
+\index[notation]{cyclecount@$c(p)$,
+    cycle count of a permutation}
+
+In counting cycles, we include cycles of length
+one, even when they are omitted from conventional
+cycle notation.
+
+\marginnote{Fixed points must be counted when
+computing the number of permutation orbits.}
+
+\begin{proposition}
+Let $p$ be a permutation of a finite set $X$.
+If its distinct orbits have cardinalities
+$r_1,\ldots,r_k$, then
+\[
+    c(p)=k
+\]
+and
+\[
+    \sum_{i=1}^{k}r_i=|X|.
+\]
+\end{proposition}
+
+\begin{proof}
+The result follows immediately from
+\cref{cor:orbit-partition}.
+\end{proof}
+
+\begin{corollary}
+The identity permutation on a finite set $X$
+satisfies
+\[
+    c(\operatorname{id}_X)=|X|.
+\]
+\end{corollary}
+
+\begin{corollary}
+\label{cor:involution-cycle-count}
+If $\alpha$ is a fixed-point-free involution
+on a finite set $X$, then
+\[
+    c(\alpha)=\frac{|X|}{2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $\alpha^2=\operatorname{id}_X$, the period
+of every element is either one or two.
+
+The absence of fixed points excludes period one.
+Thus every orbit contains precisely two elements.
+\end{proof}
+
+\begin{example}
+Recall the edge involution introduced in
+\cref{def:edge-involution}.
+
+For a finite multigraph with dart set $D$ and
+edge set $E$, we have
+\[
+    c(\alpha)
+    =
+    \frac{|D|}{2}
+    =
+    |E|.
+\]
+
+Thus the number of edges of a multigraph may
+be recovered by counting the cycles of its
+edge involution.
+\end{example}
+
+\begin{exercise}
+Let
+\[
+    p=(0\,1\,2\,3)(4\,5\,6)(7)
+\]
+be a permutation of $\{0,1,\ldots,7\}$.
+
+Determine the cycle decompositions of $p^2$,
+$p^3$ and $p^{-1}$, including singleton cycles.
+Compute their cycle counts.
+\end{exercise}
+
+\begin{hint}
+Applying $p^k$ amounts to advancing $k$ positions
+within each original cycle.
+\end{hint}
+
+\begin{solution}
+The decompositions are
+\begin{align*}
+    p^2
+    &=(0\,2)(1\,3)(4\,6\,5)(7),\\
+    p^3
+    &=(0\,3\,2\,1)(4)(5)(6)(7),\\
+    p^{-1}
+    &=(0\,3\,2\,1)(4\,6\,5)(7).
+\end{align*}
+
+Consequently,
+\[
+    c(p^2)=4,\qquad
+    c(p^3)=5,\qquad
+    c(p^{-1})=3.
+\]
+\end{solution}
+
+\begin{exercise}
+\label{ex:inverse-orbit-count}
+Show that a permutation of a finite set and its
+inverse have identical orbit partitions.
+
+Deduce that
+\[
+    c(p)=c(p^{-1}).
+\]
+\end{exercise}
+
+\begin{hint}
+Consider the definition of an orbit using all
+integer powers of a permutation.
+\end{hint}
+
+\begin{problem}
+\label{prob:cycle-count-composition}
+Investigate how the cycle count of a permutation
+changes when it is composed with a transposition.
+
+In particular, consider separately the cases in
+which the two elements exchanged by the
+transposition belong to the same orbit and to
+distinct orbits.
+\end{problem}
+
+We have now seen that a permutation determines
+both a partition of a set and a cyclic ordering
+within each part.
+
+For the edge involution, these parts correspond
+to edges.
+
+In the following section, we shall use another
+permutation to encode the cyclic ordering of
+the darts incident to each vertex.

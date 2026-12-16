@@ -1,0 +1,30 @@
+% !TeX root = main.tex
+\usepackage[letterpaper,inner=30mm,outer=51mm,top=30mm,bottom=32mm,
+  marginparwidth=39mm,marginparsep=5mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amssymb,mathtools,booktabs,graphicx,xcolor,etoolbox}
+\usepackage{styles/neuna-diagrams}
+\usepackage{styles/neuna-notation}
+\usepackage[noautomatic]{imakeidx}
+\makeindex[title=Subject Index]
+\makeindex[name=notation,title=Index of Notation]
+\makeindex[name=declarations,title=Index of Lean Declarations,columns=1]
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\addbibresource{references.bib}
+\usepackage{marginnote}
+\usepackage[unicode,hidelinks,pdfpagelabels,
+  pdftitle={Computational Knot Theory},pdfauthor={T. J. Willis}]{hyperref}
+\usepackage{bookmark}
+\usepackage[noabbrev,nameinlink]{cleveref}
+\usepackage{styles/neuna-math}
+\usepackage{styles/neuna-lean}
+\usepackage{styles/neuna-editorial}
+\pagestyle{headings}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+% AMS constructs these list headings without the usual chapter anchor.
+\makeatletter
+\patchcmd{\@starttoc}{\ifx\contentsname}{\phantomsection\ifx\contentsname}
+  {}{\PackageWarning{book}{Review AMS list anchors}}
+\makeatother
+\renewcommand{\thesection}{\thechapter.\arabic{section}}

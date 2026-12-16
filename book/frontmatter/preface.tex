@@ -1,0 +1,149 @@
+% !TeX root = ../main.tex
+
+\chapter*{Preface}
+
+At the time of writing, knot theory and its closely
+related disciplines are not particularly easy to work
+with in Lean~4. A theorem whose proof occupies ten lines
+in a conventional mathematical text may require hundreds
+or even thousands of lines of Lean to establish.
+Much of this effort is not spent on the theorem itself,
+but on constructing the mathematical infrastructure
+upon which its proof depends.
+
+In this work, we develop a formalism for computational
+knot theory, beginning with elementary set theory and
+graph theory. We develop the latter to the extent
+necessary to work comfortably with, and gain a good
+appreciation of, graphs possessing the following
+properties:
+
+\begin{itemize}
+    \item directedness;
+    \item regularity, particularly degree four;
+    \item planarity and plane embeddings.
+\end{itemize}
+
+To this foundation, we add the machinery of
+\emph{combinatorial maps}, drawing upon the work of
+Edmonds, Jacques, Ringel, and Youngs during the 1960s
+and 1970s
+\cite{edmonds1960,jacques1969,youngs1963,ringel1974}.
+For broader treatments of this subject, the reader
+is referred to \cite{cori1992,lando2004}.
+
+Combinatorial maps allow us to supplement the incidence
+structure of a graph with information concerning the
+arrangement of edges around its vertices. In the
+four-valent case, we may think of each vertex as
+possessing four ports, each occupied by a half-edge
+or \emph{dart}. By imposing a cyclic ordering on
+these darts, we obtain natural notions of adjacency
+and opposition.
+
+This additional structure permits us to distinguish
+the strands of a knot universe from the connected
+components of its underlying graph. When a consistent
+strand orientation is introduced, precisely two darts
+at each crossing are incoming and two are outgoing,
+with opposite darts carrying opposite directions.
+
+The first two chapters of this volume are foundational
+in nature. They span a reasonably wide range of
+mathematics, some of which may not be fresh in the
+reader's mind. An enthusiastic reader might be tempted
+to proceed directly to Chapter~3, where we begin our
+study of knot universes. Nevertheless, sufficient
+familiarity with the material of the first two chapters
+to locate the relevant definitions and results will
+pay considerable dividends.
+
+From knot universes, we proceed to knots and links
+by introducing crossing assignments. These assignments
+provide the additional information necessary to
+distinguish the strands passing over and under one
+another at a crossing.
+
+We shall study several representations of knots and
+links, including combinatorial maps, signed Gauss
+codes, and algebraic presentations. Each representation
+has its particular advantages. An operation that is
+awkward in one representation may be almost trivial
+in another.
+
+Establishing the relationships between these
+representations is therefore an important part of
+this work. Where possible, we seek not merely to
+construct conversions between representations, but
+to establish that these conversions preserve the
+mathematical structures and quantities of interest.
+
+We then turn our attention to transformations of
+knot diagrams, particularly the Reidemeister moves,
+and to the quantities that remain invariant under
+such transformations. Among these are the linking
+number, the Jones polynomial, and invariants arising
+from quandles.
+
+Throughout this development, we attempt to construct
+a small number of judicious bridges between
+combinatorics and topology.
+
+For example, the geometric realization of a finite,
+connected, two-regular multigraph is homeomorphic
+to the circle $S^1$. This elementary observation
+provides a means of passing from a finite combinatorial
+description of a strand to its interpretation as a
+topological object.
+
+Similarly, the realization of a combinatorial map
+as a graph embedded in a surface provides a connection
+between finite permutation theory and the topology
+of surfaces.
+
+Our objective is not to replace topology with
+combinatorics, nor is it to reconstruct the entirety
+of topology within a library devoted to knots.
+Rather, we seek to perform as much of our work as
+possible within a finite, computationally accessible
+framework, while retaining the means to invoke
+topological results when they are needed.
+
+In particular, we hope to make the substantial
+mathematical machinery of Lean's \emph{Mathlib}
+accessible from our combinatorial framework.
+If a practitioner wishes to apply the Jordan Curve
+Theorem to the geometric realization of a suitable
+plane cycle, for example, the definitions should
+provide a natural route by which to do so.
+
+The accompanying Lean library serves both as an
+implementation of the computational methods described
+in this volume and as a formalization of its
+mathematical results. The two are intended to develop
+together. The mathematical exposition motivates the
+formalization, while the formalization exposes
+assumptions, exceptional cases, and occasionally
+gaps in the mathematical exposition.
+
+We do not require every result presented in this
+volume to have been formally verified at the time
+of its inclusion. We do, however, distinguish
+between formally verified results, established
+mathematical results, computational evidence,
+and conjectures. An informal mathematical proof
+and a formally verified proof are complementary
+rather than interchangeable objects.
+
+Finally, a word concerning the origins of this work.
+
+This work is a reaction to an experiment. The author
+sat down with a fresh copy of Kauffman's
+\emph{On Knots}~\cite{kauffman1987} and attempted to
+solve some of the exercises and prove some of the
+theorems therein using Lean~4.
+
+It was a trainwreck.
+
+This volume and its accompanying Lean library are
+an attempt to ameliorate that trainwreck.

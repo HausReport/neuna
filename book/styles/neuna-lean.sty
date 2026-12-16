@@ -1,0 +1,33 @@
+\ProvidesPackage{styles/neuna-lean}[2026/12/15 UTF-8 Lean listings]
+\RequirePackage{fvextra}
+\newfontfamily\leanfont{JuliaMono-Regular.ttf}[Scale=0.85,RawFeature={-calt,-liga}]
+\DeclareRobustCommand{\lean}[1]{{\leanfont\detokenize{#1}}}
+\newcommand{\leanref}[1]{\lean{#1}\index[declarations]{\detokenize{#1}@\protect\lean{#1}}}
+\newcounter{leanlisting}
+\crefname{leanlisting}{listing}{listings}
+\Crefname{leanlisting}{Listing}{Listings}
+\newswitch{lol}
+\def\leanlistname{List of Lean Listings}
+\let\l@leanlisting\l@figure
+\newcommand{\listofleanlistings}{\@starttoc{lol}\leanlistname}
+\pgfkeys{/bookcode/.is family,/bookcode,
+  caption/.store in=\lcCaption,label/.store in=\lcLabel,
+  source/.store in=\lcSource,numbers/.store in=\lcNumbers,
+  firstline/.store in=\lcFirst,lastline/.store in=\lcLast}
+\newcommand{\lcSetup}[1]{%
+  \pgfkeys{/bookcode,caption={},label={},source={},numbers=none,firstline=1,lastline=-1,#1}%
+  \par\addvspace{\medskipamount}
+  \refstepcounter{leanlisting}%
+  \ifdefempty{\lcLabel}{}{\expandafter\label\expandafter{\lcLabel}}%
+  \addcontentsline{lol}{leanlisting}{\protect\numberline{\theleanlisting}\lcCaption}%
+  \noindent{\small\textsc{Listing \theleanlisting.}\enspace\lcCaption\par}%
+  \ifdefempty{\lcSource}{}{\nobreak\noindent{\footnotesize\expandafter\lean\expandafter{\lcSource}\par}}%
+  \nobreak
+  \fvset{formatcom=\leanfont,breaklines,breakanywhere,breaksymbolleft={},
+    fontsize=\small,numbers=\lcNumbers,numbersep=6pt,xleftmargin=1.5em,tabsize=2}}
+\newenvironment{leancode}[1][]{\VerbatimEnvironment
+  \lcSetup{#1}\begin{Verbatim}}{\end{Verbatim}}
+\newcommand{\leaninput}[2][]{\begingroup\lcSetup{#1}%
+  \VerbatimInput[firstline=\lcFirst,lastline=\lcLast]{#2}\endgroup}
+\DefineVerbatimEnvironment{leanoutput}{Verbatim}{formatcom=\leanfont,fontsize=\small,
+  breaklines,breakanywhere,numbers=none,xleftmargin=1.5em}

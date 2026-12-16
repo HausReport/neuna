@@ -1,0 +1,4 @@
+$pdf_mode = 4;
+$lualatex = 'lualatex -no-shell-escape -synctex=1 -interaction=nonstopmode -halt-on-error %O %S';
+# latexmk detects all three index jobs in the engine log.
+$clean_ext .= ' lol ntd run.xml bcf';
