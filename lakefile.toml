@@ -34,3 +34,7 @@ name = "Examples"
 [[lean_exe]]
 name = "verify-expansion"
 root = "CLI.VerifyExpansion"
+
+[[lean_exe]]
+name = "book"
+root = "CLI.BookVersion"

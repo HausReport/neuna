@@ -3,8 +3,6 @@
 \documentclass[11pt,twoside,openany]{amsbook}
 \providecommand{\BookMode}{draft} % draft or publication
 \newcommand{\BookEdition}{}
-\newcommand{\BookVersion}{}
-\newcommand{\BookRevision}{}
 \input{preamble}
 \begin{document}
 \frontmatter
@@ -19,7 +17,8 @@ and Formal Proofs in Lean 4\par}
 \vfill
 \ifdefempty{\BookEdition}{}{\BookEdition\par}
 \ifdefempty{\BookVersion}{}{Version \BookVersion\par}
-\ifdefempty{\BookRevision}{}{Revision \texttt{\BookRevision}\par}
+\ifdefempty{\BookCommit}{}{Commit \texttt{\BookCommit}\par}
+\ifdefempty{\BookCommitDate}{}{\BookCommitDate\par}
 \ifBookDraft{\small\scshape Working draft\par}\fi
 \vspace*{.07\textheight}
 \clearpage\endgroup
@@ -33,9 +32,9 @@ and Formal Proofs in Lean 4\par}
 
 \input{chapters/foundations}
 \input{chapters/combinatorial-maps}
-\input{chapters/demonstration}
-\input{chapters/continuity}
 
+\appendix
+\input{appendices/document-features}
 
 
 \backmatter

@@ -89,7 +89,9 @@ included `latexmkrc`. Only that route requires latexmk and a Perl interpreter.
 package order. The two-sided 11-point layout reserves a 39 mm annotation column
 in a 51 mm outer margin. A blank verso before chapter 1 is intentional.
 Add `\input{chapters/name}` in `main.tex`. Put `\appendix` before appendices.
-The demonstration and continuity chapters are fixtures.
+The appendix `document-features.tex` is a compact reference for the
+document's LaTeX, Lean-listing, and editorial features; it is not a
+mathematical chapter.
 
 ### Statements and references
 

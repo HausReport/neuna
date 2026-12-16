@@ -163,3 +163,177 @@ The effort estimates are preliminary judgments, not assessments based on a fresh
 - [ ] Potts partition function.
 - [ ] Verified correspondence between graph, knot and statistical mechanical polynomials.
 Rational tangles are the item I'd particularly flag for future exploration. They're computationally approachable, mathematically rich, have established scientific applications, and would give us a fourth representation closely related to our existing three.
+
+## 2.4–2.6 — Cyclic Orderings, Rotation Systems, and Combinatorial Maps
+
+A few particularly useful results from this installment
+There are three results here that I think will pay substantial dividends later.
+
+The standard-form theorem. This provides the mathematical justification for our entire Map4 architecture. We are not sacrificing generality by fixing the rotation permutation and storing only the edge involution.
+
+The characterization of relabelings. The exercise near the end is particularly interesting. It is effectively a characterization of the centralizer of the standard rotation permutation.
+
+For four-valent maps, this gives the group
+\[
+C_{\mathfrak S_{4n}}(\sigma)
+\cong (\mathbb Z/4\mathbb Z)^n\rtimes S_n.
+\]
+
+This is the wreath product \(C_4\wr S_n\), of order \(4^n n!\).
+
+It could become quite useful when we eventually investigate canonical representations, map enumeration, automorphisms, and the elimination of duplicate computational results.
+
+The number of possible wirings. For our four-valent case, the final exercise becomes
+\[
+|\operatorname{Map4}(n)|
+=(4n-1)!!
+=\frac{(4n)!}{2^{2n}(2n)!}.
+\]
+
+Growth of the number of labeled four-valent maps
+Vertices	Darts	Possible wirings
+0	0	1
+1	4	3
+2	8	105
+3	12	10,395
+4	16	2,027,025
+5	20	654,729,075
+6	24	316,234,143,225
+These counts include disconnected and nonplanar maps.
+
+There is some potentially interesting computational mathematics lurking here, especially once we begin imposing connectivity and genus-zero constraints.
+
+## Connectivity
+Result	Likely usefulness	Mathematical effort
+Connectivity as permutation-group orbits	Foundational	Low
+Connected-component decomposition	Enumeration and genus	Low
+Automorphisms determined by one dart	Canonicalization	Low
+Face handshaking lemma	Euler characteristic	Very low
+Even number of odd-degree faces	Parity arguments	Very low
+Face-degree invariance under reversal	Mirror representations	Low
+Small-face characterizations	Reidemeister move detection	Very low
+Bipartite graphs have even-degree faces	Duality and coloring	Low
+There is also a rather beautiful theorem waiting for us once we establish Euler's formula.
+
+Every nonempty planar four-valent combinatorial map contains a face of degree at most three.
+
+For a connected planar four-valent map with \(n\) vertices, we will have
+\[
+V=n,\qquad E=2n,\qquad F=n+2.
+\]
+
+Consequently, its average face degree is
+\[
+\frac{\sum_f\deg(f)}{F}
+=
+\frac{4n}{n+2}
+=
+4-\frac{8}{n+2}
+<4.
+\]
+
+Thus some face must be a monogon, bigon, or trigon.
+
+Even better, combining Euler's formula with the face-degree distribution yields
+\[
+\boxed{\sum_{j\geq1}(4-j)f_j=8.}
+\]
+
+Expanding this expression gives
+\[
+3f_1+2f_2+f_3
+=
+8+f_5+2f_6+3f_7+\cdots.
+\]
+
+This is a remarkably strong constraint on planar knot universes. For example, a connected planar universe containing neither monogons nor bigons must contain at least eight trigons.
+
+We should definitely include this result when we specialize to universes in Chapter 3.
+
+## Duality
+Some particularly valuable results
+I think this section has yielded considerably more than the definition of duality itself.
+1. Three particularly economical identities
+The entire construction rests on three identities:
+\[
+\begin{aligned}
+\sigma^*&=\phi,\\
+\alpha^*&=\alpha,\\
+\phi^*&=\sigma.
+\end{aligned}
+\]
+
+From these, we obtain involutivity, the interchange of vertices and faces, preservation of connectivity, and equality of automorphism groups.
+
+That's a remarkably good return on a very small amount of mathematical machinery.
+2. Checkerboard coloring as a purely algebraic problem
+This is particularly relevant to our library.
+
+A checkerboard coloring exists if and only if we can find a function
+\[
+q:D\longrightarrow\mathbb Z/2\mathbb Z
+\]
+
+satisfying
+\[
+\boxed{
+\begin{aligned}
+q(\sigma(d))&=q(d)+1,\\
+q(\alpha(d))&=q(d)+1.
+\end{aligned}
+}
+\]
+
+There is no need to construct the dual graph explicitly, enumerate face orbits, or work with quotient types.
+
+Moreover, the difference between any two such functions is constant on each connected component. This gives us existence-dependent uniqueness and the exact count \(2^{\kappa(M)}\).
+
+This connects particularly nicely to our earlier work on alternating crossing assignments.
+3. Duality as a theorem-generating mechanism
+We now have the following relationships.
+Property of \(M\)	Equivalent property of \(M^*\)
+Connected	Connected
+\(k\)-regular	Every face has degree \(k\)
+Every face has degree \(k\)	\(k\)-regular
+Face-bicolorable	Bipartite underlying graph
+Bipartite underlying graph	Face-bicolorable
+Every vertex has even degree	Every face has even degree
+Edge is a bridge	Corresponding edge is a loop (planar case)
+These relationships allow us to obtain entire families of results through duality rather than proving them independently.
+Potential Lean development
+One architectural observation: the class of four-valent combinatorial maps is not closed under duality.
+
+The dual of a Map4 may have vertices of arbitrary positive degree.
+
+I would therefore resist introducing a dual operation of type
+Map4 n → Map4 m
+
+
+in the general case.
+
+Instead, we might eventually want a lightweight general combinatorial map structure containing an arbitrary finite dart type, a rotation permutation, and a fixed-point-free edge involution.
+
+Much of this chapter could then be formalized at that level, with Map4 serving as a specialized, computationally convenient representation.
+
+There is no urgency to make that architectural change now.
+
+
+
+
+## Chapter 3
+What I find particularly appealing about Chapter 3 is that we can establish several substantial theorems there.
+
+For example:
+
+Theorem. A universe with \(k\) strand components admits precisely \(2^k\) distinct orientation assignments.
+
+Theorem. Every planar universe admits a checkerboard colouring.
+
+Theorem. Any two distinct strand components of a planar universe intersect an even number of times.
+
+Theorem. The geometric realization of the resolved strands of a universe is homeomorphic to a finite disjoint union of circles.
+
+All of these are independent of crossing assignments.
+
+I'd reserve Kauffman's alternating-assignment theorem for Chapter 4, since it introduces over/under information.
+

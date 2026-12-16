@@ -686,7 +686,7 @@ The corresponding periods are four, two and one.
     \draw[->] (f) to[bend left=40] (e);
 
     \node (g) at (4.4,0) {$6$};
-    \draw[->] (g) to[loop above] (g);
+    \draw (g) edge[directed loop] (g);
 \end{tikzpicture}
 \caption{The three orbits of
     $(0\,1\,2\,3)(4\,5)(6)$.}
@@ -851,3 +851,3292 @@ to edges.
 In the following section, we shall use another
 permutation to encode the cyclic ordering of
 the darts incident to each vertex.
+
+\section{Cyclic Orderings}
+\label{sec:cyclic-orderings}
+
+An ordinary ordering of a finite set distinguishes
+both a first element and a last element. In many
+geometric situations, however, neither distinction
+is natural.
+
+Consider, for example, the points of a regular
+polygon. We may enumerate the points by proceeding
+clockwise around its boundary, but there is no
+intrinsically distinguished point at which to begin.
+
+This suggests a notion of ordering in which every
+element has a successor and a predecessor, but no
+element is distinguished as the first or last.
+
+\begin{definition}
+\label{def:cyclic-ordering}
+Let $X$ be a nonempty finite set of cardinality $n$.
+A \emph{cyclic ordering} of $X$ is an equivalence
+class of enumerations
+\[
+    (x_0,x_1,\ldots,x_{n-1})
+\]
+of the elements of $X$, where two enumerations
+are equivalent if one is obtained from the other
+by a cyclic rotation.
+\end{definition}
+\index{cyclic ordering}
+
+We shall denote such an equivalence class by
+\[
+    [x_0,x_1,\ldots,x_{n-1}]_{\mathrm{cyc}}.
+\]
+\index[notation]{cyclic ordering@$[x_0,\ldots,x_{n-1}]_{\mathrm{cyc}}$}
+
+For example,
+\[
+\begin{aligned}
+    [a,b,c,d]_{\mathrm{cyc}}
+        &= [b,c,d,a]_{\mathrm{cyc}}\\
+        &= [c,d,a,b]_{\mathrm{cyc}}\\
+        &= [d,a,b,c]_{\mathrm{cyc}}.
+\end{aligned}
+\]
+
+Reversal, however, is not generally an operation
+that preserves a cyclic ordering. In particular,
+\[
+    [a,b,c,d]_{\mathrm{cyc}}
+    \ne
+    [a,d,c,b]_{\mathrm{cyc}}.
+\]
+
+Thus a cyclic ordering retains a sense of direction,
+even though it does not retain a distinguished
+starting point.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \foreach \name/\angle in
+            {a/90,b/0,c/-90,d/180}{
+            \node[circle,draw,minimum size=7mm]
+                (\name) at (\angle:1.2) {$\name$};
+        }
+        \draw[->] (a) to[bend left=20] (b);
+        \draw[->] (b) to[bend left=20] (c);
+        \draw[->] (c) to[bend left=20] (d);
+        \draw[->] (d) to[bend left=20] (a);
+        \node at (0,-2)
+            {$[a,b,c,d]_{\mathrm{cyc}}$};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \foreach \name/\angle in
+            {a/90,b/0,c/-90,d/180}{
+            \node[circle,draw,minimum size=7mm]
+                (\name) at (\angle:1.2) {$\name$};
+        }
+        \draw[->] (a) to[bend right=20] (d);
+        \draw[->] (d) to[bend right=20] (c);
+        \draw[->] (c) to[bend right=20] (b);
+        \draw[->] (b) to[bend right=20] (a);
+        \node at (0,-2)
+            {$[a,d,c,b]_{\mathrm{cyc}}$};
+    \end{scope}
+\end{tikzpicture}
+\caption{A cyclic ordering and its reversal.}
+\label{fig:cyclic-ordering-reversal}
+\end{figure}
+
+\begin{proposition}
+\label{prop:cyclic-ordering-count}
+A nonempty finite set of cardinality $n$ admits
+precisely $(n-1)!$ distinct cyclic orderings.
+\end{proposition}
+
+\begin{proof}
+Choose an element $a\in X$. Every cyclic ordering
+of $X$ has a unique representative whose first
+element is $a$.
+
+The remaining $n-1$ elements may be enumerated
+in any order. There are $(n-1)!$ such enumerations.
+\end{proof}
+
+The importance of cyclic orderings to the present
+development lies in their relationship with
+permutations.
+
+\begin{definition}
+\label{def:successor-permutation}
+Let
+\[
+    C=[x_0,\ldots,x_{n-1}]_{\mathrm{cyc}}
+\]
+be a cyclic ordering of $X$. Its
+\emph{successor permutation} is the permutation
+$\sigma_C$ of $X$ defined by
+\[
+    \sigma_C(x_i)=x_{i+1\bmod n}.
+\]
+\end{definition}
+\index{successor permutation}
+
+The successor permutation does not depend upon
+the choice of representative of the cyclic ordering.
+
+Its inverse assigns to each element its predecessor.
+
+\begin{theorem}
+\label{thm:cyclic-ordering-permutation}
+Let $X$ be a nonempty finite set. There is a
+one-to-one correspondence between cyclic orderings
+of $X$ and permutations of $X$ having precisely
+one orbit.
+\end{theorem}
+
+\begin{proof}
+Given a cyclic ordering of $X$, its successor
+permutation has precisely one orbit, since iteration
+of the successor visits every element of $X$.
+
+Conversely, suppose that $\sigma$ is a permutation
+of $X$ having precisely one orbit.
+
+Choose any $x\in X$. Writing $n=|X|$, we obtain
+the enumeration
+\[
+    x,\sigma(x),\sigma^2(x),\ldots,
+    \sigma^{n-1}(x).
+\]
+
+Choosing a different initial element changes this
+enumeration only by a cyclic rotation. Consequently,
+\[
+    [x,\sigma(x),\ldots,\sigma^{n-1}(x)]_{\mathrm{cyc}}
+\]
+defines a cyclic ordering independently of the
+choice of $x$.
+
+These two constructions are inverse to one another.
+\end{proof}
+
+\begin{corollary}
+\label{cor:cyclic-ordering-reversal}
+If $\sigma$ is the successor permutation associated
+with a cyclic ordering, then $\sigma^{-1}$ is the
+successor permutation associated with its reversal.
+\end{corollary}
+
+\begin{remark}
+A cyclic ordering and its reversal are distinct
+whenever the underlying set contains at least
+three elements.
+
+For sets of cardinality one or two, the two
+orderings coincide.
+\end{remark}
+
+\begin{definition}
+\label{def:cyclic-distance}
+Let $\sigma$ be the successor permutation of a
+cyclically ordered set $X$. The \emph{directed cyclic
+distance} from $x$ to $y$ is the least nonnegative
+integer $k$ for which
+\[
+    \sigma^k(x)=y.
+\]
+We denote this distance by $\delta_\sigma(x,y)$.
+\end{definition}
+\index{cyclic distance}
+
+Unlike an ordinary metric, directed cyclic distance
+need not be symmetric.
+
+If $x\ne y$ and $|X|=n$, then
+\[
+    \delta_\sigma(x,y)+\delta_\sigma(y,x)=n.
+\]
+
+For a cyclic ordering of four elements, two
+distinct elements are adjacent if their directed
+cyclic distance is either one or three. They are
+opposite if their directed cyclic distance is two.
+
+These notions will play a central role in our
+study of knot universes.
+
+\begin{exercise}
+\label{ex:four-element-cyclic-orderings}
+Enumerate the six distinct cyclic orderings of
+$\{a,b,c,d\}$.
+
+Group these orderings into pairs according to
+reversal.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:cyclic-opposition}
+Let $\sigma$ be a permutation of a four-element
+set having precisely one orbit.
+
+Show that $\sigma^2$ is a fixed-point-free
+involution and that it is unchanged when the
+cyclic ordering is reversed.
+\end{exercise}
+
+\section{Rotation Systems}
+\label{sec:rotation-systems}
+
+In the preceding chapter, we developed a
+representation of multigraphs in terms of darts
+and an edge involution.
+
+Recall that a dart graph is specified by a tuple
+\[
+    G=(V,D,\iota,\alpha),
+\]
+where $V$ is the vertex set, $D$ is the dart set,
+\[
+    \iota:D\longrightarrow V
+\]
+is the incidence map, and
+\[
+    \alpha:D\longrightarrow D
+\]
+is a fixed-point-free involution.
+
+For each vertex $v\in V$, we write
+\[
+    D_v=\{d\in D:\iota(d)=v\}
+\]
+for the set of darts incident to $v$.
+
+The graph determines which darts are incident to
+a particular vertex, but does not, by itself,
+determine their arrangement around that vertex.
+
+When a graph is drawn in an oriented plane, a
+cyclic ordering of the incident darts is naturally
+induced at each nonisolated vertex.
+
+For a sufficiently regular drawing, this ordering
+may be recovered by following a small circle
+clockwise around the vertex and recording the
+incident edges as they are encountered.
+
+We now abstract this additional structure from
+the geometric drawing.
+
+\begin{definition}
+\label{def:rotation-system}
+A \emph{rotation system} on a finite graph is an
+assignment of a cyclic ordering to the incident
+dart set $D_v$ of every nonisolated vertex $v$.
+\end{definition}
+\index{rotation system}
+
+An isolated vertex has no incident darts and
+requires no such assignment.
+
+The term rotation refers to the local arrangement
+of the darts around a vertex. It does not refer
+to the orientation of an edge.
+
+In particular, a rotation system may be defined
+on a graph whose edges have not been assigned
+directions.
+
+\begin{example}
+\label{ex:distinct-rotation-systems}
+Consider a vertex with four distinct incident
+darts $a,b,c,d$.
+
+The cyclic orderings
+\[
+    [a,b,c,d]_{\mathrm{cyc}}
+    \qquad\text{and}\qquad
+    [a,c,b,d]_{\mathrm{cyc}}
+\]
+determine different local rotations.
+
+In the first ordering, $a$ and $c$ are opposite.
+In the second ordering, they are adjacent.
+
+The incidence structure of the underlying graph
+is unaffected by this distinction.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \foreach \name/\angle in
+            {a/90,b/0,c/-90,d/180}{
+            \draw[dart] (0,0)--(\angle:0.9);
+            \node at (\angle:1.2) {$\name$};
+        }
+        \node[vertex] at (0,0) {};
+        \node at (0,-1.8)
+            {$[a,b,c,d]_{\mathrm{cyc}}$};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \foreach \name/\angle in
+            {a/90,c/0,b/-90,d/180}{
+            \draw[dart] (0,0)--(\angle:0.9);
+            \node at (\angle:1.2) {$\name$};
+        }
+        \node[vertex] at (0,0) {};
+        \node at (0,-1.8)
+            {$[a,c,b,d]_{\mathrm{cyc}}$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Different local rotations on the same
+set of incident darts.}
+\label{fig:distinct-local-rotations}
+\end{figure}
+
+The cyclic ordering at each nonisolated vertex
+determines a successor permutation of the darts
+incident to that vertex.
+
+Since the incident dart sets are pairwise disjoint,
+these local permutations may be combined into a
+single permutation of the entire dart set.
+
+\begin{definition}
+\label{def:rotation-permutation}
+Let $G=(V,D,\iota,\alpha)$ be a finite dart graph
+equipped with a rotation system.
+
+For each nonisolated vertex $v$, let $\sigma_v$
+be the successor permutation of $D_v$.
+
+The \emph{rotation permutation} of $G$ is the
+permutation
+\[
+    \sigma:D\longrightarrow D
+\]
+defined by
+\[
+    \sigma(d)=\sigma_{\iota(d)}(d).
+\]
+\end{definition}
+\index{rotation permutation}
+\index[notation]{sigma@$\sigma$, rotation permutation}
+
+We may equivalently regard $\sigma$ as the product
+of the local permutations $\sigma_v$, each extended
+by the identity outside $D_v$.
+
+Since these permutations have disjoint supports,
+they commute.
+
+\begin{proposition}
+\label{prop:rotation-preserves-incidence}
+The rotation permutation preserves incidence:
+\[
+    \iota(\sigma(d))=\iota(d)
+\]
+for every $d\in D$.
+\end{proposition}
+
+\begin{proof}
+By definition, $\sigma(d)$ belongs to the same
+incident dart set as $d$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:rotation-orbits-vertices}
+Let $\sigma$ be the rotation permutation of a
+finite graph equipped with a rotation system.
+
+The orbits of $\sigma$ are precisely the nonempty
+incident dart sets $D_v$.
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:rotation-preserves-incidence}, iteration
+of $\sigma$ cannot move a dart from one incident
+dart set to another.
+
+On each nonempty incident dart set $D_v$, the
+restriction of $\sigma$ is the successor permutation
+of a cyclic ordering of $D_v$.
+
+By \cref{thm:cyclic-ordering-permutation}, this
+restriction has precisely one orbit.
+
+Consequently, each nonempty $D_v$ is an orbit
+of $\sigma$, and every orbit arises in this manner.
+\end{proof}
+
+\begin{corollary}
+\label{cor:rotation-vertex-count}
+Let $G$ be a finite graph without isolated vertices,
+and let $\sigma$ be its rotation permutation. Then
+\[
+    |V|=c(\sigma).
+\]
+\end{corollary}
+
+\begin{corollary}
+\label{cor:rotation-vertex-degree}
+The degree of a nonisolated vertex is equal to
+the cardinality of the corresponding orbit of
+the rotation permutation.
+
+Equivalently, if $d$ is incident to $v$, then
+the period of $d$ under $\sigma$ is $\deg(v)$.
+\end{corollary}
+
+Thus the rotation permutation encodes not only
+the local ordering of the darts but also the
+partition of the dart set into vertices.
+
+\begin{theorem}
+\label{thm:rotation-system-count}
+Let $G$ be a finite graph and let $V^+$ denote
+its set of nonisolated vertices.
+
+The number of rotation systems on $G$ is
+\[
+    \prod_{v\in V^+}(\deg(v)-1)!.
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:cyclic-ordering-count}, the incident
+dart set at each nonisolated vertex admits precisely
+$(\deg(v)-1)!$ cyclic orderings.
+
+The choice of a cyclic ordering at one vertex
+places no restriction upon the choices at the
+other vertices.
+
+The result follows from the multiplication principle.
+\end{proof}
+
+\begin{corollary}
+\label{cor:four-regular-rotation-count}
+A finite four-regular graph with $n$ vertices
+admits precisely
+\[
+    6^n
+\]
+rotation systems.
+\end{corollary}
+
+\begin{remark}
+The count in \cref{thm:rotation-system-count}
+distinguishes individual darts and vertices.
+
+It does not identify rotation systems related
+by automorphisms of the underlying graph.
+Nor does it require that the rotation systems
+admit realizations in the plane.
+\end{remark}
+
+The latter distinction is particularly important.
+Although a graph may admit a plane embedding,
+not every rotation system on that graph need
+arise from a plane embedding.
+
+We shall eventually associate a genus with a
+rotation system. This will provide a means of
+distinguishing those rotation systems that admit
+realizations in the plane from those requiring
+surfaces of positive genus.
+
+\begin{exercise}
+\label{ex:rotation-system-count}
+Determine the number of rotation systems on each
+of the following graphs:
+\begin{enumerate}
+    \item A cycle on $n$ vertices.
+    \item The complete graph $K_4$.
+    \item The complete graph $K_5$.
+    \item A graph consisting of one vertex and
+          two loops.
+\end{enumerate}
+\end{exercise}
+
+\section{Combinatorial Maps}
+\label{sec:combinatorial-maps}
+
+We have now associated two permutations with a
+finite graph equipped with a rotation system.
+
+The edge involution $\alpha$ partitions the dart
+set into pairs, each corresponding to an edge.
+
+The rotation permutation $\sigma$ partitions the
+dart set into cyclically ordered subsets, each
+corresponding to a nonisolated vertex.
+
+Remarkably, these two permutations contain
+sufficient information to recover both the graph
+and its rotation system, provided that the graph
+has no isolated vertices.
+
+This observation is the foundation of the theory
+of combinatorial maps
+\cite{edmonds1960,jacques1969,youngs1963,
+      ringel1974,cori1992,lando2004}.
+
+\begin{definition}
+\label{def:combinatorial-map}
+A \emph{combinatorial map} is a tuple
+\[
+    M=(D,\sigma,\alpha),
+\]
+where $D$ is a finite set of darts and
+$\sigma,\alpha\in\mathfrak{S}(D)$ are permutations
+satisfying
+\[
+    \alpha^2=\operatorname{id}_D
+\]
+and
+\[
+    \alpha(d)\ne d
+    \qquad\text{for every }d\in D.
+\]
+
+We call $\sigma$ the rotation permutation and
+$\alpha$ the edge involution.
+\end{definition}
+\index{combinatorial map}
+\index[notation]{M@$M=(D,\sigma,\alpha)$, combinatorial map}
+
+We do not require that a combinatorial map be
+connected. Nor do we require that it admit a
+realization in the plane.
+
+Both of these properties will be investigated
+subsequently.
+
+\begin{definition}
+\label{def:map-vertices-edges}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map.
+
+The \emph{vertices} of $M$ are the orbits of
+$\sigma$, and its \emph{edges} are the orbits
+of $\alpha$.
+
+We denote the corresponding sets by
+\[
+    V(M)=D/{\sim_\sigma}
+\]
+and
+\[
+    E(M)=D/{\sim_\alpha}.
+\]
+\end{definition}
+
+For a dart $d\in D$, we write
+\[
+    [d]_\sigma\in V(M)
+    \qquad\text{and}\qquad
+    [d]_\alpha\in E(M)
+\]
+for its vertex and edge, respectively.
+
+Since $\alpha$ is a fixed-point-free involution,
+every edge has precisely two darts:
+\[
+    [d]_\alpha=\{d,\alpha(d)\}.
+\]
+
+The endpoints of this edge are the vertices
+\[
+    [d]_\sigma
+    \qquad\text{and}\qquad
+    [\alpha(d)]_\sigma.
+\]
+
+These endpoints need not be distinct.
+
+\begin{definition}
+\label{def:map-underlying-graph}
+The \emph{underlying graph} of a combinatorial map
+$M=(D,\sigma,\alpha)$ is the dart graph
+\[
+    G(M)=(V(M),D,\iota_M,\alpha),
+\]
+where
+\[
+    \iota_M(d)=[d]_\sigma.
+\]
+\end{definition}
+\index{combinatorial map!underlying graph}
+
+Each vertex of $G(M)$ inherits a cyclic ordering
+from the restriction of $\sigma$ to the corresponding
+orbit.
+
+\begin{theorem}
+\label{thm:map-rotation-correspondence}
+There is a one-to-one correspondence, up to
+isomorphism, between finite combinatorial maps
+and finite dart graphs without isolated vertices
+equipped with rotation systems.
+\end{theorem}
+
+\begin{proof}
+Let $G=(V,D,\iota,\alpha)$ be a finite dart graph
+without isolated vertices, equipped with a rotation
+system.
+
+By \cref{def:rotation-permutation}, its rotation
+system determines a permutation $\sigma$ of $D$.
+We obtain the combinatorial map
+\[
+    M=(D,\sigma,\alpha).
+\]
+
+Conversely, let $M=(D,\sigma,\alpha)$ be a
+combinatorial map.
+
+By \cref{def:map-underlying-graph}, we obtain a
+dart graph whose vertices are the orbits of
+$\sigma$. The restriction of $\sigma$ to each
+orbit determines a cyclic ordering of the
+corresponding incident dart set.
+
+It remains to show that the two constructions
+are inverse up to isomorphism.
+
+Beginning with a graph, the reconstructed vertices
+are precisely its nonempty incident dart sets,
+by \cref{thm:rotation-orbits-vertices}. Since
+the graph has no isolated vertices, the assignment
+\[
+    v\longmapsto D_v
+\]
+is a bijection between the original vertex set
+and the reconstructed vertex set.
+
+This bijection preserves incidence, while the
+dart set, edge involution, and local rotations
+remain unchanged.
+
+Beginning instead with a combinatorial map,
+the rotation permutation reconstructed from
+its local cyclic orderings is exactly $\sigma$.
+The dart set and edge involution are likewise
+unchanged.
+
+The constructions are therefore inverse up to
+isomorphism.
+\end{proof}
+
+\begin{remark}
+\label{rem:maps-isolated-vertices}
+The exclusion of isolated vertices in
+\cref{thm:map-rotation-correspondence} is necessary.
+
+An isolated vertex has no incident darts and
+therefore cannot be recovered from either
+permutation.
+
+If isolated vertices are required, they must be
+recorded separately.
+\end{remark}
+
+\begin{proposition}
+\label{prop:map-vertex-edge-count}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map.
+Then
+\[
+    |V(M)|=c(\sigma)
+\]
+and
+\[
+    |E(M)|=c(\alpha)=\frac{|D|}{2}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first two equalities follow from the definitions
+of the vertex and edge sets.
+
+The remaining equality follows from the fact that
+every orbit of $\alpha$ has cardinality two.
+\end{proof}
+
+\begin{example}
+\label{ex:map-single-edge}
+Consider the dart set $D=\{0,1\}$ and the
+permutations
+\[
+    \sigma=(0)(1),
+    \qquad
+    \alpha=(0\,1).
+\]
+
+The rotation permutation has two orbits, each
+of cardinality one.
+
+The edge involution has one orbit of cardinality
+two.
+
+The underlying graph therefore consists of two
+vertices joined by a single edge.
+\end{example}
+
+\begin{example}
+\label{ex:map-single-loop}
+Consider the same dart set and edge involution,
+but now take
+\[
+    \sigma=(0\,1),
+    \qquad
+    \alpha=(0\,1).
+\]
+
+Both permutations have precisely one orbit.
+
+The underlying graph consists of one vertex
+of degree two and a single loop.
+\end{example}
+
+These two examples illustrate how the rotation
+permutation encodes the vertex structure of the
+graph. The same pairing of darts may describe
+quite different graphs when accompanied by
+different rotation permutations.
+
+\begin{example}
+\label{ex:map-two-loops}
+Let
+\[
+    D=\{0,1,2,3\},
+    \qquad
+    \sigma=(0\,1\,2\,3).
+\]
+
+There are three possible fixed-point-free
+involutions of $D$:
+\begin{align*}
+    \alpha_A &= (0\,1)(2\,3),\\
+    \alpha_B &= (0\,3)(1\,2),\\
+    \alpha_O &= (0\,2)(1\,3).
+\end{align*}
+
+Each of the resulting combinatorial maps has
+one vertex of degree four and two edges.
+
+In each case, the underlying graph consists of
+one vertex and two loops.
+
+The distinction between the maps lies in the
+arrangement of the paired darts around the vertex.
+The first two involutions pair adjacent darts,
+whereas the third pairs opposite darts.
+
+We shall see that these maps need not have the
+same genus.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \foreach \i/\a in
+            {0/90,1/0,2/-90,3/180}{
+            \draw[dart] (0,0)--(\a:0.7);
+            \node at (\a:1) {$\i$};
+            \coordinate (d\i) at (\a:0.7);
+        }
+        \node[vertex] at (0,0) {};
+        \draw (d0) .. controls (0.7,1.1)
+            and (1.1,0.7) .. (d1);
+        \draw (d2) .. controls (-0.7,-1.1)
+            and (-1.1,-0.7) .. (d3);
+        \node at (0,-1.6) {$\alpha_A$};
+    \end{scope}
+    \begin{scope}[xshift=3.5cm]
+        \foreach \i/\a in
+            {0/90,1/0,2/-90,3/180}{
+            \draw[dart] (0,0)--(\a:0.7);
+            \node at (\a:1) {$\i$};
+            \coordinate (d\i) at (\a:0.7);
+        }
+        \node[vertex] at (0,0) {};
+        \draw (d0) .. controls (-0.7,1.1)
+            and (-1.1,0.7) .. (d3);
+        \draw (d1) .. controls (1.1,-0.7)
+            and (0.7,-1.1) .. (d2);
+        \node at (0,-1.6) {$\alpha_B$};
+    \end{scope}
+    \begin{scope}[xshift=7cm]
+        \foreach \i/\a in
+            {0/90,1/0,2/-90,3/180}{
+            \draw[dart] (0,0)--(\a:0.7);
+            \node at (\a:1) {$\i$};
+            \coordinate (d\i) at (\a:0.7);
+        }
+        \node[vertex] at (0,0) {};
+        \draw[dashed] (d0) .. controls (1.8,1.2)
+            and (1.8,-1.2) .. (d2);
+        \draw[dashed] (d1) .. controls (1.2,1.8)
+            and (-1.2,1.8) .. (d3);
+        \node at (0,-1.6) {$\alpha_O$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Three pairings of the darts at a single
+four-valent vertex. The dashed curves in the
+third picture indicate pairings rather than a
+crossing-free plane embedding.}
+\label{fig:map-two-loops}
+\end{figure}
+
+\subsection{Isomorphisms of Combinatorial Maps}
+\label{subsec:map-isomorphisms}
+
+The particular names assigned to darts are not
+intrinsic properties of a combinatorial map.
+
+A relabeling of the darts should preserve both
+the edge pairings and the local cyclic orderings.
+
+\begin{definition}
+\label{def:map-isomorphism}
+Let
+\[
+    M=(D,\sigma,\alpha)
+    \qquad\text{and}\qquad
+    M'=(D',\sigma',\alpha')
+\]
+be combinatorial maps.
+
+An \emph{isomorphism} from $M$ to $M'$ is a
+bijection
+\[
+    f:D\longrightarrow D'
+\]
+such that
+\begin{align*}
+    f\circ\sigma &= \sigma'\circ f,\\
+    f\circ\alpha &= \alpha'\circ f.
+\end{align*}
+
+If such an isomorphism exists, we say that $M$
+and $M'$ are isomorphic and write $M\cong M'$.
+\end{definition}
+\index{combinatorial map!isomorphism}
+
+Equivalently, the two permutations of $M'$ are
+obtained from those of $M$ by simultaneous
+conjugation:
+\begin{align*}
+    \sigma' &= f\circ\sigma\circ f^{-1},\\
+    \alpha' &= f\circ\alpha\circ f^{-1}.
+\end{align*}
+
+\begin{proposition}
+\label{prop:map-isomorphism-equivalence}
+Isomorphism of combinatorial maps is an
+equivalence relation.
+\end{proposition}
+
+\begin{proof}
+The identity bijection is an isomorphism from a
+map to itself.
+
+The inverse of an isomorphism satisfies the
+corresponding identities in the reverse direction.
+
+Finally, the composition of two isomorphisms
+satisfies the required identities by associativity
+of composition.
+\end{proof}
+
+\begin{proposition}
+\label{prop:map-isomorphism-graph}
+An isomorphism of combinatorial maps induces an
+isomorphism of their underlying graphs, preserving
+the cyclic ordering at every vertex.
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+    f\circ\sigma=\sigma'\circ f,
+\]
+iteration gives
+\[
+    f\circ\sigma^k=(\sigma')^k\circ f
+\]
+for every nonnegative integer $k$.
+
+Consequently, $f$ maps each orbit of $\sigma$
+bijectively onto an orbit of $\sigma'$, preserving
+its cyclic ordering.
+
+Similarly, since
+\[
+    f\circ\alpha=\alpha'\circ f,
+\]
+the two darts of an edge are mapped to the two
+darts of an edge.
+
+The resulting bijections of vertices and edges
+preserve incidence by construction.
+\end{proof}
+
+The converse need not hold for an isomorphism
+of the underlying graphs alone: such an isomorphism
+may fail to preserve the local cyclic orderings.
+
+\begin{definition}
+\label{def:map-automorphism}
+An isomorphism from a combinatorial map to itself
+is called an \emph{automorphism}.
+\end{definition}
+\index{combinatorial map!automorphism}
+
+\begin{proposition}
+\label{prop:map-automorphism-group}
+The automorphisms of a combinatorial map
+$M=(D,\sigma,\alpha)$ form a subgroup of
+$\mathfrak{S}(D)$.
+
+More precisely,
+\[
+    \operatorname{Aut}(M)=
+    \{f\in\mathfrak{S}(D):
+        f\circ\sigma=\sigma\circ f,\;
+        f\circ\alpha=\alpha\circ f\}.
+\]
+\end{proposition}
+\index[notation]{Aut@$\operatorname{Aut}(M)$,
+    automorphism group}
+
+\begin{proof}
+The identity permutation commutes with both
+$\sigma$ and $\alpha$.
+
+The composition of two permutations commuting
+with $\sigma$ and $\alpha$ also commutes with
+both.
+
+The inverse of any such permutation has the
+same property.
+
+Thus the automorphisms form a subgroup of
+$\mathfrak{S}(D)$.
+\end{proof}
+
+\subsection{Reversal of a Combinatorial Map}
+\label{subsec:map-reversal}
+
+\begin{definition}
+\label{def:map-reversal}
+The \emph{reversal} of a combinatorial map
+\[
+    M=(D,\sigma,\alpha)
+\]
+is the combinatorial map
+\[
+    \overline{M}=(D,\sigma^{-1},\alpha).
+\]
+\end{definition}
+\index{combinatorial map!reversal}
+
+Reversal changes the cyclic ordering at every
+vertex while leaving the edge pairings unchanged.
+
+\begin{proposition}
+\label{prop:map-reversal-graph}
+A combinatorial map and its reversal have the
+same underlying dart graph.
+\end{proposition}
+
+\begin{proof}
+A permutation and its inverse have precisely
+the same orbits.
+
+Hence $\sigma$ and $\sigma^{-1}$ determine the
+same vertex set and incidence map.
+
+The edge involution is unchanged.
+\end{proof}
+
+Geometrically, reversal corresponds to reversing
+the orientation of a surface in which the map
+is realized.
+
+For a map realized in the plane, reflection of
+the entire drawing reverses all of its local
+cyclic orderings.
+
+It is important to distinguish such a reflection
+from a relabeling of darts. The former reverses
+the rotation system, while the latter preserves
+it under the correspondence of dart labels.
+
+\begin{exercise}
+\label{ex:map-double-reversal}
+Show that
+\[
+    \overline{\overline{M}}=M
+\]
+for every combinatorial map $M$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:map-two-loop-isomorphism}
+Consider the three combinatorial maps of
+\cref{ex:map-two-loops}.
+
+Show that the maps associated with $\alpha_A$
+and $\alpha_B$ are isomorphic.
+
+Show that neither is isomorphic to the map
+associated with $\alpha_O$.
+\end{exercise}
+
+\begin{hint}
+Every permutation of $D$ commuting with
+$\sigma=(0\,1\,2\,3)$ is a power of $\sigma$.
+Consider the effect of these powers on the
+three edge involutions.
+\end{hint}
+
+\subsection{A Fixed Rotation Representation}
+\label{subsec:fixed-rotation-representation}
+
+The general definition of a combinatorial map
+allows both the rotation permutation and the
+edge involution to vary independently.
+
+When studying regular graphs, however, it is
+often convenient to choose a standard dart set
+and fix the rotation permutation in advance.
+
+Suppose that we wish to represent combinatorial
+maps of $k$-regular graphs with $n$ vertices,
+where $k$ is positive.
+
+We may take the vertex set to be
+\[
+    V_n=\{0,1,\ldots,n-1\}
+\]
+and the dart set to be
+\[
+    D_{n,k}=V_n\times\mathbb Z/k\mathbb Z.
+\]
+
+The first coordinate identifies the vertex,
+while the second identifies the dart's position
+in the cyclic ordering at that vertex.
+
+We refer to this second coordinate as the
+\emph{port} of the dart.
+\index{port}
+
+The rotation permutation is then given by
+\[
+    \sigma(v,i)=(v,i+1),
+\]
+where addition in the second coordinate is
+performed modulo $k$.
+
+\begin{proposition}
+\label{prop:standard-rotation-orbits}
+The orbits of the standard rotation permutation
+on $D_{n,k}$ are precisely the sets
+\[
+    \{v\}\times\mathbb Z/k\mathbb Z,
+    \qquad v\in V_n.
+\]
+
+Every such orbit has cardinality $k$.
+\end{proposition}
+
+\begin{proof}
+Iteration of $\sigma$ leaves the first coordinate
+unchanged and successively adds one to the second
+coordinate modulo $k$.
+
+The result follows.
+\end{proof}
+
+\begin{theorem}
+\label{thm:regular-map-standard-form}
+Every combinatorial map with $n$ vertices, each
+of degree $k>0$, is isomorphic to a combinatorial
+map having dart set $D_{n,k}$ and rotation
+permutation
+\[
+    \sigma(v,i)=(v,i+1).
+\]
+\end{theorem}
+
+\begin{proof}
+Enumerate the vertices of the map by the elements
+of $V_n$.
+
+At each vertex $v$, choose a distinguished
+incident dart $d_v$.
+
+Since the orbit corresponding to $v$ has
+cardinality $k$, its elements are precisely
+\[
+    d_v,\sigma(d_v),\ldots,\sigma^{k-1}(d_v).
+\]
+
+Define a relabeling $f$ of the darts by
+\[
+    f(\sigma^i(d_v))=(v,i),
+    \qquad 0\leq i<k.
+\]
+
+The disjointness of the rotation orbits implies
+that $f$ is a bijection.
+
+Under this relabeling, the rotation permutation
+becomes
+\[
+    (v,i)\longmapsto(v,i+1).
+\]
+
+Define the edge involution on the new dart set
+by
+\[
+    \alpha'=f\circ\alpha\circ f^{-1}.
+\]
+
+Conjugation preserves both the involution property
+and the absence of fixed points. Hence $\alpha'$
+is a fixed-point-free involution.
+
+By construction, $f$ is an isomorphism of
+combinatorial maps.
+\end{proof}
+
+\begin{remark}
+The standard representation does not discard
+rotation information.
+
+Rather, it incorporates that information into
+the labeling of the darts. Once the dart labels
+and the standard rotation have been fixed, the
+edge involution contains all remaining information
+required to specify the combinatorial map.
+
+The representation is not canonical, since the
+enumeration of the vertices and the choice of
+the initial dart at each vertex are arbitrary.
+\end{remark}
+
+In these coordinates the vertex incident with $(v,i)$ is the orbit
+$\{v\}\times\mathbb Z/k\mathbb Z$. Identifying this orbit with its
+label gives $\iota_M(v,i)=v$. If an edge joins port $i$ at $u$ to
+port $j$ at $v$, the relabeled involution exchanges its two darts:
+\[
+    \alpha'(u,i)=(v,j),\qquad \alpha'(v,j)=(u,i).
+\]
+Thus the first coordinate tells us where a dart is based. To find the
+other end of its edge we need the wiring, recorded by the field
+\lean{edge} in \cref{lst:quaddart-map4}.
+
+For our principal application, $k=4$. We adopt
+the convention that the four ports are numbered
+clockwise, beginning at the north port.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \foreach \i/\a in {0/90,1/0,2/-90,3/180}{
+        \draw[dart] (0,0)--(\a:1);
+        \node at (\a:1.3) {$\i$};
+    }
+    \node[vertex] at (0,0) {};
+    \draw[->] (65:0.65)
+        arc[start angle=65,end angle=25,radius=0.65];
+    \draw[->] (-25:0.65)
+        arc[start angle=-25,end angle=-65,radius=0.65];
+    \draw[->] (-115:0.65)
+        arc[start angle=-115,end angle=-155,radius=0.65];
+    \draw[->] (155:0.65)
+        arc[start angle=155,end angle=115,radius=0.65];
+\end{tikzpicture}
+\caption{The standard clockwise rotation of
+four ports.}
+\label{fig:standard-four-port-rotation}
+\end{figure}
+
+This representation is adopted by the QuadDart
+library. The dart type is defined by the product
+of a finite vertex type and the integers modulo
+four, as shown in \cref{lst:quaddart-dart}.
+
+\begin{leancode}[
+    caption={The standard dart type and local rotations},
+    label={lst:quaddart-dart}]
+abbrev Dart (n : ℕ) := Fin n × ZMod 4
+
+def rotate (d : Dart n) : Dart n :=
+  (d.1, d.2 + 1)
+
+def rotateBack (d : Dart n) : Dart n :=
+  (d.1, d.2 - 1)
+
+def opposite (d : Dart n) : Dart n :=
+  (d.1, d.2 + 2)
+\end{leancode}
+
+\noindent\begin{minipage}{\linewidth}
+The rotation permutation is implicit in the
+choice of dart representation. Consequently,
+a combinatorial map of a four-regular graph
+may be specified by providing only its edge
+involution, together with proofs of its defining
+properties.
+
+\begin{leancode}[
+    caption={The four-valent combinatorial map structure},
+    label={lst:quaddart-map4}]
+structure Map4 (n : ℕ) where
+  edge : Equiv.Perm (Dart n)
+  edge_involutive : Function.Involutive edge
+  edge_no_fixed : ∀ d, edge d ≠ d
+\end{leancode}
+\end{minipage}\par
+
+The fields \lean{edge_involutive} and
+\lean{edge_no_fixed} ensure that the supplied
+permutation has precisely the properties required
+of an edge involution.
+
+The type \lean{Map4} does not impose connectivity
+or planarity. These are properties to be
+established for individual maps.
+
+We shall return to this specialized representation
+in our study of knot universes. For the remainder
+of this chapter, we continue working with general
+combinatorial maps.
+
+\begin{exercise}
+\label{ex:standard-map-relabeling}
+Consider the standard dart set $D_{n,k}$ and
+its rotation permutation $\sigma$.
+
+Show that every permutation $f$ of $D_{n,k}$
+commuting with $\sigma$ has the form
+\[
+    f(v,i)=(\pi(v),i+r_v),
+\]
+where $\pi$ is a permutation of the vertex set
+and $r_v\in\mathbb Z/k\mathbb Z$ is a rotation
+assigned to vertex $v$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:standard-map-count}
+Let $n$ and $k$ be positive integers such that
+$nk=2m$ is even.
+
+Show that the number of combinatorial maps on
+the standard dart set $D_{n,k}$ with its fixed
+rotation permutation is
+\[
+    (2m-1)!!
+    =
+    \frac{(2m)!}{2^m m!}.
+\]
+
+Here the darts are individually distinguished,
+and maps related by relabeling are not identified.
+\end{exercise}
+
+\begin{hint}
+Count the fixed-point-free involutions of a set
+of cardinality $2m$ by counting partitions of
+that set into unordered pairs.
+\end{hint}
+
+We now possess a representation of a graph
+and its local geometric structure using only
+a finite set and two permutations.
+
+Individually, the orbits of these permutations
+recover the vertices and edges of the graph.
+
+In the following sections, we shall investigate
+what can be recovered by considering the
+permutations together.
+
+\section{Connectivity}
+\label{sec:map-connectivity}
+
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map.
+
+We have seen that the orbits of $\sigma$ correspond
+to vertices, while the orbits of $\alpha$ correspond
+to edges.
+
+Neither permutation alone describes the connectivity
+of the underlying graph. To recover this information,
+we must consider the action of the two permutations
+together.
+
+There are two fundamental operations that may be
+performed on a dart $d$:
+\begin{enumerate}
+    \item Apply $\sigma$ to move to the next dart
+          incident to the same vertex.
+    \item Apply $\alpha$ to move to the other dart
+          belonging to the same edge.
+\end{enumerate}
+
+By composing these operations, we may move between
+darts belonging to different vertices and edges.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \draw[dart] (-1.5,0)--(1.5,0);
+    \draw[dart] (-1.5,0)--(-1.5,1);
+    \draw[dart] (-1.5,0)--(-1.5,-1);
+    \draw[dart] (-1.5,0)--(-2.5,0);
+    \draw[dart] (1.5,0)--(1.5,1);
+    \draw[dart] (1.5,0)--(1.5,-1);
+    \draw[dart] (1.5,0)--(2.5,0);
+
+    \node[vertex] at (-1.5,0) {};
+    \node[vertex] at (1.5,0) {};
+
+    \node at (-1.8,0.8) {$d$};
+    \node at (-0.85,-0.25) {$\sigma(d)$};
+    \node at (0.85,-0.25)
+        {$\alpha(\sigma(d))$};
+
+    \draw[->] (-1.5,0.55)
+        arc[start angle=90,end angle=0,radius=0.55];
+
+    \draw[->,dashed] (-0.8,0.25)--(0.8,0.25)
+        node[midway,above] {$\alpha$};
+\end{tikzpicture}
+\caption{Moving between darts by applying the
+rotation permutation and the edge involution.
+Only the relevant portion of the map is shown.}
+\label{fig:map-connectivity-operations}
+\end{figure}
+
+\subsection{The Group Generated by a Map}
+\label{subsec:map-generated-group}
+
+Recall that, given a subset of a group, the subgroup
+generated by that subset is the smallest subgroup
+containing all of its elements.
+
+\begin{definition}
+\label{def:map-generated-group}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map.
+
+The \emph{permutation group generated by $M$} is
+the subgroup
+\[
+    \Gamma(M)
+    =\langle\sigma,\alpha\rangle
+    \leq \mathfrak{S}(D).
+\]
+
+Its elements are precisely the permutations obtained
+by finite compositions of $\sigma$, $\alpha$, and
+their inverses.
+\end{definition}
+\index{combinatorial map!generated group}
+\index[notation]{Gamma@$\Gamma(M)$, group generated by a map}
+
+Since $\alpha$ is an involution,
+\[
+    \alpha^{-1}=\alpha.
+\]
+
+Furthermore, since $\sigma$ is a permutation of
+a finite set, its inverse is a nonnegative power
+of $\sigma$.
+
+Consequently, every element of $\Gamma(M)$ can
+be expressed using only compositions of $\sigma$
+and $\alpha$, without explicitly using their
+inverses.
+
+The group $\Gamma(M)$ acts naturally on the dart
+set $D$ by evaluation.
+
+\begin{definition}
+\label{def:map-dart-reachability}
+Two darts $d,e\in D$ are said to be
+\emph{reachable from one another} if there exists
+a permutation $g\in\Gamma(M)$ such that
+\[
+    g(d)=e.
+\]
+
+We write
+\[
+    d\sim_M e
+\]
+when this condition holds.
+\end{definition}
+\index{dart reachability}
+
+\begin{proposition}
+\label{prop:map-reachability-equivalence}
+The relation $\sim_M$ is an equivalence relation
+on $D$.
+\end{proposition}
+
+\begin{proof}
+Reflexivity follows from the identity permutation:
+\[
+    \operatorname{id}_D(d)=d.
+\]
+
+For symmetry, if $g(d)=e$, then
+\[
+    g^{-1}(e)=d.
+\]
+
+Finally, if $g(d)=e$ and $h(e)=f$, then
+\[
+    (h\circ g)(d)=f.
+\]
+
+Since $\Gamma(M)$ is a group, the identity,
+inverses, and compositions used above all belong
+to $\Gamma(M)$.
+\end{proof}
+
+\begin{definition}
+\label{def:map-component}
+The \emph{component containing a dart $d$} is the
+orbit of $d$ under the action of $\Gamma(M)$:
+\[
+    \mathcal{C}_M(d)
+    =\{g(d):g\in\Gamma(M)\}.
+\]
+
+The components of $M$ are the distinct orbits
+of this action.
+\end{definition}
+\index{combinatorial map!component}
+\index[notation]{C@$\mathcal{C}_M(d)$, component containing a dart}
+
+The components therefore form a partition of the
+dart set.
+
+Unlike the orbit of a single permutation, an orbit
+under the action of a group need not possess a
+distinguished cyclic ordering.
+
+\subsection{Connectivity of the Underlying Graph}
+\label{subsec:map-graph-connectivity}
+
+The preceding definitions are entirely algebraic.
+We now establish their relationship with ordinary
+graph connectivity.
+
+\begin{theorem}
+\label{thm:map-orbits-graph-components}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map,
+and let $G(M)$ be its underlying graph.
+
+For any two darts $d,e\in D$, the following
+conditions are equivalent:
+\begin{enumerate}
+    \item $d\sim_M e$.
+    \item The vertices $\iota_M(d)$ and $\iota_M(e)$
+          belong to the same connected component
+          of $G(M)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose first that $d\sim_M e$.
+
+Then $e$ may be obtained from $d$ by a finite
+sequence of applications of the rotation
+permutation and the edge involution.
+
+An application of $\sigma$ leaves the incident
+vertex unchanged. An application of $\alpha$
+moves from one endpoint of an edge to the other.
+
+The sequence therefore determines a walk in the
+underlying graph from $\iota_M(d)$ to $\iota_M(e)$,
+after steps that leave the vertex unchanged are
+omitted.
+
+Consequently, the two vertices belong to the
+same connected component.
+
+Conversely, suppose that $\iota_M(d)$ and
+$\iota_M(e)$ belong to the same connected
+component of $G(M)$.
+
+Choose a walk joining these vertices.
+
+At each vertex of the walk, some power of
+$\sigma$ moves the current dart to the dart
+belonging to the next edge of the walk.
+
+Applying $\alpha$ then moves to the other
+endpoint of that edge.
+
+Repeating these operations allows us to follow
+the entire walk. Upon reaching the final vertex,
+a further power of $\sigma$ moves the current
+dart to $e$.
+
+Thus there exists a composition of powers of
+$\sigma$ and applications of $\alpha$ that
+maps $d$ to $e$.
+
+This composition belongs to $\Gamma(M)$, so
+$d\sim_M e$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:map-graph-component-correspondence}
+The components of a combinatorial map are in
+one-to-one correspondence with the connected
+components of its underlying graph.
+\end{corollary}
+
+\begin{proof}
+Every vertex of the underlying graph of a
+combinatorial map has at least one incident dart.
+
+The correspondence therefore follows directly
+from \cref{thm:map-orbits-graph-components}.
+\end{proof}
+
+\begin{definition}
+\label{def:connected-map}
+A combinatorial map is \emph{connected} if its
+dart set is nonempty and the group $\Gamma(M)$
+acts transitively on that set.
+\end{definition}
+\index{combinatorial map!connected}
+
+Equivalently, a nonempty combinatorial map is
+connected if, beginning with any dart, every
+other dart can be reached by successive
+applications of $\sigma$ and $\alpha$.
+
+\begin{corollary}
+\label{cor:connected-map-graph}
+A combinatorial map is connected if and only if
+its underlying graph is connected.
+\end{corollary}
+
+\begin{definition}
+\label{def:map-component-count}
+The \emph{component count} of a combinatorial
+map $M$ is
+\[
+    \kappa(M)=|D/{\sim_M}|.
+\]
+\end{definition}
+\index{combinatorial map!component count}
+\index[notation]{kappa@$\kappa(M)$, map component count}
+
+A connected map satisfies $\kappa(M)=1$.
+The empty map satisfies $\kappa(M)=0$.
+
+We use $\kappa(M)$ rather than $c(M)$ in order
+to distinguish the number of map components
+from the cycle count $c(p)$ of an individual
+permutation.
+
+\subsection{Decomposition into Connected Maps}
+\label{subsec:map-component-decomposition}
+
+\begin{proposition}
+\label{prop:map-component-invariant}
+Let $C$ be a component of a combinatorial map
+$M=(D,\sigma,\alpha)$.
+
+Then
+\[
+    \sigma(C)=C
+    \qquad\text{and}\qquad
+    \alpha(C)=C.
+\]
+\end{proposition}
+
+\begin{proof}
+The component $C$ is an orbit under the action
+of $\Gamma(M)$.
+
+It is therefore invariant under every element
+of $\Gamma(M)$, including $\sigma$ and $\alpha$.
+\end{proof}
+
+It follows that both permutations may be restricted
+to an individual component.
+
+\begin{definition}
+\label{def:map-component-restriction}
+Let $C$ be a component of $M$.
+
+The combinatorial map induced by $C$ is
+\[
+    M|_C
+    =
+    (C,\sigma|_C,\alpha|_C).
+\]
+\end{definition}
+
+The restriction $\alpha|_C$ remains a
+fixed-point-free involution.
+
+\begin{theorem}
+\label{thm:map-component-decomposition}
+Every finite combinatorial map decomposes uniquely
+into a disjoint union of connected combinatorial
+maps, up to the ordering of its components.
+\end{theorem}
+
+\begin{proof}
+The orbits of $\Gamma(M)$ partition the dart set.
+
+By \cref{prop:map-component-invariant}, restriction
+to each orbit produces a combinatorial map.
+
+Each resulting map is connected, since any two
+darts in the same orbit are reachable from one
+another.
+
+The uniqueness of the decomposition follows
+from the uniqueness of the orbit partition.
+\end{proof}
+
+This theorem allows us to study connected
+combinatorial maps independently and subsequently
+combine the results.
+
+In particular,
+\[
+    |D|=\sum_C |D(M|_C)|,
+\]
+where the sum ranges over the components of $M$.
+
+Similar additive formulas hold for the numbers
+of vertices and edges.
+
+\subsection{Computing the Components}
+\label{subsec:computing-map-components}
+
+Although the definition of a component uses a
+permutation group, it is not necessary to enumerate
+that group in order to compute its orbits.
+
+Given a dart $d$, define a sequence of subsets
+of $D$ by
+\begin{align*}
+    S_0 &= \{d\},\\
+    S_{i+1}
+        &= S_i\cup\sigma(S_i)\cup\alpha(S_i).
+\end{align*}
+
+Each successive set contains the preceding set.
+
+Since $D$ is finite, this increasing sequence
+must eventually stabilize.
+
+\begin{proposition}
+\label{prop:map-component-closure}
+The stable value of the sequence $(S_i)$ is
+precisely $\mathcal{C}_M(d)$.
+\end{proposition}
+
+\begin{proof}
+Every element added to $S_i$ is reachable from
+$d$ by a finite composition of $\sigma$ and
+$\alpha$.
+
+Thus
+\[
+    S_i\subseteq\mathcal{C}_M(d)
+\]
+for every $i$.
+
+Conversely, the stable value contains $d$ and
+is closed under applications of $\sigma$ and
+$\alpha$.
+
+It therefore contains every dart obtainable
+from $d$ by a finite composition of these
+permutations.
+
+Hence it contains $\mathcal{C}_M(d)$.
+\end{proof}
+
+This construction is essentially a graph search
+on the dart set.
+
+A worklist implementation, in which each dart is
+processed only once, avoids repeated computation
+of the entire closure.
+
+When permutation evaluation and dart membership
+tests take constant time, all components may
+be determined in time proportional to $|D|$.
+
+Thus connectivity may be computed without
+explicitly constructing the underlying graph
+or enumerating the group $\Gamma(M)$.
+
+\begin{example}
+\label{ex:map-connected-two-loops}
+Consider again the three combinatorial maps of
+\cref{ex:map-two-loops}, each having rotation
+permutation
+\[
+    \sigma=(0\,1\,2\,3).
+\]
+
+Since $\sigma$ alone acts transitively on the
+dart set, each of these maps is connected,
+regardless of the choice of edge involution.
+\end{example}
+
+\begin{exercise}
+\label{ex:map-connectivity-reversal}
+Show that a combinatorial map and its reversal
+have the same components.
+
+In particular, show that
+\[
+    \kappa(\overline{M})=\kappa(M).
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{ex:connected-automorphism-fixed-dart}
+Let $M$ be a connected combinatorial map and let
+$f$ be an automorphism of $M$.
+
+Show that if $f$ fixes a single dart, then $f$
+is the identity permutation.
+\end{exercise}
+
+\begin{hint}
+An automorphism commutes with both $\sigma$
+and $\alpha$, and therefore with every element
+of $\Gamma(M)$.
+\end{hint}
+
+\begin{exercise}
+\label{ex:connected-automorphism-order}
+Deduce from the preceding exercise that the
+order of the automorphism group of a connected
+combinatorial map divides the cardinality of
+its dart set.
+\end{exercise}
+
+Connectivity describes the darts that may be
+reached by arbitrary compositions of the two
+permutations.
+
+We next consider what happens when we apply
+the permutations in a particular, prescribed
+sequence.
+
+\section{Faces}
+\label{sec:map-faces}
+
+The vertices and edges of a combinatorial map
+are described by the orbits of $\sigma$ and
+$\alpha$, respectively.
+
+There is a third permutation, obtained by composing
+these two permutations, whose orbits describe
+the boundary traversals of the map.
+
+To understand this construction, suppose that a
+graph is drawn in the plane and that its local
+rotations are given in clockwise order.
+
+Beginning at a vertex, follow one of its incident
+darts along the corresponding edge until the
+other endpoint is reached.
+
+At that endpoint, consider the dart pointing
+back along the edge just traversed. Select the
+next dart in clockwise order and follow its
+corresponding edge.
+
+Repeat this process indefinitely.
+
+The resulting traversal follows a boundary of
+the drawing, keeping the region being followed
+on the left.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \coordinate (v) at (-1.5,0);
+    \coordinate (w) at (1.5,0);
+
+    \draw[dart] (v)--(w);
+    \draw[dart] (v)--(-2.4,0);
+    \draw[dart] (v)--(-1.5,1);
+    \draw[dart] (v)--(-1.5,-1);
+
+    \draw[dart] (w)--(2.4,0);
+    \draw[dart] (w)--(1.5,1.3);
+    \draw[dart] (w)--(1.5,-1);
+
+    \node[vertex] at (v) {};
+    \node[vertex] at (w) {};
+
+    \node at (-0.9,-0.25) {$d$};
+    \node at (0.9,-0.25) {$\alpha(d)$};
+    \node[right] at (1.5,0.85)
+        {$\sigma(\alpha(d))$};
+
+    \draw[->,very thick]
+        (-1.1,0.18)--(0.6,0.18);
+
+    \draw[->,very thick]
+        (0.6,0.18)--(1.05,0.18)
+        .. controls (1.25,0.18) and (1.32,0.3)
+        .. (1.32,0.55)
+        --(1.32,1.15);
+
+    \node at (0.15,0.65) {Boundary traversal};
+\end{tikzpicture}
+\caption{A boundary traversal follows an edge
+and then selects the clockwise successor of
+the arriving dart.}
+\label{fig:face-traversal}
+\end{figure}
+
+This process requires only the edge involution
+and the rotation permutation.
+
+No coordinates, distances, or angles are required
+once these permutations have been specified.
+
+\subsection{The Face Permutation}
+\label{subsec:face-permutation}
+
+\begin{definition}
+\label{def:face-permutation}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map.
+
+The \emph{face permutation} of $M$ is the
+permutation
+\[
+    \phi=\sigma\circ\alpha.
+\]
+
+Thus
+\[
+    \phi(d)=\sigma(\alpha(d))
+\]
+for every $d\in D$.
+\end{definition}
+\index{face permutation}
+\index[notation]{phi@$\phi$, face permutation}
+
+Recall that we read compositions of functions
+from right to left.
+
+The edge involution is therefore applied first,
+followed by the rotation permutation.
+
+The distinction is important, since in general
+\[
+    \sigma\circ\alpha
+    \ne
+    \alpha\circ\sigma.
+\]
+
+\begin{remark}
+Different conventions for the face permutation
+appear in the literature.
+
+Our convention is determined by the clockwise
+ordering of the incident darts and by the
+boundary traversal described above.
+
+Other conventions may reverse the direction of
+traversal or associate the traversal with a
+different dart at each step.
+
+Such differences are generally harmless provided
+that a single convention is used consistently.
+\end{remark}
+
+Since $\phi$ is the composition of two
+permutations, it is itself a permutation of $D$.
+
+Its orbits therefore partition the dart set.
+
+\begin{definition}
+\label{def:map-face}
+A \emph{face} of a combinatorial map
+$M=(D,\sigma,\alpha)$ is an orbit of its face
+permutation $\phi=\sigma\circ\alpha$.
+
+The face containing a dart $d$ is
+\[
+    \mathcal{F}_M(d)
+    =
+    \{\phi^i(d):i\in\mathbb{Z}\}.
+\]
+
+We denote the set of faces of $M$ by
+\[
+    F(M)=D/{\sim_\phi}.
+\]
+\end{definition}
+\index{face}
+\index{combinatorial map!face}
+\index[notation]{F@$F(M)$, face set}
+\index[notation]{faceorbit@$\mathcal{F}_M(d)$, face containing a dart}
+
+Each dart therefore belongs to precisely one
+vertex, one edge, and one face.
+
+These three objects are obtained from the
+orbits of the three permutations
+\[
+    \sigma,\qquad
+    \alpha,\qquad
+    \phi=\sigma\circ\alpha,
+\]
+respectively.
+
+\begin{proposition}
+\label{prop:map-face-count}
+The number of faces of a combinatorial map is
+equal to the cycle count of its face permutation:
+\[
+    |F(M)|=c(\phi)=c(\sigma\circ\alpha).
+\]
+\end{proposition}
+
+\begin{proof}
+This follows immediately from the definition
+of a face.
+\end{proof}
+
+We have now obtained formulas for all three
+fundamental incidence counts of a combinatorial
+map:
+\begin{equation}
+\label{eq:map-incidence-counts}
+\begin{aligned}
+    |V(M)| &= c(\sigma),\\
+    |E(M)| &= c(\alpha)=\frac{|D|}{2},\\
+    |F(M)| &= c(\sigma\circ\alpha).
+\end{aligned}
+\end{equation}
+
+These formulas depend solely upon the cycle
+decompositions of finite permutations.
+
+\subsection{Face Boundary Walks}
+\label{subsec:face-boundary-walks}
+
+Let $d$ be a dart whose period under $\phi$ is
+$m$.
+
+Write
+\[
+    d_i=\phi^i(d),
+    \qquad 0\leq i<m,
+\]
+and interpret subscripts modulo $m$.
+
+Since
+\[
+    d_{i+1}=\sigma(\alpha(d_i)),
+\]
+we have
+\[
+    \iota_M(d_{i+1})
+    =
+    \iota_M(\alpha(d_i)).
+\]
+
+In other words, the dart $d_{i+1}$ belongs to
+the vertex reached by following the edge
+containing $d_i$.
+
+\begin{example}
+Take a triangle with vertices $A,B,C$. At each vertex label the dart
+toward the next vertex in the order $A,B,C,A$ by $0$ and the other
+dart by $1$. Write $A_0$ for $(A,0)$, and similarly at $B$ and $C$.
+Rotation swaps the two ports at each vertex, while the edge pairing is
+\[
+    \alpha=(A_0\,B_1)(B_0\,C_1)(C_0\,A_1).
+\]
+Start at $A_0$. Crossing the edge takes us to $B_1$, the dart at $B$
+pointing back toward $A$. Now rotate at $B$ to get $B_0$, the dart
+pointing toward $C$. Repeating these two steps gives the entire orbit:
+\[
+\begin{array}{ccccc}
+d & \iota_M(d) & \alpha(d) & \iota_M(\alpha(d)) &
+    \sigma(\alpha(d))=\phi(d) \\ \hline
+A_0 & A & B_1 & B & B_0 \\
+B_0 & B & C_1 & C & C_0 \\
+C_0 & C & A_1 & A & A_0
+\end{array}
+\]
+The last entry returns us to the starting dart. The face cycle is
+$(A_0\,B_0\,C_0)$, and its vertex walk is $A,B,C,A$.
+\end{example}
+
+\begin{theorem}
+\label{thm:face-boundary-closed-walk}
+Every face of a combinatorial map determines
+a closed walk in its underlying graph.
+\end{theorem}
+
+\begin{proof}
+Let $d$ belong to a face of period $m$, and
+define
+\[
+    v_i=\iota_M(\phi^i(d))
+\]
+and
+\[
+    e_i=[\phi^i(d)]_\alpha
+\]
+for $0\leq i<m$.
+
+The edge $e_i$ has endpoints $v_i$ and
+$v_{i+1}$, with subscripts interpreted
+modulo $m$.
+
+Consequently,
+\[
+    v_0,e_0,v_1,e_1,\ldots,
+    v_{m-1},e_{m-1},v_0
+\]
+is a closed walk in the underlying graph.
+\end{proof}
+
+The walk obtained in this manner is called
+a \emph{face boundary walk}.
+\index{face!boundary walk}
+
+Choosing a different initial dart in the same
+face changes the walk only by a cyclic rotation
+of its starting position.
+
+We therefore regard the boundary traversal
+as cyclically ordered, rather than as having
+a distinguished beginning or end.
+
+\begin{remark}
+\label{rem:face-boundary-not-cycle}
+A face boundary walk need not be a cycle in
+the graph-theoretic sense.
+
+It may visit a vertex more than once, and it
+may traverse an edge more than once.
+
+The darts appearing in a face traversal are,
+however, all distinct until the traversal
+returns to its initial dart.
+
+This distinction between darts and edges is
+one of the principal advantages of the
+combinatorial map representation.
+\end{remark}
+
+\begin{example}
+\label{ex:single-edge-face}
+Consider the combinatorial map of
+\cref{ex:map-single-edge}, given by
+\[
+    \sigma=(0)(1),
+    \qquad
+    \alpha=(0\,1).
+\]
+
+Its face permutation is
+\[
+    \phi=(0\,1).
+\]
+
+Thus the map has precisely one face.
+
+The boundary traversal follows the single
+edge from one vertex to the other and then
+returns along that same edge.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \draw[dart] (-1.5,0)--(1.5,0);
+    \node[vertex] at (-1.5,0) {};
+    \node[vertex] at (1.5,0) {};
+
+    \node at (-0.75,0.2) {$0$};
+    \node at (0.75,0.2) {$1$};
+
+    \draw[->] (-1.1,-0.35)--(1.1,-0.35);
+    \draw (1.1,-0.35)
+        .. controls (2.2,-0.35) and (2.2,0.5)
+        .. (1.1,0.5);
+
+    \draw[->] (1.1,0.5)--(-1.1,0.5);
+    \draw (-1.1,0.5)
+        .. controls (-2.2,0.5) and (-2.2,-0.35)
+        .. (-1.1,-0.35);
+\end{tikzpicture}
+\caption{The boundary traversal of a single edge
+uses both sides of that edge.}
+\label{fig:single-edge-face}
+\end{figure}
+
+\begin{example}
+\label{ex:single-loop-faces}
+Consider instead the combinatorial map of
+\cref{ex:map-single-loop}, given by
+\[
+    \sigma=(0\,1),
+    \qquad
+    \alpha=(0\,1).
+\]
+
+Its face permutation is
+\[
+    \phi=(0)(1).
+\]
+
+There are therefore two faces, each consisting
+of a single dart.
+
+In a plane realization of the map, these
+correspond to the two sides of the loop.
+\end{example}
+
+These examples illustrate that the face
+permutation does more than record the existence
+of closed walks.
+
+It identifies particular boundary traversals
+determined by the rotation system.
+
+\subsection{Faces and Connected Components}
+\label{subsec:faces-and-components}
+
+\begin{proposition}
+\label{prop:face-contained-in-component}
+Every face of a combinatorial map is contained
+in a single component of that map.
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+    \phi=\sigma\circ\alpha,
+\]
+the face permutation belongs to $\Gamma(M)$.
+
+Every power of $\phi$ therefore belongs to
+$\Gamma(M)$.
+
+Consequently, every dart in $\mathcal{F}_M(d)$
+belongs to $\mathcal{C}_M(d)$.
+\end{proof}
+
+In particular,
+\[
+    \mathcal{F}_M(d)
+    \subseteq
+    \mathcal{C}_M(d).
+\]
+
+\begin{corollary}
+\label{cor:face-count-component-additivity}
+Let $C_1,\ldots,C_k$ be the components of a
+combinatorial map $M$. Then
+\[
+    |F(M)|
+    =
+    \sum_{i=1}^k |F(M|_{C_i})|.
+\]
+\end{corollary}
+
+\begin{proof}
+Every face lies entirely within a single
+component.
+
+Furthermore, the face permutation of a
+component is precisely the restriction of
+the face permutation of the original map
+to that component.
+\end{proof}
+
+Thus the numbers of vertices, edges, and faces
+are all additive under disjoint unions of
+combinatorial maps.
+
+\subsection{Combinatorial Faces and Geometric Regions}
+\label{subsec:combinatorial-geometric-faces}
+
+For a connected graph regularly embedded in
+the plane, with the induced rotation system,
+the combinatorial faces correspond to the
+regions complementary to the drawing, including
+the unbounded region.
+
+Care is required when extending this interpretation
+to disconnected graphs.
+
+\begin{example}
+\label{ex:disconnected-face-regions}
+Consider a combinatorial map consisting of
+two disjoint loops, each based at its own
+vertex.
+
+By \cref{ex:single-loop-faces}, each component
+has two faces.
+
+By \cref{cor:face-count-component-additivity},
+the map has four combinatorial faces.
+
+However, if the two loops are drawn as disjoint,
+nonnested simple closed curves in the plane,
+their complement has only three connected regions.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \draw[thick] (-1.6,0) circle (0.9);
+    \draw[thick] (1.6,0) circle (0.9);
+
+    \node[vertex] at (-1.6,0.9) {};
+    \node[vertex] at (1.6,0.9) {};
+
+    \node at (-1.6,0) {$R_1$};
+    \node at (1.6,0) {$R_2$};
+    \node at (0,1.5) {$R_3$};
+
+    \draw[->] (-1.6,-1.08)
+        arc[start angle=-90,end angle=10,radius=1.08];
+    \draw[->] (1.6,-1.08)
+        arc[start angle=-90,end angle=10,radius=1.08];
+
+    \draw[->] (-1.6,0.72)
+        arc[start angle=90,end angle=-10,radius=0.72];
+    \draw[->] (1.6,0.72)
+        arc[start angle=90,end angle=-10,radius=0.72];
+\end{tikzpicture}
+\caption{Two disjoint loops have four combinatorial
+face traversals but only three complementary
+regions in the plane. The unbounded region has
+two boundary components.}
+\label{fig:disconnected-face-regions}
+\end{figure}
+
+In this example, the unbounded region has two
+boundary components, one associated with each
+loop.
+
+The rotation system describes the local
+arrangement of darts within each connected
+component. It does not record the relative
+placement or nesting of distinct components
+in the plane.
+
+A useful geometric interpretation is obtained
+by replacing each vertex with a small disk
+and each edge with a narrow band.
+
+The bands are attached to the vertex disks
+in the cyclic order prescribed by the rotation
+system.
+
+The boundary components of the resulting
+surface with boundary correspond to the cycles
+of the face permutation.
+
+By attaching a disk to each boundary component,
+one obtains a closed oriented surface for each
+connected component of the map.
+
+We shall return to this construction when
+considering the geometric realization and
+genus of combinatorial maps.
+
+For the present, we retain our purely
+combinatorial definition of a face as an orbit
+of $\phi$.
+
+\begin{remark}
+The empty combinatorial map has no darts and
+hence no combinatorial faces.
+
+The complement of an empty drawing in the
+plane, on the other hand, has one connected
+region.
+
+This is another illustration of the distinction
+between combinatorial faces and complementary
+regions of a particular drawing.
+\end{remark}
+
+\subsection{Faces Under Reversal and Relabeling}
+\label{subsec:faces-reversal-relabeling}
+
+An isomorphism of combinatorial maps preserves
+the face structure as well as the vertex and
+edge structures.
+
+\begin{proposition}
+\label{prop:map-isomorphism-face-permutation}
+Let $f:M\longrightarrow M'$ be an isomorphism
+of combinatorial maps.
+
+If $\phi$ and $\phi'$ are their respective
+face permutations, then
+\[
+    f\circ\phi=\phi'\circ f.
+\]
+\end{proposition}
+
+\begin{proof}
+By the defining properties of a map
+isomorphism,
+\begin{align*}
+    f\circ\phi
+        &=f\circ\sigma\circ\alpha\\
+        &=\sigma'\circ f\circ\alpha\\
+        &=\sigma'\circ\alpha'\circ f\\
+        &=\phi'\circ f.
+        \qedhere
+\end{align*}
+\end{proof}
+
+\begin{corollary}
+\label{cor:map-isomorphism-face-count}
+Isomorphic combinatorial maps have the same
+number of faces.
+\end{corollary}
+
+More strongly, the preceding proposition
+establishes a bijection between their faces,
+preserving the periods of the corresponding
+darts.
+
+The effect of reversing a combinatorial map
+is slightly more subtle.
+
+\begin{theorem}
+\label{thm:map-reversal-face-cycles}
+Let $M$ be a combinatorial map and let
+$\overline{M}$ be its reversal.
+
+The face permutations of $M$ and $\overline{M}$
+have the same cycle lengths, counted with
+multiplicity.
+\end{theorem}
+
+\begin{proof}
+The face permutation of $M$ is
+\[
+    \phi=\sigma\circ\alpha.
+\]
+
+The face permutation of $\overline{M}$ is
+\[
+    \overline{\phi}=\sigma^{-1}\circ\alpha.
+\]
+
+Since $\alpha^{-1}=\alpha$, we have
+\[
+    \phi^{-1}=\alpha\circ\sigma^{-1}.
+\]
+
+Consequently,
+\begin{align*}
+    \alpha\circ\phi^{-1}\circ\alpha
+        &=\alpha\circ\alpha
+            \circ\sigma^{-1}\circ\alpha\\
+        &=\sigma^{-1}\circ\alpha\\
+        &=\overline{\phi}.
+\end{align*}
+
+Thus $\overline{\phi}$ is conjugate to
+$\phi^{-1}$.
+
+Inversion preserves cycle lengths, as does
+conjugation. The result follows.
+\end{proof}
+
+\begin{corollary}
+\label{cor:map-reversal-face-count}
+A combinatorial map and its reversal have
+the same number of faces:
+\[
+    |F(\overline{M})|=|F(M)|.
+\]
+\end{corollary}
+
+\begin{example}
+\label{ex:two-loop-face-permutations}
+Consider the three combinatorial maps of
+\cref{ex:map-two-loops}, with rotation
+permutation
+\[
+    \sigma=(0\,1\,2\,3)
+\]
+and edge involutions
+\begin{align*}
+    \alpha_A&=(0\,1)(2\,3),\\
+    \alpha_B&=(0\,3)(1\,2),\\
+    \alpha_O&=(0\,2)(1\,3).
+\end{align*}
+
+Computing the face permutations gives
+\begin{align*}
+    \phi_A&=(0\,2)(1)(3),\\
+    \phi_B&=(0)(1\,3)(2),\\
+    \phi_O&=(0\,3\,2\,1).
+\end{align*}
+
+The corresponding incidence counts are
+\[
+\begin{array}{c|ccc}
+    \text{Map} & |V| & |E| & |F|\\
+    \hline
+    M_A & 1 & 2 & 3\\
+    M_B & 1 & 2 & 3\\
+    M_O & 1 & 2 & 1
+\end{array}
+\]
+
+Although all three maps have isomorphic
+underlying graphs, the map $M_O$ possesses
+a different face structure.
+
+In particular, it cannot be isomorphic to
+either $M_A$ or $M_B$.
+
+We shall shortly interpret this distinction
+in terms of the genus of the maps.
+\end{example}
+
+\begin{exercise}
+\label{ex:cycle-graph-faces}
+Consider the standard combinatorial map of a
+cycle graph.
+
+Show that its face permutation has precisely
+two orbits, corresponding to the two directions
+of traversal around the cycle.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:face-composition-order}
+Show that the permutations
+\[
+    \sigma\circ\alpha
+    \qquad\text{and}\qquad
+    \alpha\circ\sigma
+\]
+are conjugate.
+
+Deduce that they have the same cycle counts
+and the same multisets of cycle lengths,
+even though their orbits need not be identical
+as subsets of $D$.
+\end{exercise}
+
+The face permutation allows us to count the
+faces of a combinatorial map.
+
+Its cycle decomposition provides considerably
+more information, however, than the number
+of cycles alone.
+
+We next consider the lengths of these cycles.
+
+\section{Face Degrees}
+\label{sec:face-degrees}
+
+In the study of graphs, the degree of a vertex
+measures the number of edge incidences at that
+vertex, counted with multiplicity.
+
+For combinatorial maps, there is a corresponding
+notion of degree associated with faces.
+
+As we shall see, the two notions are closely
+related.
+
+\subsection{Degree of a Face}
+\label{subsec:degree-of-face}
+
+\begin{definition}
+\label{def:face-degree}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map,
+and let $f\in F(M)$ be a face.
+
+The \emph{degree} of $f$ is the cardinality
+of its dart set:
+\[
+    \deg(f)=|f|.
+\]
+\end{definition}
+\index{face!degree}
+\index{degree!face}
+
+Equivalently, the degree of a face is the
+length of its corresponding cycle in the
+face permutation.
+
+\begin{proposition}
+\label{prop:face-degree-period}
+Let $d$ be a dart belonging to a face $f$.
+
+Then $\deg(f)$ is the least positive integer
+$m$ satisfying
+\[
+    \phi^m(d)=d.
+\]
+\end{proposition}
+
+\begin{proof}
+The face $f$ is the orbit of $d$ under $\phi$.
+
+The cardinality of this orbit is equal to
+the period of $d$ under $\phi$.
+\end{proof}
+
+Every face contains at least one dart, so
+\[
+    \deg(f)\geq 1.
+\]
+
+Recall from \cref{thm:face-boundary-closed-walk}
+that each face determines a closed walk in
+the underlying graph.
+
+The degree of a face is precisely the length
+of this walk, counting repeated traversals of
+edges separately.
+
+\begin{example}
+\label{ex:face-degree-single-edge}
+The map consisting of a single edge joining
+two distinct vertices has one face.
+
+The degree of this face is two, since its
+boundary traversal follows the edge in both
+directions.
+
+There is only one distinct edge in the
+boundary, but there are two boundary
+incidences.
+\end{example}
+
+This is analogous to the contribution of a
+loop to the degree of a vertex.
+
+A loop contributes two to the degree of its
+incident vertex, even though it is only one
+edge.
+
+Similarly, an edge contributes two to the
+degree of a face if both of its darts belong
+to that face.
+
+\subsection{Edge--Face Incidence}
+\label{subsec:edge-face-incidence}
+
+Each edge of a combinatorial map has precisely
+two darts.
+
+Each of those darts belongs to precisely one
+face.
+
+We may therefore associate two face incidences
+with every edge.
+
+\begin{definition}
+\label{def:edge-incident-faces}
+Let $e=[d]_\alpha$ be an edge of a combinatorial
+map $M$.
+
+The two face incidences of $e$ are
+\[
+    \mathcal{F}_M(d)
+    \qquad\text{and}\qquad
+    \mathcal{F}_M(\alpha(d)).
+\]
+
+These two faces need not be distinct.
+\end{definition}
+\index{edge--face incidence}
+
+Geometrically, these incidences correspond to
+the two sides of an edge.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw[dart] (-1.25,0)--(1.25,0);
+        \node[vertex] at (-1.25,0) {};
+        \node[vertex] at (1.25,0) {};
+
+        \draw[->] (-0.85,0.22)--(0.85,0.22);
+        \draw[->] (0.85,-0.22)--(-0.85,-0.22);
+
+        \node at (0,0.6) {$f_1$};
+        \node at (0,-0.6) {$f_2$};
+
+        \node at (0,-1.15) {$f_1\ne f_2$};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \draw[dart] (-1.25,0)--(1.25,0);
+        \node[vertex] at (-1.25,0) {};
+        \node[vertex] at (1.25,0) {};
+
+        \draw[->] (-0.85,0.22)--(0.85,0.22);
+        \draw[->] (0.85,-0.22)--(-0.85,-0.22);
+
+        \node at (0,0.6) {$f$};
+        \node at (0,-0.6) {$f$};
+
+        \node at (0,-1.15) {Same face};
+    \end{scope}
+\end{tikzpicture}
+\caption{The two sides of an edge may belong
+to distinct faces or to the same face.}
+\label{fig:edge-face-incidence}
+\end{figure}
+
+To make the multiplicity of these incidences
+explicit, we introduce the following function.
+
+\begin{definition}
+\label{def:edge-face-multiplicity}
+Let $f$ be a face and $e$ an edge of a
+combinatorial map $M$.
+
+The \emph{incidence multiplicity} of $e$ with
+$f$ is
+\[
+    \mu(f,e)=|f\cap e|,
+\]
+where both the face and edge are regarded
+as subsets of the dart set.
+\end{definition}
+\index{edge--face incidence!multiplicity}
+\index[notation]{mu@$\mu(f,e)$, edge--face incidence multiplicity}
+
+Since an edge contains precisely two darts,
+\[
+    \mu(f,e)\in\{0,1,2\}.
+\]
+
+A multiplicity of zero indicates that the
+edge does not occur in the boundary traversal.
+
+A multiplicity of one indicates that the
+edge is traversed once.
+
+A multiplicity of two indicates that the
+boundary traversal follows both darts of
+the edge.
+
+\begin{proposition}
+\label{prop:face-degree-incidence-sum}
+For every face $f$ of a combinatorial map $M$,
+\[
+    \deg(f)=\sum_{e\in E(M)}\mu(f,e).
+\]
+\end{proposition}
+
+\begin{proof}
+The edges partition the dart set into
+two-element subsets.
+
+Intersecting these subsets with $f$ gives
+a partition of the darts belonging to $f$,
+after empty intersections are omitted.
+
+Consequently,
+\[
+    |f|
+    =
+    \sum_{e\in E(M)}|f\cap e|.
+\]
+
+The result follows from the definitions.
+\end{proof}
+
+\begin{proposition}
+\label{prop:edge-total-face-incidence}
+For every edge $e$ of a combinatorial map $M$,
+\[
+    \sum_{f\in F(M)}\mu(f,e)=2.
+\]
+\end{proposition}
+
+\begin{proof}
+The faces partition the dart set.
+
+Each of the two darts belonging to $e$
+therefore contributes precisely once to
+the sum.
+\end{proof}
+
+\subsection{The Face Handshaking Lemma}
+\label{subsec:face-handshaking}
+
+We now obtain the analogue of the handshaking
+lemma for faces.
+
+\begin{theorem}[Face Handshaking Lemma]
+\label{thm:face-handshaking}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map.
+
+Then
+\[
+    \sum_{f\in F(M)}\deg(f)
+    =
+    2|E(M)|
+    =
+    |D|.
+\]
+\end{theorem}
+\index{handshaking lemma!for faces}
+
+\begin{proof}
+The faces are the orbits of the face
+permutation and therefore partition the
+dart set.
+
+Hence
+\[
+    \sum_{f\in F(M)}\deg(f)
+    =
+    \sum_{f\in F(M)}|f|
+    =
+    |D|.
+\]
+
+Since the edges partition $D$ into
+two-element subsets,
+\[
+    |D|=2|E(M)|.
+\]
+\end{proof}
+
+Alternatively, the theorem follows by summing
+the edge--face incidence multiplicities in
+two different orders:
+\begin{align*}
+    \sum_{f\in F(M)}\deg(f)
+        &=
+        \sum_{f\in F(M)}
+        \sum_{e\in E(M)}\mu(f,e)\\
+        &=
+        \sum_{e\in E(M)}
+        \sum_{f\in F(M)}\mu(f,e)\\
+        &=
+        \sum_{e\in E(M)}2\\
+        &=2|E(M)|.
+\end{align*}
+
+This second proof is the face analogue of
+the usual double-counting argument for
+vertex degrees.
+
+Combining the two handshaking lemmas gives
+the useful identity
+\begin{equation}
+\label{eq:vertex-face-handshaking}
+    \sum_{v\in V(M)}\deg(v)
+    =
+    \sum_{f\in F(M)}\deg(f)
+    =
+    2|E(M)|
+    =
+    |D|.
+\end{equation}
+
+The sum of the vertex degrees is therefore
+always equal to the sum of the face degrees.
+
+\begin{corollary}
+\label{cor:odd-degree-faces}
+Every combinatorial map has an even number
+of faces of odd degree.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:face-handshaking}, the sum of
+the face degrees is even.
+
+Reducing this sum modulo two shows that the
+number of odd-degree faces must be even.
+\end{proof}
+
+\begin{corollary}
+\label{cor:regular-map-face-degree-sum}
+Let $M$ be a combinatorial map having $n$
+vertices, each of degree $k$.
+
+Then
+\[
+    \sum_{f\in F(M)}\deg(f)=kn.
+\]
+\end{corollary}
+
+\begin{proof}
+The sum of the vertex degrees is $kn$.
+
+Apply \cref{eq:vertex-face-handshaking}.
+\end{proof}
+
+In particular, for a four-valent combinatorial
+map having $n$ vertices,
+\begin{equation}
+\label{eq:four-valent-face-degree-sum}
+    \sum_{f\in F(M)}\deg(f)=4n.
+\end{equation}
+
+\begin{corollary}
+\label{cor:minimum-face-degree-bound}
+Suppose every face of a combinatorial map $M$
+has degree at least $r$, where $r>0$.
+
+Then
+\[
+    r|F(M)|\leq 2|E(M)|.
+\]
+\end{corollary}
+
+\begin{proof}
+By the face handshaking lemma,
+\[
+    r|F(M)|
+    \leq
+    \sum_{f\in F(M)}\deg(f)
+    =
+    2|E(M)|.
+\]
+\end{proof}
+
+This inequality will be particularly useful
+when combined with Euler's formula.
+
+\subsection{Face Degree Distributions}
+\label{subsec:face-degree-distributions}
+
+The number of faces of a combinatorial map
+is useful, but it does not capture the full
+information provided by the face permutation.
+
+We may obtain a finer description by counting
+the faces of each possible degree.
+
+\begin{definition}
+\label{def:face-degree-distribution}
+For a combinatorial map $M$ and a positive
+integer $j$, define
+\[
+    f_j(M)
+    =
+    |\{f\in F(M):\deg(f)=j\}|.
+\]
+
+The sequence
+\[
+    (f_1(M),f_2(M),f_3(M),\ldots)
+\]
+is called the \emph{face degree distribution}
+of $M$.
+\end{definition}
+\index{face!degree distribution}
+\index[notation]{fj@$f_j(M)$, number of faces of degree $j$}
+
+Since $M$ is finite, only finitely many
+entries in this sequence are nonzero.
+
+\begin{proposition}
+\label{prop:face-degree-distribution-identities}
+The face degree distribution satisfies
+\begin{align*}
+    \sum_{j\geq 1}f_j(M)&=|F(M)|,\\
+    \sum_{j\geq 1}j f_j(M)&=2|E(M)|.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+The first identity counts each face once.
+
+The second counts each face according to
+its degree and is therefore an immediate
+consequence of \cref{thm:face-handshaking}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:four-valent-face-distribution}
+For a four-valent combinatorial map with $n$
+vertices,
+\[
+    \sum_{j\geq 1}j f_j(M)=4n.
+\]
+\end{corollary}
+
+\begin{example}
+\label{ex:two-loop-face-degrees}
+Recall the three maps considered in
+\cref{ex:two-loop-face-permutations}.
+
+Their face degree distributions are
+\[
+\begin{array}{c|cccc|c}
+    \text{Map} & f_1 & f_2 & f_3 & f_4
+        & \text{Degree sum}\\
+    \hline
+    M_A & 2 & 1 & 0 & 0 & 4\\
+    M_B & 2 & 1 & 0 & 0 & 4\\
+    M_O & 0 & 0 & 0 & 1 & 4
+\end{array}
+\]
+
+The maps have different face structures but
+the same sum of face degrees, as required
+by the face handshaking lemma.
+\end{example}
+
+\begin{proposition}
+\label{prop:face-degree-distribution-invariance}
+The face degree distribution is invariant
+under isomorphism of combinatorial maps.
+
+It is also invariant under reversal of a map.
+\end{proposition}
+
+\begin{proof}
+A map isomorphism conjugates the face
+permutation and therefore preserves its
+cycle lengths.
+
+The invariance under reversal follows from
+\cref{thm:map-reversal-face-cycles}.
+\end{proof}
+
+\subsection{Faces of Small Degree}
+\label{subsec:faces-small-degree}
+
+Faces of small degree will be of particular
+interest in our later study of transformations
+of knot diagrams.
+
+Their identification requires only local
+computations involving the face permutation.
+
+\begin{definition}
+\label{def:monogon-bigon-triangle}
+A face of degree one is called a
+\emph{monogon}.
+
+A face of degree two is called a
+\emph{bigon}, and a face of degree three
+is called a \emph{triangle} or \emph{trigon}.
+
+These terms refer to the lengths of the
+boundary traversals, without requiring that
+their boundaries be simple curves.
+\end{definition}
+\index{monogon}
+\index{bigon}
+\index{trigon}
+
+\begin{proposition}
+\label{prop:monogon-characterization}
+Let $d$ be a dart of a combinatorial map.
+
+The dart $d$ belongs to a monogon if and
+only if
+\[
+    \alpha(d)=\sigma^{-1}(d).
+\]
+\end{proposition}
+
+\begin{proof}
+The dart $d$ belongs to a face of degree one
+if and only if it is a fixed point of $\phi$.
+
+Thus
+\begin{align*}
+    \phi(d)=d
+    &\iff \sigma(\alpha(d))=d\\
+    &\iff \alpha(d)=\sigma^{-1}(d).
+    \qedhere
+\end{align*}
+\end{proof}
+
+\begin{corollary}
+\label{cor:monogon-loop}
+The edge occurring in the boundary of a
+monogon is a loop.
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:monogon-characterization},
+the darts $d$ and $\alpha(d)$ belong to the
+same orbit of $\sigma$.
+
+They are therefore incident to the same
+vertex.
+\end{proof}
+
+The converse is not generally true: a loop
+need not bound a monogon.
+
+Its contribution to the face structure
+depends upon the relative positions of its
+two darts in the rotation system.
+
+\begin{proposition}
+\label{prop:bigon-characterization}
+A dart $d$ belongs to a bigon if and only if
+\[
+    \phi(d)\ne d
+    \qquad\text{and}\qquad
+    \phi^2(d)=d.
+\]
+\end{proposition}
+
+\begin{proof}
+These conditions state precisely that the
+period of $d$ under $\phi$ is two.
+\end{proof}
+
+\begin{proposition}
+\label{prop:trigon-characterization}
+A dart $d$ belongs to a trigon if and only if
+\[
+    \phi(d)\ne d
+    \qquad\text{and}\qquad
+    \phi^3(d)=d.
+\]
+\end{proposition}
+
+\begin{proof}
+If $\phi^3(d)=d$, then the period of $d$
+divides three.
+
+Since three is prime, the period is either
+one or three.
+
+The condition $\phi(d)\ne d$ excludes the
+first possibility.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw[dart] (0,0)
+            .. controls (-1,1.5) and (1,1.5)
+            .. (0,0);
+        \node[vertex] at (0,0) {};
+        \node at (0,0.7) {$f$};
+        \node at (0,-0.5) {Monogon};
+    \end{scope}
+    \begin{scope}[xshift=3.5cm]
+        \draw[dart] (-0.8,0)
+            to[bend left=50] (0.8,0);
+        \draw[dart] (-0.8,0)
+            to[bend right=50] (0.8,0);
+        \node[vertex] at (-0.8,0) {};
+        \node[vertex] at (0.8,0) {};
+        \node at (0,0) {$f$};
+        \node at (0,-0.85) {Bigon};
+    \end{scope}
+    \begin{scope}[xshift=7cm]
+        \draw[dart] (-0.8,0)--(0.8,0)
+            --(0,1.2)--cycle;
+        \node[vertex] at (-0.8,0) {};
+        \node[vertex] at (0.8,0) {};
+        \node[vertex] at (0,1.2) {};
+        \node at (0,0.4) {$f$};
+        \node at (0,-0.5) {Trigon};
+    \end{scope}
+\end{tikzpicture}
+\caption{Typical nondegenerate realizations of
+faces of degree one, two, and three.
+Additional incident edges are omitted.}
+\label{fig:small-degree-faces}
+\end{figure}
+
+The configurations illustrated in
+\cref{fig:small-degree-faces} will arise naturally
+when we consider the three Reidemeister moves.
+
+Care will be necessary, however, when using
+the face degree alone to identify a candidate
+for a diagram transformation.
+
+A face of degree two, for example, need not
+have two distinct boundary edges. Similarly,
+a face of degree three need not have three
+distinct boundary vertices.
+
+Furthermore, in a disconnected plane drawing,
+a region bounded by a small face traversal
+may contain other components of the drawing.
+
+Consequently, additional geometric or
+combinatorial conditions may be necessary
+before a local transformation can be performed.
+
+\subsection{Bipartite Graphs and Face Parity}
+\label{subsec:bipartite-face-parity}
+
+The interpretation of face boundaries as
+closed walks allows certain elementary
+graph-theoretic results to be transferred
+directly to combinatorial maps.
+
+\begin{theorem}
+\label{thm:bipartite-map-even-faces}
+If the underlying graph of a combinatorial
+map is bipartite, then every face of the map
+has even degree.
+\end{theorem}
+
+\begin{proof}
+Every edge of a bipartite graph joins a
+vertex in one part to a vertex in the other
+part.
+
+A walk in such a graph therefore alternates
+between the two parts at every step.
+
+A closed walk must return to the part in
+which it began, and consequently has even
+length.
+
+Every face boundary is a closed walk by
+\cref{thm:face-boundary-closed-walk}.
+
+Its length, which is the degree of the face,
+is therefore even.
+\end{proof}
+
+This theorem requires neither connectivity
+nor planarity.
+
+The converse does not hold for arbitrary
+combinatorial maps.
+
+\begin{example}
+\label{ex:even-faces-not-bipartite}
+Consider the one-vertex map $M_O$ of
+\cref{ex:two-loop-face-permutations}.
+
+Its unique face has degree four.
+
+Nevertheless, its underlying graph is not
+bipartite, since it contains loops.
+\end{example}
+
+We shall later see that planarity supplies
+an important additional hypothesis under
+which an appropriate converse can be
+established.
+
+\begin{exercise}
+\label{ex:bigon-repeated-edge}
+Suppose a face of degree two traverses
+the same edge twice.
+
+Show that both endpoints of this edge
+have degree one, and consequently that
+the edge constitutes an entire connected
+component of the map.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:simple-map-minimum-face-degree}
+Let $M$ be a connected combinatorial map
+whose underlying graph is simple and has
+at least three vertices.
+
+Show that every face of $M$ has degree
+at least three.
+
+Deduce that
+\[
+    3|F(M)|\leq 2|E(M)|.
+\]
+\end{exercise}
+
+\begin{hint}
+A monogon requires a loop.
+
+A bigon in a simple graph must traverse
+the same edge twice. Apply the preceding
+exercise.
+\end{hint}
+
+\begin{exercise}
+\label{ex:face-incidence-matrix}
+Enumerate the faces of a combinatorial map
+by $f_1,\ldots,f_p$ and its edges by
+$e_1,\ldots,e_q$.
+
+Define the $p\times q$ matrix $B$ by
+\[
+    B_{ij}=\mu(f_i,e_j).
+\]
+
+Show that every column sum of $B$ is two
+and that its row sums are the face degrees.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:four-valent-average-face-degree}
+Let $M$ be a nonempty four-valent combinatorial
+map having $n$ vertices and $f$ faces.
+
+Show that its average face degree is
+\[
+    \frac{4n}{f}.
+\]
+
+Deduce that at least one face has degree
+no greater than
+\[
+    \left\lfloor\frac{4n}{f}\right\rfloor.
+\]
+\end{exercise}
+
+We now have a description of the vertices,
+edges, faces, and connected components of
+a combinatorial map, expressed entirely in
+terms of its two defining permutations.
+
+The symmetry between vertex degrees and
+face degrees suggests a further construction
+in which the roles of vertices and faces
+are interchanged.
+
+This construction is known as duality and
+is the subject of the following section.

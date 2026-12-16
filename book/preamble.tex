@@ -28,3 +28,24 @@
   {}{\PackageWarning{book}{Review AMS list anchors}}
 \makeatother
 \renewcommand{\thesection}{\thechapter.\arabic{section}}
+\InputIfFileExists{generated/version.tex}{}{%
+    \newcommand{\BookVersion}{Unversioned draft}
+    \newcommand{\BookCommit}{Unknown}
+    \newcommand{\BookCommitDate}{Unknown}
+}
+% Left-align AMS chapter and section headings.
+\usepackage{etoolbox}
+
+\makeatletter
+\patchcmd{\section}
+  {\centering}{\raggedright}{}{}
+
+\patchcmd{\@makechapterhead}
+  {\centering}{\raggedright}{}{}
+
+\patchcmd{\@makechapterhead}
+  {\centerline}{\leftline}{}{}
+
+\patchcmd{\@makeschapterhead}
+  {\centering}{\raggedright}{}{}
+\makeatother

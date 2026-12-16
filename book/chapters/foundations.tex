@@ -1,6 +1,22 @@
 \chapter{Graphs}
 \label{chap:graphs}
 
+Graphs are mathematical models of incidence: they record which objects are
+connected, without requiring us to choose coordinates or draw anything.
+That separation is essential in computational knot theory. A picture may
+suggest how a graph is arranged in the plane, but the combinatorial data must
+remain meaningful when the picture is stretched, redrawn, or not available
+at all.
+
+This chapter builds the graph-theoretic vocabulary used throughout the
+volume. We begin with vertices and edges, then study degree, traversal,
+connectivity, and Eulerian circuits. We finish by replacing each edge with
+its two \emph{darts}, or edge-ends. Darts make local incidence explicit and
+provide the foundation for the permutations introduced in
+\cref{chap:combinatorial-maps}.
+\index{graph}\index{graph!finite}
+\marginnote{A graph is combinatorial data; a drawing is one way to display it.}
+
 \section{Vertices}
 \label{sec:vertices}
 
@@ -8,6 +24,7 @@
 Let $V$ be a set. An element $v \in V$ is called a
 \emph{vertex}.
 \end{definition}
+\index{vertex}
 
 For computational purposes, it is often convenient to
 choose $V$ to be a finite subset of the natural numbers.
@@ -25,6 +42,7 @@ vertices $V$ in $X$ is a function
     P \colon V \longrightarrow X.
 \]
 \end{definition}
+\index{placement}
 
 Common choices for $X$ include $\mathbb{R}^2$,
 $\mathbb{R}^3$, the circle $S^1$, and the torus $T^2$.
@@ -38,11 +56,48 @@ A \emph{naming} of a set of vertices $V$ is a function
 \]
 where $\mathcal{S}$ denotes a set of strings.
 \end{definition}
+\index{naming}
 
 Neither the placement nor the name of a vertex is
 intrinsic to the vertex itself. We may change the
 placement or naming of a collection of vertices without
 changing the underlying set $V$.
+
+The same principle applies to graphs. Once edges have been specified, moving
+the vertices to different locations does not change which vertices are
+adjacent. The two drawings in \cref{fig:abstract-and-drawn-graph} have the
+same labelled vertices and the same three edges, even though their shapes
+look different.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.85]
+    \begin{scope}
+        \node[vertex,label=above:$a$] (a) at (0,1.3) {};
+        \node[vertex,label=below left:$b$] (b) at (-1.1,-.7) {};
+        \node[vertex,label=below right:$c$] (c) at (1.1,-.7) {};
+        \draw[strand] (a)--(b)--(c)--(a);
+        \node at (0,-1.45) {one placement};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \node[vertex,label=above left:$a$] (a) at (-.9,.9) {};
+        \node[vertex,label=above right:$b$] (b) at (.9,.9) {};
+        \node[vertex,label=below:$c$] (c) at (0,-.8) {};
+        \draw[strand] (a)--(b)--(c)--(a);
+        \node at (0,-1.45) {another placement};
+    \end{scope}
+\end{tikzpicture}
+\caption{Different placements of the same three-vertex cycle. The edge
+incidences, not the lengths or angles in the drawing, define the graph.}
+\label{fig:abstract-and-drawn-graph}
+\end{figure}
+
+\begin{remark}
+An injective placement of vertices alone is not yet a drawing of an entire
+graph: one must also choose how each edge is represented between its
+endpoints. In this chapter, drawings serve as visual aids. Our definitions
+will refer to vertices, edges, and incidence data.
+\end{remark}
 
 \section{Ordered Pairs}
 \label{sec:ordered-pairs}
@@ -115,6 +170,7 @@ For an arc $a=(u,v)$, we call $u$ the \emph{source}
 of $a$ and $v$ the \emph{target} of $a$.
 
 An arc of the form $(v,v)$ is called a \emph{loop}.
+\index{graph!directed}\index{arc}\index{loop}
 
 Notice that the existence of an arc $(u,v)$ does not
 imply the existence of the arc $(v,u)$.
@@ -131,6 +187,26 @@ and
 Then $G=(V,A)$ is a directed graph with three vertices
 and four arcs, one of which is a loop.
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=left:$1$] (a) at (0,1.2) {};
+    \node[vertex,label=below left:$2$] (b) at (-1.1,-.7) {};
+    \node[vertex,label=below right:$3$] (c) at (1.1,-.7) {};
+    \draw[->,thick] (a) to[bend left=12] (b);
+    \draw[->,thick] (b) to[bend left=12] (c);
+    \draw[->,thick] (c) to[bend left=12] (a);
+    \draw (a) edge[directed loop] (a);
+\end{tikzpicture}
+\caption{The digraph in the example: a directed three-cycle together with
+a loop at vertex $1$.}
+\label{fig:directed-graph-example}
+\end{figure}
+
+The arrows carry information: reversing just one arrow generally changes
+the directed graph. By contrast, the position and curvature of an arrow in
+the drawing do not.
 
 \begin{proposition}
 A directed graph on $n$ vertices has at most $n^2$
@@ -223,6 +299,22 @@ The resulting directed multigraph contains three
 distinct parallel edges from $u$ to $v$.
 \end{example}
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=left:$u$] (u) at (0,0) {};
+    \node[vertex,label=right:$v$] (v) at (3,0) {};
+    \draw[->,thick] (u) to[bend left=28] node[above] {$e_1$} (v);
+    \draw[->,thick] (u) to node[above] {$e_2$} (v);
+    \draw[->,thick] (u) to[bend right=28] node[below] {$e_3$} (v);
+\end{tikzpicture}
+\caption{Three edges can have the same ordered pair of endpoints because
+the edges themselves have distinct identities.}
+\label{fig:parallel-directed-edges}
+\end{figure}
+
+\marginnote{In a multigraph, an edge is not determined by its endpoints.}
+
 \begin{remark}
 The elements of $E$ possess identities independent
 of their endpoints, just as the elements of $V$
@@ -286,6 +378,7 @@ and
 \]
 is the endpoint function.
 \end{definition}
+\index{multigraph}
 
 An edge $e$ is a loop if
 \[
@@ -359,6 +452,7 @@ The \emph{degree} of $v$ is defined by
     \deg(v)=\deg^-(v)+\deg^+(v).
 \]
 \end{definition}
+\index{degree}\index{degree!indegree}\index{degree!outdegree}
 
 A loop at $v$ belongs to both $E^-(v)$ and $E^+(v)$.
 Consequently, a loop contributes twice to the degree
@@ -375,9 +469,9 @@ and edge set
 \]
 where
 \[
-    \partial(e_1)=(u,v),\qquad
-    \partial(e_2)=(u,v),\qquad
-    \partial(e_3)=(v,v).
+    s(e_1)=s(e_2)=u,\quad
+    t(e_1)=t(e_2)=v,\quad
+    s(e_3)=t(e_3)=v.
 \]
 
 At the vertex $u$ we have
@@ -394,6 +488,41 @@ At the vertex $v$ we have
     \deg(v)=4.
 \]
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=left:$u$] (u) at (0,0) {};
+    \node[vertex,label=right:$v$] (v) at (3,0) {};
+    \draw[->,thick] (u) to[bend left=22] node[above] {$e_1$} (v);
+    \draw[->,thick] (u) to[bend right=22] node[below] {$e_2$} (v);
+    \draw (v) edge[directed loop] node[above] {$e_3$} (v);
+\end{tikzpicture}
+\caption{Two parallel edges and a loop. The loop has two incidences at $v$,
+so it contributes two to the degree.}
+\label{fig:parallel-edge-and-loop}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Degree data for the multigraph in
+\cref{fig:parallel-edge-and-loop}.}
+\label{tab:degree-example}
+\begin{tabular}{c|ccc}
+\toprule
+Vertex & Indegree & Outdegree & Degree\\
+\midrule
+$u$ & $0$ & $2$ & $2$\\
+$v$ & $3$ & $1$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This example makes the role of incidence explicit. The two edges from $u$
+to $v$ each contribute once at each endpoint. The loop contributes once
+to the indegree and once to the outdegree of $v$; together these are its
+two incidences. Forgetting the arrow directions changes the indegree and
+outdegree, but not the total degree.
 
 Although indegree and outdegree depend upon the
 directions assigned to the edges, their sum does not.
@@ -592,6 +721,15 @@ Then
 \]
 \end{theorem}
 
+\index{Handshaking Lemma}
+\marginnote{Count incidences in two ways: by vertex, or by edge.}
+
+The theorem is a double-counting argument. Consider all pairs consisting
+of a vertex and one incidence of an edge at that vertex. Counting first by
+vertex gives the sum of the degrees. Counting by edge gives two incidences
+per edge. A loop still contributes two because its two ends are distinct
+incidences, even though both are attached to the same vertex.
+
 \begin{proof}
 Choose an ordering of the endpoints of each edge,
 thereby obtaining a directed multigraph.
@@ -690,6 +828,22 @@ Every finite $4$-regular multigraph satisfies
 
 The preceding two corollaries will recur throughout
 our development of computational knot theory.
+
+\begin{exercise}
+\label{ex:handshaking-parity}
+Can a finite graph have exactly three vertices of odd degree? Explain why
+or why not. What does the handshaking lemma imply about the number of edges
+in a $5$-regular graph on $n$ vertices?
+\end{exercise}
+\begin{hint}
+Reduce the sum of the degrees modulo two, and then apply
+\cref{cor:regular-edge-count}.
+\end{hint}
+\begin{solution}
+No. By \cref{cor:even-odd-degree-vertices}, the number of odd-degree
+vertices is even. For a $5$-regular graph, $5n=2|E|$, so $n$ must be even
+and $|E|=5n/2$.
+\end{solution}
 
 
 \section{Balanced Directed Multigraphs}
@@ -818,6 +972,7 @@ such that
 The vertices $v_0$ and $v_n$ are called the initial
 and terminal vertices of the walk, respectively.
 \end{definition}
+\index{walk}
 
 The length of a walk is the number of edges traversed,
 counted with multiplicity.
@@ -835,18 +990,21 @@ A walk is said to be \emph{closed} if
 \]
 Otherwise, it is said to be \emph{open}.
 \end{definition}
+\index{walk!closed}
 
 \begin{definition}
 \label{def:trail}
 A \emph{trail} is a walk in which no edge occurs
 more than once.
 \end{definition}
+\index{trail}
 
 \begin{definition}
 \label{def:path}
 A \emph{path} is a walk in which no vertex occurs
 more than once.
 \end{definition}
+\index{path}
 
 Every path is a trail, and every trail is a walk.
 The converses do not generally hold.
@@ -863,6 +1021,7 @@ in which the vertices
 \]
 are distinct.
 \end{definition}
+\index{cycle!graph}
 
 Thus a cycle may be regarded as a path whose terminal
 vertex is identified with its initial vertex, provided
@@ -886,6 +1045,32 @@ These examples are excluded by the usual definition
 of a simple graph, but will be important in our
 study of knot universes.
 \end{example}
+
+The distinction between a trail and a cycle is visible in the next example.
+The two triangles share a vertex $a$. The route
+\[
+    a\longrightarrow b\longrightarrow c\longrightarrow a
+    \longrightarrow d\longrightarrow e\longrightarrow a
+\]
+uses every edge once and is a closed trail, but it visits $a$ more than
+once before returning to its start. It is therefore not a cycle under our
+convention.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=below:$a$] (a) at (0,0) {};
+    \node[vertex,label=above:$b$] (b) at (-1.35,1.35) {};
+    \node[vertex,label=below left:$c$] (c) at (-1.35,-1.35) {};
+    \node[vertex,label=above:$d$] (d) at (1.35,1.35) {};
+    \node[vertex,label=below right:$e$] (e) at (1.35,-1.35) {};
+    \draw[strand] (a)--(b)--(c)--(a);
+    \draw[strand] (a)--(d)--(e)--(a);
+\end{tikzpicture}
+\caption{Two cycles sharing the vertex $a$. Traversing the left cycle and
+then the right gives a closed trail that repeats $a$.}
+\label{fig:closed-trail-repeats-vertex}
+\end{figure}
 
 \begin{remark}
 The terminology concerning paths and cycles varies
@@ -1108,6 +1293,8 @@ $(u,v)$, there exists a directed walk from $u$ to $v$.
 
 Every strongly connected directed graph is weakly
 connected, but the converse does not generally hold.
+\index{connectivity}\index{graph!connected component}
+\index{connectivity!weak}\index{connectivity!strong}
 
 \begin{example}
 The directed graph
@@ -1119,6 +1306,27 @@ is weakly connected but not strongly connected.
 There exists a directed walk from $1$ to $3$, but
 there is no directed walk from $3$ to $1$.
 \end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=above:$1$] (a) at (0,0) {};
+    \node[vertex,label=above:$2$] (b) at (1.8,0) {};
+    \node[vertex,label=above:$3$] (c) at (3.6,0) {};
+    \draw[->,thick] (a)--(b);
+    \draw[->,thick] (b)--(c);
+    \node at (1.8,-.7) {weakly connected, not strongly connected};
+\end{tikzpicture}
+\caption{For the directed path, forgetting arrow directions makes the
+underlying graph connected, but directed travel is not possible in both
+directions.}
+\label{fig:weak-not-strong}
+\end{figure}
+
+The example shows why directed connectivity has two meanings. Weak
+connectivity asks whether a route exists after ignoring orientations;
+strong connectivity requires a directed route for every ordered pair of
+vertices.
 
 
 \section{Eulerian Graphs}
@@ -1141,6 +1349,7 @@ A closed Eulerian trail is called an
 
 A nonempty graph admitting an Eulerian circuit is
 said to be \emph{Eulerian}.
+\index{Eulerian circuit}\index{Eulerian trail}
 
 Here, nonempty means that the graph has at least
 one vertex. In particular, a walk of length zero
@@ -1221,8 +1430,24 @@ finite edge set $E$.
 The final closed trail is an Eulerian circuit.
 \end{proof}
 
+\begin{example}
+In \cref{fig:closed-trail-repeats-vertex}, the route
+\[
+    a,b,c,a,d,e,a
+\]
+uses all six edges exactly once and returns to its starting vertex. It is
+therefore an Eulerian circuit. The repeated visit to $a$ is allowed: an
+Eulerian circuit is a closed trail, not necessarily a graph cycle.
+\end{example}
+
 The constructive procedure appearing in this proof
 is a form of Hierholzer's algorithm.
+
+The proof gives an algorithm as well as an existence argument. First build
+a closed trail. If unused edges remain, find a vertex of the current trail
+incident to one of them, build another closed trail there, and splice the
+new trail into the old one. The two triangles in the figure give the
+smallest instructive instance of this splicing step.
 
 \begin{remark}
 Connectivity is stronger than necessary in
@@ -1533,6 +1758,7 @@ The \emph{dart set} of $G$ is
 The two darts associated with an edge $e$ are
 $(e,0)$ and $(e,1)$.
 \end{definition}
+\index{dart}\index{half-edge|see {dart}}
 
 Darts are also commonly called \emph{half-edges}.
 
@@ -1565,6 +1791,25 @@ denote the set of darts incident to $v$.
 
 Notice that a loop gives rise to two distinct
 darts incident to the same vertex.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=below:$u$] (u) at (0,0) {};
+    \node[vertex,label=below:$v$] (v) at (4,0) {};
+    \draw[strand] (u)--(v);
+    \node[boundary point,label=above:{$d=(e,0)$}] at (.8,0) {};
+    \node[boundary point,label=above:{$\alpha(d)=(e,1)$}] at (3.2,0) {};
+\end{tikzpicture}
+\caption{An edge has two distinct endpoint incidences, represented by
+its two darts. The positions of the labels are schematic; a dart is an
+incidence, not a point chosen in the interior of a geometric edge.}
+\label{fig:edge-darts}
+\end{figure}
+
+This distinction remains important for loops. A loop has only one
+underlying vertex, but it still has two endpoint incidences there; the
+corresponding darts are distinct elements of $D_v$.
 
 \begin{proposition}
 \label{prop:dart-count}
@@ -1671,6 +1916,7 @@ defined by
     \alpha(e,i)=(e,1-i).
 \]
 \end{definition}
+\index{edge involution}
 
 Thus
 \[
@@ -1940,3 +2186,80 @@ knot universes.
 
 This additional structure is the subject
 of the following chapter.
+
+The distinction can be seen locally at a vertex of degree four. The
+underlying graph tells us that four darts meet at the vertex, but not which
+two are opposite or in what cyclic order they occur. Those choices can
+change the faces of an embedding even though the graph's vertices, edges,
+and incidences remain unchanged.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw[dart] (0,0)--(0,1.05);
+        \draw[dart] (0,0)--(1.05,0);
+        \draw[dart] (0,0)--(0,-1.05);
+        \draw[dart] (0,0)--(-1.05,0);
+        \node[vertex] at (0,0) {};
+        \node at (0,-1.5) {four incidences};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \draw[dart] (0,0)--(0,1.05);
+        \draw[dart] (0,0)--(1.05,0);
+        \draw[dart] (0,0)--(0,-1.05);
+        \draw[dart] (0,0)--(-1.05,0);
+        \node[vertex] at (0,0) {};
+        \node[above] at (0,1.12) {$d_0$};
+        \node[right] at (1.12,0) {$d_1$};
+        \node[right] at (0,-1.02) {$d_2$};
+        \node[left] at (-1.12,0) {$d_3$};
+        \node at (0,-1.5) {a cyclic order};
+    \end{scope}
+\end{tikzpicture}
+\caption{The graph records four incidences at the vertex; the drawing on
+the right labels one chosen cyclic ordering. The arrangement shown on the
+left is only a display, not additional graph data.}
+\label{fig:incidence-versus-rotation}
+\end{figure}
+
+In the formal development, the four-valent case is represented by assigning
+each dart a vertex and one of four local ports, then pairing darts across
+edges. The following excerpt shows the core data type used by QuadDart.
+
+\leaninput[caption={Darts and edge wiring in QuadDart},
+  label={lst:four-valent-map},source={QuadDart/Basic.lean},
+  firstline=12,lastline=33]{../QuadDart/Basic.lean}
+
+Here \lean{Dart n} is a vertex together with a port in $\mathbb{Z}/4\mathbb{Z}$.
+The permutation \lean{edge} pairs the two ends of each edge; its involutivity
+and lack of fixed points state that every dart has a distinct partner and
+that pairing twice returns to the original dart. Rotation among the four
+ports is defined separately. Together, edge pairing and local rotation
+will let us recover the graph's faces and strands without relying on a
+geometric drawing.
+
+\begin{exercise}
+\label{ex:graph-data-checklist}
+For the graph in \cref{fig:parallel-edge-and-loop}, list the vertices,
+edges, and endpoint incidences. How many darts does it have, and how many
+belong to each vertex?
+\end{exercise}
+\begin{hint}
+Use \cref{prop:dart-count,prop:degree-dart-cardinality}. A loop contributes
+two incidences at its single vertex.
+\end{hint}
+\begin{solution}
+There are two vertices and three edges, so there are six darts.
+Vertex $u$ is incident to one dart from each of $e_1$ and $e_2$, hence
+$\deg(u)=2$. Vertex $v$ is incident to the other darts of $e_1$ and $e_2$
+and to both darts of the loop $e_3$, hence $\deg(v)=4$. The degrees sum to
+$6=2|E|$, as required by the handshaking lemma.
+\end{solution}
+
+\begin{remark}
+The edge involution captures only which two darts belong to the same edge.
+It does not specify their arrangement around vertices. The next chapter
+adds exactly that missing local ordering and studies the resulting
+combinatorial maps.
+\end{remark}

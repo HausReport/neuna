@@ -1,0 +1,161 @@
+% !TeX root = ../main.tex
+\chapter{Document Features}
+\label{app:document-features}
+
+This appendix is a reference for the mathematical and editorial features
+used in the book. Its short permutation example is deliberately
+self-contained; the purpose is to illustrate how statements, proofs,
+cross-references, figures, tables, Lean listings, citations, and exercises
+are typeset. The mathematical development belongs in the preceding
+chapters, not here.
+
+\section{Statements and cross-references}
+\label{app:statements}
+
+The book uses numbered environments for definitions, theorems, lemmas,
+examples, exercises, and other mathematical statements. As an example,
+\cref{def:permutation} defines a permutation, while
+\cref{def:period,thm:finite-permutation-period} introduce and bound the
+period of one of its points.
+\index{period}\index[notation]{p@$p^r$, iterated permutation}
+\marginnote{A fixed point has period one.}
+
+\begin{example}[A four-cycle]\label{ex:appendix-four-cycle}
+Let $p=(0\,1\,2\,3)$. Starting at $0$, the iterates are
+\[
+    0,\ 1,\ 2,\ 3,\ 0.
+\]
+Thus the period of $0$ is four. Changing the starting point changes the
+written list but not its length.
+\end{example}
+
+\begin{lemma}\label{lem:appendix-period-shift}
+For a permutation $p$ of a finite set, the period of $p(x)$ equals the
+period of $x$.
+\end{lemma}
+\begin{proof}
+For each positive integer $k$, powers of $p$ commute with $p$. Since $p$
+is injective,
+\begin{equation}\label{eq:appendix-period-shift}
+    p^k(p(x))=p(x)
+    \quad\Longleftrightarrow\quad
+    p^k(x)=x.
+\end{equation}
+The two points therefore have exactly the same positive return times, and
+hence the same least positive return time.
+\end{proof}
+
+Use \verb|\cref| for references within a sentence and \verb|\Cref| when a
+reference begins one. Equations use \verb|\eqref|, as in
+\eqref{eq:appendix-period-shift}. The index commands beside
+\cref{ex:appendix-four-cycle} illustrate subject and notation entries.
+
+\section{Figures, tables, and Lean listings}
+\label{app:figures-listings}
+
+The table and figure provide two complementary views of the permutation
+in \cref{ex:appendix-four-cycle}: the table records its action, and the
+diagram displays the cyclic order. Floats have captions and labels so that
+the text can refer to them independently of their final page placement.
+
+\begin{table}[htbp]
+\centering
+\caption{The first two powers of the four-cycle.}
+\label{tab:appendix-powers}
+\begin{tabular}{c|cccc}
+\toprule
+$i$ & $0$ & $1$ & $2$ & $3$\\
+\midrule
+$p(i)$ & $1$ & $2$ & $3$ & $0$\\
+$p^2(i)$ & $2$ & $3$ & $0$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node (a) at (0,1.2) {$0$};
+    \node (b) at (1.2,0) {$1$};
+    \node (c) at (0,-1.2) {$2$};
+    \node (d) at (-1.2,0) {$3$};
+    \draw[->,thick] (a) to[bend left=25] (b);
+    \draw[->,thick] (b) to[bend left=25] (c);
+    \draw[->,thick] (c) to[bend left=25] (d);
+    \draw[->,thick] (d) to[bend left=25] (a);
+\end{tikzpicture}
+\caption{The permutation cycle $(0\,1\,2\,3)$.}
+\label{fig:appendix-cycle}
+\end{figure}
+
+\noindent\begin{minipage}{\linewidth}
+In \cref{lst:appendix-twice}, the function \lean{twice} applies a function
+two times. The evaluator's result is shown immediately below the listing.
+\tested
+
+\begin{leancode}[caption={Applying a function twice},
+  label={lst:appendix-twice},numbers=left]
+def twice (p : Nat → Nat) : Nat → Nat :=
+  fun x ↦ p (p x)
+
+#eval twice (fun x ↦ (x + 1) % 4) 0
+\end{leancode}
+\begin{leanoutput}
+2
+\end{leanoutput}
+\end{minipage}\par
+
+The command \verb|\leaninput| inserts an excerpt from a source file rather
+than duplicating it in the document. Its options can identify the source
+and select a line range.
+\leaninput[caption={The right-trefoil code},label={lst:appendix-trefoil},
+  source={Neuna/Knots/Trefoil.lean},firstline=30,lastline=33]
+  {../Neuna/Knots/Trefoil.lean}
+
+In \leanref{Neuna.trefoilRight}, the outer list has one entry for each
+component. The trefoil has just one component, so we read a single inner
+list in traversal order. Each triple records the crossing label, whether
+we pass over or under, and the crossing sign. Compare the first and fourth
+encounters. We pass over at crossing~1 and later pass under at the same
+crossing. Both entries carry the positive sign because the sign belongs
+to the crossing.
+
+The well-formedness theorem checks the code's structural
+conditions; that check alone does not establish a geometric classification
+of the represented knot. \verified
+
+The local crossing and smoothing pictures are maintained separately and
+included with \verb|\input|. For their knot-theoretic context, see
+\cite[chap.~VI]{kauffman1987}.
+\input{figures/local}
+
+\section{Exercises, citations, and editorial annotations}
+\label{app:editorial-features}
+
+Exercises may be followed by an unnumbered hint and solution. The example
+below also illustrates how an exercise can point back to an earlier
+calculation.
+
+\begin{exercise}\label{ex:appendix-square}
+Find the period of $0$ under $p^2$, where $p$ is the permutation in
+\cref{ex:appendix-four-cycle}.
+\end{exercise}
+\begin{hint}
+Read the second row of iterates in \cref{tab:appendix-powers}.
+\end{hint}
+\begin{solution}
+The successive values are $0,2,0$, so the period is two.
+\end{solution}
+
+Bibliographic references use BibLaTeX keys from \texttt{references.bib};
+the locator in the citation above is optional. The command
+\verb|\leanref| formats a Lean declaration and adds it to the declaration
+index. Subject and notation indexes are written with \verb|\index| and
+\verb|\index[notation]|, respectively.
+
+The status tags distinguish kinds of support: \tested marks a computation
+that has been run, and \verified marks a result checked by Lean. The draft
+commands \verb|\todo|, \verb|\missingproof|, \verb|\missingfigure|, and
+\verb|\formalize| record editorial work; in draft mode these notes are
+collected in the editorial-task list. They are annotations, not
+mathematical statements.
