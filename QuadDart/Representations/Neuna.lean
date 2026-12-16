@@ -38,6 +38,159 @@ structure BasedDiagram where
 def isOver (D : OrientedDiagram n) (d : Dart n) : Bool :=
   D.over d.1 == (d.2 == 0 || d.2 == 2)
 
+/-- The first dart of a crossing encountered by an ordered walk. -/
+def firstEncounter (walk : List (Dart n)) (v : Fin n) : Option (Dart n) :=
+  walk.find? fun d => decide (d.1 = v)
+
+/-- Choose the over-strand at each crossing to agree with its first visit
+in the walk. Crossings absent from the walk default to port parity zero. -/
+def overFirst (walk : List (Dart n)) : Fin n → Bool :=
+  fun v => (firstEncounter walk v).elim false fun d => d.2 == 0 || d.2 == 2
+
+/-- Keep the wiring and orientation, replacing only the over/under choices. -/
+def withOverFirst (D : OrientedDiagram n) (walk : List (Dart n)) : OrientedDiagram n :=
+  { D with «over» := overFirst walk }
+
+/-- Walk one directed strand component, based at `start`. Choosing a dart
+from the opposite traversal starts the walk in the reverse direction. -/
+noncomputable def universeWalk (M : Map4 n) (start : Dart n) : List (Dart n) :=
+  QuadDart.Traversal.cycle (pathPerm M) start
+
+/-- A walk around the unique strand component encounters every crossing. -/
+theorem universeWalk_covers (M : Map4 n) (start : Dart n)
+    (hcomponents : QuadDart.componentCount M = 1) :
+    ∀ v, ∃ d ∈ universeWalk M start, d.1 = v := by
+  intro v
+  let d : Dart n := (v, 0)
+  have hcard : (QuadDart.components M).card = 1 := by
+    rw [QuadDart.card_components]
+    exact hcomponents
+  obtain ⟨c, hc, huniq⟩ := Finset.card_eq_one_iff_existsUnique.mp hcard
+  have hdset : QuadDart.componentOf M d ∈ QuadDart.components M :=
+    Finset.mem_image.mpr ⟨d, Finset.mem_univ _, rfl⟩
+  have hsset : QuadDart.componentOf M start ∈ QuadDart.components M :=
+    Finset.mem_image.mpr ⟨start, Finset.mem_univ _, rfl⟩
+  have hcomp : QuadDart.componentOf M d = QuadDart.componentOf M start :=
+    (huniq _ hdset).trans (huniq _ hsset).symm
+  have hd : d ∈ QuadDart.componentOf M start := by
+    rw [← hcomp]
+    exact Finset.mem_union_left _ ((QuadDart.mem_pathOf M).mpr (.refl _ _))
+  rcases Finset.mem_union.mp hd with hforward | hreverse
+  · have hs : (pathPerm M).SameCycle start d :=
+      (QuadDart.mem_pathOf M).mp hforward
+    exact ⟨d, (QuadDart.Traversal.mem_cycle _).mpr hs, rfl⟩
+  · rw [← QuadDart.reversePath_pathOf M start] at hreverse
+    obtain ⟨e, he, hed⟩ := Finset.mem_image.mp hreverse
+    have hs : (pathPerm M).SameCycle start (pathPerm M e) :=
+      ((QuadDart.mem_pathOf M).mp he).trans
+        ((Equiv.Perm.SameCycle.refl (pathPerm M) e).apply_right)
+    have hmem : opposite d ∈ QuadDart.pathOf M start :=
+      (QuadDart.mem_pathOf M).mpr
+        (by simpa [QuadDart.pathPerm_apply, QuadDart.pathNext, hed] using hs)
+    exact ⟨opposite d, (QuadDart.Traversal.mem_cycle _).mpr
+      ((QuadDart.mem_pathOf M).mp hmem), by simp [d, opposite]⟩
+
+/-- Give the first visit on the chosen directed component the over-strand. -/
+noncomputable def withOverFirstFrom (D : OrientedDiagram n) (start : Dart n) :
+    OrientedDiagram n :=
+  withOverFirst D (universeWalk D.toMap4 start)
+
+theorem firstEncounter_vertex {walk : List (Dart n)} {v : Fin n} {d : Dart n}
+    (h : firstEncounter walk v = some d) : d.1 = v := by
+  induction walk with
+  | nil => simp [firstEncounter] at h
+  | cons x xs ih =>
+    by_cases hx : x.1 = v
+    · have hd : d = x := by simpa [firstEncounter, hx] using h.symm
+      rw [hd]
+      exact hx
+    · apply ih
+      simpa [firstEncounter, hx] using h
+
+theorem firstEncounter_isSome {walk : List (Dart n)} {v : Fin n}
+    (h : ∃ d ∈ walk, d.1 = v) : (firstEncounter walk v).isSome := by
+  induction walk with
+  | nil => simp at h
+  | cons x xs ih =>
+    rcases h with ⟨d, hd, hv⟩
+    simp only [List.mem_cons] at hd
+    rcases hd with rfl | hd
+    · simp [firstEncounter, hv]
+    · by_cases hx : x.1 = v
+      · simp [firstEncounter, hx]
+      · have ht : ∃ d ∈ xs, d.1 = v := ⟨d, hd, hv⟩
+        simpa [firstEncounter, hx] using ih ht
+
+/-- Every first visit in the walk is assigned the over-strand. -/
+theorem firstEncounter_over {D : OrientedDiagram n} {walk : List (Dart n)}
+    {d : Dart n} (h : firstEncounter walk d.1 = some d) :
+    isOver (withOverFirst D walk) d = true := by
+  simp [isOver, withOverFirst, overFirst, h]
+
+/-- A later visit on the other strand at the same crossing is under. -/
+theorem otherStrand_under {D : OrientedDiagram n} {walk : List (Dart n)}
+    {first later : Dart n}
+    (hfirst : firstEncounter walk later.1 = some first)
+    (hparity : (later.2 == 0 || later.2 == 2) ≠ (first.2 == 0 || first.2 == 2)) :
+    isOver (withOverFirst D walk) later = false := by
+  have hne : (first.2 == 0 || first.2 == 2) ≠ (later.2 == 0 || later.2 == 2) :=
+    fun h => hparity h.symm
+  simp [isOver, withOverFirst, overFirst, hfirst, hne]
+
+/-- If the walk reaches every vertex, its first visit determines an
+over-strand at every crossing. -/
+theorem firstEncounter_covers (D : OrientedDiagram n) (walk : List (Dart n))
+    (hcover : ∀ v, ∃ d ∈ walk, d.1 = v) :
+    ∀ v, ∃ d, firstEncounter walk v = some d ∧
+      isOver (withOverFirst D walk) d = true := by
+  intro v
+  have hs := firstEncounter_isSome (hcover v)
+  cases h : firstEncounter walk v with
+  | none => simp [h] at hs
+  | some d =>
+    have h' := h
+    rw [← firstEncounter_vertex h] at h'
+    exact ⟨d, rfl, firstEncounter_over h'⟩
+
+/-- The first-encounter rule determines the over/under choice uniquely
+whenever the walk visits every crossing. -/
+theorem overFirst_unique {walk : List (Dart n)}
+    (hcover : ∀ v, ∃ d ∈ walk, d.1 = v) (chooseOver : Fin n → Bool)
+    (hfirst : ∀ v d, firstEncounter walk v = some d →
+      (chooseOver v == (d.2 == 0 || d.2 == 2)) = true) :
+    chooseOver = overFirst walk := by
+  funext v
+  have hs := firstEncounter_isSome (hcover v)
+  cases h : firstEncounter walk v with
+  | none => simp [h] at hs
+  | some d =>
+    have hv := hfirst v d h
+    simpa [overFirst, h] using hv
+
+/-- The first encounter along a based universe walk is over. -/
+theorem universeWalk_first_over (D : OrientedDiagram n) (start : Dart n)
+    {d : Dart n}
+    (h : firstEncounter (universeWalk D.toMap4 start) d.1 = some d) :
+    isOver (withOverFirstFrom D start) d = true :=
+  firstEncounter_over h
+
+/-- Every crossing of a one-component universe receives a first-visit
+over-strand, regardless of the chosen basepoint and traversal direction. -/
+theorem withOverFirstFrom_covers (D : OrientedDiagram n) (start : Dart n)
+    (hcomponents : QuadDart.componentCount D.toMap4 = 1) :
+    ∀ v, ∃ d, firstEncounter (universeWalk D.toMap4 start) v = some d ∧
+      isOver (withOverFirstFrom D start) d = true :=
+  firstEncounter_covers D _ (universeWalk_covers D.toMap4 start hcomponents)
+
+/-- The first-encounter assignment is the unique assignment that makes each
+crossing's first visit over on a one-component universe. -/
+theorem withOverFirstFrom_unique (D : OrientedDiagram n) (start : Dart n)
+    (hcomponents : QuadDart.componentCount D.toMap4 = 1) (chooseOver : Fin n → Bool)
+    (hfirst : ∀ v d, firstEncounter (universeWalk D.toMap4 start) v = some d →
+      (chooseOver v == (d.2 == 0 || d.2 == 2)) = true) :
+    chooseOver = overFirst (universeWalk D.toMap4 start) :=
+  overFirst_unique (universeWalk_covers D.toMap4 start hcomponents) chooseOver hfirst
+
 /-- With ports clockwise, a positive crossing has the outgoing underpass
 clockwise from the incoming overpass. See Knot Atlas, Planar Diagrams, Xp. -/
 def crossingSign (D : OrientedDiagram n) (v : Fin n) : Sign :=

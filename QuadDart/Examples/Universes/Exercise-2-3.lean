@@ -83,4 +83,13 @@ theorem alternating_assignment_exists
     ∃ a : CrossingAssignment n, IsAlternating M a :=
   QuadDart.alternating_assignment_exists M hp
 
+/-- On a connected nonempty universe, the alternating assignment is unique
+up to globally exchanging over and under. -/
+theorem alternating_assignment_exists_unique
+    (M : Map4 n) (hp : IsPlanar M) (hn : 0 < n) (hc : Connected M) :
+    ∃ a : CrossingAssignment n, IsAlternating M a ∧
+      ∀ b, IsAlternating M b →
+        ∃ c : ZMod 2, ∀ d, b.label d = a.label d + c :=
+  QuadDart.alternating_assignment_exists_unique M hp hn hc
+
 end QuadDart.Examples.KauffmanOnKnots

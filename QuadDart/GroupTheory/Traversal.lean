@@ -91,6 +91,18 @@ theorem map_cycle (x : α) : (cycle p x).map p = (cycle p x).rotate 1 := by
   rw [cycle, hk, map_walk, walk_snoc, h, walk_succ p k x, List.rotate_cons_succ,
     List.rotate_zero]
 
+/-- On a finite permutation cycle, the sum of any successor differences
+vanishes over `ZMod 2`. -/
+theorem sum_cycle_successor_add (f : α → ZMod 2) (x : α) :
+    ((cycle p x).map fun y => f (p y) + f y).sum = 0 := by
+  rw [List.sum_map_add]
+  have hmap : (cycle p x).map (fun y => f (p y)) =
+      ((cycle p x).map p).map f := by
+    simp
+  rw [hmap, map_cycle, List.map_rotate, List.sum_rotate]
+  have hdouble (y : ZMod 2) : y + y = 0 := by fin_cases y <;> decide
+  simp [hdouble]
+
 theorem period_le_length {xs : List α} (closed : ∀ x ∈ xs, p x ∈ xs)
     {x : α} (hx : x ∈ xs) : minimalPeriod p x ≤ xs.length := by
   rw [← length_cycle]

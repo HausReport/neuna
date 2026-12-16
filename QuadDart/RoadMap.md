@@ -8,7 +8,7 @@ Here's my initial contribution. I'd eventually put this into a `ROADMAP.md` in N
 
 ### **Representation theory**
 
-- General importer completeness.
+- ~~General importer completeness.~~
 - Bilateral correspondence between oriented darts and signed Gauss codes.
 - Bijection on representation equivalence classes.
 - Preservation of crossing and component counts.
@@ -105,6 +105,9 @@ This is a particularly fertile area given how much groundwork QuadDart already h
 
 - Continue working through Kauffman's *On Knots*.
 - Expand `Examples/Universes`.
+- ~~Prove existence and uniqueness up to global over/under swap of alternating assignments on connected planar universes.~~
+- ~~Formalize the first-encounter-over assignment for a traversal covering every crossing.~~
+- Prove that the resulting first-encounter-over diagram is an unknot.
 - Identify elementary theorems suited to our permutation machinery.
 - Accompany formal proofs with readable mathematical proofs.
 - Maintain bibliographic references to source exercises.
@@ -115,13 +118,17 @@ This is a particularly fertile area given how much groundwork QuadDart already h
 
 We've been accumulating useful machinery that isn't inherently knot-theoretic.
 
-- Finite permutation orbit enumeration.
+- ~~Finite permutation orbit enumeration.~~
+- ~~Matching cycle representatives across reordered finite seed lists.~~
 - Verified graph search.
 - Reconstruction of permutations from cyclic lists.
 - Canonical representatives under finite group actions.
 - Permutation-system isomorphisms.
 - General combinatorial maps beyond valence four.
 - Reusable cellular homology machinery.
+- ~~Mod-two component cycles bound face chains in planar maps.~~
+- ~~Even intersection parity for distinct planar strand components.~~
+- ~~Integrality of the signed crossing sum and integer linking-number definition.~~
 
 ## **2. Particularly attractive near-term projects**
 
@@ -145,7 +152,8 @@ The effort estimates are preliminary judgments, not assessments based on a fresh
 7. Additions to our braindump
 - [ ] Artin braid groups and braid closures.
 - [ ] Yang–Baxter equation.
-- [ ] Linking-number calculations and invariance.
+- ~~Linking-number definition and integrality.~~
+- [ ] Linking-number invariance under Reidemeister moves.
 - [ ] Topological chirality certificates.
 - [ ] Tangle representations and composition.
 - [ ] Rational tangles and continued fractions.
