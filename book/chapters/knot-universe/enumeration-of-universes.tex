@@ -17,6 +17,14 @@ Throughout this section, we exclude
 crossing-free components and assume
 that $n\geq 1$.
 
+Isomorphisms in this section preserve
+the cyclic rotation system at every
+vertex. In particular, a reflection
+does not automatically identify a map
+with its mirror image; such maps are
+identified only when a rotation-preserving
+isomorphism exists.
+
 
 \subsection{Enumeration of Four-Valent Maps}
 \label{subsec:four-valent-map-enumeration}
@@ -432,21 +440,89 @@ Consequently,
 which gives the desired formula.
 \end{proof}
 
+Let $\mathscr{U}_n$ denote the set
+of isomorphism classes of connected
+unoriented universes with $n$ vertices,
+and write
+\[
+    U_n=|\mathscr{U}_n|.
+\]
+For a representative $M$, let
+$\operatorname{Aut}(M)$ denote its
+group of map automorphisms preserving
+the cyclic rotation system.
+
+\begin{proposition}
+\label{prop:rooted-unrooted-universe-count}
+The rooted and unrooted counts satisfy
+\begin{equation}
+\label{eq:rooted-unrooted-universe-count}
+    \boxed{
+        T_n
+        =
+        \sum_{[M]\in\mathscr{U}_n}
+        \frac{4n}{|\operatorname{Aut}(M)|}
+    }.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix an unrooted class $[M]$.
+Its rooted isomorphism classes are
+the orbits of $\operatorname{Aut}(M)$
+on the $4n$ possible root darts.
+The action is free by
+\cref{lem:rooted-universe-rigid}:
+an automorphism fixing a dart is the
+identity.
+Thus $[M]$ contributes
+$4n/|\operatorname{Aut}(M)|$
+rooted classes.
+Every rooted class belongs to exactly
+one unrooted class, so summing these
+contributions gives \cref{eq:rooted-unrooted-universe-count}.
+\end{proof}
+
+Since $1\leq|\operatorname{Aut}(M)|\leq4n$,
+each unrooted class contributes between
+one and $4n$ rooted classes.
+Consequently,
+\[
+    \frac{T_n}{4n}\leq U_n\leq T_n.
+\]
+These bounds relate the rooted count
+to the number of objects the generation
+algorithm must distinguish.
+
+The initial values of $U_n$ are recorded
+as OEIS sequence A054935
+\cite{oeisA054935}.
+That entry identifies them as the
+numbers of nonisomorphic four-valent
+planar maps and cites Liskovets
+\cite{liskovets2000}.
+
 \begin{table}[htbp]
 \centering
-\begin{tabular}{r|r|r|r}
-    $n$ & $|\mathcal{M}_n|$ & $T_n$ & $A_n$\\
+\begin{tabular}{r|r|r|r|r}
+    $n$ &
+    \shortstack{Arbitrary labeled\\maps $|\mathcal{M}_n|$} &
+    \shortstack{Rooted\\universes $T_n$} &
+    \shortstack{Labeled\\universes $A_n$} &
+    \shortstack{Unrooted\\universes $U_n$}\\
     \hline
-    1 & 3 & 2 & 2\\
-    2 & 105 & 9 & 36\\
-    3 & 10\,395 & 54 & 1\,728\\
-    4 & 2\,027\,025 & 378 & 145\,152\\
-    5 & 654\,729\,075 & 2\,916 & 17\,915\,904
+    1 & 3 & 2 & 2 & 1\\
+    2 & 105 & 9 & 36 & 3\\
+    3 & 10\,395 & 54 & 1\,728 & 7\\
+    4 & 2\,027\,025 & 378 & 145\,152 & 33\\
+    5 & 654\,729\,075 & 2\,916 & 17\,915\,904 & 156
 \end{tabular}
-\caption{The numbers of labeled four-valent
-maps, rooted planar universes, and labeled
-connected planar universes. Strand
-orientations are not counted separately.}
+\caption{The numbers of arbitrary labeled
+four-valent maps, rooted planar universes,
+labeled connected planar universes, and
+unrooted connected planar universes.
+Strand orientations are not counted
+separately.}
 \label{tab:universe-enumeration}
 \end{table}
 
@@ -524,8 +600,8 @@ This proposition concerns simple
 graphs, rather than the multigraphs
 which underlie our universes.
 
-We can obtain a stronger and more
-directly relevant result by restricting
+We can obtain a more directly relevant
+result by restricting
 attention to four-valent maps from
 the outset.
 

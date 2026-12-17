@@ -37,36 +37,201 @@ have the same canonical code precisely when they are
 isomorphic by a bijection preserving both the cyclic
 orders and the edge pairings.
 
+To see why, observe that a rooted isomorphism preserves
+both the order of discovery and the cyclic order in which
+ports are numbered. Thus isomorphic rooted maps have
+identical rooted codes. Conversely, equal rooted codes
+specify the same edge involution on the standard dart
+set. Composing the two relabelings gives an isomorphism
+of the original maps that carries one root to the other.
+Taking the minimum over all roots therefore gives a
+complete invariant of unrooted maps. The isomorphisms
+here preserve rotation; a map and its mirror image are
+identified only if they are isomorphic in this sense.
+
 The symmetries of a map act on its possible insertion
 sites. The generator considers one site from each such
 symmetry class rather than repeating the same operation
-at every equivalent site. A monogon site specifies an
-edge and one of its sides. A cofacial site specifies an
-unordered pair of distinct edge incidences on a common
-face, excluding the pair that already forms one edge.
+at every equivalent site. An orbit is the set of sites
+obtained from a given site by applying all automorphisms
+of the parent. The automorphisms themselves can be
+recovered by matching the relabelings belonging to roots
+with the same minimum rooted code.
+A monogon site specifies an edge and one of its sides.
+A cofacial site specifies an unordered pair of distinct
+edge incidences on a common face, excluding the pair
+that already forms one edge.
 
 \subsection{Choosing a growth history}
 \label{subsec:universe-canonical-augmentation}
 
 Site reduction alone does not prevent isomorphic
 children from arising from different parents. The
-program addresses this by examining the inverse moves
-available at each candidate child. If a monogon can be
-removed, monogon removal takes priority; otherwise the
-candidate is considered through its connected cofacial
-reductions. Among these marked reductions, rooted codes
-select a least-code choice. The child is retained only
-when its newly added vertex gives that preferred choice.
-Thus each retained child comes with a prescribed way
-back to a smaller universe, rather than merely with a
-valid construction step.
+program addresses this by the method of canonical
+construction paths, or canonical augmentation, due to
+McKay \cite{mckay1998}.
+The idea is to let the child determine which of its
+possible construction histories may be accepted.
+
+The program examines the inverse moves available at
+each candidate child. If a monogon can be removed,
+monogon removal takes priority; otherwise the program
+considers the adjacent resolutions that leave a
+connected map. A reverse move is marked by the dart
+corresponding to port zero of the inserted vertex.
+For a cofacial reduction, two opposite markings describe
+the same resolution, and both are considered.
+
+Among the eligible marked reductions, the program takes
+the least rooted code. Several markings may attain the
+same minimum, but equal rooted codes imply that an
+automorphism carries one marked dart to the other.
+Because the reduction is determined by its marking and
+move type, these markings belong to a single orbit of
+reverse moves. Consequently, the choice is independent
+of the arbitrary dart labels. The candidate is retained
+only when the inverse of its insertion belongs to this
+preferred orbit.
+
+This explains how canonical augmentation controls
+repetition. Every non-seed universe admits a legal
+reduction by \cref{thm:universe-elementary-reduction}.
+Its preferred orbit therefore determines a smaller
+parent up to isomorphism. Inductively, a representative
+of that parent can be generated, and the corresponding
+insertion is represented among its site orbits.
+Conversely, two accepted constructions of isomorphic
+children must have isomorphic parents: the isomorphism
+of the children can be followed by an automorphism
+matching their preferred marked reductions.
+Reducing along the matched moves gives the parent
+isomorphism. Thus the selection rule is intended to
+eliminate duplication between different parent classes.
 
 Accepted children are also deduplicated locally for
 each parent. The depth-first generator does not keep a
 global collection of all previously generated maps.
 The complete Python implementation and its validation
-driver appear in the appendix's
-\cref{sec:appendix-universe-algorithm}.
+driver appear in \cref{sec:appendix-universe-algorithm}.
+
+\subsection{Computational complexity}
+\label{subsec:universe-algorithm-complexity}
+
+Let $U_n$ denote the number of isomorphism classes of
+connected universes with $n$ vertices, and let $T_n$
+be Tutte's rooted count from
+\cref{thm:tutte-universe-enumeration}.
+We analyze the Python implementation in the appendix,
+using a unit-cost model for dart indices, constant-time
+array access, and expected constant-time hash-table
+operations on dart indices or pairs of dart indices.
+Hashing or comparing a complete code of length $4n$
+may require $O(n)$ time.
+
+A rooted traversal visits each dart once and takes
+$O(n)$ time. Trying all $4n$ roots therefore gives a
+canonical code in $O(n^2)$ time. Computing the
+automorphisms by matching rooted relabelings also
+requires $O(n^2)$ time. A candidate child has at most
+$4(n+1)$ marked reverse moves; testing the connectivity
+of a resolution and computing a rooted code both take
+linear time. The acceptance test, including the final
+canonicalization of an accepted child, thus takes
+$O(n^2)$ time.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lr}
+    Operation & Time bound \\
+    \hline
+    One rooted traversal & $O(n)$ \\
+    Canonical labeling & $O(n^2)$ \\
+    Computing the automorphisms & $O(n^2)$ \\
+    Testing one candidate child & $O(n^2)$ \\
+    Number of potential insertion sites & $O(n^2)$ \\
+    Processing one parent & $O(n^4)$
+\end{tabular}
+\caption{Cost bounds for canonical augmentation of a
+universe with $n$ vertices, under the stated cost model.}
+\label{tab:universe-algorithm-cost}
+\end{table}
+
+To justify the number of candidate sites, there are
+$4n$ possible monogon sites. If the face degrees are
+$d_1,\ldots,d_f$, then the number of cofacial sites is
+at most
+\[
+    \sum_{i=1}^{f}\binom{d_i}{2}
+    \leq \binom{4n}{2},
+\]
+since $\sum_i d_i=4n$. Before taking account of
+symmetries, the cost of processing a parent is therefore
+$O(n^4)$. An isomorph-free enumeration through order $n$
+would have total running time bounded by
+\[
+    O\left(\sum_{k=1}^{n} k^4 U_k\right).
+\]
+
+We can obtain a more explicit bound by using the
+symmetries of each parent. For a universe $M$ of order
+$k$, write $a(M)=|\operatorname{Aut}(M)|$.
+By \cref{lem:rooted-universe-rigid}, no nonidentity
+automorphism fixes a dart. Each monogon-site orbit
+therefore contains $a(M)$ sites. An unordered pair of
+darts can have a stabilizer of order at most two,
+since an automorphism preserving the pair either fixes
+both darts or exchanges them. Each cofacial-site orbit
+thus contains at least $a(M)/2$ sites. Consequently, the
+number of candidates tested for $M$ is
+$O(k^2/a(M))$.
+The cost of scanning all potential sites and marking
+all their orbits is $O(k^2)$: each selected orbit
+requires at most $a(M)$ group actions on a site.
+Combining this with the acceptance tests gives a cost
+of $O(k^4/a(M))$ per parent, since $a(M)\leq 4k$.
+Local deduplication and sorting of accepted codes are
+also within this bound.
+
+Each unrooted universe $M$ contributes $4k/a(M)$
+rooted isomorphism classes. Hence
+\[
+    \sum_{[M]}\frac{1}{a(M)}=\frac{T_k}{4k},
+\]
+where the sum ranges over the unrooted universe classes
+of order $k$. Summing the cost over these parents and
+then over the levels gives the bound
+\[
+    O\left(\sum_{k=1}^{n} k^3 T_k\right).
+\]
+Stirling's approximation applied to Tutte's formula
+yields
+\[
+    T_k\sim\frac{2\cdot12^k}{\sqrt{\pi}\,k^{5/2}}.
+\]
+The geometric growth means that the sum is bounded by
+a constant multiple of its last asymptotic term. Thus
+we obtain the expected-time upper bound
+\begin{equation}
+\label{eq:universe-algorithm-time-bound}
+    O\left(12^n\sqrt{n}\right).
+\end{equation}
+This is a bound for the intended isomorph-free
+traversal; it depends on the correctness of the
+canonical augmentation rules at every order.
+It is a conventional mathematical complexity analysis,
+not a machine-checked cost theorem for either Python
+or Lean.
+
+For comparison, $T_n\leq4nU_n$, since each unrooted
+universe has at most $4n$ inequivalent roots.
+Writing out a dart code of length $4n$ for every
+universe requires at least $\Omega(nU_n)$ operations,
+which is $\Omega(12^n/n^{5/2})$ or greater. Thus the
+upper bound differs from the explicit-output lower
+bound by at most a polynomial factor of order $n^3$.
+The exponential growth is intrinsic to enumerating the
+objects themselves, rather than to examining all
+possible edge involutions.
 
 \subsection{What the proofs establish}
 \label{subsec:universe-growth-formal-guarantees}
@@ -76,8 +241,13 @@ about the growth operations. Both now have general
 proofs in Lean: every map grown from the one-vertex
 universe is planar, and every nonempty connected planar
 four-valent map is isomorphic to one obtained by those
-operations. These are statements about the growth
-system itself; they are not proofs of the program's
+operations. In the namespace
+\texttt{QuadDart.UniverseGrowth}, these are the theorems
+\texttt{soundness} in \texttt{UniversesSoundness.lean}
+and \texttt{completeness} in
+\texttt{UniversesCompleteness.lean}.
+They are statements about the growth system itself;
+they are not machine-checked proofs of the program's
 canonical codes or its choice of preferred reverse move.
 
 For soundness, the formal proof counts faces as cycles
@@ -103,11 +273,14 @@ If the chosen vertex has a loop, planarity forces the
 loop to use adjacent ports, so it can be removed by
 the inverse monogon operation. If it has no loop,
 resolve the vertex in one of the two planar ways that
-keeps the remaining map connected. The two edges
-created by this resolution lie along a common face:
-otherwise joining them by cofacial insertion would
-join distinct face cycles and decrease the face count,
-contradicting the Euler bound for the planar map.
+keeps the remaining map connected. This local planar
+resolution preserves planarity. The two edges created
+by the resolution lie along a common face: otherwise
+reconstructing the original map would join distinct
+face cycles and decrease the face count by one.
+But both maps are connected and planar, so the Euler
+relation requires the reconstruction to increase the
+face count by one.
 The resolution can therefore be reversed by a legal
 cofacial insertion. Repeating the reduction reaches
 the one-vertex seed, which proves that the growth
@@ -116,13 +289,45 @@ operations cover every such map up to isomorphism.
 The Lean results establish these all-order soundness
 and completeness claims for the growth operations.
 The Python program's canonicalization and augmentation
-rules are checked separately at the finite orders
-reported in \cref{sec:appendix-universe-validation};
-those experiments are not a formal proof of the
-implementation for every order. The generator
+rules are justified by the preceding mathematical
+argument and tested at the finite orders reported in
+\cref{sec:appendix-universe-validation}.
+A complete all-order correctness proof for the
+implementation, including its canonical augmentation
+and traversal, has not been formalized in Lean; the
+experiments alone do not establish such a result. The generator
 constructs universes by size and does not solve the
 efficient unranking problem of directly producing a
 specified indexed universe from
 \cref{prob:efficient-universe-unranking}.
 
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{0.45\linewidth}p{0.47\linewidth}@{}}
+    Result & Nature of justification \\
+    \hline
+    Growth preserves connectivity and planarity &
+        Mathematical and Lean proofs \\[3pt]
+    Growth constructs every connected universe up to
+        isomorphism & Mathematical and Lean proofs \\[3pt]
+    Canonical codes characterize map isomorphism &
+        Mathematical proof; not formalized in Lean \\[3pt]
+    Isomorph-free canonical augmentation &
+        Mathematical construction-path argument and finite
+        computational validation; full implementation correctness
+        not formally verified \\[3pt]
+    Asymptotic running-time bound &
+        Mathematical analysis under the stated cost and
+        correctness assumptions \\[3pt]
+    Efficient direct unranking &
+        Unresolved in this development
+\end{tabular}
+\caption{Summary of the guarantees established for the
+universe growth system and enumeration algorithm.}
+\label{tab:universe-algorithm-guarantees}
+\end{table}
+
 \index{universe!canonical augmentation}
+\index{canonical code}
+\index{canonical construction path}
