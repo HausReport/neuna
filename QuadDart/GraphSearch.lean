@@ -115,6 +115,35 @@ theorem graphCount_eq (M : Map4 n) : graphCount M = graphComponentCount M := by
   rw [him, Finset.card_image_of_injective _ hi, Finset.card_univ,
     graphComponentCount, Nat.card_eq_fintype_card]
 
+/-- A connected, nonempty map has exactly one
+    graph component. -/
+theorem graphCount_eq_one_of_connected
+    (M : Map4 n) (hconn : Connected M)
+    (hpos : 0 < n) :
+    graphCount M = 1 := by
+  let d₀ : Dart n := (⟨0, hpos⟩, 0)
+  have hclose (d : Dart n) :
+      Search.close M {d} = Finset.univ := by
+    ext e
+    simp only [Search.mem_close, Finset.mem_univ,
+      iff_true]
+    exact hconn d e
+  have himage :
+      (Finset.univ.image
+        (fun d : Dart n => Search.close M {d})) =
+      ({Finset.univ} : Finset (Finset (Dart n))) := by
+    ext s
+    simp only [Finset.mem_image, Finset.mem_univ,
+      true_and, Finset.mem_singleton]
+    constructor
+    · rintro ⟨d, hd⟩
+      exact hd.symm.trans (hclose d)
+    · intro hs
+      exact ⟨d₀, (hclose d₀).trans hs.symm⟩
+  unfold graphCount
+  rw [himage]
+  simp
+
 def genus (M : Map4 n) : ℕ := (2 * graphCount M + n - faceCount M) / 2
 
 theorem genus_eq (M : Map4 n) : genus M = totalGenus M := by

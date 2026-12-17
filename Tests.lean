@@ -14,3 +14,5 @@ public import Tests.Knots
 public import Tests.IO
 public import Tests.Verifier
 public import Tests.BracketSolution
+public import Tests.BicycleUniverse
+public import Tests.Universes

@@ -1,0 +1,104 @@
+
+\section{Directed Multigraphs}
+\label{sec:directed-multigraphs}
+
+Our definition of a directed graph permits loops, but
+it does not permit multiple arcs having the same source
+and target. Since $A$ is a set of ordered pairs, each
+ordered pair may occur at most once.
+
+This restriction is inconvenient for our purposes.
+We therefore distinguish an edge from its endpoints.
+
+\begin{definition}
+\label{def:directed-multigraph}
+A \emph{directed multigraph} is a tuple
+\[
+    G=(V,E,s,t),
+\]
+where $V$ is a set of vertices, $E$ is a set of edges,
+and
+\[
+    s,t \colon E \longrightarrow V
+\]
+are the \emph{source} and \emph{target} functions,
+respectively.
+\end{definition}
+
+Equivalently, we may specify a single endpoint function
+\[
+    \partial \colon E \longrightarrow V \times V
+\]
+defined by
+\[
+    \partial(e)=(s(e),t(e)).
+\]
+
+Unlike the corresponding construction for directed
+graphs, the function $\partial$ need not be injective.
+
+\begin{definition}
+An edge $e$ is a \emph{loop} if
+\[
+    s(e)=t(e).
+\]
+
+Two distinct edges $e_1$ and $e_2$ are
+\emph{parallel} if
+\[
+    s(e_1)=s(e_2)
+    \quad\text{and}\quad
+    t(e_1)=t(e_2).
+\]
+\end{definition}
+
+\begin{example}
+Let
+\[
+    V=\{u,v\},
+    \qquad
+    E=\{e_1,e_2,e_3\},
+\]
+and define
+\[
+    s(e_i)=u,
+    \qquad
+    t(e_i)=v
+    \qquad (i=1,2,3).
+\]
+The resulting directed multigraph contains three
+distinct parallel edges from $u$ to $v$.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=left:$u$] (u) at (0,0) {};
+    \node[vertex,label=right:$v$] (v) at (3,0) {};
+    \draw[->,thick] (u) to[bend left=28] node[above] {$e_1$} (v);
+    \draw[->,thick] (u) to node[above] {$e_2$} (v);
+    \draw[->,thick] (u) to[bend right=28] node[below] {$e_3$} (v);
+\end{tikzpicture}
+\caption{Three edges can have the same ordered pair of endpoints because
+the edges themselves have distinct identities.}
+\label{fig:parallel-directed-edges}
+\end{figure}
+
+\marginnote{In a multigraph, an edge is not determined by its endpoints.}
+
+\begin{remark}
+The elements of $E$ possess identities independent
+of their endpoints, just as the elements of $V$
+possess identities independent of their placements
+and names.
+\end{remark}
+
+Every directed graph may be regarded as a directed
+multigraph by taking $E=A$ and defining the source
+and target functions to be the projections onto the
+first and second entries, respectively.
+
+Conversely, a directed multigraph determines a
+directed graph without loss of information, up to
+renaming its edges, precisely when its endpoint
+function $\partial$ is injective.

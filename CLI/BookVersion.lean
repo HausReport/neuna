@@ -12,6 +12,21 @@ def git (args : Array String) : IO String := do
     throw <| IO.userError result.stderr
   return result.stdout.trimAscii.toString
 
+/-- Execute an external command, displaying its output. -/
+def runCommand (dir : System.FilePath) (cmd : String)
+    (args : Array String) : IO Unit := do
+  let child ← IO.Process.spawn {
+    cmd := cmd
+    args := args
+    cwd := some dir
+    stdin := .inherit
+    stdout := .inherit
+    stderr := .inherit
+  }
+  let code ← child.wait
+  if code != 0 then
+    throw <| IO.userError s!"{cmd} failed with exit code {code}"
+
 /-- Generate the LaTeX version metadata for the book. -/
 def main : IO Unit := do
   let root ← git #["rev-parse", "--show-toplevel"]
@@ -48,3 +63,16 @@ def main : IO Unit := do
 
   IO.println s!"Generated {file}"
   IO.println s!"Book version: {version}"
+
+    let bookDir := System.FilePath.mk root / "book"
+
+  IO.println "Building book..."
+
+  runCommand bookDir "latexmk" #[
+    "-lualatex",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "main.tex"
+  ]
+
+  IO.println "Book build complete."

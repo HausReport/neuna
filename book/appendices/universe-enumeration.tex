@@ -1,0 +1,141 @@
+% !TeX root = ../main.tex
+% Requires \usepackage{listings} in the book preamble.
+% Place the accompanying Python file at book/code/canonical_universes.py.
+
+\chapter{Enumeration of Knot Universes}
+\label{app:universe-enumeration}
+
+This appendix presents a reference implementation of the
+universe-generation algorithm developed in
+\cref{sec:universe-construction}.
+The program enumerates connected, unoriented, four-valent
+combinatorial maps of genus zero, up to rotation-preserving
+map isomorphism.
+No exterior face is distinguished, and mirror images are
+identified only when they are isomorphic as combinatorial maps.
+Crossing-free components and nesting information are excluded.
+
+\section{Representation and Algorithm}
+\label{sec:appendix-universe-algorithm}
+
+For a universe with $n$ vertices, the darts are numbered
+$0,\ldots,4n-1$.
+The vertex and port coordinates of a dart $d$ are obtained
+by integer division and reduction modulo four, respectively.
+The rotation permutation is implicit, while the edge
+involution is represented by a tuple of $4n$ integers.
+
+The program begins with the unique connected one-vertex
+universe and applies monogon insertion and cofacial edge
+insertion.
+Both operations preserve connectivity, four-valence and
+genus zero.
+The reduction theorem of
+\cref{thm:universe-elementary-reduction} establishes that
+every connected universe of order greater than one admits
+an inverse operation.
+
+To obtain a canonical representation, the program first
+labels the darts deterministically from a distinguished
+dart, preserving the cyclic ordering at each vertex.
+The lexicographically least rooted representation, taken
+over all possible roots, is a complete invariant of the
+underlying combinatorial map.
+For a map with $n$ vertices, this procedure requires
+$O(n^2)$ time under the usual constant-time array-access
+assumptions.
+
+The implementation uses canonical augmentation, following
+the general method of McKay.
+Insertion sites are considered modulo the automorphism group
+of the parent map.
+For each candidate child, a preferred orbit of legal reverse
+moves is selected using rooted canonical representations,
+with monogon removal taking priority over cofacial reduction.
+An extension is accepted only if its inverse belongs to
+that orbit.
+A local set also eliminates duplicate children of a single
+parent.
+The depth-first generator does not maintain a global set
+of previously generated universes.
+
+\section{Computational Validation}
+\label{sec:appendix-universe-validation}
+
+The program was tested for $1\leq n\leq 7$.
+At each order, the outputs were checked for validity of
+the edge involution, connectivity, genus zero, canonicality,
+and pairwise distinctness of their canonical representations.
+
+As a further check, each unrooted representative $U$
+contributes
+\[
+    \frac{4n}{|\operatorname{Aut}(U)|}
+\]
+distinct rooted maps.
+The sum of these contributions is compared with the
+classical enumeration formula
+\[
+    T_n=\frac{2\cdot 3^n(2n)!}{n!(n+2)!}.
+\]
+See \cref{thm:tutte-universe-enumeration}.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{r|r|r}
+    $n$ & Unrooted universes & Rooted universes \\
+    \hline
+    1 & 1 & 2 \\
+    2 & 3 & 9 \\
+    3 & 7 & 54 \\
+    4 & 33 & 378 \\
+    5 & 156 & 2\,916 \\
+    6 & 1\,070 & 24\,057 \\
+    7 & 7\,515 & 208\,494
+\end{tabular}
+\caption{Computed universe counts. All rooted totals agree
+with Tutte's formula.}
+\label{tab:appendix-universe-counts}
+\end{table}
+
+Together with the faithful canonical representation and
+Tutte's rooted count, these checks establish completeness
+and uniqueness at the tested orders.
+The general canonical-augmentation correctness argument
+for this implementation is left to be documented in full.
+The program has not been formally verified in Lean.
+
+Although canonical augmentation avoids the need for global
+duplicate elimination, it does not provide efficient direct
+unranking.
+The construction of an efficient algorithm returning the
+$p$th universe of order $n$ remains the problem posed in
+\cref{prob:efficient-universe-unranking}.
+
+\section{Source Code}
+\label{sec:appendix-universe-source}
+
+The program requires Python 3.9 or later and no external
+packages.
+From the book directory, the validation experiment can be
+reproduced using
+\begin{verbatim}
+python3 code/canonical_universes.py 7 --check
+\end{verbatim}
+
+The function \texttt{universes(n)} provides a deterministic,
+depth-first iterator over the generated universes of order
+$n$.
+The command-line validation driver retains complete levels
+in memory in order to check the results.
+
+\lstinputlisting[
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    numbers=left,
+    numberstyle=\tiny,
+    breaklines=true,
+    showstringspaces=false,
+    caption={Canonical augmentation of connected knot universes.},
+    label={lst:canonical-universes}
+]{code/canonical_universes.py}

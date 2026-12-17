@@ -2,7 +2,7 @@
 \usepackage[letterpaper,inner=30mm,outer=51mm,top=30mm,bottom=32mm,
   marginparwidth=39mm,marginparsep=5mm,headheight=15pt]{geometry}
 \usepackage{fontspec}
-\usepackage{amssymb,mathtools,booktabs,graphicx,xcolor,etoolbox}
+\usepackage{amssymb,mathrsfs,mathtools,booktabs,graphicx,xcolor,etoolbox}
 \usepackage{styles/neuna-diagrams}
 \usepackage{styles/neuna-notation}
 \usepackage[noautomatic]{imakeidx}
@@ -11,6 +11,7 @@
 \makeindex[name=declarations,title=Index of Lean Declarations,columns=1]
 \usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
 \addbibresource{references.bib}
+\AtBeginBibliography{\raggedright}
 \usepackage{marginnote}
 \usepackage[unicode,hidelinks,pdfpagelabels,
   pdftitle={Computational Knot Theory},pdfauthor={T. J. Willis}]{hyperref}
@@ -19,6 +20,11 @@
 \usepackage{styles/neuna-math}
 \usepackage{styles/neuna-lean}
 \usepackage{styles/neuna-editorial}
+\usepackage{listings}
+% Compatibility with the AMS book document class.
+\makeatletter
+\providecommand{\@dotsep}{4.5}
+\makeatother
 \pagestyle{headings}
 \raggedbottom
 \setlength{\emergencystretch}{1em}
