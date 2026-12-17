@@ -1,0 +1,128 @@
+\section{Canonical Augmentation and Formal Guarantees}
+\label{sec:universe-canonical-algorithm}
+
+The growth theorem gives an exhaustive way to construct
+connected universes, but a direct implementation would
+usually construct the same universe many times.
+Different insertion sites, or different sequences of
+insertions, can produce isomorphic maps.
+An effective generator must therefore do more than
+list legal insertions: it must choose a consistent
+representative for each isomorphism class.
+
+\subsection{Canonical descriptions}
+\label{subsec:universe-canonical-descriptions}
+
+The program represents a map by numbering its darts
+\[
+    0,\ldots,4n-1.
+\]
+The rotation at each vertex is then implicit, and the
+edge involution is stored as a list: the entry at
+position $d$ is the number of the dart paired with $d$.
+This representation is compact, but its numbers depend
+on arbitrary choices of labels.
+
+To remove those choices, first distinguish one dart as
+a root. Starting there, number the darts in a fixed
+order: visit the four ports around each discovered
+vertex in cyclic order, and discover further vertices
+by following their incident edges. Record the resulting
+edge involution as a list. This \emph{rooted code}
+depends only on the map with its root specified.
+Taking the lexicographically least rooted code over all
+possible root darts gives a canonical description of
+the unrooted map. In particular, two connected maps
+have the same canonical code precisely when they are
+isomorphic by a bijection preserving both the cyclic
+orders and the edge pairings.
+
+The symmetries of a map act on its possible insertion
+sites. The generator considers one site from each such
+symmetry class rather than repeating the same operation
+at every equivalent site. A monogon site specifies an
+edge and one of its sides. A cofacial site specifies an
+unordered pair of distinct edge incidences on a common
+face, excluding the pair that already forms one edge.
+
+\subsection{Choosing a growth history}
+\label{subsec:universe-canonical-augmentation}
+
+Site reduction alone does not prevent isomorphic
+children from arising from different parents. The
+program addresses this by examining the inverse moves
+available at each candidate child. If a monogon can be
+removed, monogon removal takes priority; otherwise the
+candidate is considered through its connected cofacial
+reductions. Among these marked reductions, rooted codes
+select a least-code choice. The child is retained only
+when its newly added vertex gives that preferred choice.
+Thus each retained child comes with a prescribed way
+back to a smaller universe, rather than merely with a
+valid construction step.
+
+Accepted children are also deduplicated locally for
+each parent. The depth-first generator does not keep a
+global collection of all previously generated maps.
+The complete Python implementation and its validation
+driver appear in the appendix's
+\cref{sec:appendix-universe-algorithm}.
+
+\subsection{What the proofs establish}
+\label{subsec:universe-growth-formal-guarantees}
+
+The implementation relies on two mathematical facts
+about the growth operations. Both now have general
+proofs in Lean: every map grown from the one-vertex
+universe is planar, and every nonempty connected planar
+four-valent map is isomorphic to one obtained by those
+operations. These are statements about the growth
+system itself; they are not proofs of the program's
+canonical codes or its choice of preferred reverse move.
+
+For soundness, the formal proof counts faces as cycles
+of the face permutation. Adding a vertex introduces
+four new darts. In the monogon operation, and in the
+cofacial operation, the changed face transitions can
+be described by swaps of successors in this
+permutation. Swapping successors in one cycle splits
+that cycle; swapping successors in different cycles
+joins them. For a cofacial insertion, the two selected
+incidences belong to the same face, so the resulting
+face count increases by one. The monogon operation
+also increases it by one. Since both operations
+preserve connectivity and four-valence, this face
+count gives the Euler relation for a planar map at
+each stage.
+
+For completeness, consider a connected planar
+four-valent map with more than one vertex. One can
+choose a vertex whose deletion leaves the other
+vertices connected.
+If the chosen vertex has a loop, planarity forces the
+loop to use adjacent ports, so it can be removed by
+the inverse monogon operation. If it has no loop,
+resolve the vertex in one of the two planar ways that
+keeps the remaining map connected. The two edges
+created by this resolution lie along a common face:
+otherwise joining them by cofacial insertion would
+join distinct face cycles and decrease the face count,
+contradicting the Euler bound for the planar map.
+The resolution can therefore be reversed by a legal
+cofacial insertion. Repeating the reduction reaches
+the one-vertex seed, which proves that the growth
+operations cover every such map up to isomorphism.
+
+The Lean results establish these all-order soundness
+and completeness claims for the growth operations.
+The Python program's canonicalization and augmentation
+rules are checked separately at the finite orders
+reported in \cref{sec:appendix-universe-validation};
+those experiments are not a formal proof of the
+implementation for every order. The generator
+constructs universes by size and does not solve the
+efficient unranking problem of directly producing a
+specified indexed universe from
+\cref{prob:efficient-universe-unranking}.
+
+\index{universe!canonical augmentation}
