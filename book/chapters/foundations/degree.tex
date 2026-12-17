@@ -1,0 +1,163 @@
+\section{Degree}
+\label{sec:degree}
+
+Let $G=(V,E,s,t)$ be a finite directed multigraph.
+For each vertex $v \in V$, we distinguish the edges
+entering $v$ from those leaving $v$.
+
+\begin{definition}
+The sets of incoming and outgoing edges at a vertex
+$v$ are defined by
+\[
+    E^-(v)=\{e\in E\mid t(e)=v\}
+\]
+and
+\[
+    E^+(v)=\{e\in E\mid s(e)=v\},
+\]
+respectively.
+\end{definition}
+
+Equivalently, these sets are the inverse images of
+the singleton $\{v\}$ under the target and source
+functions:
+\[
+    E^-(v)=t^{-1}(\{v\}),
+    \qquad
+    E^+(v)=s^{-1}(\{v\}).
+\]
+
+\begin{definition}
+\label{def:vertex-degree}
+The \emph{indegree} and \emph{outdegree} of a vertex
+$v$ are defined by
+\[
+    \deg^-(v)=|E^-(v)|
+\]
+and
+\[
+    \deg^+(v)=|E^+(v)|,
+\]
+respectively.
+
+The \emph{degree} of $v$ is defined by
+\[
+    \deg(v)=\deg^-(v)+\deg^+(v).
+\]
+\end{definition}
+\index{degree}\index{degree!indegree}\index{degree!outdegree}
+
+A loop at $v$ belongs to both $E^-(v)$ and $E^+(v)$.
+Consequently, a loop contributes twice to the degree
+of its vertex.
+
+\begin{example}
+Let $G$ be a directed multigraph with vertex set
+\[
+    V=\{u,v\}
+\]
+and edge set
+\[
+    E=\{e_1,e_2,e_3\},
+\]
+where
+\[
+    s(e_1)=s(e_2)=u,\quad
+    t(e_1)=t(e_2)=v,\quad
+    s(e_3)=t(e_3)=v.
+\]
+
+At the vertex $u$ we have
+\[
+    \deg^-(u)=0,\qquad
+    \deg^+(u)=2,\qquad
+    \deg(u)=2.
+\]
+
+At the vertex $v$ we have
+\[
+    \deg^-(v)=3,\qquad
+    \deg^+(v)=1,\qquad
+    \deg(v)=4.
+\]
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=left:$u$] (u) at (0,0) {};
+    \node[vertex,label=right:$v$] (v) at (3,0) {};
+    \draw[->,thick] (u) to[bend left=22] node[above] {$e_1$} (v);
+    \draw[->,thick] (u) to[bend right=22] node[below] {$e_2$} (v);
+    \draw (v) edge[directed loop] node[above] {$e_3$} (v);
+\end{tikzpicture}
+\caption{Two parallel edges and a loop. The loop has two incidences at $v$,
+so it contributes two to the degree.}
+\label{fig:parallel-edge-and-loop}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Degree data for the multigraph in
+\cref{fig:parallel-edge-and-loop}.}
+\label{tab:degree-example}
+\begin{tabular}{c|ccc}
+\toprule
+Vertex & Indegree & Outdegree & Degree\\
+\midrule
+$u$ & $0$ & $2$ & $2$\\
+$v$ & $3$ & $1$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This example makes the role of incidence explicit. The two edges from $u$
+to $v$ each contribute once at each endpoint. The loop contributes once
+to the indegree and once to the outdegree of $v$; together these are its
+two incidences. Forgetting the arrow directions changes the indegree and
+outdegree, but not the total degree.
+
+Although indegree and outdegree depend upon the
+directions assigned to the edges, their sum does not.
+
+\begin{proposition}
+\label{prop:degree-orientation-independent}
+Reversing the direction of an edge in a directed
+multigraph preserves the degree of every vertex.
+\end{proposition}
+
+\begin{proof}
+Let $e$ be an edge with source $u$ and target $v$.
+
+If $u\ne v$, reversing $e$ decreases the outdegree
+of $u$ by one and increases its indegree by one.
+Similarly, the indegree of $v$ decreases by one and
+its outdegree increases by one.
+
+The total degrees of $u$ and $v$ are therefore
+unchanged. All other vertices are unaffected.
+
+If $u=v$, then $e$ is a loop, and reversing its
+direction leaves both endpoint functions unchanged.
+\end{proof}
+
+Thus the degree of a vertex is well-defined in an
+undirected multigraph, independently of any ordering
+chosen for the endpoints of its edges.
+
+Equivalently, for an undirected multigraph
+$G=(V,E,\partial)$, we may define
+\[
+    \deg(v)
+    =
+    \sum_{e\in E} m_v(\partial(e)),
+\]
+where $m_v([x,y])$ denotes the multiplicity of $v$
+in the unordered pair $[x,y]$.
+
+\begin{definition}
+A vertex of degree zero is called an
+\emph{isolated vertex}.
+\end{definition}
+
+

@@ -1,0 +1,1156 @@
+\section{Construction of Larger Universes}
+\label{sec:universe-construction}
+
+We now investigate constructions which
+produce a universe with $n+1$ vertices
+from a universe with $n$ vertices.
+
+Throughout this section, we work with
+connected underlying universes.
+
+The strand orientations may be forgotten
+during a construction and subsequently
+reassigned.
+
+By \cref{prop:universe-incidence-counts},
+a connected universe with $n$ vertices
+has
+\[
+    |V|=n,\qquad
+    |E|=2n,\qquad
+    |F|=n+2.
+\]
+
+A construction which introduces one
+new vertex while preserving connectivity,
+four-valence, and planarity must
+therefore satisfy
+\begin{equation}
+\label{eq:universe-growth-counts}
+    \Delta V=1,\qquad
+    \Delta E=2,\qquad
+    \Delta F=1.
+\end{equation}
+
+We shall describe two elementary
+constructions satisfying these
+requirements.
+
+
+\subsection{Monogon Insertion}
+\label{subsec:universe-monogon-insertion}
+
+Let $e$ be an edge of a universe,
+with endpoints $a$ and $b$.
+
+Introduce a new vertex $c$ by
+subdividing $e$.
+
+Then introduce a loop at $c$,
+placing its two darts consecutively
+in the local cyclic ordering.
+
+The original edge $ab$ is replaced
+by the three edges
+\[
+    ac,\qquad cb,\qquad cc.
+\]
+
+The construction also applies when
+$a=b$, so that the original edge
+is itself a loop.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \coordinate (a) at (0,0);
+    \coordinate (b) at (2,0);
+
+    \draw (a)--(b);
+
+    \node[vertex] at (a) {};
+    \node[vertex] at (b) {};
+
+    \node[below] at (a) {$a$};
+    \node[below] at (b) {$b$};
+
+    \draw[->] (2.4,0)--(3.6,0);
+
+    \begin{scope}[xshift=4cm]
+        \coordinate (a) at (0,0);
+        \coordinate (c) at (1,0);
+        \coordinate (b) at (2,0);
+
+        \draw (a)--(c)--(b);
+
+        \draw (c)
+            .. controls (0.1,1.4)
+            and (1.9,1.4) .. (c);
+
+        \node[vertex] at (a) {};
+        \node[vertex] at (b) {};
+        \node[vertex] at (c) {};
+
+        \node[below] at (a) {$a$};
+        \node[below] at (b) {$b$};
+        \node[below] at (c) {$c$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Monogon insertion. An edge is
+subdivided and a loop is introduced at
+the new vertex.}
+\label{fig:universe-monogon-insertion}
+\end{figure}
+
+\begin{definition}
+\label{def:monogon-insertion}
+
+The preceding construction is called
+\emph{monogon insertion}.
+
+\end{definition}
+\index{monogon insertion}
+
+We may describe this construction
+entirely in terms of permutations.
+
+Suppose that the darts of the
+original edge are $p$ and $p'$,
+where
+\[
+    \alpha(p)=p'.
+\]
+
+Introduce four new darts
+\[
+    c_0,c_1,c_2,c_3,
+\]
+with rotation
+\[
+    (c_0\,c_1\,c_2\,c_3).
+\]
+
+Replace the original edge pairing
+$(p\,p')$ by
+\[
+    (p\,c_0)(p'\,c_1)(c_2\,c_3).
+\]
+
+Leave all other edge pairings
+and vertex rotations unchanged.
+
+\begin{theorem}
+\label{thm:monogon-insertion-preserves-universe}
+
+Monogon insertion transforms a
+connected universe with $n$ vertices
+into a connected universe with
+$n+1$ vertices.
+
+\end{theorem}
+
+\begin{proof}
+The degrees of the original vertices
+are unchanged.
+
+The new vertex has degree four,
+since its loop contributes two
+to its degree.
+
+Connectivity is preserved.
+
+It remains to establish planarity.
+
+Write
+\[
+    \phi=\sigma\circ\alpha
+\]
+for the original face permutation
+and $\phi'$ for the new face
+permutation.
+
+The original face transitions
+\[
+    p\longmapsto\sigma(p'),
+    \qquad
+    p'\longmapsto\sigma(p)
+\]
+are replaced by
+\begin{align*}
+    p&\longmapsto c_1
+       \longmapsto\sigma(p'),\\
+    p'&\longmapsto c_2
+        \longmapsto c_0
+        \longmapsto\sigma(p).
+\end{align*}
+
+These replacements introduce new
+elements into existing face cycles
+without changing their number.
+
+The remaining new dart satisfies
+\[
+    \phi'(c_3)=c_3.
+\]
+
+It therefore constitutes an
+additional face of degree one.
+
+Consequently,
+\[
+    \Delta V=1,\qquad
+    \Delta E=2,\qquad
+    \Delta F=1.
+\]
+
+The Euler characteristic is unchanged:
+\[
+    \Delta\chi=1-2+1=0.
+\]
+
+Since the resulting map is connected,
+its genus remains zero.
+\end{proof}
+
+The construction introduces a
+local configuration which will
+subsequently be associated with
+the first Reidemeister move.
+
+We emphasize, however, that
+monogon insertion is presently
+an operation on universes, not
+on knot diagrams.
+
+
+\subsection{Cofacial Edge Insertion}
+\label{subsec:universe-cofacial-insertion}
+
+We now describe a more general
+construction which need not
+introduce a monogon.
+
+Choose two distinct edges of
+a connected universe which
+are incident to a common face.
+
+Subdivide each edge once, and
+join the subdivision vertices
+by an auxiliary arc lying in
+the common face.
+
+Contract this auxiliary arc,
+identifying the two subdivision
+vertices as a single new
+four-valent vertex.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw (0,0.7)--(2,0.7);
+        \draw (0,-0.7)--(2,-0.7);
+
+        \foreach \x in {0,2}{
+            \foreach \y in {-0.7,0.7}{
+                \node[vertex] at (\x,\y) {};
+            }
+        }
+
+        \node at (1,0) {$f$};
+    \end{scope}
+
+    \draw[->] (2.4,0)--(3.6,0);
+
+    \begin{scope}[xshift=4cm]
+        \coordinate (c) at (1,0);
+
+        \foreach \x in {0,2}{
+            \foreach \y in {-0.7,0.7}{
+                \draw (\x,\y)--(c);
+                \node[vertex] at (\x,\y) {};
+            }
+        }
+
+        \node[vertex] at (c) {};
+        \node[above] at (c) {$c$};
+
+        \node at (0.35,0) {$f_1$};
+        \node at (1.65,0) {$f_2$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Cofacial edge insertion. Two edges
+incident to a common face are replaced by
+four edges incident to a new vertex. The
+remainder of the universe is omitted.}
+\label{fig:universe-cofacial-insertion}
+\end{figure}
+
+\begin{definition}
+\label{def:cofacial-edge-insertion}
+
+The preceding construction is called
+\emph{cofacial edge insertion}.
+
+\end{definition}
+\index{cofacial edge insertion}
+
+The edges need not have distinct
+endpoints.
+
+In particular, they may be
+parallel edges or loops.
+
+The essential requirement is that
+the selected sides of the edges
+belong to the same face.
+
+This requirement is conveniently
+expressed in terms of the face
+permutation.
+
+Let $p$ and $q$ be darts belonging
+to the same orbit of
+\[
+    \phi=\sigma\circ\alpha.
+\]
+
+Suppose that
+\[
+    \{p,\alpha(p)\}
+    \ne
+    \{q,\alpha(q)\},
+\]
+so that they represent distinct
+edges.
+
+Write
+\[
+    p'=\alpha(p),
+    \qquad
+    q'=\alpha(q).
+\]
+
+Introduce four new darts
+$c_0,c_1,c_2,c_3$, with local
+rotation
+\[
+    (c_0\,c_1\,c_2\,c_3).
+\]
+
+Replace the two edge pairings
+\[
+    (p\,p')(q\,q')
+\]
+by the four pairings
+\begin{equation}
+\label{eq:cofacial-insertion-pairings}
+    (p'\,c_0)(p\,c_1)
+    (q'\,c_2)(q\,c_3).
+\end{equation}
+
+All other edge pairings and
+vertex rotations remain unchanged.
+
+\begin{theorem}
+\label{thm:cofacial-insertion-preserves-universe}
+
+Cofacial edge insertion transforms
+a connected universe with $n$
+vertices into a connected universe
+with $n+1$ vertices.
+
+\end{theorem}
+
+\begin{proof}
+Each original dart remains paired
+with precisely one other dart.
+
+Thus the degrees of the original
+vertices are unchanged.
+
+The four new darts constitute
+one new vertex of degree four.
+
+Connectivity is preserved, since
+the endpoints of each original
+edge remain connected through
+the new vertex.
+
+We now examine the effect on
+the face permutation.
+
+Before the construction, the
+relevant transitions are
+\begin{align*}
+    p&\longmapsto\sigma(p'),\\
+    q&\longmapsto\sigma(q'),\\
+    p'&\longmapsto\sigma(p),\\
+    q'&\longmapsto\sigma(q).
+\end{align*}
+
+After the construction, they become
+\begin{align*}
+    p&\longmapsto c_2
+       \longmapsto\sigma(q'),\\
+    q&\longmapsto c_0
+       \longmapsto\sigma(p'),\\
+    p'&\longmapsto c_1
+        \longmapsto\sigma(p),\\
+    q'&\longmapsto c_3
+        \longmapsto\sigma(q).
+\end{align*}
+
+Ignoring the insertion of the
+new darts into these transitions,
+the effect is to interchange
+the successors of $p$ and $q$.
+
+Write the original face cycle as
+$(p\,A\,q\,B)$, where $A$ and $B$ denote
+possibly empty sequences of darts. Exchanging
+the successors of $p$ and $q$ gives the two
+cycles $(p\,B)$ and $(q\,A)$. Inserting the
+new darts along these cycles leaves their
+number unchanged.
+
+No other face cycles are joined
+or divided.
+
+Consequently,
+\[
+    \Delta F=1.
+\]
+
+Since two edges are removed
+and four edges are introduced,
+\[
+    \Delta E=2.
+\]
+
+Together with $\Delta V=1$,
+this gives
+\[
+    \Delta\chi=1-2+1=0.
+\]
+
+The resulting map is connected
+and has genus zero.
+\end{proof}
+
+The proof establishes planarity
+without requiring the computation
+of a geometric embedding.
+
+Only the edge involution and
+the face permutation are needed.
+
+\begin{remark}
+\label{rem:cofacial-insertion-different-faces}
+
+The common-face condition in
+\cref{thm:cofacial-insertion-preserves-universe}
+is essential.
+
+If $p$ and $q$ belong to distinct
+face cycles, the same permutation
+operation joins those cycles
+rather than splitting one cycle.
+
+In this case,
+\[
+    \Delta F=-1,
+\]
+and therefore
+\[
+    \Delta\chi=1-2-1=-2.
+\]
+
+For a connected map, the genus
+increases by one.
+
+\end{remark}
+
+Thus the same algebraic construction
+may either preserve genus or introduce
+an additional handle.
+
+The distinction depends precisely
+upon whether the selected darts
+belong to the same face orbit.
+
+
+\subsection{Extension of the Trefoil Universe}
+\label{subsec:trefoil-universe-extension}
+
+\begin{example}
+\label{ex:trefoil-four-vertex-extension}
+
+Consider the trefoil universe of
+\cref{ex:trefoil-universe}.
+
+The darts
+\[
+    p=(0,1),
+    \qquad
+    q=(1,3)
+\]
+belong to the same face, since
+\[
+    \phi(0,1)=(1,3)
+\]
+and
+\[
+    \phi(1,3)=(0,1).
+\]
+
+Their edge partners are
+\[
+    p'=(1,2),
+    \qquad
+    q'=(0,0).
+\]
+
+The two corresponding edges
+bound a bigon.
+
+Introduce a new vertex, labeled
+$3$, and apply cofacial edge
+insertion.
+
+The new edge pairings are
+\begin{align*}
+    (1,2)&\longleftrightarrow(3,0),\\
+    (0,1)&\longleftrightarrow(3,1),\\
+    (0,0)&\longleftrightarrow(3,2),\\
+    (1,3)&\longleftrightarrow(3,3).
+\end{align*}
+
+All other original edge pairings
+are retained.
+
+The resulting map has four
+vertices, eight edges, and
+six faces.
+
+Its Euler characteristic is
+\[
+    \chi=4-8+6=2.
+\]
+
+Hence it is again a connected
+universe.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \begin{scope}
+        \coordinate (a) at (90:1.4);
+        \coordinate (b) at (-30:1.4);
+        \coordinate (c) at (210:1.4);
+
+        \foreach \u/\v in {a/b,b/c,c/a}{
+            \draw (\u) to[bend left=18] (\v);
+            \draw (\u) to[bend right=18] (\v);
+        }
+
+        \foreach \v in {a,b,c}{
+            \node[vertex] at (\v) {};
+        }
+
+        \node at (0,-1.65) {$n=3$};
+        \node at (0,-2.05) {$|F|=5$};
+    \end{scope}
+
+    \draw[->] (1.8,0)--(2.9,0);
+
+    \begin{scope}[xshift=4.7cm]
+        \coordinate (a) at (90:1.4);
+        \coordinate (b) at (0:1.4);
+        \coordinate (c) at (-90:1.4);
+        \coordinate (d) at (180:1.4);
+
+        \foreach \u/\v in {a/b,b/c,c/d,d/a}{
+            \draw (\u) to[bend left=18] (\v);
+            \draw (\u) to[bend right=18] (\v);
+        }
+
+        \foreach \v in {a,b,c,d}{
+            \node[vertex] at (\v) {};
+        }
+
+        \node at (0,-1.65) {$n=4$};
+        \node at (0,-2.05) {$|F|=6$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Cofacial edge insertion applied to
+a bigon of the trefoil universe produces
+a four-vertex universe whose underlying
+graph is a doubled four-cycle.}
+\label{fig:trefoil-four-vertex-extension}
+\end{figure}
+
+The construction changes more than
+the number of vertices.
+
+As we shall establish in our study
+of strand traversal, the original
+trefoil universe has one strand
+component, whereas the new universe
+has two.
+
+Thus cofacial edge insertion need
+not preserve the number of strand
+components.
+
+\end{example}
+
+
+\subsection{Planar Vertex Resolution}
+\label{subsec:planar-vertex-resolution}
+
+To investigate the completeness
+of our constructions, we consider
+their inverse operations.
+
+Suppose that $v$ is a four-valent
+vertex incident to no loops.
+
+Remove $v$, retaining the four
+ends of its incident edges.
+
+There are precisely two ways
+to reconnect these ends in
+pairs without introducing an
+intersection in a small disk
+formerly containing $v$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw (0,-0.9)--(0,0.9);
+        \draw (-0.9,0)--(0.9,0);
+        \node[vertex] at (0,0) {};
+
+        \node at (0,-1.4) {Vertex};
+    \end{scope}
+
+    \begin{scope}[xshift=2.7cm]
+        \draw (0,0.9)
+            .. controls (0,0.3)
+            and (0.3,0) .. (0.9,0);
+
+        \draw (0,-0.9)
+            .. controls (0,-0.3)
+            and (-0.3,0) .. (-0.9,0);
+
+        \node at (0,-1.4) {First resolution};
+    \end{scope}
+
+    \begin{scope}[xshift=5.4cm]
+        \draw (0,0.9)
+            .. controls (0,0.3)
+            and (-0.3,0) .. (-0.9,0);
+
+        \draw (0,-0.9)
+            .. controls (0,-0.3)
+            and (0.3,0) .. (0.9,0);
+
+        \node at (0,-1.4) {Second resolution};
+    \end{scope}
+\end{tikzpicture}
+\caption{The two planar resolutions of
+a four-valent vertex.}
+\label{fig:universe-planar-vertex-resolution}
+\end{figure}
+
+Both resolutions preserve the
+degrees of the remaining vertices.
+
+However, one or both may change
+the strand structure, and one
+may disconnect the underlying
+graph.
+
+These resolutions must not be
+confused with the strand resolution
+introduced later in this chapter.
+
+The present operation pairs adjacent
+darts to preserve planarity.
+Strand resolution pairs opposite
+darts to preserve the passage of
+the original strands.
+
+
+\begin{lemma}
+\label{lem:universe-vertex-deletion-components}
+
+Deleting a loopless vertex from
+a connected four-valent graph
+leaves at most two connected
+components.
+
+\end{lemma}
+
+\begin{proof}
+Let $v$ be the deleted vertex.
+
+Every remaining connected component
+was joined to $v$ by at least one
+edge in the original graph.
+
+Consider the vertex set $S$ of
+such a component.
+
+Since every vertex of the original
+graph has even degree, the number
+of edges with precisely one
+endpoint in $S$ is even.
+
+All such edges join $S$ to $v$.
+
+Hence every component was joined
+to $v$ by at least two edges.
+
+Since $v$ has degree four, there
+can be at most two such components.
+\end{proof}
+
+\begin{lemma}
+\label{lem:connected-planar-vertex-resolution}
+
+Let $U$ be a connected universe,
+and let $v$ be a vertex incident
+to no loops.
+
+At least one of the two planar
+resolutions of $v$ produces a
+connected universe.
+
+\end{lemma}
+
+\begin{proof}
+By
+\cref{lem:universe-vertex-deletion-components},
+deleting $v$ leaves either one
+or two connected components.
+
+If it leaves one component,
+both resolutions preserve
+connectivity.
+
+Suppose instead that it leaves
+two components.
+
+Each component contains precisely
+two of the four exposed edge ends.
+
+If one planar resolution pairs
+the two ends of each component
+with one another, the other
+resolution pairs ends belonging
+to distinct components.
+
+The latter resolution reconnects
+the components.
+
+If neither resolution pairs the
+ends of each component internally,
+both resolutions reconnect the
+components.
+
+Thus at least one of the two
+resolutions preserves connectivity.
+
+The construction takes place
+within a small disk and creates
+no new intersections.
+
+The remaining vertices retain
+degree four.
+
+Consequently, the resulting map
+is again a connected universe.
+\end{proof}
+
+
+\subsection{Completeness of the Growth Operations}
+\label{subsec:universe-growth-completeness}
+
+We now establish that the two
+elementary growth operations
+are sufficient to generate every
+connected underlying universe.
+
+First we dispose of the case
+in which a vertex is incident
+to a loop.
+
+\begin{lemma}
+\label{lem:universe-loop-monogon}
+
+In a connected universe with
+more than one vertex, every
+loop bounds a monogon on
+one of its sides.
+
+\end{lemma}
+
+\begin{proof}
+Let $e$ be a loop at a vertex $v$.
+
+Since the universe has more than
+one vertex and is connected,
+$v$ is incident to precisely one
+loop and two other edge incidences.
+
+Consider a spherical realization
+of the universe.
+
+The loop is a simple closed
+curve.
+
+Suppose that its two darts are
+opposite in the cyclic ordering
+at $v$.
+
+Then the remaining two darts
+leave $v$ on opposite sides of
+the loop.
+
+By the Jordan Curve Theorem,
+no path avoiding $v$ can connect
+these two sides.
+
+Each of the two remaining edges
+would therefore be a bridge.
+
+This contradicts
+\cref{cor:universe-no-bridges}.
+
+The loop darts must consequently
+be adjacent.
+
+One side of the loop contains
+neither of the other incident
+darts.
+
+By connectivity, that side
+contains no part of the graph
+other than its boundary.
+
+It is therefore a face of
+degree one.
+\end{proof}
+
+\begin{theorem}[Elementary Reduction of Universes]
+\label{thm:universe-elementary-reduction}
+
+Every connected unoriented universe
+with $n>1$ vertices can be reduced
+to a connected unoriented universe
+with $n-1$ vertices by the inverse
+of either monogon insertion or
+cofacial edge insertion.
+
+\end{theorem}
+
+\begin{proof}
+Suppose first that the universe
+contains a loop.
+
+By \cref{lem:universe-loop-monogon},
+the loop bounds a monogon.
+
+Remove the loop and its incident
+vertex, joining the two remaining
+edge ends at that vertex into
+a single edge.
+
+This is the inverse of monogon
+insertion.
+
+The resulting graph remains
+connected and four-valent,
+and the local operation
+preserves planarity.
+
+Suppose instead that the universe
+contains no loops.
+
+Choose any vertex.
+
+By
+\cref{lem:connected-planar-vertex-resolution},
+at least one of its two planar
+resolutions produces a connected
+universe.
+
+The two new edges created by
+this resolution are distinct.
+
+In the small disk where the
+resolution was performed, an
+arc may be drawn joining the
+interiors of these edges
+without intersecting the graph
+elsewhere.
+
+Thus the two edges are incident
+to a common face.
+
+Applying cofacial edge insertion
+to the corresponding sides of
+these two edges recovers the
+original vertex and its rotation
+system.
+
+The resolution is therefore
+the inverse of a cofacial edge
+insertion.
+\end{proof}
+
+\begin{theorem}[Recursive Generation of Universes]
+\label{thm:universe-recursive-generation}
+
+Every nonempty connected unoriented
+universe is obtainable, up to map
+isomorphism, from a one-vertex
+universe by a finite sequence of
+monogon insertions and cofacial
+edge insertions.
+
+\end{theorem}
+
+\begin{proof}
+We proceed by induction on the
+number $n$ of vertices.
+
+For $n=1$, there is nothing
+to prove.
+
+Suppose the result holds for
+universes with $n$ vertices.
+
+Let $U$ be a connected universe
+with $n+1$ vertices.
+
+By \cref{thm:universe-elementary-reduction},
+there is a connected universe
+$U'$ with $n$ vertices from
+which $U$ may be obtained by
+one of the two elementary
+growth operations.
+
+By the induction hypothesis,
+$U'$ is obtainable from a
+one-vertex universe by a
+finite sequence of elementary
+growth operations.
+
+Appending the final operation
+produces $U$.
+\end{proof}
+
+The one-vertex planar maps were
+examined in the preceding chapter.
+
+The two genus-zero edge pairings
+are isomorphic, so there is precisely
+one connected one-vertex unoriented
+universe up to map isomorphism.
+
+Consequently, a single initial
+universe suffices for the recursive
+generation process.
+
+
+\subsection{An Enumeration Algorithm}
+\label{subsec:universe-recursive-enumeration}
+
+The preceding theorem gives a
+constructive procedure for
+enumerating connected universes.
+
+Begin with the unique connected
+one-vertex universe.
+
+Given a collection of representatives
+of all connected unoriented universes
+with $n$ vertices, perform the
+following operations on every
+representative:
+\begin{enumerate}
+    \item For each edge, perform
+          monogon insertion at
+          each of its two sides.
+
+    \item For each face, consider
+          all unordered pairs of
+          distinct incident edges,
+          retaining the corresponding
+          face incidences.
+
+    \item Perform cofacial edge
+          insertion at each selected
+          pair of incidences.
+
+    \item Eliminate isomorphic
+          copies of the resulting
+          maps.
+\end{enumerate}
+
+The resulting collection contains
+precisely one representative of
+every connected unoriented universe
+with $n+1$ vertices, provided the
+final isomorphism elimination is
+performed completely.
+
+\begin{proposition}
+\label{prop:universe-enumeration-correctness}
+
+The preceding enumeration procedure
+is sound and complete.
+
+\end{proposition}
+
+\begin{proof}
+Soundness follows from
+\cref{thm:monogon-insertion-preserves-universe}
+and
+\cref{thm:cofacial-insertion-preserves-universe}.
+
+Every generated map is a connected
+universe.
+
+Completeness follows from
+\cref{thm:universe-recursive-generation}.
+
+Every connected universe with
+$n+1$ vertices can be obtained
+by one of the operations from
+a connected universe with $n$
+vertices.
+\end{proof}
+
+Disconnected universes may be
+enumerated subsequently by taking
+disjoint unions of connected
+universes.
+
+Orientations may likewise be
+assigned after the underlying
+maps have been generated.
+
+The procedure avoids generating
+maps of positive genus.
+
+It does not, however, avoid
+generating isomorphic copies.
+
+A highly symmetric universe may
+have many distinct local growth
+operations which produce mutually
+isomorphic results.
+
+Moreover, isomorphic universes
+may arise from growth operations
+on different smaller universes.
+
+The efficient elimination of
+such duplicates is a separate
+computational problem.
+
+\index{universe!recursive generation}
+\index{universe!enumeration algorithm}
+
+
+\subsection{The Universe Unranking Problem}
+\label{subsec:universe-unranking}
+
+The existence of an exhaustive
+enumeration algorithm suggests
+a more difficult computational
+problem.
+
+Rather than generating every
+universe with a specified number
+of vertices, we seek a method
+for directly constructing one
+universe from its index.
+
+\begin{definition}
+\label{def:universe-unranking}
+
+Let $\mathscr{U}_n$ be the finite
+set of isomorphism classes of
+connected unoriented universes
+with $n$ vertices.
+
+A \emph{unranking function} for
+these universes is a bijection
+\[
+    u_n:
+    \{0,\ldots,|\mathscr{U}_n|-1\}
+    \longrightarrow\mathscr{U}_n.
+\]
+
+The inverse function is called
+a \emph{ranking function}.
+
+\end{definition}
+\index{ranking}
+\index{unranking}
+
+\begin{problem}[Efficient Universe Unranking]
+\label{prob:efficient-universe-unranking}
+
+Construct an efficient deterministic
+algorithm which, given natural
+numbers $n$ and $p$, returns the
+$p$th connected unoriented universe
+with $n$ vertices, relative to
+an explicitly specified ordering
+of the isomorphism classes.
+
+The algorithm should not require
+the enumeration of all universes
+preceding the requested index.
+
+Investigate the corresponding
+problem for rooted universes,
+oriented universes, and universes
+having precisely one strand
+component.
+
+\end{problem}
+
+\index{open problem!universe unranking}
+
+The existence of an unranking
+function follows immediately
+from finiteness.
+
+The difficulty lies in constructing
+one which is computationally
+efficient.
+
+The recursive generation algorithm
+developed above gives an exhaustive
+construction but does not directly
+solve the efficient unranking problem.
+
+Alternative approaches to planar
+map generation include the
+tree bijections developed by
+Schaeffer \cite{schaeffer1997}.
+
+Such constructions may provide
+a useful foundation for further
+investigations of universe
+enumeration and unranking.
+
+

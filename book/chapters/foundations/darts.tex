@@ -1,0 +1,166 @@
+\section{Darts}
+\label{sec:darts}
+
+Until now, we have regarded an edge as a single
+object possessing two endpoints.
+
+For many purposes, however, it is convenient to
+distinguish the two incidences of an edge with
+its endpoints.
+
+These incidences will provide the fundamental
+objects of our subsequent combinatorial
+representations.
+
+\begin{definition}
+\label{def:dart-set}
+Let $G=(V,E,s,t)$ be a directed multigraph.
+
+The \emph{dart set} of $G$ is
+\[
+    D=E\times\{0,1\}.
+\]
+
+The two darts associated with an edge $e$ are
+$(e,0)$ and $(e,1)$.
+\end{definition}
+\index{dart}\index{half-edge|see {dart}}
+
+Darts are also commonly called \emph{half-edges}.
+
+The dart $(e,0)$ is associated with the source
+of $e$, while the dart $(e,1)$ is associated
+with its target.
+
+\begin{definition}
+\label{def:dart-incidence}
+The \emph{incidence function} of a dart set is
+the function
+\[
+    \iota\colon D\longrightarrow V
+\]
+defined by
+\[
+    \iota(e,i)=
+    \begin{cases}
+        s(e), & i=0,\\
+        t(e), & i=1.
+    \end{cases}
+\]
+\end{definition}
+
+For each vertex $v$, let
+\[
+    D_v=\iota^{-1}(\{v\})
+\]
+denote the set of darts incident to $v$.
+
+Notice that a loop gives rise to two distinct
+darts incident to the same vertex.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=below:$u$] (u) at (0,0) {};
+    \node[vertex,label=below:$v$] (v) at (4,0) {};
+    \draw[strand] (u)--(v);
+    \node[boundary point,label=above:{$d=(e,0)$}] at (.8,0) {};
+    \node[boundary point,label=above:{$\alpha(d)=(e,1)$}] at (3.2,0) {};
+\end{tikzpicture}
+\caption{An edge has two distinct endpoint incidences, represented by
+its two darts. The positions of the labels are schematic; a dart is an
+incidence, not a point chosen in the interior of a geometric edge.}
+\label{fig:edge-darts}
+\end{figure}
+
+This distinction remains important for loops. A loop has only one
+underlying vertex, but it still has two endpoint incidences there; the
+corresponding darts are distinct elements of $D_v$.
+
+\begin{proposition}
+\label{prop:dart-count}
+If $G$ is a finite multigraph, then
+\[
+    |D|=2|E|.
+\]
+\end{proposition}
+
+\begin{proof}
+Each edge determines precisely two distinct darts.
+Equivalently,
+\[
+    |D|
+    =
+    |E\times\{0,1\}|
+    =
+    2|E|.
+\]
+\end{proof}
+
+\begin{proposition}
+\label{prop:degree-dart-cardinality}
+For every vertex $v$ of a finite multigraph,
+\[
+    \deg(v)=|D_v|.
+\]
+\end{proposition}
+
+\begin{proof}
+The darts incident to $v$ are precisely the
+elements of the two disjoint sets
+\[
+    E^+(v)\times\{0\}
+\]
+and
+\[
+    E^-(v)\times\{1\}.
+\]
+
+Consequently,
+\begin{align*}
+    |D_v|
+    &=
+    |E^+(v)|+|E^-(v)|\\
+    &=
+    \deg^+(v)+\deg^-(v)\\
+    &=
+    \deg(v).
+\end{align*}
+\end{proof}
+
+Thus the degree of a vertex may be interpreted
+as the number of darts incident to that vertex.
+
+This interpretation is independent of any
+direction assigned to the edges.
+
+\begin{remark}
+The handshaking lemma now admits another particularly
+simple proof.
+
+Since each dart is incident to exactly one vertex,
+the family of sets $D_v$, indexed by $v\in V$,
+partitions $D$. Hence
+\[
+    \sum_{v\in V}\deg(v)
+    =
+    \sum_{v\in V}|D_v|
+    =
+    |D|
+    =
+    2|E|.
+\]
+\end{remark}
+
+\begin{corollary}
+A finite $k$-regular multigraph with $n$ vertices
+has precisely $kn$ darts.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:four-regular-dart-count}
+A finite $4$-regular multigraph with $n$ vertices
+has precisely $4n$ darts.
+\end{corollary}
+
+

@@ -1,0 +1,720 @@
+\section{Faces}
+\label{sec:map-faces}
+
+The vertices and edges of a combinatorial map
+are described by the orbits of $\sigma$ and
+$\alpha$, respectively.
+
+There is a third permutation, obtained by composing
+these two permutations, whose orbits describe
+the boundary traversals of the map.
+
+To understand this construction, suppose that a
+graph is drawn in the plane and that its local
+rotations are given in clockwise order.
+
+Beginning at a vertex, follow one of its incident
+darts along the corresponding edge until the
+other endpoint is reached.
+
+At that endpoint, consider the dart pointing
+back along the edge just traversed. Select the
+next dart in clockwise order and follow its
+corresponding edge.
+
+Repeat this process indefinitely.
+
+The resulting traversal follows a boundary of
+the drawing, keeping the region being followed
+on the left.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \coordinate (v) at (-1.5,0);
+    \coordinate (w) at (1.5,0);
+
+    \draw[dart] (v)--(w);
+    \draw[dart] (v)--(-2.4,0);
+    \draw[dart] (v)--(-1.5,1);
+    \draw[dart] (v)--(-1.5,-1);
+
+    \draw[dart] (w)--(2.4,0);
+    \draw[dart] (w)--(1.5,1.3);
+    \draw[dart] (w)--(1.5,-1);
+
+    \node[vertex] at (v) {};
+    \node[vertex] at (w) {};
+
+    \node at (-0.9,-0.25) {$d$};
+    \node at (0.9,-0.25) {$\alpha(d)$};
+    \node[right] at (1.5,0.85)
+        {$\sigma(\alpha(d))$};
+
+    \draw[->,very thick]
+        (-1.1,0.18)--(0.6,0.18);
+
+    \draw[->,very thick]
+        (0.6,0.18)--(1.05,0.18)
+        .. controls (1.25,0.18) and (1.32,0.3)
+        .. (1.32,0.55)
+        --(1.32,1.15);
+
+    \node at (0.15,0.65) {Boundary traversal};
+\end{tikzpicture}
+\caption{A boundary traversal follows an edge
+and then selects the clockwise successor of
+the arriving dart.}
+\label{fig:face-traversal}
+\end{figure}
+
+This process requires only the edge involution
+and the rotation permutation.
+
+No coordinates, distances, or angles are required
+once these permutations have been specified.
+
+\subsection{The Face Permutation}
+\label{subsec:face-permutation}
+
+\begin{definition}
+\label{def:face-permutation}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map.
+
+The \emph{face permutation} of $M$ is the
+permutation
+\[
+    \phi=\sigma\circ\alpha.
+\]
+
+Thus
+\[
+    \phi(d)=\sigma(\alpha(d))
+\]
+for every $d\in D$.
+\end{definition}
+\index{face permutation}
+\index[notation]{phi@$\phi$, face permutation}
+
+Recall that we read compositions of functions
+from right to left.
+
+The edge involution is therefore applied first,
+followed by the rotation permutation.
+
+The distinction is important, since in general
+\[
+    \sigma\circ\alpha
+    \ne
+    \alpha\circ\sigma.
+\]
+
+\begin{remark}
+Different conventions for the face permutation
+appear in the literature.
+
+Our convention is determined by the clockwise
+ordering of the incident darts and by the
+boundary traversal described above.
+
+Other conventions may reverse the direction of
+traversal or associate the traversal with a
+different dart at each step.
+
+Such differences are generally harmless provided
+that a single convention is used consistently.
+\end{remark}
+
+Since $\phi$ is the composition of two
+permutations, it is itself a permutation of $D$.
+
+Its orbits therefore partition the dart set.
+
+\begin{definition}
+\label{def:map-face}
+A \emph{face} of a combinatorial map
+$M=(D,\sigma,\alpha)$ is an orbit of its face
+permutation $\phi=\sigma\circ\alpha$.
+
+The face containing a dart $d$ is
+\[
+    \mathcal{F}_M(d)
+    =
+    \{\phi^i(d):i\in\mathbb{Z}\}.
+\]
+
+We denote the set of faces of $M$ by
+\[
+    F(M)=D/{\sim_\phi}.
+\]
+\end{definition}
+\index{face}
+\index{combinatorial map!face}
+\index[notation]{F@$F(M)$, face set}
+\index[notation]{faceorbit@$\mathcal{F}_M(d)$, face containing a dart}
+
+Each dart therefore belongs to precisely one
+vertex, one edge, and one face.
+
+These three objects are obtained from the
+orbits of the three permutations
+\[
+    \sigma,\qquad
+    \alpha,\qquad
+    \phi=\sigma\circ\alpha,
+\]
+respectively.
+
+\begin{proposition}
+\label{prop:map-face-count}
+The number of faces of a combinatorial map is
+equal to the cycle count of its face permutation:
+\[
+    |F(M)|=c(\phi)=c(\sigma\circ\alpha).
+\]
+\end{proposition}
+
+\begin{proof}
+This follows immediately from the definition
+of a face.
+\end{proof}
+
+We have now obtained formulas for all three
+fundamental incidence counts of a combinatorial
+map:
+\begin{equation}
+\label{eq:map-incidence-counts}
+\begin{aligned}
+    |V(M)| &= c(\sigma),\\
+    |E(M)| &= c(\alpha)=\frac{|D|}{2},\\
+    |F(M)| &= c(\sigma\circ\alpha).
+\end{aligned}
+\end{equation}
+
+These formulas depend solely upon the cycle
+decompositions of finite permutations.
+
+\subsection{Face Boundary Walks}
+\label{subsec:face-boundary-walks}
+
+Let $d$ be a dart whose period under $\phi$ is
+$m$.
+
+Write
+\[
+    d_i=\phi^i(d),
+    \qquad 0\leq i<m,
+\]
+and interpret subscripts modulo $m$.
+
+Since
+\[
+    d_{i+1}=\sigma(\alpha(d_i)),
+\]
+we have
+\[
+    \iota_M(d_{i+1})
+    =
+    \iota_M(\alpha(d_i)).
+\]
+
+In other words, the dart $d_{i+1}$ belongs to
+the vertex reached by following the edge
+containing $d_i$.
+
+\begin{example}
+Take a triangle with vertices $A,B,C$. At each vertex label the dart
+toward the next vertex in the order $A,B,C,A$ by $0$ and the other
+dart by $1$. Write $A_0$ for $(A,0)$, and similarly at $B$ and $C$.
+Rotation swaps the two ports at each vertex, while the edge pairing is
+\[
+    \alpha=(A_0\,B_1)(B_0\,C_1)(C_0\,A_1).
+\]
+Start at $A_0$. Crossing the edge takes us to $B_1$, the dart at $B$
+pointing back toward $A$. Now rotate at $B$ to get $B_0$, the dart
+pointing toward $C$. Repeating these two steps gives the entire orbit:
+\[
+\begin{array}{ccccc}
+d & \iota_M(d) & \alpha(d) & \iota_M(\alpha(d)) &
+    \sigma(\alpha(d))=\phi(d) \\ \hline
+A_0 & A & B_1 & B & B_0 \\
+B_0 & B & C_1 & C & C_0 \\
+C_0 & C & A_1 & A & A_0
+\end{array}
+\]
+The last entry returns us to the starting dart. The face cycle is
+$(A_0\,B_0\,C_0)$, and its vertex walk is $A,B,C,A$.
+\end{example}
+
+\begin{theorem}
+\label{thm:face-boundary-closed-walk}
+Every face of a combinatorial map determines
+a closed walk in its underlying graph.
+\end{theorem}
+
+\begin{proof}
+Let $d$ belong to a face of period $m$, and
+define
+\[
+    v_i=\iota_M(\phi^i(d))
+\]
+and
+\[
+    e_i=[\phi^i(d)]_\alpha
+\]
+for $0\leq i<m$.
+
+The edge $e_i$ has endpoints $v_i$ and
+$v_{i+1}$, with subscripts interpreted
+modulo $m$.
+
+Consequently,
+\[
+    v_0,e_0,v_1,e_1,\ldots,
+    v_{m-1},e_{m-1},v_0
+\]
+is a closed walk in the underlying graph.
+\end{proof}
+
+The walk obtained in this manner is called
+a \emph{face boundary walk}.
+\index{face!boundary walk}
+
+Choosing a different initial dart in the same
+face changes the walk only by a cyclic rotation
+of its starting position.
+
+We therefore regard the boundary traversal
+as cyclically ordered, rather than as having
+a distinguished beginning or end.
+
+\begin{remark}
+\label{rem:face-boundary-not-cycle}
+A face boundary walk need not be a cycle in
+the graph-theoretic sense.
+
+It may visit a vertex more than once, and it
+may traverse an edge more than once.
+
+The darts appearing in a face traversal are,
+however, all distinct until the traversal
+returns to its initial dart.
+
+This distinction between darts and edges is
+one of the principal advantages of the
+combinatorial map representation.
+\end{remark}
+
+\begin{example}
+\label{ex:single-edge-face}
+Consider the combinatorial map of
+\cref{ex:map-single-edge}, given by
+\[
+    \sigma=(0)(1),
+    \qquad
+    \alpha=(0\,1).
+\]
+
+Its face permutation is
+\[
+    \phi=(0\,1).
+\]
+
+Thus the map has precisely one face.
+
+The boundary traversal follows the single
+edge from one vertex to the other and then
+returns along that same edge.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \draw[dart] (-1.5,0)--(1.5,0);
+    \node[vertex] at (-1.5,0) {};
+    \node[vertex] at (1.5,0) {};
+
+    \node at (-0.75,0.2) {$0$};
+    \node at (0.75,0.2) {$1$};
+
+    \draw[->] (-1.1,-0.35)--(1.1,-0.35);
+    \draw (1.1,-0.35)
+        .. controls (2.2,-0.35) and (2.2,0.5)
+        .. (1.1,0.5);
+
+    \draw[->] (1.1,0.5)--(-1.1,0.5);
+    \draw (-1.1,0.5)
+        .. controls (-2.2,0.5) and (-2.2,-0.35)
+        .. (-1.1,-0.35);
+\end{tikzpicture}
+\caption{The boundary traversal of a single edge
+uses both sides of that edge.}
+\label{fig:single-edge-face}
+\end{figure}
+
+\begin{example}
+\label{ex:single-loop-faces}
+Consider instead the combinatorial map of
+\cref{ex:map-single-loop}, given by
+\[
+    \sigma=(0\,1),
+    \qquad
+    \alpha=(0\,1).
+\]
+
+Its face permutation is
+\[
+    \phi=(0)(1).
+\]
+
+There are therefore two faces, each consisting
+of a single dart.
+
+In a plane realization of the map, these
+correspond to the two sides of the loop.
+\end{example}
+
+These examples illustrate that the face
+permutation does more than record the existence
+of closed walks.
+
+It identifies particular boundary traversals
+determined by the rotation system.
+
+\subsection{Faces and Connected Components}
+\label{subsec:faces-and-components}
+
+\begin{proposition}
+\label{prop:face-contained-in-component}
+Every face of a combinatorial map is contained
+in a single component of that map.
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+    \phi=\sigma\circ\alpha,
+\]
+the face permutation belongs to $\Gamma(M)$.
+
+Every power of $\phi$ therefore belongs to
+$\Gamma(M)$.
+
+Consequently, every dart in $\mathcal{F}_M(d)$
+belongs to $\mathcal{C}_M(d)$.
+\end{proof}
+
+In particular,
+\[
+    \mathcal{F}_M(d)
+    \subseteq
+    \mathcal{C}_M(d).
+\]
+
+\begin{corollary}
+\label{cor:face-count-component-additivity}
+Let $C_1,\ldots,C_k$ be the components of a
+combinatorial map $M$. Then
+\[
+    |F(M)|
+    =
+    \sum_{i=1}^k |F(M|_{C_i})|.
+\]
+\end{corollary}
+
+\begin{proof}
+Every face lies entirely within a single
+component.
+
+Furthermore, the face permutation of a
+component is precisely the restriction of
+the face permutation of the original map
+to that component.
+\end{proof}
+
+Thus the numbers of vertices, edges, and faces
+are all additive under disjoint unions of
+combinatorial maps.
+
+\subsection{Combinatorial Faces and Geometric Regions}
+\label{subsec:combinatorial-geometric-faces}
+
+For a connected graph regularly embedded in
+the plane, with the induced rotation system,
+the combinatorial faces correspond to the
+regions complementary to the drawing, including
+the unbounded region.
+
+Care is required when extending this interpretation
+to disconnected graphs.
+
+\begin{example}
+\label{ex:disconnected-face-regions}
+Consider a combinatorial map consisting of
+two disjoint loops, each based at its own
+vertex.
+
+By \cref{ex:single-loop-faces}, each component
+has two faces.
+
+By \cref{cor:face-count-component-additivity},
+the map has four combinatorial faces.
+
+However, if the two loops are drawn as disjoint,
+nonnested simple closed curves in the plane,
+their complement has only three connected regions.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \draw[thick] (-1.6,0) circle (0.9);
+    \draw[thick] (1.6,0) circle (0.9);
+
+    \node[vertex] at (-1.6,0.9) {};
+    \node[vertex] at (1.6,0.9) {};
+
+    \node at (-1.6,0) {$R_1$};
+    \node at (1.6,0) {$R_2$};
+    \node at (0,1.5) {$R_3$};
+
+    \draw[->] (-1.6,-1.08)
+        arc[start angle=-90,end angle=10,radius=1.08];
+    \draw[->] (1.6,-1.08)
+        arc[start angle=-90,end angle=10,radius=1.08];
+
+    \draw[->] (-1.6,0.72)
+        arc[start angle=90,end angle=-10,radius=0.72];
+    \draw[->] (1.6,0.72)
+        arc[start angle=90,end angle=-10,radius=0.72];
+\end{tikzpicture}
+\caption{Two disjoint loops have four combinatorial
+face traversals but only three complementary
+regions in the plane. The unbounded region has
+two boundary components.}
+\label{fig:disconnected-face-regions}
+\end{figure}
+
+In this example, the unbounded region has two
+boundary components, one associated with each
+loop.
+
+The rotation system describes the local
+arrangement of darts within each connected
+component. It does not record the relative
+placement or nesting of distinct components
+in the plane.
+
+A useful geometric interpretation is obtained
+by replacing each vertex with a small disk
+and each edge with a narrow band.
+
+The bands are attached to the vertex disks
+in the cyclic order prescribed by the rotation
+system.
+
+The boundary components of the resulting
+surface with boundary correspond to the cycles
+of the face permutation.
+
+By attaching a disk to each boundary component,
+one obtains a closed oriented surface for each
+connected component of the map.
+
+We shall return to this construction when
+considering the geometric realization and
+genus of combinatorial maps.
+
+For the present, we retain our purely
+combinatorial definition of a face as an orbit
+of $\phi$.
+
+\begin{remark}
+The empty combinatorial map has no darts and
+hence no combinatorial faces.
+
+The complement of an empty drawing in the
+plane, on the other hand, has one connected
+region.
+
+This is another illustration of the distinction
+between combinatorial faces and complementary
+regions of a particular drawing.
+\end{remark}
+
+\subsection{Faces Under Reversal and Relabeling}
+\label{subsec:faces-reversal-relabeling}
+
+An isomorphism of combinatorial maps preserves
+the face structure as well as the vertex and
+edge structures.
+
+\begin{proposition}
+\label{prop:map-isomorphism-face-permutation}
+Let $f:M\longrightarrow M'$ be an isomorphism
+of combinatorial maps.
+
+If $\phi$ and $\phi'$ are their respective
+face permutations, then
+\[
+    f\circ\phi=\phi'\circ f.
+\]
+\end{proposition}
+
+\begin{proof}
+By the defining properties of a map
+isomorphism,
+\begin{align*}
+    f\circ\phi
+        &=f\circ\sigma\circ\alpha\\
+        &=\sigma'\circ f\circ\alpha\\
+        &=\sigma'\circ\alpha'\circ f\\
+        &=\phi'\circ f.
+        \qedhere
+\end{align*}
+\end{proof}
+
+\begin{corollary}
+\label{cor:map-isomorphism-face-count}
+Isomorphic combinatorial maps have the same
+number of faces.
+\end{corollary}
+
+More strongly, the preceding proposition
+establishes a bijection between their faces,
+preserving the periods of the corresponding
+darts.
+
+The effect of reversing a combinatorial map
+is slightly more subtle.
+
+\begin{theorem}
+\label{thm:map-reversal-face-cycles}
+Let $M$ be a combinatorial map and let
+$\overline{M}$ be its reversal.
+
+The face permutations of $M$ and $\overline{M}$
+have the same cycle lengths, counted with
+multiplicity.
+\end{theorem}
+
+\begin{proof}
+The face permutation of $M$ is
+\[
+    \phi=\sigma\circ\alpha.
+\]
+
+The face permutation of $\overline{M}$ is
+\[
+    \overline{\phi}=\sigma^{-1}\circ\alpha.
+\]
+
+Since $\alpha^{-1}=\alpha$, we have
+\[
+    \phi^{-1}=\alpha\circ\sigma^{-1}.
+\]
+
+Consequently,
+\begin{align*}
+    \alpha\circ\phi^{-1}\circ\alpha
+        &=\alpha\circ\alpha
+            \circ\sigma^{-1}\circ\alpha\\
+        &=\sigma^{-1}\circ\alpha\\
+        &=\overline{\phi}.
+\end{align*}
+
+Thus $\overline{\phi}$ is conjugate to
+$\phi^{-1}$.
+
+Inversion preserves cycle lengths, as does
+conjugation. The result follows.
+\end{proof}
+
+\begin{corollary}
+\label{cor:map-reversal-face-count}
+A combinatorial map and its reversal have
+the same number of faces:
+\[
+    |F(\overline{M})|=|F(M)|.
+\]
+\end{corollary}
+
+\begin{example}
+\label{ex:two-loop-face-permutations}
+Consider the three combinatorial maps of
+\cref{ex:map-two-loops}, with rotation
+permutation
+\[
+    \sigma=(0\,1\,2\,3)
+\]
+and edge involutions
+\begin{align*}
+    \alpha_A&=(0\,1)(2\,3),\\
+    \alpha_B&=(0\,3)(1\,2),\\
+    \alpha_O&=(0\,2)(1\,3).
+\end{align*}
+
+Computing the face permutations gives
+\begin{align*}
+    \phi_A&=(0\,2)(1)(3),\\
+    \phi_B&=(0)(1\,3)(2),\\
+    \phi_O&=(0\,3\,2\,1).
+\end{align*}
+
+The corresponding incidence counts are
+\[
+\begin{array}{c|ccc}
+    \text{Map} & |V| & |E| & |F|\\
+    \hline
+    M_A & 1 & 2 & 3\\
+    M_B & 1 & 2 & 3\\
+    M_O & 1 & 2 & 1
+\end{array}
+\]
+
+Although all three maps have isomorphic
+underlying graphs, the map $M_O$ possesses
+a different face structure.
+
+In particular, it cannot be isomorphic to
+either $M_A$ or $M_B$.
+
+We shall shortly interpret this distinction
+in terms of the genus of the maps.
+\end{example}
+
+\begin{exercise}
+\label{ex:cycle-graph-faces}
+Consider the standard combinatorial map of a
+cycle graph.
+
+Show that its face permutation has precisely
+two orbits, corresponding to the two directions
+of traversal around the cycle.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:face-composition-order}
+Show that the permutations
+\[
+    \sigma\circ\alpha
+    \qquad\text{and}\qquad
+    \alpha\circ\sigma
+\]
+are conjugate.
+
+Deduce that they have the same cycle counts
+and the same multisets of cycle lengths,
+even though their orbits need not be identical
+as subsets of $D$.
+\end{exercise}
+
+The face permutation allows us to count the
+faces of a combinatorial map.
+
+Its cycle decomposition provides considerably
+more information, however, than the number
+of cycles alone.
+
+We next consider the lengths of these cycles.
+

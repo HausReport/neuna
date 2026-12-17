@@ -1,0 +1,111 @@
+\section{From Graphs to Combinatorial Maps}
+\label{sec:graphs-to-maps}
+
+The dart representation provides a convenient
+description of the incidence structure of a graph.
+
+Nevertheless, an important piece of geometric
+information is still absent.
+
+Consider a vertex of degree four. Its four
+incident darts form a set
+\[
+    D_v=\{d_0,d_1,d_2,d_3\}.
+\]
+
+Nothing in the definition of a multigraph
+specifies an ordering of these darts around
+the vertex.
+
+In particular, there is no intrinsic notion
+of adjacent darts or opposite darts.
+
+When a graph is drawn on an oriented surface,
+however, its incident darts acquire a cyclic
+ordering around each vertex.
+
+By adjoining such cyclic orderings to the
+dart representation of a graph, we obtain
+the additional structure necessary to define
+faces, duality, genus and, ultimately,
+knot universes.
+
+This additional structure is the subject
+of the following chapter.
+
+The distinction can be seen locally at a vertex of degree four. The
+underlying graph tells us that four darts meet at the vertex, but not which
+two are opposite or in what cyclic order they occur. Those choices can
+change the faces of an embedding even though the graph's vertices, edges,
+and incidences remain unchanged.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw[dart] (0,0)--(0,1.05);
+        \draw[dart] (0,0)--(1.05,0);
+        \draw[dart] (0,0)--(0,-1.05);
+        \draw[dart] (0,0)--(-1.05,0);
+        \node[vertex] at (0,0) {};
+        \node at (0,-1.5) {four incidences};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \draw[dart] (0,0)--(0,1.05);
+        \draw[dart] (0,0)--(1.05,0);
+        \draw[dart] (0,0)--(0,-1.05);
+        \draw[dart] (0,0)--(-1.05,0);
+        \node[vertex] at (0,0) {};
+        \node[above] at (0,1.12) {$d_0$};
+        \node[right] at (1.12,0) {$d_1$};
+        \node[right] at (0,-1.02) {$d_2$};
+        \node[left] at (-1.12,0) {$d_3$};
+        \node at (0,-1.5) {a cyclic order};
+    \end{scope}
+\end{tikzpicture}
+\caption{The graph records four incidences at the vertex; the drawing on
+the right labels one chosen cyclic ordering. The arrangement shown on the
+left is only a display, not additional graph data.}
+\label{fig:incidence-versus-rotation}
+\end{figure}
+
+In the formal development, the four-valent case is represented by assigning
+each dart a vertex and one of four local ports, then pairing darts across
+edges. The following excerpt shows the core data type used by QuadDart.
+
+\leaninput[caption={Darts and edge wiring in QuadDart},
+  label={lst:four-valent-map},source={QuadDart/Basic.lean},
+  firstline=12,lastline=33]{../QuadDart/Basic.lean}
+
+Here \lean{Dart n} is a vertex together with a port in $\mathbb{Z}/4\mathbb{Z}$.
+The permutation \lean{edge} pairs the two ends of each edge; its involutivity
+and lack of fixed points state that every dart has a distinct partner and
+that pairing twice returns to the original dart. Rotation among the four
+ports is defined separately. Together, edge pairing and local rotation
+will let us recover the graph's faces and strands without relying on a
+geometric drawing.
+
+\begin{exercise}
+\label{ex:graph-data-checklist}
+For the graph in \cref{fig:parallel-edge-and-loop}, list the vertices,
+edges, and endpoint incidences. How many darts does it have, and how many
+belong to each vertex?
+\end{exercise}
+\begin{hint}
+Use \cref{prop:dart-count,prop:degree-dart-cardinality}. A loop contributes
+two incidences at its single vertex.
+\end{hint}
+\begin{solution}
+There are two vertices and three edges, so there are six darts.
+Vertex $u$ is incident to one dart from each of $e_1$ and $e_2$, hence
+$\deg(u)=2$. Vertex $v$ is incident to the other darts of $e_1$ and $e_2$
+and to both darts of the loop $e_3$, hence $\deg(v)=4$. The degrees sum to
+$6=2|E|$, as required by the handshaking lemma.
+\end{solution}
+
+\begin{remark}
+The edge involution captures only which two darts belong to the same edge.
+It does not specify their arrangement around vertices. The next chapter
+adds exactly that missing local ordering and studies the resulting
+combinatorial maps.
+\end{remark}

@@ -1,0 +1,82 @@
+\section{Vertices}
+\label{sec:vertices}
+
+\begin{definition}
+Let $V$ be a set. An element $v \in V$ is called a
+\emph{vertex}.
+\end{definition}
+\index{vertex}
+
+For computational purposes, it is often convenient to
+choose $V$ to be a finite subset of the natural numbers.
+Unless otherwise stated, we shall concern ourselves with
+finite sets of vertices.
+
+A vertex is an abstract object to which we may associate
+additional information. Two such associations are
+particularly useful.
+
+\begin{definition}
+Let $X$ be a space. A \emph{placement} of a set of
+vertices $V$ in $X$ is a function
+\[
+    P \colon V \longrightarrow X.
+\]
+\end{definition}
+\index{placement}
+
+Common choices for $X$ include $\mathbb{R}^2$,
+$\mathbb{R}^3$, the circle $S^1$, and the torus $T^2$.
+When we require distinct vertices to occupy distinct
+points of the space, we require that $P$ be injective.
+
+\begin{definition}
+A \emph{naming} of a set of vertices $V$ is a function
+\[
+    N \colon V \longrightarrow \mathcal{S},
+\]
+where $\mathcal{S}$ denotes a set of strings.
+\end{definition}
+\index{naming}
+
+Neither the placement nor the name of a vertex is
+intrinsic to the vertex itself. We may change the
+placement or naming of a collection of vertices without
+changing the underlying set $V$.
+
+The same principle applies to graphs. Once edges have been specified, moving
+the vertices to different locations does not change which vertices are
+adjacent. The two drawings in \cref{fig:abstract-and-drawn-graph} have the
+same labelled vertices and the same three edges, even though their shapes
+look different.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.85]
+    \begin{scope}
+        \node[vertex,label=above:$a$] (a) at (0,1.3) {};
+        \node[vertex,label=below left:$b$] (b) at (-1.1,-.7) {};
+        \node[vertex,label=below right:$c$] (c) at (1.1,-.7) {};
+        \draw[strand] (a)--(b)--(c)--(a);
+        \node at (0,-1.45) {one placement};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \node[vertex,label=above left:$a$] (a) at (-.9,.9) {};
+        \node[vertex,label=above right:$b$] (b) at (.9,.9) {};
+        \node[vertex,label=below:$c$] (c) at (0,-.8) {};
+        \draw[strand] (a)--(b)--(c)--(a);
+        \node at (0,-1.45) {another placement};
+    \end{scope}
+\end{tikzpicture}
+\caption{Different placements of the same three-vertex cycle. The edge
+incidences, not the lengths or angles in the drawing, define the graph.}
+\label{fig:abstract-and-drawn-graph}
+\end{figure}
+
+\begin{remark}
+An injective placement of vertices alone is not yet a drawing of an entire
+graph: one must also choose how each edge is represented between its
+endpoints. In this chapter, drawings serve as visual aids. Our definitions
+will refer to vertices, edges, and incidence data.
+\end{remark}
+

@@ -1,0 +1,78 @@
+\section{Directed Graphs}
+\label{sec:directed-graphs}
+
+\begin{definition}
+A \emph{directed graph}, or \emph{digraph}, is an
+ordered pair
+\[
+    G=(V,A),
+\]
+where $V$ is a set of vertices and
+\[
+    A \subseteq V \times V.
+\]
+The elements of $A$ are called directed edges, or
+\emph{arcs}.
+\end{definition}
+
+For an arc $a=(u,v)$, we call $u$ the \emph{source}
+of $a$ and $v$ the \emph{target} of $a$.
+
+An arc of the form $(v,v)$ is called a \emph{loop}.
+\index{graph!directed}\index{arc}\index{loop}
+
+Notice that the existence of an arc $(u,v)$ does not
+imply the existence of the arc $(v,u)$.
+
+\begin{example}
+Let
+\[
+    V=\{1,2,3\}
+\]
+and
+\[
+    A=\{(1,2),(2,3),(3,1),(1,1)\}.
+\]
+Then $G=(V,A)$ is a directed graph with three vertices
+and four arcs, one of which is a loop.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=left:$1$] (a) at (0,1.2) {};
+    \node[vertex,label=below left:$2$] (b) at (-1.1,-.7) {};
+    \node[vertex,label=below right:$3$] (c) at (1.1,-.7) {};
+    \draw[->,thick] (a) to[bend left=12] (b);
+    \draw[->,thick] (b) to[bend left=12] (c);
+    \draw[->,thick] (c) to[bend left=12] (a);
+    \draw (a) edge[directed loop] (a);
+\end{tikzpicture}
+\caption{The digraph in the example: a directed three-cycle together with
+a loop at vertex $1$.}
+\label{fig:directed-graph-example}
+\end{figure}
+
+The arrows carry information: reversing just one arrow generally changes
+the directed graph. By contrast, the position and curvature of an arrow in
+the drawing do not.
+
+\begin{proposition}
+A directed graph on $n$ vertices has at most $n^2$
+arcs. If loops are prohibited, it has at most
+$n(n-1)$ arcs.
+\end{proposition}
+
+\begin{proof}
+This follows immediately from
+\cref{prop:ordered-pair-count}.
+\end{proof}
+
+Geometrically, we often represent a graph by placing
+its vertices in a space and drawing line segments or
+curves between them. The direction of an arc is
+typically indicated by an arrow.
+
+Such a drawing is a representation of the graph,
+rather than the graph itself. A single graph may admit
+many geometrically distinct representations.

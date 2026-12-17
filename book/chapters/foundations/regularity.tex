@@ -1,0 +1,72 @@
+\section{Regularity}
+\label{sec:regularity}
+
+\begin{definition}
+\label{def:regular-graph}
+A multigraph $G$ is said to be \emph{$k$-regular}
+if
+\[
+    \deg(v)=k
+    \qquad\text{for every }v\in V.
+\]
+
+A multigraph is said to be \emph{regular} if it is
+$k$-regular for some nonnegative integer $k$.
+\end{definition}
+
+A $k$-regular graph is also said to be
+\emph{$k$-valent}.
+
+\begin{proposition}
+A finite multigraph with a nonempty vertex set is
+regular if and only if
+\[
+    \delta(G)=\Delta(G).
+\]
+\end{proposition}
+
+\begin{proof}
+If $G$ is $k$-regular, then
+\[
+    \delta(G)=k=\Delta(G).
+\]
+
+Conversely, suppose that
+\[
+    \delta(G)=\Delta(G)=k.
+\]
+For every vertex $v\in V$, we have
+\[
+    k\leq\deg(v)\leq k.
+\]
+Hence $\deg(v)=k$, and $G$ is $k$-regular.
+\end{proof}
+
+\begin{example}
+Some particularly useful classes of regular graphs
+are the following:
+\begin{itemize}
+    \item A $0$-regular graph consists entirely of
+          isolated vertices.
+    \item A $1$-regular graph consists of disjoint
+          edges.
+    \item A finite $2$-regular graph consists of
+          disjoint cycles.
+    \item A $4$-regular graph will provide the
+          underlying combinatorial structure for
+          many of the knot universes considered
+          in subsequent chapters.
+\end{itemize}
+\end{example}
+
+The $2$-regular and $4$-regular cases will be of
+particular importance to us.
+
+\begin{remark}
+Under \cref{def:regular-graph}, the empty graph is
+vacuously $k$-regular for every nonnegative integer
+$k$. Thus regularity does not determine a unique
+value of $k$ unless the vertex set is nonempty.
+\end{remark}
+
+

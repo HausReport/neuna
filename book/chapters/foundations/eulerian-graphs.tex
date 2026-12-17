@@ -1,0 +1,403 @@
+\section{Eulerian Graphs}
+\label{sec:eulerian-graphs}
+
+We now consider walks that traverse every edge of
+a graph exactly once.
+
+Such walks are named after Leonhard Euler and his
+study of the bridges of K\"onigsberg.
+
+\begin{definition}
+\label{def:eulerian-trail}
+An \emph{Eulerian trail} in a multigraph $G$ is a
+trail containing every edge of $G$.
+
+A closed Eulerian trail is called an
+\emph{Eulerian circuit}.
+\end{definition}
+
+A nonempty graph admitting an Eulerian circuit is
+said to be \emph{Eulerian}.
+\index{Eulerian circuit}\index{Eulerian trail}
+
+Here, nonempty means that the graph has at least
+one vertex. In particular, a walk of length zero
+is an Eulerian circuit in a graph consisting of
+a single isolated vertex.
+
+\begin{lemma}
+\label{lem:closed-trail-even}
+Let $W$ be a closed trail in a multigraph $G$.
+The subgraph consisting of the edges traversed by
+$W$ has even degree at every vertex.
+\end{lemma}
+
+\begin{proof}
+Every arrival at a vertex is paired with a departure
+from that vertex.
+
+Since the trail is closed, this pairing also holds
+at its initial vertex.
+
+Each edge of the trail is traversed precisely once.
+Hence the number of incidences contributed by the
+trail at every vertex is even.
+\end{proof}
+
+\begin{theorem}[Euler's Theorem]
+\label{thm:eulerian}
+A finite connected multigraph admits an Eulerian
+circuit if and only if every vertex has even degree.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $G$ admits an Eulerian circuit.
+Since this circuit traverses every edge exactly once,
+\cref{lem:closed-trail-even} implies that every
+vertex of $G$ has even degree.
+
+Conversely, suppose that every vertex of $G$ has
+even degree.
+
+Begin at an arbitrary vertex and construct a trail
+by repeatedly traversing an incident edge that has
+not yet been used.
+
+Since $G$ has finitely many edges, this process
+eventually terminates.
+
+The trail cannot terminate at a vertex other than
+its initial vertex. Indeed, at such a terminal
+vertex, the trail would have used an odd number
+of incidences. Since the degree of that vertex
+is even, at least one unused incident edge would
+remain.
+
+Thus the resulting trail is closed.
+
+If every edge has been traversed, we have obtained
+an Eulerian circuit.
+
+Otherwise, connectivity ensures that some vertex
+of the closed trail is incident to an unused edge.
+
+Remove the edges already traversed from consideration.
+By \cref{lem:closed-trail-even}, every vertex has
+even degree in the remaining graph.
+
+Starting at a vertex of the original trail incident
+to an unused edge, repeat the construction to obtain
+another closed trail. Insert this new trail into
+the original trail at their common vertex.
+
+The resulting closed trail contains more edges
+than the original trail and repeats no edge.
+
+Repeating this operation eventually exhausts the
+finite edge set $E$.
+
+The final closed trail is an Eulerian circuit.
+\end{proof}
+
+\begin{example}
+In \cref{fig:closed-trail-repeats-vertex}, the route
+\[
+    a,b,c,a,d,e,a
+\]
+uses all six edges exactly once and returns to its starting vertex. It is
+therefore an Eulerian circuit. The repeated visit to $a$ is allowed: an
+Eulerian circuit is a closed trail, not necessarily a graph cycle.
+\end{example}
+
+The constructive procedure appearing in this proof
+is a form of Hierholzer's algorithm.
+
+The proof gives an algorithm as well as an existence argument. First build
+a closed trail. If unused edges remain, find a vertex of the current trail
+incident to one of them, build another closed trail there, and splice the
+new trail into the old one. The two triangles in the figure give the
+smallest instructive instance of this splicing step.
+
+\begin{remark}
+Connectivity is stronger than necessary in
+\cref{thm:eulerian}. Isolated vertices do not
+interfere with the construction of an Eulerian
+circuit.
+
+For a graph containing at least one edge, the
+necessary connectivity condition is that all
+vertices of positive degree belong to the same
+connected component.
+\end{remark}
+
+\begin{corollary}
+\label{cor:even-regular-eulerian}
+Every finite connected $2k$-regular multigraph
+is Eulerian.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:four-regular-eulerian}
+Every finite connected $4$-regular multigraph
+admits an Eulerian circuit.
+\end{corollary}
+
+\subsection{Decomposition into Cycles}
+
+Eulerian circuits need not be cycles, since an
+Eulerian circuit may visit a vertex more than once.
+
+Nevertheless, every closed trail of positive length
+can be decomposed into cycles.
+
+\begin{lemma}
+\label{lem:closed-trail-cycle-decomposition}
+The edges of a closed trail of positive length
+can be partitioned into edge-disjoint cycles.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on the length of the trail.
+
+If the trail has no repeated vertices other than
+its initial and terminal vertices, it is already
+a cycle.
+
+Otherwise, choose two visits to the same vertex
+that do not consist merely of the initial and
+terminal visits of the entire trail.
+
+The portion of the trail between these two visits
+is a closed trail of strictly smaller positive
+length.
+
+Removing this portion and joining the remaining
+portions produces another closed trail of strictly
+smaller positive length.
+
+The two closed trails are edge-disjoint, and
+together contain precisely the edges of the
+original trail.
+
+Apply the induction hypothesis to each of them.
+\end{proof}
+
+\begin{theorem}
+\label{thm:even-degree-cycle-decomposition}
+The edges of a finite multigraph can be partitioned
+into edge-disjoint cycles if and only if every
+vertex has even degree.
+\end{theorem}
+
+\begin{proof}
+Suppose first that the edges of $G$ have been
+partitioned into cycles.
+
+Each cycle contributes either zero or two to the
+degree of any given vertex. Summing these
+contributions shows that every vertex has even
+degree.
+
+Conversely, suppose that every vertex has even
+degree.
+
+Each connected component containing at least one
+edge satisfies the hypotheses of
+\cref{thm:eulerian} and therefore admits an
+Eulerian circuit.
+
+By \cref{lem:closed-trail-cycle-decomposition},
+the edges of each such circuit can be partitioned
+into edge-disjoint cycles.
+
+Taking these partitions over all connected
+components gives the desired partition of $E$.
+\end{proof}
+
+\begin{remark}
+The cycle decomposition of a graph need not be
+unique. Moreover, edge-disjoint cycles may share
+vertices.
+\end{remark}
+
+\begin{theorem}
+\label{thm:two-regular-cycle}
+Every finite connected $2$-regular multigraph
+consists of a single cycle.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:even-degree-cycle-decomposition},
+the edges of the graph can be partitioned into
+cycles.
+
+Suppose that two distinct cycles in this partition
+share a vertex. Since the cycles are edge-disjoint,
+each contributes two distinct incidences at that
+vertex.
+
+The degree of the vertex is therefore at least
+four, contradicting $2$-regularity.
+
+Hence the cycles in the partition are vertex-disjoint.
+
+Every vertex has degree two and therefore belongs
+to one of these cycles. Since the graph is
+connected, there can be only one cycle.
+\end{proof}
+
+\begin{corollary}
+\label{cor:two-regular-disjoint-cycles}
+Every finite $2$-regular multigraph is a disjoint
+union of cycles.
+\end{corollary}
+
+\begin{corollary}
+Every nonempty finite $4$-regular multigraph
+contains a cycle.
+\end{corollary}
+
+The preceding results will be fundamental to our
+construction of knot universes.
+
+In particular, we shall see that a certain local
+operation on a $4$-regular graph produces a
+$2$-regular graph, whose connected components
+are precisely the strands of the universe.
+
+\subsection{Directed Eulerian Graphs}
+
+The notion of an Eulerian circuit extends naturally
+to directed multigraphs by requiring every edge
+to be traversed in its specified direction.
+
+Recall from \cref{def:balanced-graph} that a
+directed multigraph is balanced if its indegree
+and outdegree agree at every vertex.
+
+\begin{theorem}[Directed Euler's Theorem]
+\label{thm:directed-eulerian}
+A finite weakly connected directed multigraph
+admits a directed Eulerian circuit if and only
+if it is balanced.
+\end{theorem}
+
+\begin{proof}
+Suppose that $G$ admits a directed Eulerian circuit.
+
+Every arrival at a vertex is paired with a
+departure from that vertex. Since every edge is
+traversed exactly once, we obtain
+\[
+    \deg^-(v)=\deg^+(v)
+\]
+at every vertex.
+
+Hence $G$ is balanced.
+
+Conversely, suppose that $G$ is balanced.
+
+Begin at an arbitrary vertex and repeatedly
+traverse an unused outgoing edge.
+
+If this directed trail terminates at a vertex
+other than its initial vertex, then it has used
+one more incoming edge than outgoing edge at
+that vertex.
+
+Since the graph is balanced, at least one unused
+outgoing edge must remain, a contradiction.
+
+Thus the trail is closed.
+
+Removing the edges of a closed directed trail
+preserves balance at every vertex.
+
+If unused edges remain, weak connectivity
+ensures that some vertex of the existing trail
+is incident to an unused edge. Balance of the
+remaining graph ensures that an unused outgoing
+edge exists at that vertex.
+
+Construct another closed directed trail from
+this vertex and insert it into the existing trail.
+
+As in the proof of \cref{thm:eulerian}, finiteness
+ensures that this process eventually exhausts
+the edge set.
+\end{proof}
+
+\begin{corollary}
+Every finite weakly connected balanced directed
+multigraph is strongly connected.
+\end{corollary}
+
+\begin{proof}
+The directed Eulerian circuit visits every vertex
+of positive degree.
+
+Following this circuit from any vertex to any
+other vertex establishes strong connectivity.
+
+The case of a single isolated vertex is immediate.
+\end{proof}
+
+\begin{corollary}
+\label{cor:balanced-two-regular-cycle}
+Every finite weakly connected balanced
+$2$-regular directed multigraph is a directed
+cycle.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:two-regular-cycle}, the underlying
+undirected multigraph is a cycle.
+
+Balance requires exactly one incoming and one
+outgoing edge at every vertex. Hence the edge
+directions are consistent around the cycle.
+\end{proof}
+
+\begin{theorem}
+\label{thm:balanced-cycle-decomposition}
+The edges of a finite directed multigraph can
+be partitioned into edge-disjoint directed
+cycles if and only if the graph is balanced.
+\end{theorem}
+
+\begin{proof}
+Every directed cycle contributes equally to the
+indegree and outdegree of each vertex.
+
+Conversely, apply \cref{thm:directed-eulerian}
+to each weakly connected component containing
+at least one edge.
+
+The argument of
+\cref{lem:closed-trail-cycle-decomposition}
+then partitions each directed Eulerian circuit
+into directed cycles.
+\end{proof}
+
+\begin{corollary}
+\label{cor:balanced-orientation-exists}
+Every finite undirected multigraph in which
+all vertices have even degree admits a balanced
+orientation.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:even-degree-cycle-decomposition},
+partition the edges of the graph into
+edge-disjoint cycles.
+
+Choose a direction of traversal independently
+for each cycle, and direct its edges accordingly.
+
+Every cycle contributes equally to the indegree
+and outdegree of each vertex. Since every edge
+belongs to precisely one cycle, the resulting
+directed multigraph is balanced.
+\end{proof}
+
+

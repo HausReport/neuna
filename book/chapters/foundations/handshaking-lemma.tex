@@ -1,0 +1,176 @@
+\section{The Handshaking Lemma}
+\label{sec:handshaking}
+
+The source and target functions allow us to establish
+a fundamental relationship between the number of
+edges in a graph and the degrees of its vertices.
+
+\begin{lemma}
+\label{lem:directed-handshaking}
+Let $G=(V,E,s,t)$ be a finite directed multigraph.
+Then
+\[
+    \sum_{v\in V}\deg^+(v)=|E|
+\]
+and
+\[
+    \sum_{v\in V}\deg^-(v)=|E|.
+\]
+\end{lemma}
+
+\begin{proof}
+Every edge has exactly one source. Consequently,
+the sets
+\[
+    E^+(v)=s^{-1}(\{v\}),
+    \qquad v\in V,
+\]
+form a pairwise disjoint family whose union is $E$.
+
+Therefore,
+\[
+    \sum_{v\in V}|E^+(v)|=|E|.
+\]
+By the definition of outdegree,
+\[
+    \sum_{v\in V}\deg^+(v)=|E|.
+\]
+
+The corresponding result for indegree follows by
+applying the same argument to the target function.
+\end{proof}
+
+\begin{theorem}[Handshaking Lemma]
+\label{thm:handshaking}
+Let $G=(V,E,\partial)$ be a finite multigraph.
+Then
+\[
+    \sum_{v\in V}\deg(v)=2|E|.
+\]
+\end{theorem}
+
+\index{Handshaking Lemma}
+\marginnote{Count incidences in two ways: by vertex, or by edge.}
+
+The theorem is a double-counting argument. Consider all pairs consisting
+of a vertex and one incidence of an edge at that vertex. Counting first by
+vertex gives the sum of the degrees. Counting by edge gives two incidences
+per edge. A loop still contributes two because its two ends are distinct
+incidences, even though both are attached to the same vertex.
+
+\begin{proof}
+Choose an ordering of the endpoints of each edge,
+thereby obtaining a directed multigraph.
+
+By \cref{lem:directed-handshaking},
+\begin{align*}
+    \sum_{v\in V}\deg(v)
+    &=
+    \sum_{v\in V}
+        \bigl(\deg^-(v)+\deg^+(v)\bigr)\\
+    &=
+    \sum_{v\in V}\deg^-(v)
+    +
+    \sum_{v\in V}\deg^+(v)\\
+    &=|E|+|E|\\
+    &=2|E|.
+\end{align*}
+
+By \cref{prop:degree-orientation-independent},
+the result is independent of the chosen endpoint
+orderings.
+\end{proof}
+
+\begin{corollary}
+\label{cor:even-odd-degree-vertices}
+Every finite multigraph has an even number of
+vertices of odd degree.
+\end{corollary}
+
+\begin{proof}
+Let
+\[
+    V_{\mathrm{odd}}
+    =
+    \{v\in V\mid \deg(v)\equiv 1\pmod{2}\}.
+\]
+
+Reducing the equation of \cref{thm:handshaking}
+modulo two gives
+\[
+    |V_{\mathrm{odd}}|
+    \equiv
+    \sum_{v\in V}\deg(v)
+    \equiv 0\pmod{2}.
+\]
+Hence $|V_{\mathrm{odd}}|$ is even.
+\end{proof}
+
+\begin{corollary}
+\label{cor:regular-edge-count}
+If a finite multigraph $G$ is $k$-regular, then
+\[
+    k|V|=2|E|.
+\]
+\end{corollary}
+
+\begin{proof}
+By regularity and the handshaking lemma,
+\[
+    2|E|
+    =
+    \sum_{v\in V}\deg(v)
+    =
+    \sum_{v\in V}k
+    =
+    k|V|.
+\]
+\end{proof}
+
+\begin{corollary}
+A finite regular multigraph of odd degree has an
+even number of vertices.
+\end{corollary}
+
+\begin{proof}
+If $k$ is odd, then $k|V|$ is even if and only if
+$|V|$ is even. The result follows from
+\cref{cor:regular-edge-count}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:two-regular-edge-count}
+Every finite $2$-regular multigraph satisfies
+\[
+    |E|=|V|.
+\]
+\end{corollary}
+
+\begin{corollary}
+\label{cor:four-regular-edge-count}
+Every finite $4$-regular multigraph satisfies
+\[
+    |E|=2|V|.
+\]
+\end{corollary}
+
+The preceding two corollaries will recur throughout
+our development of computational knot theory.
+
+\begin{exercise}
+\label{ex:handshaking-parity}
+Can a finite graph have exactly three vertices of odd degree? Explain why
+or why not. What does the handshaking lemma imply about the number of edges
+in a $5$-regular graph on $n$ vertices?
+\end{exercise}
+\begin{hint}
+Reduce the sum of the degrees modulo two, and then apply
+\cref{cor:regular-edge-count}.
+\end{hint}
+\begin{solution}
+No. By \cref{cor:even-odd-degree-vertices}, the number of odd-degree
+vertices is even. For a $5$-regular graph, $5n=2|E|$, so $n$ must be even
+and $|E|=5n/2$.
+\end{solution}
+
+

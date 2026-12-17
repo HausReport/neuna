@@ -1,0 +1,773 @@
+\section{Face Degrees}
+\label{sec:face-degrees}
+
+In the study of graphs, the degree of a vertex
+measures the number of edge incidences at that
+vertex, counted with multiplicity.
+
+For combinatorial maps, there is a corresponding
+notion of degree associated with faces.
+
+As we shall see, the two notions are closely
+related.
+
+\subsection{Degree of a Face}
+\label{subsec:degree-of-face}
+
+\begin{definition}
+\label{def:face-degree}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map,
+and let $f\in F(M)$ be a face.
+
+The \emph{degree} of $f$ is the cardinality
+of its dart set:
+\[
+    \deg(f)=|f|.
+\]
+\end{definition}
+\index{face!degree}
+\index{degree!face}
+
+Equivalently, the degree of a face is the
+length of its corresponding cycle in the
+face permutation.
+
+\begin{proposition}
+\label{prop:face-degree-period}
+Let $d$ be a dart belonging to a face $f$.
+
+Then $\deg(f)$ is the least positive integer
+$m$ satisfying
+\[
+    \phi^m(d)=d.
+\]
+\end{proposition}
+
+\begin{proof}
+The face $f$ is the orbit of $d$ under $\phi$.
+
+The cardinality of this orbit is equal to
+the period of $d$ under $\phi$.
+\end{proof}
+
+Every face contains at least one dart, so
+\[
+    \deg(f)\geq 1.
+\]
+
+Recall from \cref{thm:face-boundary-closed-walk}
+that each face determines a closed walk in
+the underlying graph.
+
+The degree of a face is precisely the length
+of this walk, counting repeated traversals of
+edges separately.
+
+\begin{example}
+\label{ex:face-degree-single-edge}
+The map consisting of a single edge joining
+two distinct vertices has one face.
+
+The degree of this face is two, since its
+boundary traversal follows the edge in both
+directions.
+
+There is only one distinct edge in the
+boundary, but there are two boundary
+incidences.
+\end{example}
+
+This is analogous to the contribution of a
+loop to the degree of a vertex.
+
+A loop contributes two to the degree of its
+incident vertex, even though it is only one
+edge.
+
+Similarly, an edge contributes two to the
+degree of a face if both of its darts belong
+to that face.
+
+\subsection{Edge--Face Incidence}
+\label{subsec:edge-face-incidence}
+
+Each edge of a combinatorial map has precisely
+two darts.
+
+Each of those darts belongs to precisely one
+face.
+
+We may therefore associate two face incidences
+with every edge.
+
+\begin{definition}
+\label{def:edge-incident-faces}
+Let $e=[d]_\alpha$ be an edge of a combinatorial
+map $M$.
+
+The two face incidences of $e$ are
+\[
+    \mathcal{F}_M(d)
+    \qquad\text{and}\qquad
+    \mathcal{F}_M(\alpha(d)).
+\]
+
+These two faces need not be distinct.
+\end{definition}
+\index{edge--face incidence}
+
+Geometrically, these incidences correspond to
+the two sides of an edge.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw[dart] (-1.25,0)--(1.25,0);
+        \node[vertex] at (-1.25,0) {};
+        \node[vertex] at (1.25,0) {};
+
+        \draw[->] (-0.85,0.22)--(0.85,0.22);
+        \draw[->] (0.85,-0.22)--(-0.85,-0.22);
+
+        \node at (0,0.6) {$f_1$};
+        \node at (0,-0.6) {$f_2$};
+
+        \node at (0,-1.15) {$f_1\ne f_2$};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \draw[dart] (-1.25,0)--(1.25,0);
+        \node[vertex] at (-1.25,0) {};
+        \node[vertex] at (1.25,0) {};
+
+        \draw[->] (-0.85,0.22)--(0.85,0.22);
+        \draw[->] (0.85,-0.22)--(-0.85,-0.22);
+
+        \node at (0,0.6) {$f$};
+        \node at (0,-0.6) {$f$};
+
+        \node at (0,-1.15) {Same face};
+    \end{scope}
+\end{tikzpicture}
+\caption{The two sides of an edge may belong
+to distinct faces or to the same face.}
+\label{fig:edge-face-incidence}
+\end{figure}
+
+To make the multiplicity of these incidences
+explicit, we introduce the following function.
+
+\begin{definition}
+\label{def:edge-face-multiplicity}
+Let $f$ be a face and $e$ an edge of a
+combinatorial map $M$.
+
+The \emph{incidence multiplicity} of $e$ with
+$f$ is
+\[
+    \mu(f,e)=|f\cap e|,
+\]
+where both the face and edge are regarded
+as subsets of the dart set.
+\end{definition}
+\index{edge--face incidence!multiplicity}
+\index[notation]{mu@$\mu(f,e)$, edge--face incidence multiplicity}
+
+Since an edge contains precisely two darts,
+\[
+    \mu(f,e)\in\{0,1,2\}.
+\]
+
+A multiplicity of zero indicates that the
+edge does not occur in the boundary traversal.
+
+A multiplicity of one indicates that the
+edge is traversed once.
+
+A multiplicity of two indicates that the
+boundary traversal follows both darts of
+the edge.
+
+\begin{proposition}
+\label{prop:face-degree-incidence-sum}
+For every face $f$ of a combinatorial map $M$,
+\[
+    \deg(f)=\sum_{e\in E(M)}\mu(f,e).
+\]
+\end{proposition}
+
+\begin{proof}
+The edges partition the dart set into
+two-element subsets.
+
+Intersecting these subsets with $f$ gives
+a partition of the darts belonging to $f$,
+after empty intersections are omitted.
+
+Consequently,
+\[
+    |f|
+    =
+    \sum_{e\in E(M)}|f\cap e|.
+\]
+
+The result follows from the definitions.
+\end{proof}
+
+\begin{proposition}
+\label{prop:edge-total-face-incidence}
+For every edge $e$ of a combinatorial map $M$,
+\[
+    \sum_{f\in F(M)}\mu(f,e)=2.
+\]
+\end{proposition}
+
+\begin{proof}
+The faces partition the dart set.
+
+Each of the two darts belonging to $e$
+therefore contributes precisely once to
+the sum.
+\end{proof}
+
+\subsection{The Face Handshaking Lemma}
+\label{subsec:face-handshaking}
+
+We now obtain the analogue of the handshaking
+lemma for faces.
+
+\begin{theorem}[Face Handshaking Lemma]
+\label{thm:face-handshaking}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map.
+
+Then
+\[
+    \sum_{f\in F(M)}\deg(f)
+    =
+    2|E(M)|
+    =
+    |D|.
+\]
+\end{theorem}
+\index{handshaking lemma!for faces}
+
+\begin{proof}
+The faces are the orbits of the face
+permutation and therefore partition the
+dart set.
+
+Hence
+\[
+    \sum_{f\in F(M)}\deg(f)
+    =
+    \sum_{f\in F(M)}|f|
+    =
+    |D|.
+\]
+
+Since the edges partition $D$ into
+two-element subsets,
+\[
+    |D|=2|E(M)|.
+\]
+\end{proof}
+
+Alternatively, the theorem follows by summing
+the edge--face incidence multiplicities in
+two different orders:
+\begin{align*}
+    \sum_{f\in F(M)}\deg(f)
+        &=
+        \sum_{f\in F(M)}
+        \sum_{e\in E(M)}\mu(f,e)\\
+        &=
+        \sum_{e\in E(M)}
+        \sum_{f\in F(M)}\mu(f,e)\\
+        &=
+        \sum_{e\in E(M)}2\\
+        &=2|E(M)|.
+\end{align*}
+
+This second proof is the face analogue of
+the usual double-counting argument for
+vertex degrees.
+
+Combining the two handshaking lemmas gives
+the useful identity
+\begin{equation}
+\label{eq:vertex-face-handshaking}
+    \sum_{v\in V(M)}\deg(v)
+    =
+    \sum_{f\in F(M)}\deg(f)
+    =
+    2|E(M)|
+    =
+    |D|.
+\end{equation}
+
+The sum of the vertex degrees is therefore
+always equal to the sum of the face degrees.
+
+\begin{corollary}
+\label{cor:odd-degree-faces}
+Every combinatorial map has an even number
+of faces of odd degree.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:face-handshaking}, the sum of
+the face degrees is even.
+
+Reducing this sum modulo two shows that the
+number of odd-degree faces must be even.
+\end{proof}
+
+\begin{corollary}
+\label{cor:regular-map-face-degree-sum}
+Let $M$ be a combinatorial map having $n$
+vertices, each of degree $k$.
+
+Then
+\[
+    \sum_{f\in F(M)}\deg(f)=kn.
+\]
+\end{corollary}
+
+\begin{proof}
+The sum of the vertex degrees is $kn$.
+
+Apply \cref{eq:vertex-face-handshaking}.
+\end{proof}
+
+In particular, for a four-valent combinatorial
+map having $n$ vertices,
+\begin{equation}
+\label{eq:four-valent-face-degree-sum}
+    \sum_{f\in F(M)}\deg(f)=4n.
+\end{equation}
+
+\begin{corollary}
+\label{cor:minimum-face-degree-bound}
+Suppose every face of a combinatorial map $M$
+has degree at least $r$, where $r>0$.
+
+Then
+\[
+    r|F(M)|\leq 2|E(M)|.
+\]
+\end{corollary}
+
+\begin{proof}
+By the face handshaking lemma,
+\[
+    r|F(M)|
+    \leq
+    \sum_{f\in F(M)}\deg(f)
+    =
+    2|E(M)|.
+\]
+\end{proof}
+
+This inequality will be particularly useful
+when combined with Euler's formula.
+
+\subsection{Face Degree Distributions}
+\label{subsec:face-degree-distributions}
+
+The number of faces of a combinatorial map
+is useful, but it does not capture the full
+information provided by the face permutation.
+
+We may obtain a finer description by counting
+the faces of each possible degree.
+
+\begin{definition}
+\label{def:face-degree-distribution}
+For a combinatorial map $M$ and a positive
+integer $j$, define
+\[
+    f_j(M)
+    =
+    |\{f\in F(M):\deg(f)=j\}|.
+\]
+
+The sequence
+\[
+    (f_1(M),f_2(M),f_3(M),\ldots)
+\]
+is called the \emph{face degree distribution}
+of $M$.
+\end{definition}
+\index{face!degree distribution}
+\index[notation]{fj@$f_j(M)$, number of faces of degree $j$}
+
+Since $M$ is finite, only finitely many
+entries in this sequence are nonzero.
+
+\begin{proposition}
+\label{prop:face-degree-distribution-identities}
+The face degree distribution satisfies
+\begin{align*}
+    \sum_{j\geq 1}f_j(M)&=|F(M)|,\\
+    \sum_{j\geq 1}j f_j(M)&=2|E(M)|.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+The first identity counts each face once.
+
+The second counts each face according to
+its degree and is therefore an immediate
+consequence of \cref{thm:face-handshaking}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:four-valent-face-distribution}
+For a four-valent combinatorial map with $n$
+vertices,
+\[
+    \sum_{j\geq 1}j f_j(M)=4n.
+\]
+\end{corollary}
+
+\begin{example}
+\label{ex:two-loop-face-degrees}
+Recall the three maps considered in
+\cref{ex:two-loop-face-permutations}.
+
+Their face degree distributions are
+\[
+\begin{array}{c|cccc|c}
+    \text{Map} & f_1 & f_2 & f_3 & f_4
+        & \text{Degree sum}\\
+    \hline
+    M_A & 2 & 1 & 0 & 0 & 4\\
+    M_B & 2 & 1 & 0 & 0 & 4\\
+    M_O & 0 & 0 & 0 & 1 & 4
+\end{array}
+\]
+
+The maps have different face structures but
+the same sum of face degrees, as required
+by the face handshaking lemma.
+\end{example}
+
+\begin{proposition}
+\label{prop:face-degree-distribution-invariance}
+The face degree distribution is invariant
+under isomorphism of combinatorial maps.
+
+It is also invariant under reversal of a map.
+\end{proposition}
+
+\begin{proof}
+A map isomorphism conjugates the face
+permutation and therefore preserves its
+cycle lengths.
+
+The invariance under reversal follows from
+\cref{thm:map-reversal-face-cycles}.
+\end{proof}
+
+\subsection{Faces of Small Degree}
+\label{subsec:faces-small-degree}
+
+Faces of small degree will be of particular
+interest in our later study of transformations
+of knot diagrams.
+
+Their identification requires only local
+computations involving the face permutation.
+
+\begin{definition}
+\label{def:monogon-bigon-triangle}
+A face of degree one is called a
+\emph{monogon}.
+
+A face of degree two is called a
+\emph{bigon}, and a face of degree three
+is called a \emph{triangle} or \emph{trigon}.
+
+These terms refer to the lengths of the
+boundary traversals, without requiring that
+their boundaries be simple curves.
+\end{definition}
+\index{monogon}
+\index{bigon}
+\index{trigon}
+
+\begin{proposition}
+\label{prop:monogon-characterization}
+Let $d$ be a dart of a combinatorial map.
+
+The dart $d$ belongs to a monogon if and
+only if
+\[
+    \alpha(d)=\sigma^{-1}(d).
+\]
+\end{proposition}
+
+\begin{proof}
+The dart $d$ belongs to a face of degree one
+if and only if it is a fixed point of $\phi$.
+
+Thus
+\begin{align*}
+    \phi(d)=d
+    &\iff \sigma(\alpha(d))=d\\
+    &\iff \alpha(d)=\sigma^{-1}(d).
+    \qedhere
+\end{align*}
+\end{proof}
+
+\begin{corollary}
+\label{cor:monogon-loop}
+The edge occurring in the boundary of a
+monogon is a loop.
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:monogon-characterization},
+the darts $d$ and $\alpha(d)$ belong to the
+same orbit of $\sigma$.
+
+They are therefore incident to the same
+vertex.
+\end{proof}
+
+The converse is not generally true: a loop
+need not bound a monogon.
+
+Its contribution to the face structure
+depends upon the relative positions of its
+two darts in the rotation system.
+
+\begin{proposition}
+\label{prop:bigon-characterization}
+A dart $d$ belongs to a bigon if and only if
+\[
+    \phi(d)\ne d
+    \qquad\text{and}\qquad
+    \phi^2(d)=d.
+\]
+\end{proposition}
+
+\begin{proof}
+These conditions state precisely that the
+period of $d$ under $\phi$ is two.
+\end{proof}
+
+\begin{proposition}
+\label{prop:trigon-characterization}
+A dart $d$ belongs to a trigon if and only if
+\[
+    \phi(d)\ne d
+    \qquad\text{and}\qquad
+    \phi^3(d)=d.
+\]
+\end{proposition}
+
+\begin{proof}
+If $\phi^3(d)=d$, then the period of $d$
+divides three.
+
+Since three is prime, the period is either
+one or three.
+
+The condition $\phi(d)\ne d$ excludes the
+first possibility.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw[dart] (0,0)
+            .. controls (-1,1.5) and (1,1.5)
+            .. (0,0);
+        \node[vertex] at (0,0) {};
+        \node at (0,0.7) {$f$};
+        \node at (0,-0.5) {Monogon};
+    \end{scope}
+    \begin{scope}[xshift=3.5cm]
+        \draw[dart] (-0.8,0)
+            to[bend left=50] (0.8,0);
+        \draw[dart] (-0.8,0)
+            to[bend right=50] (0.8,0);
+        \node[vertex] at (-0.8,0) {};
+        \node[vertex] at (0.8,0) {};
+        \node at (0,0) {$f$};
+        \node at (0,-0.85) {Bigon};
+    \end{scope}
+    \begin{scope}[xshift=7cm]
+        \draw[dart] (-0.8,0)--(0.8,0)
+            --(0,1.2)--cycle;
+        \node[vertex] at (-0.8,0) {};
+        \node[vertex] at (0.8,0) {};
+        \node[vertex] at (0,1.2) {};
+        \node at (0,0.4) {$f$};
+        \node at (0,-0.5) {Trigon};
+    \end{scope}
+\end{tikzpicture}
+\caption{Typical nondegenerate realizations of
+faces of degree one, two, and three.
+Additional incident edges are omitted.}
+\label{fig:small-degree-faces}
+\end{figure}
+
+The configurations illustrated in
+\cref{fig:small-degree-faces} will arise naturally
+when we consider the three Reidemeister moves.
+
+Care will be necessary, however, when using
+the face degree alone to identify a candidate
+for a diagram transformation.
+
+A face of degree two, for example, need not
+have two distinct boundary edges. Similarly,
+a face of degree three need not have three
+distinct boundary vertices.
+
+Furthermore, in a disconnected plane drawing,
+a region bounded by a small face traversal
+may contain other components of the drawing.
+
+Consequently, additional geometric or
+combinatorial conditions may be necessary
+before a local transformation can be performed.
+
+\subsection{Bipartite Graphs and Face Parity}
+\label{subsec:bipartite-face-parity}
+
+The interpretation of face boundaries as
+closed walks allows certain elementary
+graph-theoretic results to be transferred
+directly to combinatorial maps.
+
+\begin{theorem}
+\label{thm:bipartite-map-even-faces}
+If the underlying graph of a combinatorial
+map is bipartite, then every face of the map
+has even degree.
+\end{theorem}
+
+\begin{proof}
+Every edge of a bipartite graph joins a
+vertex in one part to a vertex in the other
+part.
+
+A walk in such a graph therefore alternates
+between the two parts at every step.
+
+A closed walk must return to the part in
+which it began, and consequently has even
+length.
+
+Every face boundary is a closed walk by
+\cref{thm:face-boundary-closed-walk}.
+
+Its length, which is the degree of the face,
+is therefore even.
+\end{proof}
+
+This theorem requires neither connectivity
+nor planarity.
+
+The converse does not hold for arbitrary
+combinatorial maps.
+
+\begin{example}
+\label{ex:even-faces-not-bipartite}
+Consider the one-vertex map $M_O$ of
+\cref{ex:two-loop-face-permutations}.
+
+Its unique face has degree four.
+
+Nevertheless, its underlying graph is not
+bipartite, since it contains loops.
+\end{example}
+
+We shall later see that planarity supplies
+an important additional hypothesis under
+which an appropriate converse can be
+established.
+
+\begin{exercise}
+\label{ex:bigon-repeated-edge}
+Suppose a face of degree two traverses
+the same edge twice.
+
+Show that both endpoints of this edge
+have degree one, and consequently that
+the edge constitutes an entire connected
+component of the map.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:simple-map-minimum-face-degree}
+Let $M$ be a connected combinatorial map
+whose underlying graph is simple and has
+at least three vertices.
+
+Show that every face of $M$ has degree
+at least three.
+
+Deduce that
+\[
+    3|F(M)|\leq 2|E(M)|.
+\]
+\end{exercise}
+
+\begin{hint}
+A monogon requires a loop.
+
+A bigon in a simple graph must traverse
+the same edge twice. Apply the preceding
+exercise.
+\end{hint}
+
+\begin{exercise}
+\label{ex:face-incidence-matrix}
+Enumerate the faces of a combinatorial map
+by $f_1,\ldots,f_p$ and its edges by
+$e_1,\ldots,e_q$.
+
+Define the $p\times q$ matrix $B$ by
+\[
+    B_{ij}=\mu(f_i,e_j).
+\]
+
+Show that every column sum of $B$ is two
+and that its row sums are the face degrees.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:four-valent-average-face-degree}
+Let $M$ be a nonempty four-valent combinatorial
+map having $n$ vertices and $f$ faces.
+
+Show that its average face degree is
+\[
+    \frac{4n}{f}.
+\]
+
+Deduce that at least one face has degree
+no greater than
+\[
+    \left\lfloor\frac{4n}{f}\right\rfloor.
+\]
+\end{exercise}
+
+We now have a description of the vertices,
+edges, faces, and connected components of
+a combinatorial map, expressed entirely in
+terms of its two defining permutations.
+
+The symmetry between vertex degrees and
+face degrees suggests a further construction
+in which the roles of vertices and faces
+are interchanged.
+
+This construction is known as duality and
+is the subject of the following section.
+

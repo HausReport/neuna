@@ -1,0 +1,164 @@
+\section{Connectivity}
+\label{sec:connectivity}
+
+Walks allow us to establish a relationship between
+vertices that depends only upon the incidence
+structure of a graph.
+
+\begin{definition}
+\label{def:connected-vertices}
+Two vertices $u$ and $v$ of a multigraph $G$ are
+said to be \emph{connected}, written
+\[
+    u\sim_G v,
+\]
+if there exists a walk from $u$ to $v$.
+\end{definition}
+
+By \cref{prop:walk-contains-path}, we may equivalently
+require the existence of a path from $u$ to $v$.
+
+\begin{theorem}
+\label{thm:connectivity-equivalence}
+Connectivity is an equivalence relation on the
+vertex set of a multigraph.
+\end{theorem}
+
+\begin{proof}
+We establish the three defining properties of an
+equivalence relation.
+
+\begin{enumerate}
+    \item \emph{Reflexivity.}
+          The walk of length zero at $v$ establishes
+          that $v\sim_G v$.
+
+    \item \emph{Symmetry.}
+          If $W$ is a walk from $u$ to $v$, then
+          $W^{-1}$ is a walk from $v$ to $u$.
+
+    \item \emph{Transitivity.}
+          If $W$ is a walk from $u$ to $v$ and
+          $W'$ is a walk from $v$ to $w$, then
+          $W\cdot W'$ is a walk from $u$ to $w$.
+\end{enumerate}
+
+Thus $\sim_G$ is an equivalence relation.
+\end{proof}
+
+\begin{definition}
+\label{def:graph-component}
+A \emph{connected component} of a multigraph $G$
+is the subgraph determined by an equivalence class
+of $\sim_G$, together with all edges incident to
+vertices in that class.
+\end{definition}
+
+We denote the set of connected components by
+\[
+    \pi_0(G).
+\]
+
+For a finite graph, we define its component count by
+\[
+    c(G)=|\pi_0(G)|.
+\]
+
+\begin{definition}
+A multigraph $G$ is said to be \emph{connected} if
+its vertex set is nonempty and
+\[
+    u\sim_G v
+    \qquad\text{for all }u,v\in V.
+\]
+\end{definition}
+
+Equivalently, a graph is connected if and only if
+\[
+    c(G)=1.
+\]
+
+Under this convention, the empty graph has no
+connected components and is not connected.
+
+\begin{proposition}
+The connected components of a multigraph partition
+its vertex set and its edge set.
+\end{proposition}
+
+\begin{proof}
+Since connectivity is an equivalence relation, its
+equivalence classes partition the vertex set.
+
+Every edge joins two connected vertices, since that
+edge itself determines a walk between its endpoints.
+Thus both endpoints of an edge belong to the same
+connected component.
+
+Consequently, every edge belongs to precisely one
+connected component.
+\end{proof}
+
+\begin{corollary}
+If $G$ is $k$-regular, then every connected component
+of $G$ is $k$-regular.
+\end{corollary}
+
+\begin{proof}
+Every edge incident to a vertex belongs to the same
+connected component as that vertex. Hence passage to
+a connected component preserves vertex degrees.
+\end{proof}
+
+\subsection{Connectivity in Directed Graphs}
+
+For a directed multigraph, there are two natural
+notions of connectivity.
+
+\begin{definition}
+A directed multigraph is \emph{weakly connected}
+if its underlying undirected multigraph is connected.
+
+It is \emph{strongly connected} if its vertex set
+is nonempty and, for every ordered pair of vertices
+$(u,v)$, there exists a directed walk from $u$ to $v$.
+\end{definition}
+
+Every strongly connected directed graph is weakly
+connected, but the converse does not generally hold.
+\index{connectivity}\index{graph!connected component}
+\index{connectivity!weak}\index{connectivity!strong}
+
+\begin{example}
+The directed graph
+\[
+    1\longrightarrow 2\longrightarrow 3
+\]
+is weakly connected but not strongly connected.
+
+There exists a directed walk from $1$ to $3$, but
+there is no directed walk from $3$ to $1$.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=above:$1$] (a) at (0,0) {};
+    \node[vertex,label=above:$2$] (b) at (1.8,0) {};
+    \node[vertex,label=above:$3$] (c) at (3.6,0) {};
+    \draw[->,thick] (a)--(b);
+    \draw[->,thick] (b)--(c);
+    \node at (1.8,-.7) {weakly connected, not strongly connected};
+\end{tikzpicture}
+\caption{For the directed path, forgetting arrow directions makes the
+underlying graph connected, but directed travel is not possible in both
+directions.}
+\label{fig:weak-not-strong}
+\end{figure}
+
+The example shows why directed connectivity has two meanings. Weak
+connectivity asks whether a route exists after ignoring orientations;
+strong connectivity requires a directed route for every ordered pair of
+vertices.
+
+

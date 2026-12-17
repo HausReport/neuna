@@ -1,0 +1,276 @@
+\section{Rotation Systems}
+\label{sec:rotation-systems}
+
+In the preceding chapter, we developed a
+representation of multigraphs in terms of darts
+and an edge involution.
+
+Recall that a dart graph is specified by a tuple
+\[
+    G=(V,D,\iota,\alpha),
+\]
+where $V$ is the vertex set, $D$ is the dart set,
+\[
+    \iota:D\longrightarrow V
+\]
+is the incidence map, and
+\[
+    \alpha:D\longrightarrow D
+\]
+is a fixed-point-free involution.
+
+For each vertex $v\in V$, we write
+\[
+    D_v=\{d\in D:\iota(d)=v\}
+\]
+for the set of darts incident to $v$.
+
+The graph determines which darts are incident to
+a particular vertex, but does not, by itself,
+determine their arrangement around that vertex.
+
+When a graph is drawn in an oriented plane, a
+cyclic ordering of the incident darts is naturally
+induced at each nonisolated vertex.
+
+For a sufficiently regular drawing, this ordering
+may be recovered by following a small circle
+clockwise around the vertex and recording the
+incident edges as they are encountered.
+
+We now abstract this additional structure from
+the geometric drawing.
+
+\begin{definition}
+\label{def:rotation-system}
+A \emph{rotation system} on a finite graph is an
+assignment of a cyclic ordering to the incident
+dart set $D_v$ of every nonisolated vertex $v$.
+\end{definition}
+\index{rotation system}
+
+An isolated vertex has no incident darts and
+requires no such assignment.
+
+The term rotation refers to the local arrangement
+of the darts around a vertex. It does not refer
+to the orientation of an edge.
+
+In particular, a rotation system may be defined
+on a graph whose edges have not been assigned
+directions.
+
+\begin{example}
+\label{ex:distinct-rotation-systems}
+Consider a vertex with four distinct incident
+darts $a,b,c,d$.
+
+The cyclic orderings
+\[
+    [a,b,c,d]_{\mathrm{cyc}}
+    \qquad\text{and}\qquad
+    [a,c,b,d]_{\mathrm{cyc}}
+\]
+determine different local rotations.
+
+In the first ordering, $a$ and $c$ are opposite.
+In the second ordering, they are adjacent.
+
+The incidence structure of the underlying graph
+is unaffected by this distinction.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \foreach \name/\angle in
+            {a/90,b/0,c/-90,d/180}{
+            \draw[dart] (0,0)--(\angle:0.9);
+            \node at (\angle:1.2) {$\name$};
+        }
+        \node[vertex] at (0,0) {};
+        \node at (0,-1.8)
+            {$[a,b,c,d]_{\mathrm{cyc}}$};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \foreach \name/\angle in
+            {a/90,c/0,b/-90,d/180}{
+            \draw[dart] (0,0)--(\angle:0.9);
+            \node at (\angle:1.2) {$\name$};
+        }
+        \node[vertex] at (0,0) {};
+        \node at (0,-1.8)
+            {$[a,c,b,d]_{\mathrm{cyc}}$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Different local rotations on the same
+set of incident darts.}
+\label{fig:distinct-local-rotations}
+\end{figure}
+
+The cyclic ordering at each nonisolated vertex
+determines a successor permutation of the darts
+incident to that vertex.
+
+Since the incident dart sets are pairwise disjoint,
+these local permutations may be combined into a
+single permutation of the entire dart set.
+
+\begin{definition}
+\label{def:rotation-permutation}
+Let $G=(V,D,\iota,\alpha)$ be a finite dart graph
+equipped with a rotation system.
+
+For each nonisolated vertex $v$, let $\sigma_v$
+be the successor permutation of $D_v$.
+
+The \emph{rotation permutation} of $G$ is the
+permutation
+\[
+    \sigma:D\longrightarrow D
+\]
+defined by
+\[
+    \sigma(d)=\sigma_{\iota(d)}(d).
+\]
+\end{definition}
+\index{rotation permutation}
+\index[notation]{sigma@$\sigma$, rotation permutation}
+
+We may equivalently regard $\sigma$ as the product
+of the local permutations $\sigma_v$, each extended
+by the identity outside $D_v$.
+
+Since these permutations have disjoint supports,
+they commute.
+
+\begin{proposition}
+\label{prop:rotation-preserves-incidence}
+The rotation permutation preserves incidence:
+\[
+    \iota(\sigma(d))=\iota(d)
+\]
+for every $d\in D$.
+\end{proposition}
+
+\begin{proof}
+By definition, $\sigma(d)$ belongs to the same
+incident dart set as $d$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:rotation-orbits-vertices}
+Let $\sigma$ be the rotation permutation of a
+finite graph equipped with a rotation system.
+
+The orbits of $\sigma$ are precisely the nonempty
+incident dart sets $D_v$.
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:rotation-preserves-incidence}, iteration
+of $\sigma$ cannot move a dart from one incident
+dart set to another.
+
+On each nonempty incident dart set $D_v$, the
+restriction of $\sigma$ is the successor permutation
+of a cyclic ordering of $D_v$.
+
+By \cref{thm:cyclic-ordering-permutation}, this
+restriction has precisely one orbit.
+
+Consequently, each nonempty $D_v$ is an orbit
+of $\sigma$, and every orbit arises in this manner.
+\end{proof}
+
+\begin{corollary}
+\label{cor:rotation-vertex-count}
+Let $G$ be a finite graph without isolated vertices,
+and let $\sigma$ be its rotation permutation. Then
+\[
+    |V|=c(\sigma).
+\]
+\end{corollary}
+
+\begin{corollary}
+\label{cor:rotation-vertex-degree}
+The degree of a nonisolated vertex is equal to
+the cardinality of the corresponding orbit of
+the rotation permutation.
+
+Equivalently, if $d$ is incident to $v$, then
+the period of $d$ under $\sigma$ is $\deg(v)$.
+\end{corollary}
+
+Thus the rotation permutation encodes not only
+the local ordering of the darts but also the
+partition of the dart set into vertices.
+
+\begin{theorem}
+\label{thm:rotation-system-count}
+Let $G$ be a finite graph and let $V^+$ denote
+its set of nonisolated vertices.
+
+The number of rotation systems on $G$ is
+\[
+    \prod_{v\in V^+}(\deg(v)-1)!.
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:cyclic-ordering-count}, the incident
+dart set at each nonisolated vertex admits precisely
+$(\deg(v)-1)!$ cyclic orderings.
+
+The choice of a cyclic ordering at one vertex
+places no restriction upon the choices at the
+other vertices.
+
+The result follows from the multiplication principle.
+\end{proof}
+
+\begin{corollary}
+\label{cor:four-regular-rotation-count}
+A finite four-regular graph with $n$ vertices
+admits precisely
+\[
+    6^n
+\]
+rotation systems.
+\end{corollary}
+
+\begin{remark}
+The count in \cref{thm:rotation-system-count}
+distinguishes individual darts and vertices.
+
+It does not identify rotation systems related
+by automorphisms of the underlying graph.
+Nor does it require that the rotation systems
+admit realizations in the plane.
+\end{remark}
+
+The latter distinction is particularly important.
+Although a graph may admit a plane embedding,
+not every rotation system on that graph need
+arise from a plane embedding.
+
+We shall eventually associate a genus with a
+rotation system. This will provide a means of
+distinguishing those rotation systems that admit
+realizations in the plane from those requiring
+surfaces of positive genus.
+
+\begin{exercise}
+\label{ex:rotation-system-count}
+Determine the number of rotation systems on each
+of the following graphs:
+\begin{enumerate}
+    \item A cycle on $n$ vertices.
+    \item The complete graph $K_4$.
+    \item The complete graph $K_5$.
+    \item A graph consisting of one vertex and
+          two loops.
+\end{enumerate}
+\end{exercise}
+

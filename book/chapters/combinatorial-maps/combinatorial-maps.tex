@@ -1,0 +1,809 @@
+\section{Combinatorial Maps}
+\label{sec:combinatorial-maps}
+
+We have now associated two permutations with a
+finite graph equipped with a rotation system.
+
+The edge involution $\alpha$ partitions the dart
+set into pairs, each corresponding to an edge.
+
+The rotation permutation $\sigma$ partitions the
+dart set into cyclically ordered subsets, each
+corresponding to a nonisolated vertex.
+
+Remarkably, these two permutations contain
+sufficient information to recover both the graph
+and its rotation system, provided that the graph
+has no isolated vertices.
+
+This observation is the foundation of the theory
+of combinatorial maps
+\cite{edmonds1960,jacques1969,youngs1963,
+      ringel1974,cori1992,lando2004}.
+
+\begin{definition}
+\label{def:combinatorial-map}
+A \emph{combinatorial map} is a tuple
+\[
+    M=(D,\sigma,\alpha),
+\]
+where $D$ is a finite set of darts and
+$\sigma,\alpha\in\mathfrak{S}(D)$ are permutations
+satisfying
+\[
+    \alpha^2=\operatorname{id}_D
+\]
+and
+\[
+    \alpha(d)\ne d
+    \qquad\text{for every }d\in D.
+\]
+
+We call $\sigma$ the rotation permutation and
+$\alpha$ the edge involution.
+\end{definition}
+\index{combinatorial map}
+\index[notation]{M@$M=(D,\sigma,\alpha)$, combinatorial map}
+
+We do not require that a combinatorial map be
+connected. Nor do we require that it admit a
+realization in the plane.
+
+Both of these properties will be investigated
+subsequently.
+
+\begin{definition}
+\label{def:map-vertices-edges}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map.
+
+The \emph{vertices} of $M$ are the orbits of
+$\sigma$, and its \emph{edges} are the orbits
+of $\alpha$.
+
+We denote the corresponding sets by
+\[
+    V(M)=D/{\sim_\sigma}
+\]
+and
+\[
+    E(M)=D/{\sim_\alpha}.
+\]
+\end{definition}
+
+For a dart $d\in D$, we write
+\[
+    [d]_\sigma\in V(M)
+    \qquad\text{and}\qquad
+    [d]_\alpha\in E(M)
+\]
+for its vertex and edge, respectively.
+
+Since $\alpha$ is a fixed-point-free involution,
+every edge has precisely two darts:
+\[
+    [d]_\alpha=\{d,\alpha(d)\}.
+\]
+
+The endpoints of this edge are the vertices
+\[
+    [d]_\sigma
+    \qquad\text{and}\qquad
+    [\alpha(d)]_\sigma.
+\]
+
+These endpoints need not be distinct.
+
+\begin{definition}
+\label{def:map-underlying-graph}
+The \emph{underlying graph} of a combinatorial map
+$M=(D,\sigma,\alpha)$ is the dart graph
+\[
+    G(M)=(V(M),D,\iota_M,\alpha),
+\]
+where
+\[
+    \iota_M(d)=[d]_\sigma.
+\]
+\end{definition}
+\index{combinatorial map!underlying graph}
+
+Each vertex of $G(M)$ inherits a cyclic ordering
+from the restriction of $\sigma$ to the corresponding
+orbit.
+
+\begin{theorem}
+\label{thm:map-rotation-correspondence}
+There is a one-to-one correspondence, up to
+isomorphism, between finite combinatorial maps
+and finite dart graphs without isolated vertices
+equipped with rotation systems.
+\end{theorem}
+
+\begin{proof}
+Let $G=(V,D,\iota,\alpha)$ be a finite dart graph
+without isolated vertices, equipped with a rotation
+system.
+
+By \cref{def:rotation-permutation}, its rotation
+system determines a permutation $\sigma$ of $D$.
+We obtain the combinatorial map
+\[
+    M=(D,\sigma,\alpha).
+\]
+
+Conversely, let $M=(D,\sigma,\alpha)$ be a
+combinatorial map.
+
+By \cref{def:map-underlying-graph}, we obtain a
+dart graph whose vertices are the orbits of
+$\sigma$. The restriction of $\sigma$ to each
+orbit determines a cyclic ordering of the
+corresponding incident dart set.
+
+It remains to show that the two constructions
+are inverse up to isomorphism.
+
+Beginning with a graph, the reconstructed vertices
+are precisely its nonempty incident dart sets,
+by \cref{thm:rotation-orbits-vertices}. Since
+the graph has no isolated vertices, the assignment
+\[
+    v\longmapsto D_v
+\]
+is a bijection between the original vertex set
+and the reconstructed vertex set.
+
+This bijection preserves incidence, while the
+dart set, edge involution, and local rotations
+remain unchanged.
+
+Beginning instead with a combinatorial map,
+the rotation permutation reconstructed from
+its local cyclic orderings is exactly $\sigma$.
+The dart set and edge involution are likewise
+unchanged.
+
+The constructions are therefore inverse up to
+isomorphism.
+\end{proof}
+
+\begin{remark}
+\label{rem:maps-isolated-vertices}
+The exclusion of isolated vertices in
+\cref{thm:map-rotation-correspondence} is necessary.
+
+An isolated vertex has no incident darts and
+therefore cannot be recovered from either
+permutation.
+
+If isolated vertices are required, they must be
+recorded separately.
+\end{remark}
+
+\begin{proposition}
+\label{prop:map-vertex-edge-count}
+Let $M=(D,\sigma,\alpha)$ be a combinatorial map.
+Then
+\[
+    |V(M)|=c(\sigma)
+\]
+and
+\[
+    |E(M)|=c(\alpha)=\frac{|D|}{2}.
+\]
+\end{proposition}
+
+\begin{proof}
+The first two equalities follow from the definitions
+of the vertex and edge sets.
+
+The remaining equality follows from the fact that
+every orbit of $\alpha$ has cardinality two.
+\end{proof}
+
+\begin{example}
+\label{ex:map-single-edge}
+Consider the dart set $D=\{0,1\}$ and the
+permutations
+\[
+    \sigma=(0)(1),
+    \qquad
+    \alpha=(0\,1).
+\]
+
+The rotation permutation has two orbits, each
+of cardinality one.
+
+The edge involution has one orbit of cardinality
+two.
+
+The underlying graph therefore consists of two
+vertices joined by a single edge.
+\end{example}
+
+\begin{example}
+\label{ex:map-single-loop}
+Consider the same dart set and edge involution,
+but now take
+\[
+    \sigma=(0\,1),
+    \qquad
+    \alpha=(0\,1).
+\]
+
+Both permutations have precisely one orbit.
+
+The underlying graph consists of one vertex
+of degree two and a single loop.
+\end{example}
+
+These two examples illustrate how the rotation
+permutation encodes the vertex structure of the
+graph. The same pairing of darts may describe
+quite different graphs when accompanied by
+different rotation permutations.
+
+\begin{example}
+\label{ex:map-two-loops}
+Let
+\[
+    D=\{0,1,2,3\},
+    \qquad
+    \sigma=(0\,1\,2\,3).
+\]
+
+There are three possible fixed-point-free
+involutions of $D$:
+\begin{align*}
+    \alpha_A &= (0\,1)(2\,3),\\
+    \alpha_B &= (0\,3)(1\,2),\\
+    \alpha_O &= (0\,2)(1\,3).
+\end{align*}
+
+Each of the resulting combinatorial maps has
+one vertex of degree four and two edges.
+
+In each case, the underlying graph consists of
+one vertex and two loops.
+
+The distinction between the maps lies in the
+arrangement of the paired darts around the vertex.
+The first two involutions pair adjacent darts,
+whereas the third pairs opposite darts.
+
+We shall see that these maps need not have the
+same genus.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \foreach \i/\a in
+            {0/90,1/0,2/-90,3/180}{
+            \draw[dart] (0,0)--(\a:0.7);
+            \node at (\a:1) {$\i$};
+            \coordinate (d\i) at (\a:0.7);
+        }
+        \node[vertex] at (0,0) {};
+        \draw (d0) .. controls (0.7,1.1)
+            and (1.1,0.7) .. (d1);
+        \draw (d2) .. controls (-0.7,-1.1)
+            and (-1.1,-0.7) .. (d3);
+        \node at (0,-1.6) {$\alpha_A$};
+    \end{scope}
+    \begin{scope}[xshift=3.5cm]
+        \foreach \i/\a in
+            {0/90,1/0,2/-90,3/180}{
+            \draw[dart] (0,0)--(\a:0.7);
+            \node at (\a:1) {$\i$};
+            \coordinate (d\i) at (\a:0.7);
+        }
+        \node[vertex] at (0,0) {};
+        \draw (d0) .. controls (-0.7,1.1)
+            and (-1.1,0.7) .. (d3);
+        \draw (d1) .. controls (1.1,-0.7)
+            and (0.7,-1.1) .. (d2);
+        \node at (0,-1.6) {$\alpha_B$};
+    \end{scope}
+    \begin{scope}[xshift=7cm]
+        \foreach \i/\a in
+            {0/90,1/0,2/-90,3/180}{
+            \draw[dart] (0,0)--(\a:0.7);
+            \node at (\a:1) {$\i$};
+            \coordinate (d\i) at (\a:0.7);
+        }
+        \node[vertex] at (0,0) {};
+        \draw[dashed] (d0) .. controls (1.8,1.2)
+            and (1.8,-1.2) .. (d2);
+        \draw[dashed] (d1) .. controls (1.2,1.8)
+            and (-1.2,1.8) .. (d3);
+        \node at (0,-1.6) {$\alpha_O$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Three pairings of the darts at a single
+four-valent vertex. The dashed curves in the
+third picture indicate pairings rather than a
+crossing-free plane embedding.}
+\label{fig:map-two-loops}
+\end{figure}
+
+\subsection{Isomorphisms of Combinatorial Maps}
+\label{subsec:map-isomorphisms}
+
+The particular names assigned to darts are not
+intrinsic properties of a combinatorial map.
+
+A relabeling of the darts should preserve both
+the edge pairings and the local cyclic orderings.
+
+\begin{definition}
+\label{def:map-isomorphism}
+Let
+\[
+    M=(D,\sigma,\alpha)
+    \qquad\text{and}\qquad
+    M'=(D',\sigma',\alpha')
+\]
+be combinatorial maps.
+
+An \emph{isomorphism} from $M$ to $M'$ is a
+bijection
+\[
+    f:D\longrightarrow D'
+\]
+such that
+\begin{align*}
+    f\circ\sigma &= \sigma'\circ f,\\
+    f\circ\alpha &= \alpha'\circ f.
+\end{align*}
+
+If such an isomorphism exists, we say that $M$
+and $M'$ are isomorphic and write $M\cong M'$.
+\end{definition}
+\index{combinatorial map!isomorphism}
+
+Equivalently, the two permutations of $M'$ are
+obtained from those of $M$ by simultaneous
+conjugation:
+\begin{align*}
+    \sigma' &= f\circ\sigma\circ f^{-1},\\
+    \alpha' &= f\circ\alpha\circ f^{-1}.
+\end{align*}
+
+\begin{proposition}
+\label{prop:map-isomorphism-equivalence}
+Isomorphism of combinatorial maps is an
+equivalence relation.
+\end{proposition}
+
+\begin{proof}
+The identity bijection is an isomorphism from a
+map to itself.
+
+The inverse of an isomorphism satisfies the
+corresponding identities in the reverse direction.
+
+Finally, the composition of two isomorphisms
+satisfies the required identities by associativity
+of composition.
+\end{proof}
+
+\begin{proposition}
+\label{prop:map-isomorphism-graph}
+An isomorphism of combinatorial maps induces an
+isomorphism of their underlying graphs, preserving
+the cyclic ordering at every vertex.
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+    f\circ\sigma=\sigma'\circ f,
+\]
+iteration gives
+\[
+    f\circ\sigma^k=(\sigma')^k\circ f
+\]
+for every nonnegative integer $k$.
+
+Consequently, $f$ maps each orbit of $\sigma$
+bijectively onto an orbit of $\sigma'$, preserving
+its cyclic ordering.
+
+Similarly, since
+\[
+    f\circ\alpha=\alpha'\circ f,
+\]
+the two darts of an edge are mapped to the two
+darts of an edge.
+
+The resulting bijections of vertices and edges
+preserve incidence by construction.
+\end{proof}
+
+The converse need not hold for an isomorphism
+of the underlying graphs alone: such an isomorphism
+may fail to preserve the local cyclic orderings.
+
+\begin{definition}
+\label{def:map-automorphism}
+An isomorphism from a combinatorial map to itself
+is called an \emph{automorphism}.
+\end{definition}
+\index{combinatorial map!automorphism}
+
+\begin{proposition}
+\label{prop:map-automorphism-group}
+The automorphisms of a combinatorial map
+$M=(D,\sigma,\alpha)$ form a subgroup of
+$\mathfrak{S}(D)$.
+
+More precisely,
+\[
+    \operatorname{Aut}(M)=
+    \{f\in\mathfrak{S}(D):
+        f\circ\sigma=\sigma\circ f,\;
+        f\circ\alpha=\alpha\circ f\}.
+\]
+\end{proposition}
+\index[notation]{Aut@$\operatorname{Aut}(M)$,
+    automorphism group}
+
+\begin{proof}
+The identity permutation commutes with both
+$\sigma$ and $\alpha$.
+
+The composition of two permutations commuting
+with $\sigma$ and $\alpha$ also commutes with
+both.
+
+The inverse of any such permutation has the
+same property.
+
+Thus the automorphisms form a subgroup of
+$\mathfrak{S}(D)$.
+\end{proof}
+
+\subsection{Reversal of a Combinatorial Map}
+\label{subsec:map-reversal}
+
+\begin{definition}
+\label{def:map-reversal}
+The \emph{reversal} of a combinatorial map
+\[
+    M=(D,\sigma,\alpha)
+\]
+is the combinatorial map
+\[
+    \overline{M}=(D,\sigma^{-1},\alpha).
+\]
+\end{definition}
+\index{combinatorial map!reversal}
+
+Reversal changes the cyclic ordering at every
+vertex while leaving the edge pairings unchanged.
+
+\begin{proposition}
+\label{prop:map-reversal-graph}
+A combinatorial map and its reversal have the
+same underlying dart graph.
+\end{proposition}
+
+\begin{proof}
+A permutation and its inverse have precisely
+the same orbits.
+
+Hence $\sigma$ and $\sigma^{-1}$ determine the
+same vertex set and incidence map.
+
+The edge involution is unchanged.
+\end{proof}
+
+Geometrically, reversal corresponds to reversing
+the orientation of a surface in which the map
+is realized.
+
+For a map realized in the plane, reflection of
+the entire drawing reverses all of its local
+cyclic orderings.
+
+It is important to distinguish such a reflection
+from a relabeling of darts. The former reverses
+the rotation system, while the latter preserves
+it under the correspondence of dart labels.
+
+\begin{exercise}
+\label{ex:map-double-reversal}
+Show that
+\[
+    \overline{\overline{M}}=M
+\]
+for every combinatorial map $M$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:map-two-loop-isomorphism}
+Consider the three combinatorial maps of
+\cref{ex:map-two-loops}.
+
+Show that the maps associated with $\alpha_A$
+and $\alpha_B$ are isomorphic.
+
+Show that neither is isomorphic to the map
+associated with $\alpha_O$.
+\end{exercise}
+
+\begin{hint}
+Every permutation of $D$ commuting with
+$\sigma=(0\,1\,2\,3)$ is a power of $\sigma$.
+Consider the effect of these powers on the
+three edge involutions.
+\end{hint}
+
+\subsection{A Fixed Rotation Representation}
+\label{subsec:fixed-rotation-representation}
+
+The general definition of a combinatorial map
+allows both the rotation permutation and the
+edge involution to vary independently.
+
+When studying regular graphs, however, it is
+often convenient to choose a standard dart set
+and fix the rotation permutation in advance.
+
+Suppose that we wish to represent combinatorial
+maps of $k$-regular graphs with $n$ vertices,
+where $k$ is positive.
+
+We may take the vertex set to be
+\[
+    V_n=\{0,1,\ldots,n-1\}
+\]
+and the dart set to be
+\[
+    D_{n,k}=V_n\times\mathbb Z/k\mathbb Z.
+\]
+
+The first coordinate identifies the vertex,
+while the second identifies the dart's position
+in the cyclic ordering at that vertex.
+
+We refer to this second coordinate as the
+\emph{port} of the dart.
+\index{port}
+
+The rotation permutation is then given by
+\[
+    \sigma(v,i)=(v,i+1),
+\]
+where addition in the second coordinate is
+performed modulo $k$.
+
+\begin{proposition}
+\label{prop:standard-rotation-orbits}
+The orbits of the standard rotation permutation
+on $D_{n,k}$ are precisely the sets
+\[
+    \{v\}\times\mathbb Z/k\mathbb Z,
+    \qquad v\in V_n.
+\]
+
+Every such orbit has cardinality $k$.
+\end{proposition}
+
+\begin{proof}
+Iteration of $\sigma$ leaves the first coordinate
+unchanged and successively adds one to the second
+coordinate modulo $k$.
+
+The result follows.
+\end{proof}
+
+\begin{theorem}
+\label{thm:regular-map-standard-form}
+Every combinatorial map with $n$ vertices, each
+of degree $k>0$, is isomorphic to a combinatorial
+map having dart set $D_{n,k}$ and rotation
+permutation
+\[
+    \sigma(v,i)=(v,i+1).
+\]
+\end{theorem}
+
+\begin{proof}
+Enumerate the vertices of the map by the elements
+of $V_n$.
+
+At each vertex $v$, choose a distinguished
+incident dart $d_v$.
+
+Since the orbit corresponding to $v$ has
+cardinality $k$, its elements are precisely
+\[
+    d_v,\sigma(d_v),\ldots,\sigma^{k-1}(d_v).
+\]
+
+Define a relabeling $f$ of the darts by
+\[
+    f(\sigma^i(d_v))=(v,i),
+    \qquad 0\leq i<k.
+\]
+
+The disjointness of the rotation orbits implies
+that $f$ is a bijection.
+
+Under this relabeling, the rotation permutation
+becomes
+\[
+    (v,i)\longmapsto(v,i+1).
+\]
+
+Define the edge involution on the new dart set
+by
+\[
+    \alpha'=f\circ\alpha\circ f^{-1}.
+\]
+
+Conjugation preserves both the involution property
+and the absence of fixed points. Hence $\alpha'$
+is a fixed-point-free involution.
+
+By construction, $f$ is an isomorphism of
+combinatorial maps.
+\end{proof}
+
+\begin{remark}
+The standard representation does not discard
+rotation information.
+
+Rather, it incorporates that information into
+the labeling of the darts. Once the dart labels
+and the standard rotation have been fixed, the
+edge involution contains all remaining information
+required to specify the combinatorial map.
+
+The representation is not canonical, since the
+enumeration of the vertices and the choice of
+the initial dart at each vertex are arbitrary.
+\end{remark}
+
+In these coordinates the vertex incident with $(v,i)$ is the orbit
+$\{v\}\times\mathbb Z/k\mathbb Z$. Identifying this orbit with its
+label gives $\iota_M(v,i)=v$. If an edge joins port $i$ at $u$ to
+port $j$ at $v$, the relabeled involution exchanges its two darts:
+\[
+    \alpha'(u,i)=(v,j),\qquad \alpha'(v,j)=(u,i).
+\]
+Thus the first coordinate tells us where a dart is based. To find the
+other end of its edge we need the wiring, recorded by the field
+\lean{edge} in \cref{lst:quaddart-map4}.
+
+For our principal application, $k=4$. We adopt
+the convention that the four ports are numbered
+clockwise, beginning at the north port.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \foreach \i/\a in {0/90,1/0,2/-90,3/180}{
+        \draw[dart] (0,0)--(\a:1);
+        \node at (\a:1.3) {$\i$};
+    }
+    \node[vertex] at (0,0) {};
+    \draw[->] (65:0.65)
+        arc[start angle=65,end angle=25,radius=0.65];
+    \draw[->] (-25:0.65)
+        arc[start angle=-25,end angle=-65,radius=0.65];
+    \draw[->] (-115:0.65)
+        arc[start angle=-115,end angle=-155,radius=0.65];
+    \draw[->] (155:0.65)
+        arc[start angle=155,end angle=115,radius=0.65];
+\end{tikzpicture}
+\caption{The standard clockwise rotation of
+four ports.}
+\label{fig:standard-four-port-rotation}
+\end{figure}
+
+This representation is adopted by the QuadDart
+library. The dart type is defined by the product
+of a finite vertex type and the integers modulo
+four, as shown in \cref{lst:quaddart-dart}.
+
+\begin{leancode}[
+    caption={The standard dart type and local rotations},
+    label={lst:quaddart-dart}]
+abbrev Dart (n : ℕ) := Fin n × ZMod 4
+
+def rotate (d : Dart n) : Dart n :=
+  (d.1, d.2 + 1)
+
+def rotateBack (d : Dart n) : Dart n :=
+  (d.1, d.2 - 1)
+
+def opposite (d : Dart n) : Dart n :=
+  (d.1, d.2 + 2)
+\end{leancode}
+
+\noindent\begin{minipage}{\linewidth}
+The rotation permutation is implicit in the
+choice of dart representation. Consequently,
+a combinatorial map of a four-regular graph
+may be specified by providing only its edge
+involution, together with proofs of its defining
+properties.
+
+\begin{leancode}[
+    caption={The four-valent combinatorial map structure},
+    label={lst:quaddart-map4}]
+structure Map4 (n : ℕ) where
+  edge : Equiv.Perm (Dart n)
+  edge_involutive : Function.Involutive edge
+  edge_no_fixed : ∀ d, edge d ≠ d
+\end{leancode}
+\end{minipage}\par
+
+The fields \lean{edge_involutive} and
+\lean{edge_no_fixed} ensure that the supplied
+permutation has precisely the properties required
+of an edge involution.
+
+The type \lean{Map4} does not impose connectivity
+or planarity. These are properties to be
+established for individual maps.
+
+We shall return to this specialized representation
+in our study of knot universes. For the remainder
+of this chapter, we continue working with general
+combinatorial maps.
+
+\begin{exercise}
+\label{ex:standard-map-relabeling}
+Consider the standard dart set $D_{n,k}$ and
+its rotation permutation $\sigma$.
+
+Show that every permutation $f$ of $D_{n,k}$
+commuting with $\sigma$ has the form
+\[
+    f(v,i)=(\pi(v),i+r_v),
+\]
+where $\pi$ is a permutation of the vertex set
+and $r_v\in\mathbb Z/k\mathbb Z$ is a rotation
+assigned to vertex $v$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:standard-map-count}
+Let $n$ and $k$ be positive integers such that
+$nk=2m$ is even.
+
+Show that the number of combinatorial maps on
+the standard dart set $D_{n,k}$ with its fixed
+rotation permutation is
+\[
+    (2m-1)!!
+    =
+    \frac{(2m)!}{2^m m!}.
+\]
+
+Here the darts are individually distinguished,
+and maps related by relabeling are not identified.
+\end{exercise}
+
+\begin{hint}
+Count the fixed-point-free involutions of a set
+of cardinality $2m$ by counting partitions of
+that set into unordered pairs.
+\end{hint}
+
+We now possess a representation of a graph
+and its local geometric structure using only
+a finite set and two permutations.
+
+Individually, the orbits of these permutations
+recover the vertices and edges of the graph.
+
+In the following sections, we shall investigate
+what can be recovered by considering the
+permutations together.
+

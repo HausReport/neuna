@@ -1,0 +1,254 @@
+\section{The Edge Involution}
+\label{sec:edge-involution}
+
+Since each edge determines exactly two darts,
+there is a natural operation that exchanges
+the darts belonging to the same edge.
+
+\begin{definition}
+\label{def:edge-involution}
+The \emph{edge involution} is the function
+\[
+    \alpha\colon D\longrightarrow D
+\]
+defined by
+\[
+    \alpha(e,i)=(e,1-i).
+\]
+\end{definition}
+\index{edge involution}
+
+Thus
+\[
+    \alpha(e,0)=(e,1)
+\]
+and
+\[
+    \alpha(e,1)=(e,0).
+\]
+
+\begin{proposition}
+\label{prop:edge-involution-properties}
+The edge involution satisfies
+\[
+    \alpha\circ\alpha=\operatorname{id}_D.
+\]
+
+Moreover, $\alpha$ has no fixed points.
+\end{proposition}
+
+\begin{proof}
+For every dart $(e,i)$,
+\[
+    \alpha(\alpha(e,i))
+    =
+    (e,1-(1-i))
+    =
+    (e,i).
+\]
+
+Thus $\alpha$ is an involution.
+
+Since $i\in\{0,1\}$, we have $i\ne 1-i$.
+Consequently,
+\[
+    \alpha(e,i)\ne(e,i).
+\]
+\end{proof}
+
+In particular, $\alpha$ is a permutation of the
+dart set $D$, and every orbit of $\alpha$ consists
+of precisely two darts.
+
+\begin{definition}
+The \emph{edge orbit} of a dart $d$ is the set
+\[
+    [d]_\alpha=\{d,\alpha(d)\}.
+\]
+\end{definition}
+
+Each edge orbit corresponds to precisely one
+edge of the original multigraph.
+
+The endpoints of that edge are
+\[
+    \iota(d)
+    \qquad\text{and}\qquad
+    \iota(\alpha(d)).
+\]
+
+The edge is a loop precisely when these endpoints
+are equal.
+
+\subsection{The Dart Representation of a Graph}
+
+We may now reverse our construction.
+
+Rather than beginning with vertices and edges and
+subsequently introducing darts, we may regard the
+darts themselves as primitive objects.
+
+\begin{definition}
+\label{def:dart-graph}
+A \emph{dart representation} of a multigraph is
+a tuple
+\[
+    G_D=(V,D,\iota,\alpha),
+\]
+where
+\begin{itemize}
+    \item $V$ is a set of vertices;
+    \item $D$ is a set of darts;
+    \item $\iota\colon D\to V$ is an incidence
+          function;
+    \item $\alpha\colon D\to D$ is a fixed-point-free
+          involution.
+\end{itemize}
+\end{definition}
+
+In this representation, the edges are not
+primitive objects. Instead, they are recovered
+from the orbits of $\alpha$.
+
+\begin{theorem}
+\label{thm:dart-reconstruction}
+Every dart representation
+\[
+    G_D=(V,D,\iota,\alpha)
+\]
+determines an undirected multigraph.
+\end{theorem}
+
+\begin{proof}
+Define a relation on $D$ by
+\[
+    d\sim_\alpha d'
+    \quad\Longleftrightarrow\quad
+    d'=d \text{ or } d'=\alpha(d).
+\]
+
+Since $\alpha$ is an involution, this relation
+is an equivalence relation.
+
+Define the edge set to be the quotient
+\[
+    E=D/{\sim_\alpha}.
+\]
+
+Since $\alpha$ has no fixed points, every
+equivalence class contains precisely two darts.
+
+Define the endpoint function
+\[
+    \partial\colon E\longrightarrow
+        \operatorname{Sym}^2(V)
+\]
+by
+\[
+    \partial([d]_\alpha)
+    =
+    [\iota(d),\iota(\alpha(d))].
+\]
+
+This function is well-defined, since replacing
+$d$ by $\alpha(d)$ merely exchanges the two
+endpoints:
+\begin{align*}
+    [\iota(\alpha(d)),\iota(\alpha^2(d))]
+    &=
+    [\iota(\alpha(d)),\iota(d)]\\
+    &=
+    [\iota(d),\iota(\alpha(d))].
+\end{align*}
+
+Thus
+\[
+    G=(V,E,\partial)
+\]
+is an undirected multigraph.
+\end{proof}
+
+Conversely, every finite undirected multigraph
+admits a dart representation.
+
+Indeed, choose an ordering of the two endpoints
+of each edge, and apply the construction of
+\cref{def:dart-set}, together with the incidence
+function and edge involution.
+
+The chosen endpoint orderings determine the
+labels of the two darts of each edge, but do
+not affect the underlying undirected incidence
+structure.
+
+\begin{theorem}
+\label{thm:graph-dart-correspondence}
+The endpoint-based and dart-based representations
+of finite undirected multigraphs are equivalent
+up to relabelling of vertices, edges and darts.
+\end{theorem}
+
+\begin{proof}
+Begin with an undirected multigraph and choose an
+ordering of the endpoints of each edge.
+
+Construct its dart set $D=E\times\{0,1\}$,
+incidence function $\iota$, and edge involution
+$\alpha$.
+
+Recovering the edge set by
+\cref{thm:dart-reconstruction} gives one edge
+orbit
+\[
+    \{(e,0),(e,1)\}
+\]
+for every original edge $e$.
+
+The correspondence
+\[
+    e\longmapsto\{(e,0),(e,1)\}
+\]
+is bijective and preserves the unordered endpoints
+of every edge.
+
+Conversely, begin with a dart representation
+$(V,D,\iota,\alpha)$.
+
+Recover the multigraph as in
+\cref{thm:dart-reconstruction}.
+
+Choose one representative $d_e$ from each
+edge orbit $e$, and order the endpoints using
+the incidences of $d_e$ and $\alpha(d_e)$.
+
+Construct a new dart set
+\[
+    D'=E\times\{0,1\}.
+\]
+
+The correspondence
+\[
+    (e,i)\longmapsto
+    \begin{cases}
+        d_e, & i=0,\\
+        \alpha(d_e), & i=1
+    \end{cases}
+\]
+is a bijection from $D'$ to $D$.
+
+This bijection preserves incidence and commutes
+with the respective edge involutions.
+
+Hence the two constructions recover the original
+representations up to relabelling.
+\end{proof}
+
+\begin{remark}
+The preceding correspondence does not require
+the graph to be connected, regular or planar.
+
+In particular, isolated vertices, loops and
+parallel edges are all accommodated naturally.
+\end{remark}
+
+

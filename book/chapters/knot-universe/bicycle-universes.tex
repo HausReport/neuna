@@ -1,0 +1,1200 @@
+\section{Bicycle Universes}
+\label{sec:bicycle-universes}
+
+We now introduce a particularly simple
+infinite family of universes.
+
+Begin with $n$ equally spaced vertices
+on a circle. Join successive vertices
+by edges, and then introduce a second
+edge between each successive pair.
+
+The resulting multigraph admits a natural
+planar rotation system in which each
+pair of parallel edges bounds a bigon.
+
+We shall call the resulting family
+\emph{bicycle universes}.
+
+\index{bicycle universe}
+\index{universe!bicycle}
+
+
+\subsection{Construction}
+\label{subsec:bicycle-construction}
+
+\begin{definition}
+\label{def:bicycle-universe}
+
+For a positive integer $n$, the
+\emph{bicycle universe} $B_n$ is
+the combinatorial map on the dart set
+\[
+    D_n=\mathbb{Z}_n\times\mathbb{Z}_4
+\]
+with rotation permutation
+\[
+    \sigma(v,i)=(v,i+1)
+\]
+and edge involution determined by
+the pairings
+\begin{align}
+    (v,0)&\longleftrightarrow(v+1,3),
+        \label{eq:bicycle-edge-zero}\\
+    (v,1)&\longleftrightarrow(v+1,2).
+        \label{eq:bicycle-edge-one}
+\end{align}
+
+The standard orientation is given by
+\[
+    \varepsilon(v,i)=
+    \begin{cases}
+        +1, & i\in\{0,1\},\\
+        -1, & i\in\{2,3\}.
+    \end{cases}
+\]
+
+\end{definition}
+
+\index[notation]{Bn@$B_n$, bicycle universe}
+
+Arithmetic in the vertex coordinate is
+performed modulo $n$, while arithmetic
+in the port coordinate is performed
+modulo four.
+
+For $n\geq 3$, the underlying graph is
+obtained from the ordinary cycle graph
+$C_n$ by doubling every edge.
+
+The cases $n=1$ and $n=2$ are also
+included in our definition.
+
+The graph underlying $B_1$ consists of
+one vertex and two loops.
+
+The graph underlying $B_2$ consists of
+two vertices joined by four parallel
+edges.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \foreach \n/\offset in {3/0,4/3.4,5/6.8}{
+        \begin{scope}[xshift=\offset cm]
+
+            \pgfmathtruncatemacro{\last}{\n-1}
+
+            \foreach \i in {0,...,\last}{
+                \coordinate (b\i)
+                    at ({90-360*\i/\n}:1.05);
+            }
+
+            \foreach \i in {0,...,\last}{
+                \pgfmathtruncatemacro{\j}
+                    {mod(\i+1,\n)}
+
+                \draw[thick]
+                    (b\i) to[bend left=20] (b\j);
+
+                \draw[thick]
+                    (b\i) to[bend right=20] (b\j);
+            }
+
+            \foreach \i in {0,...,\last}{
+                \node[vertex] at (b\i) {};
+            }
+
+            \node at (0,-1.65) {$B_{\n}$};
+
+        \end{scope}
+    }
+\end{tikzpicture}
+\caption{The bicycle universes with three,
+four, and five vertices.}
+\label{fig:bicycle-universes}
+\end{figure}
+
+
+\begin{proposition}
+\label{prop:bicycle-edge-involution}
+
+The edge pairings in
+\cref{def:bicycle-universe}
+determine a fixed-point-free involution.
+
+\end{proposition}
+
+\begin{proof}
+The edge involution may be written
+explicitly as
+\[
+    \alpha(v,i)=
+    \begin{cases}
+        (v+1,3), & i=0,\\
+        (v+1,2), & i=1,\\
+        (v-1,1), & i=2,\\
+        (v-1,0), & i=3.
+    \end{cases}
+\]
+
+Applying $\alpha$ twice restores both
+the original vertex coordinate and
+the original port coordinate.
+
+Thus
+\[
+    \alpha^2=\operatorname{id}.
+\]
+
+Moreover, every application of $\alpha$
+changes the port coordinate.
+
+Consequently, $\alpha$ has no fixed
+points.
+\end{proof}
+
+
+\begin{proposition}
+\label{prop:bicycle-standard-orientation}
+
+The standard orientation of $B_n$
+is strand-compatible.
+
+\end{proposition}
+
+\begin{proof}
+The edge involution interchanges ports
+in $\{0,1\}$ with ports in $\{2,3\}$.
+
+Consequently,
+\[
+    \varepsilon(\alpha(d))
+    =
+    -\varepsilon(d).
+\]
+
+Similarly, opposition is given by
+\[
+    \rho(v,i)=(v,i+2),
+\]
+which also interchanges these two sets
+of port labels.
+
+Hence
+\[
+    \varepsilon(\rho(d))
+    =
+    -\varepsilon(d).
+\]
+
+Both orientation compatibility
+conditions are satisfied.
+\end{proof}
+
+
+\begin{proposition}
+\label{prop:bicycle-connected}
+
+The underlying combinatorial map of
+$B_n$ is connected.
+
+\end{proposition}
+
+\begin{proof}
+Every vertex $v$ is joined by an edge
+to the vertex $v+1$.
+
+Successive applications of addition
+by one generate $\mathbb{Z}_n$.
+
+Thus every vertex may be reached from
+every other vertex by a graph traversal.
+\end{proof}
+
+
+\subsection{Faces and Planarity}
+\label{subsec:bicycle-faces}
+
+The particularly simple edge involution
+of a bicycle universe allows us to
+determine its face permutation explicitly.
+
+\begin{lemma}
+\label{lem:bicycle-face-permutation}
+
+The face permutation of $B_n$ is
+given by
+\[
+    \phi(v,i)=
+    \begin{cases}
+        (v+1,0), & i=0,\\
+        (v+1,3), & i=1,\\
+        (v-1,2), & i=2,\\
+        (v-1,1), & i=3.
+    \end{cases}
+\]
+
+\end{lemma}
+
+\begin{proof}
+Substitute the expression for the edge
+involution from
+\cref{prop:bicycle-edge-involution}
+into
+\[
+    \phi=\sigma\circ\alpha.
+\]
+\end{proof}
+
+
+\begin{theorem}[Faces of a Bicycle Universe]
+\label{thm:bicycle-face-decomposition}
+
+The face permutation of $B_n$
+consists of:
+\begin{enumerate}
+    \item one cycle of length $n$
+          containing all darts with
+          port label zero;
+    \item one cycle of length $n$
+          containing all darts with
+          port label two;
+    \item $n$ cycles of length two,
+          containing the remaining darts.
+\end{enumerate}
+
+Consequently,
+\[
+    |F(B_n)|=n+2.
+\]
+
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:bicycle-face-permutation},
+\[
+    \phi(v,0)=(v+1,0).
+\]
+
+Thus the darts with port label zero
+form the single cycle
+\[
+    ((0,0)\;(1,0)\;\cdots\;(n-1,0)).
+\]
+
+Similarly,
+\[
+    \phi(v,2)=(v-1,2),
+\]
+so the darts with port label two
+form a single cycle of length $n$,
+traversed in the opposite direction.
+
+For the remaining darts,
+\[
+    \phi(v,1)=(v+1,3)
+\]
+and
+\[
+    \phi(v+1,3)=(v,1).
+\]
+
+They therefore form the $n$ disjoint
+cycles
+\[
+    ((v,1)\;(v+1,3)),
+    \qquad v\in\mathbb{Z}_n.
+\]
+
+These cycles account for every dart.
+The total number of cycles is $n+2$.
+\end{proof}
+
+
+\begin{theorem}
+\label{thm:bicycle-planar}
+
+Every bicycle universe has genus zero.
+
+\end{theorem}
+
+\begin{proof}
+The incidence counts are
+\[
+    |V(B_n)|=n,\qquad
+    |E(B_n)|=2n,\qquad
+    |F(B_n)|=n+2.
+\]
+
+Consequently,
+\[
+    \chi(B_n)
+    =
+    n-2n+(n+2)
+    =
+    2.
+\]
+
+By \cref{prop:bicycle-connected},
+the map is connected.
+
+Its genus is therefore zero.
+\end{proof}
+
+Together with
+\cref{prop:bicycle-standard-orientation},
+this establishes that $B_n$ is indeed
+an oriented universe for every positive
+integer $n$.
+
+
+\begin{corollary}
+\label{cor:bicycle-face-degree-distribution}
+
+The face degree distribution of $B_n$
+is given by
+\[
+    f_j(B_n)
+    =
+    n\mathbf{1}_{j=2}
+    +
+    2\mathbf{1}_{j=n},
+\]
+where $\mathbf{1}_{P}$ is one when
+the proposition $P$ holds and zero
+otherwise.
+
+\end{corollary}
+
+In particular, when $n\geq 3$,
+a bicycle universe has $n$ bigons
+and two faces of degree $n$.
+
+The exceptional cases are
+\[
+\begin{array}{c|rr}
+    & f_1 & f_2\\
+    \hline
+    B_1 & 2 & 1\\
+    B_2 & 0 & 4
+\end{array}
+\]
+
+The uniform expression in
+\cref{cor:bicycle-face-degree-distribution}
+accounts for these cases automatically.
+
+
+\begin{example}
+\label{ex:bicycle-face-deficit}
+
+The face deficit of a bicycle universe
+may be computed directly.
+
+The $n$ distinguished bigons contribute
+\[
+    n(4-2)=2n.
+\]
+
+The two remaining faces contribute
+\[
+    2(4-n)=8-2n.
+\]
+
+Thus the total face deficit is
+\[
+    2n+(8-2n)=8,
+\]
+as required for a connected planar
+four-valent map.
+
+\end{example}
+
+This family illustrates how the negative
+contributions of large faces may be
+compensated for by the positive
+contributions of small faces.
+
+
+\subsection{Strand Components of Bicycle Universes}
+\label{subsec:bicycle-strand-components}
+
+Unlike the general universe, the bicycle
+universe permits an explicit determination
+of its strand traversal cycles.
+
+Recall that its directed traversal
+permutation is the restriction of
+\[
+    \psi=\sigma^2\circ\alpha
+\]
+to the outgoing darts.
+
+\begin{lemma}
+\label{lem:bicycle-directed-traversal}
+
+The directed strand traversal permutation
+of $B_n$ satisfies
+\begin{align*}
+    \psi_+(v,0)&=(v+1,1),\\
+    \psi_+(v,1)&=(v+1,0).
+\end{align*}
+
+\end{lemma}
+
+\begin{proof}
+Using the edge pairings in
+\cref{def:bicycle-universe},
+we obtain
+\begin{align*}
+    \psi_+(v,0)
+        &=\rho(v+1,3)\\
+        &=(v+1,1),
+\end{align*}
+and
+\begin{align*}
+    \psi_+(v,1)
+        &=\rho(v+1,2)\\
+        &=(v+1,0).
+        \qedhere
+\end{align*}
+\end{proof}
+
+Thus each directed traversal step
+advances the vertex coordinate by one
+and interchanges the two outgoing
+port labels.
+
+Identifying the set of outgoing port
+labels with $\mathbb{Z}_2$, we may
+express this operation as
+\begin{equation}
+\label{eq:bicycle-directed-traversal}
+    \psi_+(v,i)=(v+1,i+1)
+\end{equation}
+on $\mathbb{Z}_n\times\mathbb{Z}_2$.
+
+\begin{proposition}
+\label{prop:bicycle-traversal-powers}
+
+For every nonnegative integer $k$,
+\[
+    \psi_+^k(v,i)=(v+k,i+k),
+\]
+where the coordinates are evaluated
+modulo $n$ and modulo two, respectively.
+
+\end{proposition}
+
+\begin{proof}
+The result follows by induction on $k$
+from \cref{eq:bicycle-directed-traversal}.
+\end{proof}
+
+
+\begin{theorem}[Bicycle Strand Length]
+\label{thm:bicycle-strand-length}
+
+Every strand component of $B_n$ has
+length
+\[
+    \ell=\operatorname{lcm}(n,2).
+\]
+
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:bicycle-traversal-powers},
+the equality
+\[
+    \psi_+^k(v,i)=(v,i)
+\]
+holds if and only if
+\[
+    k\equiv 0\pmod n
+    \qquad\text{and}\qquad
+    k\equiv 0\pmod 2.
+\]
+
+The least positive integer satisfying
+both conditions is
+$\operatorname{lcm}(n,2)$.
+\end{proof}
+
+
+\begin{theorem}[Bicycle Strand Component Count]
+\label{thm:bicycle-strand-component-count}
+
+The number of strand components of
+the bicycle universe $B_n$ is
+\begin{equation}
+\label{eq:bicycle-component-count}
+    s(B_n)=\gcd(n,2).
+\end{equation}
+
+\end{theorem}
+
+\begin{proof}
+There are $2n$ outgoing darts.
+
+By \cref{thm:bicycle-strand-length},
+every directed traversal cycle has
+length $\operatorname{lcm}(n,2)$.
+
+Since these cycles partition the
+outgoing darts,
+\[
+    s(B_n)
+    =
+    \frac{2n}{\operatorname{lcm}(n,2)}.
+\]
+
+Using the identity
+\[
+    \gcd(n,2)\operatorname{lcm}(n,2)=2n,
+\]
+we obtain
+\[
+    s(B_n)=\gcd(n,2).
+    \qedhere
+\]
+\end{proof}
+
+
+\begin{corollary}
+\label{cor:bicycle-odd-single-strand}
+
+If $n$ is odd, then $B_n$ has precisely
+one strand component, of length $2n$.
+
+\end{corollary}
+
+
+\begin{corollary}
+\label{cor:bicycle-even-two-strands}
+
+If $n$ is even, then $B_n$ has precisely
+two strand components, each of length $n$.
+
+\end{corollary}
+
+These results have a simple geometric
+interpretation.
+
+Each passage through a vertex transfers
+the traversal from one member of a
+parallel edge pair to the other.
+
+If the number of vertices is odd,
+one circuit around the underlying
+cycle returns the traversal to the
+other outgoing dart at its initial
+vertex.
+
+A second circuit is necessary to
+complete the traversal.
+
+If the number of vertices is even,
+a single circuit restores the initial
+outgoing dart.
+
+
+\subsection{Self-Intersections and Mixed Intersections}
+\label{subsec:bicycle-intersections}
+
+The parity of $n$ also determines the
+type of strand incidence at every
+vertex of $B_n$.
+
+\begin{theorem}
+\label{thm:bicycle-vertex-intersections}
+
+Let $n$ be a positive integer.
+
+\begin{enumerate}
+    \item If $n$ is odd, every vertex
+          of $B_n$ is a self-intersection
+          vertex of its unique strand
+          component.
+
+    \item If $n$ is even, every vertex
+          of $B_n$ is a mixed intersection
+          vertex of its two distinct
+          strand components.
+\end{enumerate}
+
+\end{theorem}
+
+\begin{proof}
+Suppose first that $n$ is odd.
+
+By \cref{cor:bicycle-odd-single-strand},
+the universe has one strand component.
+
+Both opposite pairs at every vertex
+must therefore belong to that component.
+
+Suppose instead that $n$ is even.
+
+Each directed traversal has length $n$.
+During such a traversal, the vertex
+coordinate advances by one at every step.
+
+Consequently, every vertex is encountered
+precisely once by each of the two
+directed strand traversals.
+
+Each strand component therefore has
+multiplicity one at every vertex.
+
+Thus every vertex is a mixed
+intersection vertex.
+\end{proof}
+
+
+\begin{corollary}
+\label{cor:bicycle-even-intersection-count}
+
+If $n$ is even, the two strand components
+of $B_n$ intersect at precisely $n$
+vertices.
+
+Neither component has a self-intersection
+vertex.
+
+\end{corollary}
+
+This provides an elementary example
+of the even-intersection property
+which we shall establish for arbitrary
+planar universes later in this chapter.
+
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c|rrrc|c}
+    Universe & $|V|$ & $|E|$ & $|F|$
+             & $s$ & Strand lengths\\
+    \hline
+    $B_1$ & 1 & 2  & 3 & 1 & $2$\\
+    $B_2$ & 2 & 4  & 4 & 2 & $2,2$\\
+    $B_3$ & 3 & 6  & 5 & 1 & $6$\\
+    $B_4$ & 4 & 8  & 6 & 2 & $4,4$\\
+    $B_5$ & 5 & 10 & 7 & 1 & $10$\\
+    $B_6$ & 6 & 12 & 8 & 2 & $6,6$\\
+    $B_7$ & 7 & 14 & 9 & 1 & $14$
+\end{tabular}
+\caption{Incidence counts and strand
+component lengths of the first seven
+bicycle universes.}
+\label{tab:bicycle-universe-counts}
+\end{table}
+
+\subsection{Recursive Construction}
+\label{subsec:bicycle-recursive-construction}
+
+The definition of $B_n$ gives a direct
+construction of a bicycle universe
+with an arbitrary positive number
+of vertices.
+
+There is also a recursive construction
+using the cofacial edge insertion
+operation introduced in
+\cref{sec:universe-construction}.
+
+\begin{theorem}[Recursive Bicycle Construction]
+\label{thm:bicycle-recursive-construction}
+
+The bicycle universe $B_{n+1}$ may
+be obtained from $B_n$ by applying
+cofacial edge insertion to the two
+edges bounding one of its distinguished
+bigons.
+
+\end{theorem}
+
+\begin{proof}
+Consider the bigon determined by
+the darts
+\[
+    p=(n-1,1),
+    \qquad
+    q=(0,3).
+\]
+
+By \cref{lem:bicycle-face-permutation},
+these darts belong to the same
+face cycle.
+
+Their edge partners are
+\[
+    p'=(0,2),
+    \qquad
+    q'=(n-1,0).
+\]
+
+Introduce a new vertex with label $n$.
+
+Applying the cofacial insertion
+construction of
+\cref{eq:cofacial-insertion-pairings}
+and cyclically relabeling the four
+new darts gives the edge pairings
+\begin{align*}
+    (n-1,0)&\longleftrightarrow(n,3),\\
+    (n-1,1)&\longleftrightarrow(n,2),\\
+    (n,0)&\longleftrightarrow(0,3),\\
+    (n,1)&\longleftrightarrow(0,2).
+\end{align*}
+
+All other edge pairings remain
+unchanged.
+
+These are precisely the edge
+pairings defining $B_{n+1}$, with
+vertex coordinates now evaluated
+modulo $n+1$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \coordinate (a) at (0,0);
+        \coordinate (b) at (2.2,0);
+
+        \draw[thick]
+            (a) to[bend left=30] (b);
+        \draw[thick]
+            (a) to[bend right=30] (b);
+
+        \node[vertex] at (a) {};
+        \node[vertex] at (b) {};
+
+        \node[below] at (a) {$v$};
+        \node[below] at (b) {$v+1$};
+
+        \node at (1.1,-1) {$B_n$};
+    \end{scope}
+
+    \draw[->,thick] (2.6,0)--(3.6,0);
+
+    \begin{scope}[xshift=4cm]
+        \coordinate (a) at (0,0);
+        \coordinate (c) at (1.1,0);
+        \coordinate (b) at (2.2,0);
+
+        \foreach \u/\v in {a/c,c/b}{
+            \draw[thick]
+                (\u) to[bend left=35] (\v);
+            \draw[thick]
+                (\u) to[bend right=35] (\v);
+        }
+
+        \node[vertex] at (a) {};
+        \node[vertex] at (b) {};
+        \node[vertex] at (c) {};
+
+        \node[below] at (a) {$v$};
+        \node[below] at (b) {$v+1$};
+        \node[above] at (c) {$c$};
+
+        \node at (1.1,-1) {$B_{n+1}$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Recursive construction of bicycle
+universes by cofacial edge insertion.
+The remainder of the universe is omitted.}
+\label{fig:bicycle-recursive-construction}
+\end{figure}
+
+
+\begin{corollary}
+\label{cor:bicycle-recursive-generation}
+
+Every bicycle universe may be constructed
+from $B_1$ by successive applications of
+cofacial edge insertion.
+
+\end{corollary}
+
+Thus the entire bicycle family is
+contained in a single branch of the
+recursive universe-generation procedure.
+
+The incidence counts change according to
+\[
+    (\Delta V,\Delta E,\Delta F)=(1,2,1).
+\]
+
+The strand component count, however,
+alternates between one and two:
+\[
+    1,\ 2,\ 1,\ 2,\ldots.
+\]
+
+In particular, the same elementary
+growth operation alternately divides
+one strand component into two and
+joins two strand components into one.
+
+\subsection{The Dual of a Bicycle Universe}
+\label{subsec:bicycle-dual}
+
+Denote the two distinguished faces
+of degree $n$ by $f_+$ and $f_-$.
+
+Denote the $n$ distinguished bigons by
+\[
+    b_0,b_1,\ldots,b_{n-1}.
+\]
+
+\begin{theorem}
+\label{thm:bicycle-dual-graph}
+
+The underlying graph of the dual
+map $B_n^*$ is the complete bipartite
+graph
+\[
+    K_{2,n}.
+\]
+
+\end{theorem}
+
+\begin{proof}
+Consider the two edges associated with
+a vertex label $v$:
+\[
+    \{(v,0),(v+1,3)\}
+\]
+and
+\[
+    \{(v,1),(v+1,2)\}.
+\]
+
+By \cref{thm:bicycle-face-decomposition},
+the first edge is incident to $f_+$
+and $b_v$.
+
+The second edge is incident to $b_v$
+and $f_-$.
+
+Consequently, in the dual graph,
+each vertex corresponding to a bigon
+is joined by precisely one edge to
+each of the two distinguished
+degree-$n$ vertices.
+
+There are no other edges.
+
+This is precisely the complete
+bipartite graph $K_{2,n}$.
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \coordinate (a) at (-2,0);
+    \coordinate (b) at (2,0);
+
+    \foreach \i in {0,...,4}{
+        \coordinate (x\i) at (0,{1.6-0.8*\i});
+
+        \draw (a)--(x\i)--(b);
+
+        \node[vertex] at (x\i) {};
+        \node[above right] at (x\i) {$b_{\i}$};
+    }
+
+    \node[vertex] at (a) {};
+    \node[vertex] at (b) {};
+
+    \node[left] at (a) {$f_+$};
+    \node[right] at (b) {$f_-$};
+\end{tikzpicture}
+\caption{The underlying dual graph of
+the bicycle universe $B_5$ is $K_{2,5}$.}
+\label{fig:bicycle-dual-graph}
+\end{figure}
+
+
+\begin{corollary}
+\label{cor:bicycle-checkerboard}
+
+The faces of $B_n$ admit a bicoloring
+in which the two distinguished
+degree-$n$ faces receive one color,
+and all $n$ distinguished bigons
+receive the other color.
+
+\end{corollary}
+
+\begin{proof}
+The stated color classes correspond
+precisely to the two vertex classes
+of the complete bipartite dual graph.
+\end{proof}
+
+The sums of the face degrees in
+the two color classes are equal:
+\[
+    n+n=2n
+\]
+and
+\[
+    \underbrace{2+2+\cdots+2}_{n
+        \text{ terms}}=2n.
+\]
+
+
+\subsection{Symmetries of Bicycle Universes}
+\label{subsec:bicycle-symmetries}
+
+The bicycle universes possess a
+substantial amount of symmetry.
+
+For each $a\in\mathbb{Z}_n$, define
+the permutation
+\[
+    r_a(v,i)=(v+a,i).
+\]
+
+Define also the permutation
+\[
+    t(v,i)=(-v,i+2).
+\]
+
+\begin{proposition}
+\label{prop:bicycle-automorphisms}
+
+The permutations $r_a$ and $t$ are
+automorphisms of the underlying
+unoriented bicycle universe.
+
+\end{proposition}
+
+\begin{proof}
+Both permutations commute with
+the rotation permutation $\sigma$.
+
+Translation of the vertex coordinate
+preserves the defining edge pairings.
+
+Thus every $r_a$ commutes with
+the edge involution.
+
+For $t$, reversing the vertex
+coordinate interchanges addition
+and subtraction by one.
+
+The simultaneous addition of two
+to the port coordinate preserves
+the edge pairings under this
+interchange.
+
+Consequently, $t$ also commutes
+with the edge involution.
+
+Both permutations are therefore
+map automorphisms.
+\end{proof}
+
+
+\begin{theorem}
+\label{thm:bicycle-automorphism-group}
+
+For $n\geq 3$, the automorphism group
+of the underlying unoriented bicycle
+universe $B_n$ is isomorphic to the
+dihedral group of order $2n$.
+
+\end{theorem}
+
+\begin{proof}
+The automorphisms $r_a$ form a cyclic
+group of order $n$.
+
+Furthermore,
+\[
+    t^2=\operatorname{id}
+\]
+and
+\[
+    t\circ r_a\circ t=r_{-a}.
+\]
+
+They therefore generate a dihedral
+group of order $2n$.
+
+It remains to show that there are
+no additional automorphisms.
+
+Every map automorphism induces an
+automorphism of the underlying graph.
+
+For $n\geq 3$, replacing each pair of
+parallel edges by a single edge gives
+the ordinary cycle graph $C_n$.
+
+The induced vertex permutation must
+therefore be a symmetry of $C_n$.
+
+There are precisely $2n$ such
+vertex permutations.
+
+Once the vertex permutation is fixed,
+the requirement that the automorphism
+preserve the rotation system and the
+edge incidences uniquely determines
+the permutation of the four darts
+at each vertex.
+
+Indeed, the two darts directed toward
+each neighboring vertex occupy
+consecutive positions in the cyclic
+ordering, and a cyclic rotation
+preserving these two prescribed
+pairs is uniquely determined.
+
+Thus there are at most $2n$ map
+automorphisms.
+
+The dihedral subgroup constructed
+above already has this order.
+\end{proof}
+
+\index{dihedral group}
+
+\begin{remark}
+
+The restriction $n\geq 3$ is necessary
+because the underlying graphs of
+$B_1$ and $B_2$ have exceptional
+incidence structures.
+
+Furthermore, the preceding theorem
+concerns automorphisms of the
+unoriented universe.
+
+The automorphisms $r_a$ preserve
+the standard strand orientation,
+whereas $t$ reverses it.
+
+\end{remark}
+
+
+\subsection{Bicycle Universes and Knot Types}
+\label{subsec:bicycle-knot-types}
+
+The bicycle universes include several
+familiar knot and link projections.
+
+In particular, $B_3$ is the trefoil
+universe introduced in
+\cref{ex:trefoil-universe}.
+
+With suitable crossing assignments,
+the bicycle universes give the standard
+diagrams of the $(2,n)$ torus knots
+and links.
+
+The assignment of crossings is not
+part of the definition of $B_n$.
+
+Consequently, a bicycle universe
+should not be identified with a
+particular knot or link type.
+
+We shall return to this family when
+we introduce crossing assignments,
+alternating diagrams, and knot
+invariants.
+
+
+\subsection{Exercises}
+\label{subsec:bicycle-exercises}
+
+\begin{exercise}
+\label{ex:bicycle-automorphisms-small}
+
+Determine the automorphism groups
+of $B_1$ and $B_2$ directly from
+their rotation and edge permutations.
+
+\end{exercise}
+
+
+\begin{exercise}
+\label{ex:bicycle-oriented-automorphisms}
+
+Show that, for $n\geq 3$, the
+automorphism group of $B_n$ equipped
+with its standard strand orientation
+is cyclic of order $n$.
+
+\end{exercise}
+
+
+\begin{exercise}
+\label{ex:bicycle-gauss-sequence}
+
+For odd $n$, show that a complete
+directed strand traversal of $B_n$
+has vertex sequence
+\[
+    0,1,\ldots,n-1,\,
+    0,1,\ldots,n-1.
+\]
+
+\end{exercise}
+
+
+\begin{exercise}
+\label{ex:bicycle-traversal-matrix}
+
+Let $P$ be the permutation matrix
+associated with the unrestricted
+strand traversal permutation of $B_n$.
+
+Show that
+\[
+    \operatorname{rank}(I-P)
+    =
+    4n-2\gcd(n,2).
+\]
+
+\end{exercise}
+
+
+\begin{exercise}
+\label{ex:bicycle-dual-spanning-trees}
+
+For $n\geq 1$, determine the number
+of spanning trees of the dual graph
+of $B_n$.
+
+\end{exercise}
+
+\begin{hint}
+Use \cref{thm:bicycle-dual-graph}
+and the Matrix--Tree Theorem, or
+count the spanning trees directly.
+\end{hint}
+
+
+The bicycle universes provide an
+infinite family of examples for
+which the principal combinatorial
+quantities may be determined
+explicitly.
+
+We shall use them throughout our
+subsequent development as examples
+and as test cases for computational
+constructions.
+
+
+

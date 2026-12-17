@@ -1,0 +1,281 @@
+\section{Orbits and Periodicity}
+\label{sec:permutation-orbits}
+
+A permutation allows us to move repeatedly from one
+element of a set to another.
+
+Beginning at an element $x\in X$, we obtain the
+sequence
+\[
+    x,\ p(x),\ p^2(x),\ p^3(x),\ldots.
+\]
+
+When $X$ is finite, this sequence cannot contain
+infinitely many distinct elements.
+
+\begin{definition}
+\label{def:period}
+The \emph{period} of an element $x$ under a
+permutation $p$ is the least positive integer $r$
+for which
+\[
+    p^r(x)=x,
+\]
+if such an integer exists.
+\end{definition}
+
+\index{period}
+
+\marginnote{The period of a fixed point is one,
+not zero.}
+
+\begin{lemma}
+\label{lem:permutation-cancellation}
+Let $p$ be a permutation. If
+\[
+    p^i(x)=p^j(x)
+\]
+for integers $i<j$, then
+\[
+    p^{j-i}(x)=x.
+\]
+\end{lemma}
+
+\begin{proof}
+Apply $p^{-i}$ to both sides of the assumed
+equality.
+\end{proof}
+
+\begin{theorem}
+\label{thm:finite-permutation-period}
+Let $p$ be a permutation of a finite set $X$.
+Every element of $X$ has a period no greater
+than $|X|$.
+\end{theorem}
+
+\begin{proof}
+Let $n=|X|$ and choose $x\in X$.
+
+Among the $n+1$ elements
+\[
+    x,p(x),p^2(x),\ldots,p^n(x),
+\]
+at least two must be equal.
+
+Thus there exist integers $i,j$ satisfying
+\[
+    0\leq i<j\leq n
+\]
+such that
+\[
+    p^i(x)=p^j(x).
+\]
+
+By \cref{lem:permutation-cancellation},
+\[
+    p^{j-i}(x)=x.
+\]
+
+Consequently, the period $r$ of $x$ exists
+and satisfies
+\[
+    1\leq r\leq j-i\leq n.
+\]
+\end{proof}
+
+The preceding theorem depends essentially upon
+the invertibility of $p$.
+
+An arbitrary function from a finite set to itself
+eventually repeats a value, but need not return
+to its initial value.
+
+\begin{example}
+Let $X=\{0,1,2\}$ and define a function
+$f\colon X\to X$ by
+\[
+    f(0)=1,\qquad f(1)=2,\qquad f(2)=2.
+\]
+
+Starting at zero, repeated application of $f$
+produces
+\[
+    0,1,2,2,2,\ldots.
+\]
+
+The sequence never returns to zero.
+\end{example}
+
+\begin{corollary}
+\label{cor:period-distinct-elements}
+If $x$ has period $r$ under $p$, then the elements
+\[
+    x,p(x),\ldots,p^{r-1}(x)
+\]
+are distinct.
+\end{corollary}
+
+\begin{proof}
+Suppose that
+\[
+    p^i(x)=p^j(x)
+\]
+for some $0\leq i<j<r$.
+
+By \cref{lem:permutation-cancellation},
+\[
+    p^{j-i}(x)=x.
+\]
+
+Since $0<j-i<r$, this contradicts the minimality
+of the period $r$.
+\end{proof}
+
+\begin{definition}
+\label{def:permutation-orbit}
+The \emph{orbit} of an element $x$ under a
+permutation $p$ is the set
+\[
+    \mathcal{O}_p(x)
+    =
+    \{p^k(x)\mid k\in\mathbb{Z}\}.
+\]
+\end{definition}
+
+\index{orbit}
+\index[notation]{orbit@$\mathcal{O}_p(x)$,
+    orbit of $x$ under $p$}
+
+\begin{proposition}
+\label{prop:orbit-period-cardinality}
+If $x$ has finite period $r$, then
+\[
+    \mathcal{O}_p(x)
+    =
+    \{x,p(x),\ldots,p^{r-1}(x)\}.
+\]
+
+In particular,
+\[
+    |\mathcal{O}_p(x)|=r.
+\]
+\end{proposition}
+
+\begin{proof}
+For every integer $k$, there exist integers
+$q$ and $s$ such that
+\[
+    k=qr+s,
+    \qquad
+    0\leq s<r.
+\]
+
+Since $p^r(x)=x$, we have
+\[
+    p^k(x)=p^s(x).
+\]
+
+Thus every element of the orbit occurs among
+the first $r$ iterates of $x$.
+
+By \cref{cor:period-distinct-elements}, these
+$r$ iterates are distinct.
+\end{proof}
+
+\subsection{Orbits as Equivalence Classes}
+
+The notion of an orbit is closely related to the
+notion of connectivity introduced in
+\cref{sec:connectivity}.
+
+\begin{definition}
+For a permutation $p$ of $X$, define a relation
+$\sim_p$ on $X$ by
+\[
+    x\sim_p y
+    \quad\Longleftrightarrow\quad
+    y=p^k(x)
+\]
+for some integer $k$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:orbit-equivalence}
+The relation $\sim_p$ is an equivalence relation.
+Its equivalence classes are precisely the orbits
+of $p$.
+\end{theorem}
+
+\begin{proof}
+Reflexivity follows from
+\[
+    p^0(x)=x.
+\]
+
+For symmetry, suppose that $y=p^k(x)$.
+Then
+\[
+    x=p^{-k}(y).
+\]
+
+For transitivity, suppose that
+\[
+    y=p^i(x)
+    \qquad\text{and}\qquad
+    z=p^j(y).
+\]
+
+Then
+\[
+    z=p^j(p^i(x))=p^{i+j}(x).
+\]
+
+Hence $\sim_p$ is reflexive, symmetric and
+transitive.
+
+The equivalence class of $x$ is
+\[
+    \{y\in X\mid x\sim_p y\},
+\]
+which is precisely $\mathcal{O}_p(x)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:orbit-partition}
+The orbits of a permutation partition its
+underlying set.
+\end{corollary}
+
+\begin{corollary}
+For any two elements $x,y\in X$, either
+\[
+    \mathcal{O}_p(x)=\mathcal{O}_p(y)
+\]
+or
+\[
+    \mathcal{O}_p(x)\cap\mathcal{O}_p(y)
+    =
+    \varnothing.
+\]
+\end{corollary}
+
+\begin{corollary}
+All elements of a finite orbit have the same
+period.
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:orbit-period-cardinality}, the
+period of an element is the cardinality of its
+orbit.
+\end{proof}
+
+An orbit therefore has no distinguished initial
+element. Choosing a different initial element
+changes the sequence by which we enumerate the
+orbit, but does not change the orbit itself.
+
+This distinction will become important when
+we introduce based knot diagrams and Gauss codes.
+
+

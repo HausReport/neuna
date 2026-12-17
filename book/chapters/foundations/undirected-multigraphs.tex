@@ -1,0 +1,73 @@
+\section{Multigraphs}
+\label{sec:multigraphs}
+
+We now consider the corresponding structure in which
+the ordering of the endpoints of an edge is
+irrelevant.
+
+Let $\operatorname{Sym}^2(V)$ denote the set of
+unordered pairs of elements of $V$, with repetition
+permitted. Formally,
+\[
+    \operatorname{Sym}^2(V)
+    =
+    (V \times V)/{\sim},
+\]
+where
+\[
+    (u,v)\sim(x,y)
+    \quad\Longleftrightarrow\quad
+    \begin{cases}
+        u=x \text{ and } v=y,\\
+        \text{or}\\
+        u=y \text{ and } v=x.
+    \end{cases}
+\]
+
+We denote the equivalence class of $(u,v)$ by
+$[u,v]$. Thus
+\[
+    [u,v]=[v,u].
+\]
+
+\begin{definition}
+\label{def:multigraph}
+A \emph{multigraph} is a tuple
+\[
+    G=(V,E,\partial),
+\]
+where $V$ is a set of vertices, $E$ is a set of edges,
+and
+\[
+    \partial \colon E
+        \longrightarrow \operatorname{Sym}^2(V)
+\]
+is the endpoint function.
+\end{definition}
+\index{multigraph}
+
+An edge $e$ is a loop if
+\[
+    \partial(e)=[v,v]
+\]
+for some $v\in V$.
+
+Two distinct edges $e_1$ and $e_2$ are parallel if
+\[
+    \partial(e_1)=\partial(e_2).
+\]
+
+Every directed multigraph $(V,E,s,t)$ determines an
+undirected multigraph by forgetting the ordering of
+its endpoints:
+\[
+    \partial(e)=[s(e),t(e)].
+\]
+
+Conversely, we may obtain a directed multigraph from
+an undirected multigraph by choosing an ordering of
+the endpoints of each edge.
+
+Unless otherwise stated, the term \emph{multigraph}
+shall refer to an undirected multigraph.
+

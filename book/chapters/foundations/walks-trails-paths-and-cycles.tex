@@ -1,0 +1,217 @@
+\section{Walks, Trails, Paths and Cycles}
+\label{sec:walks}
+
+Having established the local structure of a graph,
+we now consider how its vertices and edges may be
+traversed.
+
+\begin{definition}
+\label{def:walk}
+Let $G=(V,E,\partial)$ be a multigraph.
+A \emph{walk} of length $n$ in $G$ is an alternating
+sequence of vertices and edges
+\[
+    W=(v_0,e_1,v_1,e_2,\ldots,e_n,v_n)
+\]
+such that
+\[
+    \partial(e_i)=[v_{i-1},v_i]
+    \qquad (1\leq i\leq n).
+\]
+
+The vertices $v_0$ and $v_n$ are called the initial
+and terminal vertices of the walk, respectively.
+\end{definition}
+\index{walk}
+
+The length of a walk is the number of edges traversed,
+counted with multiplicity.
+
+We permit walks of length zero, consisting of a single
+vertex.
+
+A walk may traverse the same edge or visit the same
+vertex more than once.
+
+\begin{definition}
+A walk is said to be \emph{closed} if
+\[
+    v_0=v_n.
+\]
+Otherwise, it is said to be \emph{open}.
+\end{definition}
+\index{walk!closed}
+
+\begin{definition}
+\label{def:trail}
+A \emph{trail} is a walk in which no edge occurs
+more than once.
+\end{definition}
+\index{trail}
+
+\begin{definition}
+\label{def:path}
+A \emph{path} is a walk in which no vertex occurs
+more than once.
+\end{definition}
+\index{path}
+
+Every path is a trail, and every trail is a walk.
+The converses do not generally hold.
+
+\begin{definition}
+\label{def:cycle}
+A \emph{cycle} is a closed trail of positive length
+\[
+    C=(v_0,e_1,v_1,\ldots,e_n,v_n)
+\]
+in which the vertices
+\[
+    v_0,v_1,\ldots,v_{n-1}
+\]
+are distinct.
+\end{definition}
+\index{cycle!graph}
+
+Thus a cycle may be regarded as a path whose terminal
+vertex is identified with its initial vertex, provided
+that its edges remain distinct.
+
+\begin{example}
+A loop $e$ incident to a vertex $v$ determines
+a cycle of length one:
+\[
+    (v,e,v).
+\]
+
+Two distinct parallel edges $e_1$ and $e_2$ between
+distinct vertices $u$ and $v$ determine a cycle of
+length two:
+\[
+    (u,e_1,v,e_2,u).
+\]
+
+These examples are excluded by the usual definition
+of a simple graph, but will be important in our
+study of knot universes.
+\end{example}
+
+The distinction between a trail and a cycle is visible in the next example.
+The two triangles share a vertex $a$. The route
+\[
+    a\longrightarrow b\longrightarrow c\longrightarrow a
+    \longrightarrow d\longrightarrow e\longrightarrow a
+\]
+uses every edge once and is a closed trail, but it visits $a$ more than
+once before returning to its start. It is therefore not a cycle under our
+convention.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \node[vertex,label=below:$a$] (a) at (0,0) {};
+    \node[vertex,label=above:$b$] (b) at (-1.35,1.35) {};
+    \node[vertex,label=below left:$c$] (c) at (-1.35,-1.35) {};
+    \node[vertex,label=above:$d$] (d) at (1.35,1.35) {};
+    \node[vertex,label=below right:$e$] (e) at (1.35,-1.35) {};
+    \draw[strand] (a)--(b)--(c)--(a);
+    \draw[strand] (a)--(d)--(e)--(a);
+\end{tikzpicture}
+\caption{Two cycles sharing the vertex $a$. Traversing the left cycle and
+then the right gives a closed trail that repeats $a$.}
+\label{fig:closed-trail-repeats-vertex}
+\end{figure}
+
+\begin{remark}
+The terminology concerning paths and cycles varies
+somewhat in the literature. In this volume, a cycle
+has no repeated vertices other than its initial and
+terminal vertices.
+
+A closed trail, by contrast, may visit a vertex
+several times. This distinction will be particularly
+important when we consider the strands of a knot
+universe.
+\end{remark}
+
+\subsection{Operations on Walks}
+
+There are two elementary operations on walks:
+reversal and concatenation.
+
+\begin{definition}
+The \emph{reverse} of a walk
+\[
+    W=(v_0,e_1,v_1,\ldots,e_n,v_n)
+\]
+is the walk
+\[
+    W^{-1}=(v_n,e_n,v_{n-1},\ldots,e_1,v_0).
+\]
+\end{definition}
+
+Clearly,
+\[
+    (W^{-1})^{-1}=W.
+\]
+
+\begin{definition}
+Let $W$ be a walk from $u$ to $v$, and let $W'$
+be a walk from $v$ to $w$.
+
+The \emph{concatenation} of $W$ and $W'$, denoted
+$W\cdot W'$, is the walk from $u$ to $w$ obtained
+by following $W$ and then $W'$.
+\end{definition}
+
+If $\ell(W)$ denotes the length of a walk, then
+\[
+    \ell(W\cdot W')
+    =
+    \ell(W)+\ell(W').
+\]
+
+Concatenation is associative whenever the relevant
+walks have compatible endpoints.
+
+\begin{proposition}
+\label{prop:walk-contains-path}
+If there exists a walk from $u$ to $v$, then there
+exists a path from $u$ to $v$.
+\end{proposition}
+
+\begin{proof}
+Among all walks from $u$ to $v$, choose one of
+minimal length.
+
+Suppose that this walk visits some vertex twice.
+The portion of the walk between these two visits
+may be removed, producing a shorter walk with the
+same initial and terminal vertices.
+
+This contradicts minimality. Hence the chosen walk
+contains no repeated vertices and is a path.
+\end{proof}
+
+\subsection{Directed Walks}
+
+In a directed multigraph $G=(V,E,s,t)$, a walk
+\[
+    W=(v_0,e_1,v_1,\ldots,e_n,v_n)
+\]
+is said to be \emph{directed} if
+\[
+    s(e_i)=v_{i-1},
+    \qquad
+    t(e_i)=v_i
+\]
+for every $1\leq i\leq n$.
+
+Directed trails, paths and cycles are defined
+analogously.
+
+Concatenation of directed walks is again a directed
+walk. Reversal, however, need not produce a directed
+walk in the same graph.
+
+

@@ -1,0 +1,102 @@
+\section{Balanced Directed Multigraphs}
+\label{sec:balanced-graphs}
+
+Regularity concerns the total degree of each vertex,
+without distinguishing incoming edges from outgoing
+edges.
+
+For directed multigraphs, another useful condition
+is that these two quantities agree at every vertex.
+
+\begin{definition}
+\label{def:balanced-graph}
+A directed multigraph $G$ is said to be
+\emph{balanced} if
+\[
+    \deg^-(v)=\deg^+(v)
+    \qquad\text{for every }v\in V.
+\]
+\end{definition}
+
+\begin{proposition}
+\label{prop:balanced-even-degree}
+Every vertex of a balanced directed multigraph
+has even degree.
+\end{proposition}
+
+\begin{proof}
+Since $G$ is balanced,
+\[
+    \deg(v)
+    =
+    \deg^-(v)+\deg^+(v)
+    =
+    2\deg^+(v).
+\]
+Hence $\deg(v)$ is even.
+\end{proof}
+
+\begin{corollary}
+A balanced $2k$-regular directed multigraph satisfies
+\[
+    \deg^-(v)=\deg^+(v)=k
+\]
+for every vertex $v$.
+\end{corollary}
+
+\begin{corollary}
+Every balanced $2$-regular directed multigraph
+satisfies
+\[
+    \deg^-(v)=\deg^+(v)=1
+\]
+for every vertex $v$.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:balanced-four-regular}
+Every balanced $4$-regular directed multigraph
+satisfies
+\[
+    \deg^-(v)=\deg^+(v)=2
+\]
+for every vertex $v$.
+\end{corollary}
+
+\begin{example}
+Consider the directed multigraph determined by
+\[
+    V=\{1,2,3\}
+\]
+and the directed edges
+\[
+    (1,2),\quad (2,3),\quad (3,1).
+\]
+
+Each vertex has precisely one incoming edge and
+one outgoing edge. The graph is therefore both
+$2$-regular and balanced.
+
+Reversing any single edge preserves regularity
+but destroys balance.
+\end{example}
+
+\begin{remark}
+Regularity and balance are independent conditions.
+
+A regular directed multigraph need not be balanced,
+and a balanced directed multigraph need not be
+regular.
+\end{remark}
+
+Balanced directed multigraphs will arise naturally
+when we introduce orientations of knot and link
+components.
+
+At a crossing of an oriented knot diagram, two
+edges enter the vertex and two edges leave it.
+We shall see, however, that balance alone is not
+sufficient to characterize a consistent orientation
+of a knot universe. An additional compatibility
+condition will be required.
+

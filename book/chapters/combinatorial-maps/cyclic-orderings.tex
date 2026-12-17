@@ -1,0 +1,230 @@
+\section{Cyclic Orderings}
+\label{sec:cyclic-orderings}
+
+An ordinary ordering of a finite set distinguishes
+both a first element and a last element. In many
+geometric situations, however, neither distinction
+is natural.
+
+Consider, for example, the points of a regular
+polygon. We may enumerate the points by proceeding
+clockwise around its boundary, but there is no
+intrinsically distinguished point at which to begin.
+
+This suggests a notion of ordering in which every
+element has a successor and a predecessor, but no
+element is distinguished as the first or last.
+
+\begin{definition}
+\label{def:cyclic-ordering}
+Let $X$ be a nonempty finite set of cardinality $n$.
+A \emph{cyclic ordering} of $X$ is an equivalence
+class of enumerations
+\[
+    (x_0,x_1,\ldots,x_{n-1})
+\]
+of the elements of $X$, where two enumerations
+are equivalent if one is obtained from the other
+by a cyclic rotation.
+\end{definition}
+\index{cyclic ordering}
+
+We shall denote such an equivalence class by
+\[
+    [x_0,x_1,\ldots,x_{n-1}]_{\mathrm{cyc}}.
+\]
+\index[notation]{cyclic ordering@$[x_0,\ldots,x_{n-1}]_{\mathrm{cyc}}$}
+
+For example,
+\[
+\begin{aligned}
+    [a,b,c,d]_{\mathrm{cyc}}
+        &= [b,c,d,a]_{\mathrm{cyc}}\\
+        &= [c,d,a,b]_{\mathrm{cyc}}\\
+        &= [d,a,b,c]_{\mathrm{cyc}}.
+\end{aligned}
+\]
+
+Reversal, however, is not generally an operation
+that preserves a cyclic ordering. In particular,
+\[
+    [a,b,c,d]_{\mathrm{cyc}}
+    \ne
+    [a,d,c,b]_{\mathrm{cyc}}.
+\]
+
+Thus a cyclic ordering retains a sense of direction,
+even though it does not retain a distinguished
+starting point.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \foreach \name/\angle in
+            {a/90,b/0,c/-90,d/180}{
+            \node[circle,draw,minimum size=7mm]
+                (\name) at (\angle:1.2) {$\name$};
+        }
+        \draw[->] (a) to[bend left=20] (b);
+        \draw[->] (b) to[bend left=20] (c);
+        \draw[->] (c) to[bend left=20] (d);
+        \draw[->] (d) to[bend left=20] (a);
+        \node at (0,-2)
+            {$[a,b,c,d]_{\mathrm{cyc}}$};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \foreach \name/\angle in
+            {a/90,b/0,c/-90,d/180}{
+            \node[circle,draw,minimum size=7mm]
+                (\name) at (\angle:1.2) {$\name$};
+        }
+        \draw[->] (a) to[bend right=20] (d);
+        \draw[->] (d) to[bend right=20] (c);
+        \draw[->] (c) to[bend right=20] (b);
+        \draw[->] (b) to[bend right=20] (a);
+        \node at (0,-2)
+            {$[a,d,c,b]_{\mathrm{cyc}}$};
+    \end{scope}
+\end{tikzpicture}
+\caption{A cyclic ordering and its reversal.}
+\label{fig:cyclic-ordering-reversal}
+\end{figure}
+
+\begin{proposition}
+\label{prop:cyclic-ordering-count}
+A nonempty finite set of cardinality $n$ admits
+precisely $(n-1)!$ distinct cyclic orderings.
+\end{proposition}
+
+\begin{proof}
+Choose an element $a\in X$. Every cyclic ordering
+of $X$ has a unique representative whose first
+element is $a$.
+
+The remaining $n-1$ elements may be enumerated
+in any order. There are $(n-1)!$ such enumerations.
+\end{proof}
+
+The importance of cyclic orderings to the present
+development lies in their relationship with
+permutations.
+
+\begin{definition}
+\label{def:successor-permutation}
+Let
+\[
+    C=[x_0,\ldots,x_{n-1}]_{\mathrm{cyc}}
+\]
+be a cyclic ordering of $X$. Its
+\emph{successor permutation} is the permutation
+$\sigma_C$ of $X$ defined by
+\[
+    \sigma_C(x_i)=x_{i+1\bmod n}.
+\]
+\end{definition}
+\index{successor permutation}
+
+The successor permutation does not depend upon
+the choice of representative of the cyclic ordering.
+
+Its inverse assigns to each element its predecessor.
+
+\begin{theorem}
+\label{thm:cyclic-ordering-permutation}
+Let $X$ be a nonempty finite set. There is a
+one-to-one correspondence between cyclic orderings
+of $X$ and permutations of $X$ having precisely
+one orbit.
+\end{theorem}
+
+\begin{proof}
+Given a cyclic ordering of $X$, its successor
+permutation has precisely one orbit, since iteration
+of the successor visits every element of $X$.
+
+Conversely, suppose that $\sigma$ is a permutation
+of $X$ having precisely one orbit.
+
+Choose any $x\in X$. Writing $n=|X|$, we obtain
+the enumeration
+\[
+    x,\sigma(x),\sigma^2(x),\ldots,
+    \sigma^{n-1}(x).
+\]
+
+Choosing a different initial element changes this
+enumeration only by a cyclic rotation. Consequently,
+\[
+    [x,\sigma(x),\ldots,\sigma^{n-1}(x)]_{\mathrm{cyc}}
+\]
+defines a cyclic ordering independently of the
+choice of $x$.
+
+These two constructions are inverse to one another.
+\end{proof}
+
+\begin{corollary}
+\label{cor:cyclic-ordering-reversal}
+If $\sigma$ is the successor permutation associated
+with a cyclic ordering, then $\sigma^{-1}$ is the
+successor permutation associated with its reversal.
+\end{corollary}
+
+\begin{remark}
+A cyclic ordering and its reversal are distinct
+whenever the underlying set contains at least
+three elements.
+
+For sets of cardinality one or two, the two
+orderings coincide.
+\end{remark}
+
+\begin{definition}
+\label{def:cyclic-distance}
+Let $\sigma$ be the successor permutation of a
+cyclically ordered set $X$. The \emph{directed cyclic
+distance} from $x$ to $y$ is the least nonnegative
+integer $k$ for which
+\[
+    \sigma^k(x)=y.
+\]
+We denote this distance by $\delta_\sigma(x,y)$.
+\end{definition}
+\index{cyclic distance}
+
+Unlike an ordinary metric, directed cyclic distance
+need not be symmetric.
+
+If $x\ne y$ and $|X|=n$, then
+\[
+    \delta_\sigma(x,y)+\delta_\sigma(y,x)=n.
+\]
+
+For a cyclic ordering of four elements, two
+distinct elements are adjacent if their directed
+cyclic distance is either one or three. They are
+opposite if their directed cyclic distance is two.
+
+These notions will play a central role in our
+study of knot universes.
+
+\begin{exercise}
+\label{ex:four-element-cyclic-orderings}
+Enumerate the six distinct cyclic orderings of
+$\{a,b,c,d\}$.
+
+Group these orderings into pairs according to
+reversal.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:cyclic-opposition}
+Let $\sigma$ be a permutation of a four-element
+set having precisely one orbit.
+
+Show that $\sigma^2$ is a fixed-point-free
+involution and that it is unchanged when the
+cyclic ordering is reversed.
+\end{exercise}
+

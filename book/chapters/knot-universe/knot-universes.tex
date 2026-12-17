@@ -1,0 +1,342 @@
+\section{Knot Universes}
+\label{sec:knot-universe-definition}
+
+\begin{definition}
+\label{def:oriented-knot-universe}
+An \emph{oriented knot universe} is a
+four-valent combinatorial map
+\[
+    M=(D,\sigma,\alpha)
+\]
+of genus zero, together with a function
+\[
+    \varepsilon:D\longrightarrow\{-1,+1\}
+\]
+satisfying
+\begin{align}
+    \varepsilon(\alpha(d))
+        &=-\varepsilon(d),
+        \label{eq:universe-edge-orientation}\\
+    \varepsilon(\sigma^2(d))
+        &=-\varepsilon(d),
+        \label{eq:universe-strand-orientation}
+\end{align}
+for every dart $d\in D$.
+\end{definition}
+\index{knot universe}
+\index{universe!oriented}
+\index[notation]{epsilon@$\varepsilon$, dart orientation}
+
+We interpret darts with orientation $+1$
+as outgoing darts and darts with orientation
+$-1$ as incoming darts.
+
+The first condition ensures that each
+edge has one incoming endpoint and one
+outgoing endpoint.
+
+The second condition ensures that a strand
+entering a vertex leaves that vertex
+through the opposite dart.
+
+We shall ordinarily use the term
+\emph{universe} without qualification
+when the orientation is understood.
+
+\begin{definition}
+\label{def:unoriented-knot-universe}
+An \emph{unoriented knot universe} is a
+four-valent combinatorial map of genus
+zero, without a specified orientation
+of its darts.
+\end{definition}
+\index{universe!unoriented}
+
+An unoriented universe may be obtained
+from an oriented universe by forgetting
+the orientation function.
+
+We shall subsequently establish that
+every unoriented universe admits an
+orientation satisfying the conditions
+of \cref{def:oriented-knot-universe}.
+
+Thus orientability imposes no additional
+restriction upon the underlying class
+of combinatorial maps.
+
+For the present, we consider universes
+whose strand components contain vertices.
+Crossing-free components will be
+introduced separately later in this
+chapter.
+
+\subsection{Elementary Properties}
+\label{subsec:universe-elementary-properties}
+
+Many properties of universes are immediate
+consequences of the results established
+in the preceding chapters.
+
+\begin{proposition}
+\label{prop:universe-balanced}
+The directed multigraph underlying an
+oriented universe is balanced.
+
+More precisely, every vertex has
+indegree two and outdegree two.
+\end{proposition}
+
+\begin{proof}
+Let $d$ be a dart incident to a vertex.
+
+Since the vertex has degree four, its
+incident darts are
+\[
+    d,\quad \sigma(d),\quad
+    \sigma^2(d),\quad \sigma^3(d).
+\]
+
+By \cref{eq:universe-strand-orientation},
+\[
+    \varepsilon(\sigma^2(d))
+        =-\varepsilon(d).
+\]
+
+Similarly,
+\[
+    \varepsilon(\sigma^3(d))
+        =-\varepsilon(\sigma(d)).
+\]
+
+Each of the two opposite pairs therefore
+contains one incoming dart and one
+outgoing dart.
+
+Consequently, the vertex has precisely
+two incoming darts and two outgoing
+darts.
+\end{proof}
+
+\begin{remark}
+\label{rem:balanced-not-strand-compatible}
+The converse of \cref{prop:universe-balanced}
+does not hold.
+
+A balanced orientation of the underlying
+graph need not be compatible with the
+passage of strands through opposite darts.
+
+For example, an orientation in which
+both darts of one opposite pair are
+incoming, while both darts of the other
+pair are outgoing, is balanced but is
+not a strand orientation.
+\end{remark}
+
+\begin{proposition}
+\label{prop:universe-incidence-counts}
+Let $U$ be a universe with $n$ vertices
+and $\kappa$ connected components.
+
+Then
+\begin{align*}
+    |D(U)| &= 4n,\\
+    |E(U)| &= 2n,\\
+    |F(U)| &= n+2\kappa.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+The first two identities follow from
+four-valence and the handshaking lemma.
+
+Since $U$ has genus zero, the third
+identity follows from
+\cref{thm:four-valent-planarity-criterion}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:universe-connected-face-count}
+A connected universe with $n$ vertices
+has precisely $n+2$ faces.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:universe-no-bridges}
+No edge of a universe is a bridge.
+\end{corollary}
+
+\begin{proof}
+Every vertex has even degree.
+Apply \cref{prop:four-valent-no-bridges}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:universe-small-face-count}
+Every nonempty connected universe has
+at least three distinct faces of degree
+less than four.
+\end{corollary}
+
+\begin{proof}
+Apply
+\cref{cor:planar-four-valent-three-small-faces}.
+\end{proof}
+
+More precisely, the face deficit formula
+established in
+\cref{thm:four-valent-face-deficit}
+gives
+\[
+    3f_1+2f_2+f_3
+    =
+    8\kappa+
+    \sum_{j\geq 5}(j-4)f_j.
+\]
+
+These restrictions are independent of
+the orientations of the strands and of
+any subsequent crossing assignments.
+
+
+\subsection{The Trefoil Universe}
+\label{subsec:trefoil-universe}
+
+\begin{example}[The Trefoil Universe]
+\label{ex:trefoil-universe}
+
+Consider the dart set
+\[
+    D=\mathbb{Z}_3\times\mathbb{Z}_4,
+\]
+with rotation permutation
+\[
+    \sigma(v,i)=(v,i+1).
+\]
+
+Define the edge involution by pairing
+the darts
+\begin{align*}
+    (v,0)&\longleftrightarrow(v+1,3),\\
+    (v,1)&\longleftrightarrow(v+1,2),
+\end{align*}
+for each $v\in\mathbb{Z}_3$.
+
+Arithmetic in the first coordinate is
+performed modulo three, and arithmetic
+in the second coordinate is performed
+modulo four.
+
+The underlying multigraph consists of
+three vertices, with two parallel edges
+joining each pair of vertices.
+
+Assign orientation $+1$ to darts with
+port labels zero and one, and orientation
+$-1$ to darts with port labels two and
+three.
+
+This orientation satisfies both
+\cref{eq:universe-edge-orientation}
+and
+\cref{eq:universe-strand-orientation}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.25]
+    \coordinate (a) at (90:1.5);
+    \coordinate (b) at (-30:1.5);
+    \coordinate (c) at (210:1.5);
+
+    \foreach \u/\v in {a/b,b/c,c/a}{
+        \draw (\u) to[bend left=18] (\v);
+        \draw (\u) to[bend right=18] (\v);
+    }
+
+    \node[vertex] at (a) {};
+    \node[vertex] at (b) {};
+    \node[vertex] at (c) {};
+
+    \node[above] at (a) {$0$};
+    \node[right] at (b) {$1$};
+    \node[left] at (c) {$2$};
+\end{tikzpicture}
+\caption{The universe underlying the familiar
+three-crossing trefoil diagram. No overpasses
+or underpasses have been assigned.}
+\label{fig:trefoil-universe}
+\end{figure}
+
+The face permutation
+\[
+    \phi=\sigma\circ\alpha
+\]
+has the two cycles
+\begin{align*}
+    &((0,0)\;(1,0)\;(2,0)),\\
+    &((0,2)\;(2,2)\;(1,2)),
+\end{align*}
+together with the three cycles
+\[
+    ((v,1)\;(v+1,3)),
+    \qquad v\in\mathbb{Z}_3.
+\]
+
+Thus the face degree distribution is
+\[
+    f_2=3,\qquad f_3=2,
+\]
+with all other face counts equal to zero.
+
+Consequently,
+\[
+    |V|=3,\qquad |E|=6,\qquad |F|=5,
+\]
+and
+\[
+    \chi=3-6+5=2.
+\]
+
+The map is connected and has genus zero.
+
+It is therefore a universe.
+
+\end{example}
+
+The example illustrates an important
+feature of our representation.
+
+The name \emph{trefoil universe} refers
+to the underlying projection of the
+familiar trefoil diagram.
+
+The universe itself does not distinguish
+the right-handed trefoil, the left-handed
+trefoil, or other knot diagrams obtained
+by changing its crossing assignments.
+
+These distinctions will be introduced
+in a subsequent chapter.
+
+
+\begin{exercise}
+\label{ex:trefoil-universe-deficit}
+
+Verify the face deficit formula for
+the trefoil universe.
+
+\end{exercise}
+
+\begin{exercise}
+\label{ex:trefoil-universe-reversal}
+
+Reverse the orientation of every dart
+in the trefoil universe.
+
+Which of its graph-theoretic and
+combinatorial properties are changed?
+
+\end{exercise}
+
+

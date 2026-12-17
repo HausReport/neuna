@@ -1,0 +1,28 @@
+\section{Maximum and Minimum Degree}
+\label{sec:graph-degree}
+
+\begin{definition}
+Let $G$ be a finite multigraph with a nonempty
+vertex set $V$.
+
+The \emph{maximum degree} of $G$ is
+\[
+    \Delta(G)=\max_{v\in V}\deg(v).
+\]
+
+The \emph{minimum degree} of $G$ is
+\[
+    \delta(G)=\min_{v\in V}\deg(v).
+\]
+\end{definition}
+
+Since $V$ is finite and nonempty, both extrema
+exist and are attained by vertices of $G$.
+
+In particular, for every $v\in V$,
+\[
+    \delta(G)\leq\deg(v)\leq\Delta(G).
+\]
+
+We shall leave the maximum and minimum degrees
+of the empty graph undefined.

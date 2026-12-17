@@ -1,0 +1,620 @@
+\section{Opposite and Adjacent Darts}
+\label{sec:universe-opposite-adjacent-darts}
+
+At each vertex of a universe, the
+rotation system specifies a cyclic
+ordering of its four incident darts.
+
+This cyclic ordering distinguishes
+two fundamentally different local
+relationships: opposition and
+adjacency.
+
+Although these relationships have
+simple geometric interpretations,
+both may be defined entirely in
+terms of the rotation permutation.
+
+
+\subsection{Opposition}
+\label{subsec:universe-opposition}
+
+\begin{definition}
+\label{def:universe-opposite-dart}
+
+Let $d$ be a dart of a four-valent
+combinatorial map.
+
+The dart
+\[
+    \rho(d)=\sigma^2(d)
+\]
+is called the \emph{opposite dart}
+of $d$.
+
+The permutation $\rho=\sigma^2$
+is called the \emph{opposition
+permutation}.
+
+\end{definition}
+\index{dart!opposite}
+\index{opposition permutation}
+\index[notation]{rho@$\rho$, opposition permutation}
+
+In the standard four-port
+representation,
+\[
+    \rho(v,i)=(v,i+2),
+\]
+where the port coordinate is
+interpreted modulo four.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \draw[very thick] (0,1)--(0,-1);
+    \draw[very thick,dashed] (-1,0)--(1,0);
+
+    \node[vertex] at (0,0) {};
+
+    \node[above] at (0,1) {$0$};
+    \node[right] at (1,0) {$1$};
+    \node[below] at (0,-1) {$2$};
+    \node[left] at (-1,0) {$3$};
+\end{tikzpicture}
+\caption{The two opposite pairs of darts
+at a four-valent vertex.}
+\label{fig:universe-opposite-pairs}
+\end{figure}
+
+\begin{proposition}
+\label{prop:opposition-involution}
+
+The opposition permutation is a
+fixed-point-free involution.
+
+\end{proposition}
+
+\begin{proof}
+Since every orbit of $\sigma$
+has cardinality four,
+\[
+    \sigma^4(d)=d
+\]
+for every dart $d$.
+
+Consequently,
+\[
+    \rho^2(d)
+    =
+    \sigma^4(d)
+    =
+    d.
+\]
+
+If $\rho(d)=d$, then
+$\sigma^2(d)=d$, contradicting
+the fact that the period of
+$d$ under $\sigma$ is four.
+
+Hence $\rho$ has no fixed points.
+\end{proof}
+
+\begin{corollary}
+\label{cor:opposition-pair-count}
+
+A four-valent combinatorial map
+with $n$ vertices has precisely
+$2n$ opposite pairs of darts.
+
+\end{corollary}
+
+\begin{proof}
+The fixed-point-free involution
+$\rho$ partitions the $4n$ darts
+into pairs.
+\end{proof}
+
+Each vertex therefore contains
+two opposite pairs.
+
+In a geometric realization,
+these pairs represent the two
+strands passing through the
+vertex.
+
+
+\subsection{Adjacency}
+\label{subsec:universe-adjacency}
+
+\begin{definition}
+\label{def:universe-adjacent-darts}
+
+Two distinct darts $d$ and $e$
+are \emph{adjacent} if
+\[
+    e=\sigma(d)
+    \qquad\text{or}\qquad
+    e=\sigma^{-1}(d).
+\]
+
+\end{definition}
+\index{dart!adjacent}
+
+In the standard four-port
+representation, the darts adjacent
+to $(v,i)$ are
+\[
+    (v,i+1)
+    \qquad\text{and}\qquad
+    (v,i-1).
+\]
+
+\begin{proposition}
+\label{prop:adjacency-properties}
+
+Adjacency is a symmetric,
+irreflexive relation.
+
+Every dart has precisely two
+adjacent darts.
+
+\end{proposition}
+
+\begin{proof}
+If $e=\sigma(d)$, then
+$d=\sigma^{-1}(e)$.
+
+Similarly, if $e=\sigma^{-1}(d)$,
+then $d=\sigma(e)$.
+
+Thus adjacency is symmetric.
+
+Since $\sigma$ has no fixed
+points, no dart is adjacent
+to itself.
+
+Finally, $\sigma(d)$ and
+$\sigma^{-1}(d)$ are distinct,
+since equality would imply
+\[
+    \sigma^2(d)=d,
+\]
+which is impossible.
+\end{proof}
+
+\begin{proposition}
+\label{prop:local-dart-relationships}
+
+Let $d$ and $e$ be distinct
+darts incident to the same
+vertex.
+
+Then precisely one of the
+following holds:
+\begin{enumerate}
+    \item $d$ and $e$ are opposite.
+    \item $d$ and $e$ are adjacent.
+\end{enumerate}
+
+\end{proposition}
+
+\begin{proof}
+The other three darts incident
+to the vertex containing $d$
+are
+\[
+    \sigma(d),\quad
+    \sigma^2(d),\quad
+    \sigma^3(d).
+\]
+
+The first and third are
+adjacent to $d$.
+
+The second is opposite to $d$.
+
+These three darts are distinct.
+\end{proof}
+
+
+\subsection{The Three Local Pairings}
+\label{subsec:universe-local-pairings}
+
+There are precisely three ways
+to partition four darts into
+two unordered pairs.
+
+Using the standard port labels,
+these pairings are
+\begin{align*}
+    \rho
+        &=(0\,2)(1\,3),\\
+    \lambda_0
+        &=(0\,1)(2\,3),\\
+    \lambda_1
+        &=(0\,3)(1\,2).
+\end{align*}
+
+The first pairs opposite darts.
+
+The remaining two pair adjacent
+darts.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw[thick] (0,0.8)--(0,-0.8);
+        \draw[thick,dashed] (-0.8,0)--(0.8,0);
+
+        \node at (0,-1.2) {$\rho$};
+    \end{scope}
+
+    \begin{scope}[xshift=2.6cm]
+        \draw[thick] (0,0.8)
+            .. controls (0,0.2)
+            and (0.2,0) .. (0.8,0);
+
+        \draw[thick] (0,-0.8)
+            .. controls (0,-0.2)
+            and (-0.2,0) .. (-0.8,0);
+
+        \node at (0,-1.2) {$\lambda_0$};
+    \end{scope}
+
+    \begin{scope}[xshift=5.2cm]
+        \draw[thick] (0,0.8)
+            .. controls (0,0.2)
+            and (-0.2,0) .. (-0.8,0);
+
+        \draw[thick] (0,-0.8)
+            .. controls (0,-0.2)
+            and (0.2,0) .. (0.8,0);
+
+        \node at (0,-1.2) {$\lambda_1$};
+    \end{scope}
+\end{tikzpicture}
+\caption{The three pairings of four darts.
+Opposition preserves strand continuation;
+adjacent pairings provide planar resolutions.}
+\label{fig:universe-three-local-pairings}
+\end{figure}
+
+\begin{proposition}
+\label{prop:universe-local-pairing-formulas}
+
+In the standard four-port
+representation, the three local
+pairings may be expressed as
+\begin{align*}
+    \rho(v,i)&=(v,i+2),\\
+    \lambda_0(v,i)&=(v,1-i),\\
+    \lambda_1(v,i)&=(v,3-i).
+\end{align*}
+
+Each is a fixed-point-free
+involution.
+
+\end{proposition}
+
+\begin{proof}
+All arithmetic is performed
+in $\mathbb{Z}_4$.
+
+The result for $\rho$ follows
+from \cref{prop:opposition-involution}.
+
+For the other two pairings,
+\[
+    1-(1-i)=i
+\]
+and
+\[
+    3-(3-i)=i.
+\]
+
+Thus both are involutions.
+
+A fixed point of $\lambda_0$
+would satisfy
+\[
+    2i=1
+\]
+in $\mathbb{Z}_4$, while a
+fixed point of $\lambda_1$
+would satisfy
+\[
+    2i=3.
+\]
+
+Neither equation has a solution.
+
+Hence both involutions are
+fixed-point-free.
+\end{proof}
+
+\begin{remark}
+Opposition is intrinsically
+defined by the rotation
+permutation.
+
+The distinction between the
+two adjacent pairings depends
+upon the choice of port labels.
+
+Changing the base dart at a
+vertex may interchange
+$\lambda_0$ and $\lambda_1$,
+while leaving $\rho$ unchanged
+as an intrinsic pairing.
+\end{remark}
+
+\begin{proposition}
+\label{prop:universe-local-klein-group}
+
+The identity and the three
+local pairings form a group
+isomorphic to the Klein four-group.
+
+In particular,
+\[
+    \lambda_0\circ\lambda_1
+    =
+    \lambda_1\circ\lambda_0
+    =
+    \rho.
+\]
+
+\end{proposition}
+
+\begin{proof}
+Using the formulas of
+\cref{prop:universe-local-pairing-formulas},
+we obtain
+\[
+    1-(3-i)=i-2=i+2
+\]
+and
+\[
+    3-(1-i)=i+2.
+\]
+
+Thus the two compositions
+are equal to $\rho$.
+
+Each of the three nonidentity
+elements has order two.
+
+The resulting group is
+therefore isomorphic to
+$C_2\times C_2$.
+\end{proof}
+
+\index{Klein four-group}
+
+
+\subsection{Orientation-Compatible Pairings}
+\label{subsec:orientation-compatible-pairings}
+
+In an oriented universe,
+opposition interchanges incoming
+and outgoing darts:
+\[
+    \varepsilon(\rho(d))
+    =
+    -\varepsilon(d).
+\]
+
+The adjacent pairings behave
+somewhat differently.
+
+\begin{definition}
+\label{def:orientation-compatible-pairing}
+
+A local pairing $\lambda$ at
+a vertex is \emph{orientation-compatible}
+if
+\[
+    \varepsilon(\lambda(d))
+    =
+    -\varepsilon(d)
+\]
+for every dart incident to that
+vertex.
+
+\end{definition}
+
+\begin{theorem}
+\label{thm:unique-oriented-adjacent-pairing}
+
+At every vertex of an oriented
+universe, precisely one of the
+two adjacent pairings is
+orientation-compatible.
+
+\end{theorem}
+
+\begin{proof}
+Choose a base dart and write
+the orientation values in
+cyclic order as
+\[
+    a,\quad b,\quad -a,\quad -b,
+\]
+where $a,b\in\{-1,+1\}$.
+
+If $a=b$, the first two darts
+have equal orientations.
+
+In this case, the pairing
+\[
+    \lambda_0=(0\,1)(2\,3)
+\]
+is not orientation-compatible,
+whereas
+\[
+    \lambda_1=(0\,3)(1\,2)
+\]
+is orientation-compatible.
+
+If $a=-b$, the situation is
+reversed.
+
+Since precisely one of
+$a=b$ and $a=-b$ holds,
+precisely one of the two
+adjacent pairings is
+orientation-compatible.
+\end{proof}
+
+This result anticipates the
+oriented smoothing operation
+which will arise in the
+construction of Seifert
+circles and surfaces.
+
+It also explains why the
+planar resolutions used in
+\cref{sec:universe-construction}
+must not automatically be
+assumed to preserve a given
+strand orientation.
+
+Although at least one planar
+resolution preserves connectivity,
+that resolution need not be
+the orientation-compatible one.
+
+
+\subsection{Opposition and Map Isomorphism}
+\label{subsec:opposition-map-isomorphism}
+
+\begin{proposition}
+\label{prop:map-isomorphism-preserves-opposition}
+
+Let
+\[
+    q:M\longrightarrow M'
+\]
+be an isomorphism of four-valent
+combinatorial maps.
+
+Then $q$ preserves opposition
+and adjacency.
+
+\end{proposition}
+
+\begin{proof}
+Since $q$ is a map isomorphism,
+\[
+    q\circ\sigma=\sigma'\circ q.
+\]
+
+Consequently,
+\begin{align*}
+    q\circ\rho
+        &=q\circ\sigma^2\\
+        &=(\sigma')^2\circ q\\
+        &=\rho'\circ q.
+\end{align*}
+
+Thus opposite darts are sent
+to opposite darts.
+
+Similarly, $q$ intertwines
+$\sigma$ with $\sigma'$ and
+$\sigma^{-1}$ with $(\sigma')^{-1}$.
+
+It therefore preserves adjacency.
+\end{proof}
+
+\begin{corollary}
+\label{cor:map-reversal-preserves-opposition}
+
+Reversal of a four-valent
+combinatorial map does not
+change its opposition permutation.
+
+\end{corollary}
+
+\begin{proof}
+Reversal replaces $\sigma$
+by $\sigma^{-1}$.
+
+Since $\sigma^4=\operatorname{id}$,
+\[
+    (\sigma^{-1})^2
+    =
+    \sigma^{-2}
+    =
+    \sigma^2.
+    \qedhere
+\]
+\end{proof}
+
+Thus opposition depends upon
+the cyclic ordering of the
+four darts, but not upon
+the direction in which that
+ordering is read.
+
+This observation will become
+important in our study of
+reflection and mirror images.
+
+
+\begin{exercise}
+\label{ex:local-pairing-conjugation}
+
+Show that conjugation by the
+local rotation $(0\,1\,2\,3)$
+interchanges $\lambda_0$ and
+$\lambda_1$ and preserves $\rho$.
+
+\end{exercise}
+
+\begin{exercise}
+\label{ex:local-pairing-products}
+
+Construct the multiplication
+table of the group in
+\cref{prop:universe-local-klein-group}.
+
+\end{exercise}
+
+\begin{exercise}
+\label{ex:local-orientation-count}
+
+List the four possible
+strand-compatible orientations
+of the darts at a vertex.
+
+For each orientation, determine
+which adjacent pairing is
+orientation-compatible.
+
+\end{exercise}
+
+We now have two natural
+fixed-point-free involutions
+on the dart set of a universe:
+\[
+    \alpha
+    \qquad\text{and}\qquad
+    \rho.
+\]
+
+The first connects darts across
+edges.
+
+The second connects darts
+across vertices.
+
+Alternating these two operations
+allows us to follow individual
+strands through the universe.
+
+This is the subject of the
+following section.
+

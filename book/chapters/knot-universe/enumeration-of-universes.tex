@@ -1,0 +1,716 @@
+\section{Enumeration of Universes}
+\label{sec:universe-enumeration}
+
+The conditions defining a universe are
+quite restrictive.
+
+A universe must be four-valent, its
+rotation system must have genus zero,
+and, in the oriented case, its edge
+orientations must be compatible with
+its strand structure.
+
+It is natural to ask how restrictive
+these conditions are.
+
+Throughout this section, we exclude
+crossing-free components and assume
+that $n\geq 1$.
+
+
+\subsection{Enumeration of Four-Valent Maps}
+\label{subsec:four-valent-map-enumeration}
+
+Consider the standard dart set
+\[
+    D_n=\{0,\ldots,n-1\}\times\mathbb{Z}_4,
+\]
+with rotation permutation
+\[
+    \sigma(v,i)=(v,i+1).
+\]
+
+Let $\mathcal{M}_n$ denote the set of
+all combinatorial maps on this dart
+set having this rotation permutation.
+
+The maps in $\mathcal{M}_n$ need not
+be planar or connected.
+
+Each such map is determined entirely
+by its edge involution.
+
+\begin{theorem}
+\label{thm:four-valent-map-enumeration}
+
+The number of four-valent combinatorial
+maps on the standard labeled dart set
+$D_n$ is
+\[
+    |\mathcal{M}_n|
+    =
+    (4n-1)!!
+    =
+    \frac{(4n)!}{2^{2n}(2n)!}.
+\]
+
+\end{theorem}
+
+\begin{proof}
+An edge involution is equivalent to
+a partition of the $4n$ darts into
+unordered pairs.
+
+Choose the partner of the first
+unpaired dart.
+
+There are $4n-1$ possible choices.
+
+After removing this pair, there are
+$4n-3$ possible choices for the partner
+of the next unpaired dart.
+
+Continuing in this manner gives
+\[
+    |\mathcal{M}_n|
+    =
+    (4n-1)(4n-3)\cdots 3\cdot 1.
+\]
+
+The factorial expression follows
+by separating the even and odd factors
+of $(4n)!$.
+\end{proof}
+
+The first few values are
+\[
+\begin{array}{r|r}
+    n & |\mathcal{M}_n|\\
+    \hline
+    1 & 3\\
+    2 & 105\\
+    3 & 10\,395\\
+    4 & 2\,027\,025\\
+    5 & 654\,729\,075\\
+    6 & 316\,234\,143\,225
+\end{array}
+\]
+
+The rapid growth of these quantities
+suggests that exhaustive enumeration
+of arbitrary edge involutions will
+become impractical even for relatively
+small values of $n$.
+
+\begin{proposition}
+\label{prop:oriented-map-enumeration}
+
+Fix a function
+\[
+    \varepsilon:D_n\longrightarrow\{-1,+1\}
+\]
+satisfying
+\[
+    \varepsilon(\sigma^2(d))
+    =
+    -\varepsilon(d).
+\]
+
+Then precisely $(2n)!$ edge involutions
+are compatible with this orientation.
+
+\end{proposition}
+
+\begin{proof}
+Each vertex has two incoming darts
+and two outgoing darts.
+
+Consequently, the sets
+\[
+    D^+=\varepsilon^{-1}(+1)
+    \qquad\text{and}\qquad
+    D^-=\varepsilon^{-1}(-1)
+\]
+each have cardinality $2n$.
+
+An orientation-compatible edge
+involution pairs each element of
+$D^+$ with precisely one element
+of $D^-$.
+
+Such pairings are in one-to-one
+correspondence with bijections
+from $D^+$ to $D^-$.
+
+There are $(2n)!$ such bijections.
+\end{proof}
+
+\begin{corollary}
+\label{cor:all-oriented-map-enumeration}
+
+The number of pairs $(M,\varepsilon)$,
+where $M\in\mathcal{M}_n$ and
+$\varepsilon$ is a compatible strand
+orientation, is
+\[
+    4^n(2n)!.
+\]
+
+\end{corollary}
+
+\begin{proof}
+At each vertex, there are two opposite
+pairs of darts.
+
+For each pair, either dart may be
+chosen as the outgoing dart.
+
+There are therefore four possible
+local orientations at each vertex,
+giving $4^n$ possible orientation
+functions on $D_n$.
+
+By \cref{prop:oriented-map-enumeration},
+each admits precisely $(2n)!$
+compatible edge involutions.
+\end{proof}
+
+These results concern labeled
+combinatorial maps.
+
+Different elements of $\mathcal{M}_n$
+may represent isomorphic maps.
+
+
+\subsection{Relabeling and Isomorphism}
+\label{subsec:universe-relabeling}
+
+A relabeling of the standard dart set
+preserves the rotation permutation
+if and only if it commutes with
+$\sigma$.
+
+Such a relabeling may permute the
+vertices and independently rotate
+the four port labels at each vertex.
+
+\begin{proposition}
+\label{prop:four-valent-relabeling-group}
+
+The group of relabelings of $D_n$
+which commute with $\sigma$ is
+isomorphic to the wreath product
+\[
+    C_4\wr S_n.
+\]
+
+Its order is
+\[
+    4^n n!.
+\]
+
+\end{proposition}
+
+\begin{proof}
+A permutation commuting with $\sigma$
+must send each orbit of $\sigma$
+to another orbit of $\sigma$.
+
+It therefore induces a permutation
+of the $n$ vertices.
+
+Once the image of a vertex is
+specified, the image of any one of
+its darts determines the images
+of its remaining three darts.
+
+There are four choices at each
+vertex.
+
+The resulting group is the
+semidirect product
+\[
+    C_4^n\rtimes S_n,
+\]
+which is the indicated wreath product.
+\end{proof}
+
+\index{wreath product}
+\index{universe!isomorphism}
+
+Two edge involutions $\alpha$ and
+$\alpha'$ represent isomorphic
+underlying maps precisely when
+\[
+    \alpha'=q\alpha q^{-1}
+\]
+for some relabeling $q$ commuting
+with $\sigma$.
+
+It is not generally possible to
+obtain the number of isomorphism
+classes by simply dividing the
+number of labeled maps by $4^n n!$.
+
+Maps with nontrivial automorphisms
+have smaller orbits under the
+relabeling action.
+
+This distinction is particularly
+important in the enumeration of
+small, highly symmetric universes.
+
+
+\subsection{Rooted Universes}
+\label{subsec:rooted-universes}
+
+\begin{definition}
+\label{def:rooted-universe}
+
+A \emph{rooted universe} is a connected
+universe whose underlying map has a
+distinguished dart, called its root.
+
+An isomorphism of rooted universes
+is an isomorphism of their underlying
+maps which preserves the distinguished
+dart.
+
+\end{definition}
+\index{universe!rooted}
+
+For the enumeration results in this
+subsection, no strand orientation
+is specified.
+
+Rooting is a device for eliminating
+automorphisms.
+
+\begin{lemma}
+\label{lem:rooted-universe-rigid}
+
+Every automorphism of a connected
+rooted universe which preserves
+its root is the identity.
+
+\end{lemma}
+
+\begin{proof}
+Let $d_0$ be the distinguished dart,
+and let $q$ be an automorphism
+fixing $d_0$.
+
+Since $q$ is a map automorphism,
+it commutes with both $\sigma$
+and $\alpha$.
+
+Every dart of a connected map
+may be reached from $d_0$ by
+successive applications of these
+permutations and their inverses.
+
+Since $q$ fixes $d_0$ and commutes
+with these operations, it fixes
+every dart.
+\end{proof}
+
+\begin{corollary}
+\label{cor:universe-automorphism-bound}
+
+The automorphism group of a connected
+universe with $n$ vertices has order
+dividing $4n$.
+
+\end{corollary}
+
+\begin{proof}
+By \cref{lem:rooted-universe-rigid},
+the action of the automorphism group
+on the dart set is free.
+
+Each orbit therefore has cardinality
+equal to the order of the group.
+
+Since the dart set has cardinality
+$4n$, the result follows.
+\end{proof}
+
+
+\subsection{Enumeration of Planar Universes}
+\label{subsec:planar-universe-enumeration}
+
+The enumeration of planar maps has
+a substantial classical literature.
+
+In particular, the enumeration
+theorem of Tutte \cite{tutte1963},
+together with the correspondence
+between planar maps and quadrangulations,
+gives the following result.
+
+\begin{theorem}[Tutte's Enumeration Formula]
+\label{thm:tutte-universe-enumeration}
+
+The number $T_n$ of connected rooted
+four-valent planar maps with $n$
+vertices, counted up to rooted
+map isomorphism, is
+\begin{equation}
+\label{eq:tutte-universe-enumeration}
+    T_n
+    =
+    \frac{2\cdot 3^n(2n)!}{n!(n+2)!}.
+\end{equation}
+
+\end{theorem}
+
+\index{Tutte's enumeration formula}
+
+We invoke this classical enumeration
+theorem without proof.
+
+It permits loops and multiple edges,
+as does our definition of a universe.
+
+The duality developed in the preceding
+chapter provides a useful interpretation
+of the formula.
+
+The dual of a connected four-valent
+planar map with $n$ vertices has
+$n+2$ vertices, $2n$ edges, and
+$n$ faces of degree four.
+
+Thus the enumeration of rooted
+universes is equivalent to the
+enumeration of rooted planar
+quadrangulations.
+
+\begin{proposition}
+\label{prop:labeled-connected-universe-count}
+
+Let $A_n$ denote the number of connected
+genus-zero maps on the standard
+labeled dart set $D_n$.
+
+Then
+\[
+    A_n
+    =
+    \frac{4^n n!}{4n}T_n.
+\]
+
+\end{proposition}
+
+\begin{proof}
+Consider the set of pairs $(M,d)$
+where $M$ is a connected planar
+map on $D_n$ and $d\in D_n$.
+
+This set has cardinality
+\[
+    4n A_n.
+\]
+
+The relabeling group of
+\cref{prop:four-valent-relabeling-group}
+acts on this set.
+
+By \cref{lem:rooted-universe-rigid},
+the action is free.
+
+Every orbit therefore contains
+$4^n n!$ elements.
+
+The number of orbits is precisely
+$T_n$.
+
+Consequently,
+\[
+    4n A_n=4^n n!T_n,
+\]
+which gives the desired formula.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{r|r|r|r}
+    $n$ & $|\mathcal{M}_n|$ & $T_n$ & $A_n$\\
+    \hline
+    1 & 3 & 2 & 2\\
+    2 & 105 & 9 & 36\\
+    3 & 10\,395 & 54 & 1\,728\\
+    4 & 2\,027\,025 & 378 & 145\,152\\
+    5 & 654\,729\,075 & 2\,916 & 17\,915\,904
+\end{tabular}
+\caption{The numbers of labeled four-valent
+maps, rooted planar universes, and labeled
+connected planar universes. Strand
+orientations are not counted separately.}
+\label{tab:universe-enumeration}
+\end{table}
+
+These numbers do not distinguish
+universes having one strand component
+from those having several strand
+components.
+
+The additional single-strand condition
+leads to the enumeration of spherical
+curves, studied, for example, by
+Coquereaux and Zuber
+\cite{coquereauxzuber2016}.
+
+
+\subsection{Asymptotic Sparsity}
+\label{subsec:universe-asymptotic-sparsity}
+
+Informally, almost no graphs are
+universes.
+
+To make this statement precise, we
+must first specify a finite family
+of graphs or maps, together with
+a probability measure on that family.
+
+We shall use uniform counting
+measures.
+
+\begin{proposition}
+\label{prop:four-valent-graphs-density-zero}
+
+Among labeled simple graphs on $n$
+vertices, the proportion of four-valent
+graphs tends to zero as $n$ tends
+to infinity.
+
+\end{proposition}
+
+\begin{proof}
+There are
+\[
+    2^{\binom{n}{2}}
+\]
+labeled simple graphs on $n$ vertices.
+
+A four-valent graph has exactly
+$2n$ edges.
+
+For sufficiently large $n$, the
+number of four-valent graphs is
+therefore at most
+\[
+    \binom{\binom{n}{2}}{2n}.
+\]
+
+The proportion is bounded above by
+\[
+    \frac{
+        \binom{\binom{n}{2}}{2n}
+    }{
+        2^{\binom{n}{2}}
+    }.
+\]
+
+The numerator is at most
+$n^{4n}$, whereas the denominator
+is exponential in $n^2$.
+
+Consequently, the quotient tends
+to zero.
+\end{proof}
+
+This proposition concerns simple
+graphs, rather than the multigraphs
+which underlie our universes.
+
+We can obtain a stronger and more
+directly relevant result by restricting
+attention to four-valent maps from
+the outset.
+
+Let
+\[
+    \mathcal{U}_n\subseteq\mathcal{M}_n
+\]
+denote the set of all genus-zero
+maps on $D_n$, including maps with
+more than one connected component.
+
+\begin{theorem}[Asymptotic Sparsity of Universes]
+\label{thm:universe-density-zero}
+
+The proportion of four-valent
+combinatorial maps on $D_n$ which
+are universes tends to zero.
+
+That is,
+\[
+    \lim_{n\to\infty}
+    \frac{|\mathcal{U}_n|}
+         {|\mathcal{M}_n|}
+    =0.
+\]
+
+\end{theorem}
+
+\begin{proof}
+By \cref{eq:tutte-universe-enumeration},
+\[
+    T_n
+    =
+    \frac{2\cdot 3^n}{(n+1)(n+2)}
+    \binom{2n}{n}
+    \leq 12^n.
+\]
+
+Every component of a planar
+four-valent map is itself a
+connected planar four-valent map.
+
+An ordered collection of components
+with vertex counts
+\[
+    n_1+\cdots+n_k=n
+\]
+can therefore be specified in at
+most
+\[
+    \prod_{i=1}^k T_{n_i}
+    \leq 12^n
+\]
+ways after choosing roots.
+
+There are $2^{n-1}$ ordered
+compositions of the positive
+integer $n$.
+
+Consequently, the number of
+isomorphism classes of possibly
+disconnected planar four-valent
+maps is at most $24^n$.
+
+Each isomorphism class has at
+most $4^n n!$ representatives
+on the standard dart set.
+
+Thus
+\[
+    |\mathcal{U}_n|
+    \leq 96^n n!.
+\]
+
+On the other hand,
+\[
+    |\mathcal{M}_n|
+    =(4n-1)!!
+    \geq (2n)!.
+\]
+
+Combining these bounds gives
+\begin{align*}
+    \frac{|\mathcal{U}_n|}
+         {|\mathcal{M}_n|}
+    &\leq
+    \frac{96^n n!}{(2n)!}\\
+    &\leq
+    \left(\frac{96}{n+1}\right)^n.
+\end{align*}
+
+The final expression tends to zero
+as $n$ tends to infinity.
+\end{proof}
+
+\index{asymptotic density}
+\index{universe!asymptotic sparsity}
+
+\begin{corollary}
+\label{cor:universe-isomorphism-density-zero}
+
+The proportion of isomorphism classes
+of four-valent combinatorial maps
+which have genus zero tends to zero
+as the number of vertices tends to
+infinity.
+
+\end{corollary}
+
+\begin{proof}
+Each isomorphism class of maps in
+$\mathcal{M}_n$ has at most $4^n n!$
+representatives.
+
+Hence
+\[
+    |\mathcal{M}_n/{\cong}|
+    \geq
+    \frac{(4n-1)!!}{4^n n!}.
+\]
+
+The proof of
+\cref{thm:universe-density-zero}
+established the bound
+\[
+    |\mathcal{U}_n/{\cong}|
+    \leq 24^n.
+\]
+
+Consequently,
+\[
+    \frac{|\mathcal{U}_n/{\cong}|}
+         {|\mathcal{M}_n/{\cong}|}
+    \leq
+    \left(\frac{96}{n+1}\right)^n,
+\]
+which tends to zero.
+\end{proof}
+
+\begin{corollary}
+\label{cor:oriented-universe-density-zero}
+
+Fix a local strand orientation
+$\varepsilon$ on $D_n$.
+
+Among edge involutions compatible
+with $\varepsilon$, the proportion
+which give rise to oriented universes
+tends to zero as $n$ tends to
+infinity.
+
+\end{corollary}
+
+\begin{proof}
+There are $(2n)!$ compatible edge
+involutions by
+\cref{prop:oriented-map-enumeration}.
+
+The number yielding planar maps
+is at most $|\mathcal{U}_n|$.
+
+The desired proportion is
+therefore bounded above by
+\[
+    \frac{96^n n!}{(2n)!},
+\]
+which tends to zero.
+\end{proof}
+
+Thus, even after four-valence and
+strand-compatible orientation have
+been guaranteed by construction,
+almost every map has positive genus.
+
+Here the phrase \emph{almost every}
+refers to asymptotic density, rather
+than to a measure-zero subset of a
+single fixed measure space.
+
+These results suggest that the
+enumeration of universes should not
+proceed by generating arbitrary
+four-valent maps and discarding
+those of positive genus.
+
+Instead, we seek constructions which
+guarantee planarity from the outset.
+

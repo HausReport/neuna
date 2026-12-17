@@ -1,0 +1,2182 @@
+\section{Planarity}
+\label{sec:map-planarity}
+
+Throughout this chapter, we have developed
+the theory of combinatorial maps without
+requiring that their underlying graphs
+admit embeddings in the plane.
+
+We have nevertheless obtained a nonnegative
+integer, the genus, which measures the
+difference between the Euler characteristic
+of a map and its maximum possible value.
+
+We now establish the relationship between
+genus and planarity.
+
+\subsection{Planar Graphs and Planar Maps}
+\label{subsec:planar-graphs-and-maps}
+
+A distinction must be made between the
+planarity of a graph and the planarity of
+a particular combinatorial map.
+
+\begin{definition}
+\label{def:planar-graph}
+A graph is \emph{planar} if it admits an
+embedding in the plane.
+
+A \emph{plane graph} is a graph together
+with a specified embedding in the plane.
+\end{definition}
+\index{planar graph}
+\index{plane graph}
+
+For finite graphs, we shall principally
+consider piecewise-linear embeddings.
+
+A graph may admit many essentially different
+plane embeddings. In particular, different
+embeddings may induce different rotation
+systems.
+
+\begin{definition}
+\label{def:planar-map}
+A combinatorial map is \emph{planar} if
+its underlying graph admits a regular
+plane embedding whose induced rotation
+system agrees with that of the map.
+\end{definition}
+\index{planar map}
+\index{combinatorial map!planarity}
+
+The qualification concerning the rotation
+system is essential.
+
+A combinatorial map may fail to be planar
+even though its underlying graph is planar.
+
+\begin{example}
+\label{ex:planar-graph-nonplanar-map}
+Consider again the map $M_O$ of
+\cref{ex:two-loop-face-permutations}:
+\[
+    \sigma=(0\,1\,2\,3),
+    \qquad
+    \alpha=(0\,2)(1\,3).
+\]
+
+Its underlying graph consists of one
+vertex and two loops.
+
+This graph is planar. However, the
+prescribed cyclic ordering places the
+darts of the two loops in alternating
+positions around their common vertex.
+
+As we shall establish shortly, this
+particular rotation system cannot be
+realized by an embedding in the plane.
+
+The distinction is reflected in the genus
+of the map:
+\[
+    g(M_O)=1.
+\]
+\end{example}
+
+Thus planarity of a combinatorial map is
+a property of both its incidence structure
+and its rotation system.
+
+\subsection{Ribbon Surfaces and Genus}
+\label{subsec:map-ribbon-realization}
+
+The rotation system of a map can be thickened
+to a surface without making any geometric
+choices about edge lengths or angles. Begin
+with one oriented disk for each vertex, and
+mark intervals on its boundary in the cyclic
+order prescribed by the rotation permutation.
+For each edge, attach a rectangular band to
+the intervals corresponding to its two darts.
+The attachments are untwisted, so the disk
+orientations extend over the bands. The
+resulting compact surface with boundary is
+the \emph{ribbon surface} $N(M)$.
+
+\begin{theorem}
+\label{thm:map-geometric-realization}
+Every finite combinatorial map has a cellular
+embedding in a closed oriented surface which
+realizes its rotation system.
+\end{theorem}
+
+\begin{proof}
+The core of each vertex disk and edge band
+gives an embedded copy of the underlying
+graph, with the prescribed local cyclic order.
+The boundary of the ribbon surface follows
+an edge band and then the next band in the
+vertex disk. With the convention
+$\phi=\sigma\circ\alpha$, these boundary
+traversals are precisely the cycles of the
+face permutation. Capping every boundary
+component with a disk gives a closed oriented
+surface $S(M)$ and one complementary open
+disk for each face. Hence the embedding is
+cellular.
+\end{proof}
+
+The ribbon surface has one $0$-handle for
+each vertex and one $1$-handle for each edge.
+Capping its boundary components adds one
+$2$-cell for each face. Thus the combinatorial
+Euler characteristic is
+\begin{equation}
+\label{eq:map-euler-genus-incidence}
+    \chi(M)
+      =|V(M)|-|E(M)|+|F(M)|
+      =c(\sigma)-c(\alpha)+c(\sigma\circ\alpha).
+\end{equation}
+
+For a connected map, $S(M)$ is a connected
+closed oriented surface. Its topological genus
+$g_{\mathrm{top}}(S(M))$ is characterized by
+\[
+    \chi(S(M))=2-2g_{\mathrm{top}}(S(M)).
+\]
+For a possibly disconnected map, define its
+\emph{genus} as the sum of the topological
+genera of the surfaces associated with its
+connected components.
+
+\begin{theorem}
+\label{thm:map-genus-topological-agreement}
+The Euler characteristic and genus of a map
+satisfy
+\begin{equation}
+\label{eq:euler-genus-formula}
+    \chi(M)=2\kappa(M)-2g(M).
+\end{equation}
+In particular, $g(M)$ is a nonnegative integer.
+\end{theorem}
+
+\begin{proof}
+Apply the closed-surface Euler characteristic
+formula to each connected component and sum.
+The cells in the resulting cellular
+decompositions are exactly the vertices,
+edges, and faces counted in
+\cref{eq:map-euler-genus-incidence}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:map-genus-zero-sphere}
+If $M$ is connected, then $g(M)=0$ if and
+only if $S(M)$ is homeomorphic to the sphere
+$S^2$.
+\end{corollary}
+
+\begin{proof}
+The connected closed oriented surfaces of
+genus zero are precisely the sphere, by the
+classification of compact surfaces.
+\end{proof}
+
+\begin{corollary}
+\label{cor:genus-zero-componentwise}
+A finite combinatorial map has genus zero if
+and only if each of its connected components
+has genus zero.
+\end{corollary}
+
+\begin{proof}
+The genus is the sum of the nonnegative
+genera of the components.
+\end{proof}
+
+\subsection{Duality}
+\label{subsec:map-duality}
+
+The cellular embedding gives a combinatorial
+description of the dual map. It uses the same
+darts and edge involution, but regards the
+faces of the original map as its vertices.
+
+\begin{definition}
+\label{def:map-dual}
+For $M=(D,\sigma,\alpha)$ with face
+permutation $\phi=\sigma\circ\alpha$, define
+the \emph{dual map} by
+\[
+    M^*=(D,\sigma\circ\alpha,\alpha).
+\]
+Its vertices are the faces of $M$, its edges
+are the edges of $M$, and its faces correspond
+to the vertices of $M$.
+\end{definition}
+
+The face permutation of $M^*$ is
+$(\sigma\circ\alpha)\circ\alpha=\sigma$,
+so its face cycles are the vertex cycles of
+$M$. The dual operation is involutive.
+
+\begin{proposition}
+\label{prop:map-genus-invariance}
+Duality and reversal preserve genus:
+\[
+    g(M^*)=g(M)
+    \qquad\text{and}\qquad
+    g(\overline M)=g(M).
+\]
+\end{proposition}
+
+\begin{proof}
+Duality exchanges the vertex and face counts
+and preserves the edge count. Moreover,
+$\sigma,\alpha$ generate the same group as
+$\sigma\circ\alpha,\alpha$, so duality also
+preserves the components. The formula
+\cref{eq:euler-genus-formula} gives
+$g(M^*)=g(M)$.
+
+Reversal leaves the vertex and edge counts
+unchanged. Its face permutation has the same
+cycle count as the original by
+\cref{thm:map-reversal-face-cycles}; its
+components are also unchanged. The same
+formula gives $g(\overline M)=g(M)$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:plane-bridge-dual-loop}
+Let $M$ be a connected planar combinatorial
+map, and let $e^*$ be the dual edge
+corresponding to an edge $e$ of its underlying
+plane graph. Then $e^*$ is a loop if and only
+if $e$ is a bridge.
+\end{theorem}
+
+\begin{proof}
+The endpoints of $e^*$ are the faces incident
+to the two sides of $e$. In a plane embedding,
+these faces coincide exactly when deleting
+$e$ disconnects the graph. A bridge has no
+alternate route between its endpoints, so
+both sides belong to the same face. Conversely,
+if $e$ is not a bridge, it lies on a cycle;
+a simple cycle containing $e$ separates the
+sphere by the Jordan Curve Theorem, placing
+the two sides of $e$ in different faces.
+\end{proof}
+
+\subsection{Binary Cycle Spaces}
+\label{subsec:genus-binary-cycle-spaces}
+
+The cellular decomposition above also gives
+a finite chain complex over $\mathbb F_2$.
+Let $C_0(M)$, $C_1(M)$, and $C_2(M)$ be vector
+spaces with bases the vertices, edges, and
+faces. The boundary map
+$\partial_1:C_1(M)\to C_0(M)$ sends an edge
+to the sum of its endpoints; a loop therefore
+has zero boundary. The map
+$\partial_2:C_2(M)\to C_1(M)$ sends a face to
+the sum, modulo two, of the edges in its
+boundary traversal, counted with multiplicity.
+Since each face boundary is a closed walk,
+$\partial_1\circ\partial_2=0$. The first
+homology is
+\[
+    H_1(M;\mathbb F_2)
+      =\ker\partial_1/\operatorname{im}\partial_2.
+\]
+
+\begin{theorem}
+\label{thm:genus-first-homology-dimension}
+For a finite combinatorial map,
+\[
+    \dim_{\mathbb F_2}H_1(M;\mathbb F_2)
+      =2g(M).
+\]
+\end{theorem}
+
+\begin{proof}
+The cellular chain complex computes the
+homology of the associated closed surfaces.
+A connected closed oriented surface of genus
+$g$ has first Betti number $2g$. Both homology
+dimension and genus add over connected
+components.
+\end{proof}
+
+\begin{corollary}
+\label{cor:genus-zero-boundary-exactness}
+If $M$ has genus zero, then
+\[
+    \ker\partial_1=\operatorname{im}\partial_2.
+\]
+\end{corollary}
+
+\begin{proof}
+The inclusion of the image in the kernel
+follows from $\partial_1\circ\partial_2=0$.
+The quotient has dimension zero by
+\cref{thm:genus-first-homology-dimension},
+so the two spaces are equal.
+\end{proof}
+
+\subsection{The Genus-Zero Characterization}
+\label{subsec:genus-zero-characterization}
+
+We now establish one of the principal
+results of this chapter.
+
+\begin{theorem}[Planarity Criterion]
+\label{thm:map-planarity-genus-zero}
+A combinatorial map $M$ is planar if and
+only if
+\[
+    g(M)=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $M$ is connected.
+
+If $g(M)=0$, then by
+\cref{cor:map-genus-zero-sphere},
+its associated surface $S(M)$ is
+homeomorphic to the sphere $S^2$.
+
+By \cref{thm:map-geometric-realization},
+the underlying graph of $M$ admits
+a cellular embedding in this surface
+which realizes its prescribed rotation
+system.
+
+Choose a point $p$ in the interior
+of one of its faces.
+
+Since
+\[
+    S^2\setminus\{p\}\cong\mathbb{R}^2,
+\]
+removing this point gives an embedding
+of the graph in the plane.
+
+The orientation of the plane may be
+chosen consistently with the orientation
+of the associated surface, so that
+the prescribed rotation system is
+preserved.
+
+Conversely, suppose that $M$ admits
+a regular plane embedding realizing
+its rotation system.
+
+By adjoining the point at infinity,
+we may regard this as an embedding
+in $S^2$.
+
+Take a sufficiently small regular
+neighborhood of the embedded graph.
+
+This neighborhood is a connected
+surface with boundary, obtained by
+replacing vertices with disks and
+edges with bands.
+
+Its attaching structure agrees with
+that of the surface $N(M)$ constructed
+in \cref{subsec:map-ribbon-realization}.
+
+Every boundary component is a simple
+closed curve in $S^2$.
+
+Since the neighborhood is connected,
+its complementary regions are disks,
+as follows from the Jordan--Schoenflies
+Theorem.
+
+Capping the boundary components therefore
+recovers a sphere.
+
+Consequently, the associated surface
+$S(M)$ has genus zero.
+
+By \cref{thm:map-genus-topological-agreement},
+we obtain $g(M)=0$.
+
+For a disconnected map, apply the
+preceding argument independently to
+each connected component.
+
+If each component is planar, its
+embedding may be placed in a separate
+disk in the plane, so that the component
+embeddings are pairwise disjoint.
+
+The result now follows from
+\cref{cor:genus-zero-componentwise}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:map-planarity-euler-characteristic}
+A combinatorial map is planar if and
+only if
+\[
+    \chi(M)=2\kappa(M).
+\]
+\end{corollary}
+
+\begin{proof}
+By \cref{eq:euler-genus-formula},
+\[
+    \chi(M)=2\kappa(M)-2g(M).
+\]
+
+Apply \cref{thm:map-planarity-genus-zero}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:map-planarity-permutation-criterion}
+A combinatorial map $M=(D,\sigma,\alpha)$
+is planar if and only if
+\[
+    c(\sigma)-c(\alpha)
+    +c(\sigma\circ\alpha)
+    =
+    2\kappa(M).
+\]
+\end{corollary}
+
+This is a particularly useful result
+for computational purposes.
+
+Given a combinatorial map, its planarity
+may be determined by counting permutation
+cycles and connected components.
+
+No coordinates, geometric intersection
+tests, or explicit construction of a
+surface are required.
+
+\begin{remark}
+The preceding result tests the planarity
+of a specified rotation system.
+
+It does not, by itself, solve the
+general graph planarity problem.
+
+To establish that an abstract graph
+is planar, one must establish the
+existence of at least one rotation
+system satisfying the genus-zero
+condition.
+\end{remark}
+
+\begin{corollary}
+\label{cor:graph-planarity-rotation-existence}
+A finite graph without isolated vertices
+is planar if and only if it admits a
+rotation system for which the resulting
+combinatorial map has genus zero.
+\end{corollary}
+
+Isolated vertices may be accommodated
+separately, since they can be added to
+a plane drawing without introducing
+intersections.
+
+\subsection{Piecewise-Linear Realization}
+\label{subsec:planar-map-pl-realization}
+
+For our eventual applications to knot
+theory, the existence of an arbitrary
+topological embedding is not quite
+sufficient.
+
+We shall principally be interested in
+embeddings which are piecewise-linear.
+
+\begin{definition}
+\label{def:polygonal-plane-embedding}
+A \emph{polygonal embedding} of a finite
+graph in the plane is an embedding in
+which each edge is represented by a
+finite concatenation of straight line
+segments.
+\end{definition}
+\index{polygonal embedding}
+\index{piecewise-linear embedding}
+
+A loop is represented by a polygonal
+closed curve whose only repeated endpoint
+is its incident vertex.
+
+Distinct edges may meet at their common
+vertices, but their interiors must be
+disjoint.
+
+\begin{theorem}
+\label{thm:planar-map-pl-realization}
+Every genus-zero combinatorial map admits
+a polygonal embedding in the plane
+realizing its rotation system.
+\end{theorem}
+
+\begin{proof}
+The disk-and-band construction of the
+associated surface may be carried out
+in the piecewise-linear category.
+
+The graph embedded in the resulting
+surface is then a piecewise-linear
+graph.
+
+For a connected genus-zero map, the
+associated surface is a triangulated
+sphere.
+
+By the piecewise-linear classification
+of surfaces, it admits a piecewise-linear
+homeomorphism to the standard
+piecewise-linear sphere.
+
+Remove a point from the interior of
+a face, away from the embedded graph.
+
+The punctured piecewise-linear sphere
+admits a piecewise-linear homeomorphism
+to the plane.
+
+Under this homeomorphism, the compact
+embedded graph is represented by finitely
+many polygonal arcs, with its local
+cyclic orderings preserved.
+
+For a disconnected map, carry out
+the construction independently on
+each component and place the resulting
+embeddings in pairwise disjoint disks
+in the plane.
+\end{proof}
+
+\begin{remark}
+\label{rem:pl-realization-formalization}
+The distinction between topological
+and piecewise-linear realization is
+important.
+
+The numerical genus criterion is an
+entirely combinatorial result.
+
+The interpretation of genus zero as
+the existence of a polygonal embedding
+additionally depends upon geometric
+realization and the topology of
+piecewise-linear surfaces.
+
+These results constitute one of the
+bridges between combinatorics and
+topology upon which our subsequent
+development depends.
+\end{remark}
+
+At a later stage, we shall apply this
+result to four-valent maps.
+
+The two pairs of opposite darts at
+each vertex will then determine two
+strands passing through that vertex.
+
+By assigning different heights to
+these strands, we shall obtain a
+piecewise-linear realization in
+three-dimensional space.
+
+For the present, however, we remain
+within the theory of plane maps.
+
+\subsection{Euler's Formula for Plane Maps}
+\label{subsec:euler-formula-plane-maps}
+
+Combining our definition of genus with
+the planarity criterion gives the
+classical formula of Euler.
+
+\begin{theorem}[Euler's Formula]
+\label{thm:euler-formula-connected-plane-map}
+Every connected planar combinatorial
+map satisfies
+\[
+    |V(M)|-|E(M)|+|F(M)|=2.
+\]
+\end{theorem}
+\index{Euler's formula}
+
+\begin{proof}
+A connected planar map has
+$\kappa(M)=1$ and $g(M)=0$.
+
+Substituting these values into
+\cref{eq:map-euler-genus-incidence}
+gives the stated identity.
+\end{proof}
+
+\begin{corollary}
+\label{cor:euler-formula-disconnected-map}
+Every planar combinatorial map satisfies
+\[
+    |V(M)|-|E(M)|+|F(M)|
+    =
+    2\kappa(M).
+\]
+\end{corollary}
+
+Care is necessary when comparing this
+formula with the familiar version of
+Euler's formula for disconnected
+plane graphs.
+
+Our quantity $|F(M)|$ counts the
+orbits of the face permutation.
+
+It does not necessarily count the
+connected regions complementary to
+a particular plane drawing.
+
+\begin{definition}
+\label{def:plane-region-count}
+Let $G$ be a finite graph embedded in
+the plane.
+
+We denote by $r(G)$ the number of
+connected components of the complement
+of the embedded graph in $\mathbb{R}^2$.
+\end{definition}
+\index{region count}
+\index[notation]{r@$r(G)$, plane region count}
+
+The unbounded region is included in
+this count.
+
+\begin{proposition}
+\label{prop:plane-regions-face-count}
+Let $G$ be a plane graph without
+isolated vertices, and let $M$ be
+its induced combinatorial map.
+
+Then
+\[
+    r(G)=|F(M)|-\kappa(M)+1.
+\]
+\end{proposition}
+
+\begin{proof}
+Regard the plane drawing as a drawing
+on the sphere by adjoining the point
+at infinity.
+
+Take a sufficiently small regular
+neighborhood of the graph.
+
+This neighborhood has $\kappa(M)$
+connected components and $|F(M)|$
+boundary circles.
+
+A collection of $b$ pairwise disjoint
+simple closed curves on the sphere
+divides the sphere into $b+1$
+connected regions.
+
+This follows by induction from the
+Jordan Curve Theorem.
+
+Applying this observation to the
+boundary circles of the regular
+neighborhood, we obtain $|F(M)|+1$
+regions.
+
+Of these regions, $\kappa(M)$ are
+the interiors of the connected
+components of the regular neighborhood.
+
+The remaining regions are the
+complementary regions of that
+neighborhood.
+
+The disk-and-band structure of the
+neighborhood ensures that shrinking
+it to its embedded graph does not
+change the number of complementary
+regions.
+
+Consequently,
+\[
+    r(G)=|F(M)|+1-\kappa(M).
+\]
+\end{proof}
+
+\begin{theorem}[Euler's Formula for Plane Graphs]
+\label{thm:euler-formula-plane-graphs}
+Let $G$ be a finite plane graph with
+$\kappa$ connected components.
+
+Then
+\[
+    |V|-|E|+r(G)=\kappa+1.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $G$ has no isolated
+vertices.
+
+Its induced combinatorial map satisfies
+\[
+    |V|-|E|+|F|=2\kappa.
+\]
+
+By \cref{prop:plane-regions-face-count},
+\[
+    r(G)=|F|-\kappa+1.
+\]
+
+Substitution gives
+\[
+    |V|-|E|+r(G)=\kappa+1.
+\]
+
+Adding an isolated vertex increases
+both $|V|$ and $\kappa$ by one,
+while leaving the numbers of edges
+and complementary regions unchanged.
+
+The formula therefore also holds
+for graphs containing isolated vertices.
+\end{proof}
+
+\begin{example}
+\label{ex:euler-disjoint-cycles}
+Consider a plane graph consisting of
+three disjoint cycles.
+
+Its combinatorial map has three
+connected components, each possessing
+two faces.
+
+Thus
+\[
+    |F|=6,
+    \qquad
+    \kappa=3.
+\]
+
+The number of complementary regions
+in the plane is
+\[
+    r(G)=6-3+1=4.
+\]
+
+This remains true whether the cycles
+are arranged alongside one another
+or nested within one another.
+
+The incidence relationships of the
+regions, however, may differ.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \foreach \x in {-1.4,0,1.4}{
+            \draw[thick] (\x,0) circle (0.55);
+            \node[vertex] at (\x,0.55) {};
+        }
+        \node at (0,-1.1) {Disjoint interiors};
+        \node at (0,-1.5) {$r(G)=4$};
+    \end{scope}
+    \begin{scope}[xshift=5.3cm]
+        \foreach \r in {0.35,0.75,1.15}{
+            \draw[thick] (0,0) circle (\r);
+            \node[vertex] at (0,\r) {};
+        }
+        \node at (0,-1.5) {Nested interiors};
+        \node at (0,-1.9) {$r(G)=4$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Different placements of three connected
+components give the same region count but
+different relationships between the regions.}
+\label{fig:planar-component-nesting}
+\end{figure}
+
+The distinction between combinatorial
+faces and geometric regions will
+remain important whenever disconnected
+knot universes are considered.
+
+\subsection{Planarity and Duality}
+\label{subsec:planarity-duality}
+
+The invariance of genus under duality
+and reversal gives several immediate
+consequences.
+
+\begin{theorem}
+\label{thm:planar-dual-planar}
+A combinatorial map is planar if and
+only if its dual is planar.
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:map-genus-invariance},
+\[
+    g(M^*)=g(M).
+\]
+
+Apply \cref{thm:map-planarity-genus-zero}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:planar-reversal-planar}
+A combinatorial map is planar if and
+only if its reversal is planar.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:planar-self-dual-counts}
+Let $M$ be a connected planar self-dual
+combinatorial map.
+
+Then
+\[
+    |E(M)|=2|V(M)|-2.
+\]
+\end{corollary}
+
+\begin{proof}
+Self-duality implies that
+\[
+    |V(M)|=|F(M)|.
+\]
+
+Euler's formula therefore gives
+\[
+    2|V(M)|-|E(M)|=2.
+\]
+\end{proof}
+
+\subsection{Bounds on the Number of Edges}
+\label{subsec:planar-edge-bounds}
+
+Euler's formula becomes particularly
+powerful when combined with the
+handshaking lemmas.
+
+\begin{theorem}
+\label{thm:planar-minimum-face-degree-bound}
+Let $M$ be a connected planar
+combinatorial map in which every
+face has degree at least $r$, where
+$r>2$.
+
+Then
+\[
+    |E(M)|
+    \leq
+    \frac{r}{r-2}(|V(M)|-2).
+\]
+\end{theorem}
+
+\begin{proof}
+By the face handshaking lemma,
+\[
+    r|F(M)|\leq 2|E(M)|.
+\]
+
+Euler's formula gives
+\[
+    |F(M)|=2-|V(M)|+|E(M)|.
+\]
+
+Consequently,
+\[
+    r(2-|V(M)|+|E(M)|)
+    \leq 2|E(M)|.
+\]
+
+Rearranging,
+\[
+    (r-2)|E(M)|
+    \leq r(|V(M)|-2).
+\]
+
+Since $r>2$, division by $r-2$
+gives the desired inequality.
+\end{proof}
+
+\begin{corollary}
+\label{cor:simple-planar-edge-bound}
+A connected simple planar graph
+with at least three vertices
+satisfies
+\[
+    |E|\leq 3|V|-6.
+\]
+\end{corollary}
+
+\begin{proof}
+As established in
+\cref{ex:simple-map-minimum-face-degree},
+every face of its induced combinatorial
+map has degree at least three.
+
+Apply
+\cref{thm:planar-minimum-face-degree-bound}
+with $r=3$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:planar-minimum-vertex-degree}
+Every connected simple planar graph
+with at least three vertices contains
+a vertex of degree at most five.
+\end{corollary}
+
+\begin{proof}
+By the vertex handshaking lemma,
+\[
+    \sum_{v\in V}\deg(v)=2|E|.
+\]
+
+Using \cref{cor:simple-planar-edge-bound},
+the average vertex degree is at most
+\[
+    \frac{2|E|}{|V|}
+    \leq
+    6-\frac{12}{|V|}
+    <6.
+\]
+
+Consequently, some vertex has degree
+strictly less than six.
+\end{proof}
+
+\begin{corollary}
+\label{cor:bipartite-planar-edge-bound}
+A connected simple bipartite planar
+graph with at least three vertices
+satisfies
+\[
+    |E|\leq 2|V|-4.
+\]
+\end{corollary}
+
+\begin{proof}
+Every face of the corresponding
+combinatorial map has even degree,
+by \cref{thm:bipartite-map-even-faces}.
+
+Since the graph is simple and has
+at least three vertices, every face
+has degree at least three.
+
+Combining these observations, every
+face has degree at least four.
+
+Apply
+\cref{thm:planar-minimum-face-degree-bound}
+with $r=4$.
+\end{proof}
+
+These inequalities provide useful
+necessary conditions for planarity.
+
+\begin{example}
+\label{ex:k5-nonplanar}
+The complete graph $K_5$ has five
+vertices and ten edges.
+
+If it were planar, then
+\[
+    10\leq 3(5)-6=9,
+\]
+which is impossible.
+
+Hence $K_5$ is not planar.
+\end{example}
+
+\begin{example}
+\label{ex:k33-nonplanar}
+The complete bipartite graph $K_{3,3}$
+has six vertices and nine edges.
+
+If it were planar, then
+\[
+    9\leq 2(6)-4=8,
+\]
+which is impossible.
+
+Hence $K_{3,3}$ is not planar.
+\end{example}
+
+\begin{remark}
+The graphs $K_5$ and $K_{3,3}$ occupy
+a central position in classical graph
+planarity theory.
+
+Kuratowski's theorem characterizes
+planar graphs by the absence of
+subdivisions of these two graphs.
+
+For our purposes, however, the
+rotation system is already part of
+the data defining a combinatorial
+map.
+
+The genus-zero criterion therefore
+provides a more direct computational
+test.
+\end{remark}
+
+\subsection{Planarity of Four-Valent Maps}
+\label{subsec:planarity-four-valent-maps}
+
+We now specialize several of the
+preceding results to the class of
+combinatorial maps of principal
+interest in knot theory.
+
+Let $M$ be a four-valent combinatorial
+map having $n$ vertices.
+
+By the handshaking lemma,
+\[
+    |E(M)|=2n
+\]
+and
+\[
+    |D|=4n.
+\]
+
+Its Euler characteristic is therefore
+\[
+    \chi(M)=|F(M)|-n.
+\]
+
+\begin{theorem}
+\label{thm:four-valent-face-count-genus}
+Let $M$ be a four-valent combinatorial
+map with $n$ vertices.
+
+Then
+\[
+    |F(M)|=n+2\kappa(M)-2g(M).
+\]
+\end{theorem}
+
+\begin{proof}
+Substitute $|V(M)|=n$ and
+$|E(M)|=2n$ into
+\cref{eq:map-euler-genus-incidence}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:four-valent-genus-formula}
+The genus of a four-valent
+combinatorial map is
+\[
+    g(M)
+    =
+    \frac{n+2\kappa(M)-|F(M)|}{2}.
+\]
+\end{corollary}
+
+\begin{corollary}
+\label{cor:four-valent-face-parity}
+The number of faces of a four-valent
+combinatorial map satisfies
+\[
+    |F(M)|\equiv n\pmod 2.
+\]
+\end{corollary}
+
+\begin{theorem}
+\label{thm:four-valent-planarity-criterion}
+A four-valent combinatorial map with
+$n$ vertices is planar if and only if
+\[
+    |F(M)|=n+2\kappa(M).
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:four-valent-face-count-genus},
+the stated equality holds precisely
+when $g(M)=0$.
+
+Apply \cref{thm:map-planarity-genus-zero}.
+\end{proof}
+
+For connected four-valent maps, the
+criterion takes the particularly
+simple form
+\begin{equation}
+\label{eq:connected-four-valent-planarity}
+    |F(M)|=n+2.
+\end{equation}
+
+This formula is especially well suited
+to the fixed-rotation representation
+of \cref{subsec:fixed-rotation-representation}.
+
+Given an edge involution on $4n$ darts,
+we may compute the face permutation,
+count its cycles, and determine
+whether the map is planar.
+
+\begin{example}
+\label{ex:four-valent-trefoil-counts}
+A connected planar four-valent map
+with three vertices has
+\[
+    |V|=3,\qquad
+    |E|=6,\qquad
+    |F|=5.
+\]
+
+These are the incidence counts of
+the familiar three-crossing projection
+of the trefoil.
+
+They depend only upon the underlying
+combinatorial map, independently of
+any assignment of overpasses and
+underpasses.
+\end{example}
+
+\begin{proposition}
+\label{prop:four-valent-no-bridges}
+The underlying graph of a four-valent
+combinatorial map contains no bridges.
+\end{proposition}
+
+\begin{proof}
+Every vertex has even degree.
+
+The edges may therefore be partitioned
+into graph-theoretic cycles.
+
+An edge belonging to a cycle cannot
+be a bridge.
+\end{proof}
+
+More generally, the underlying graph
+of any combinatorial map in which
+every vertex has even degree contains
+no bridges.
+
+\begin{corollary}
+\label{cor:planar-four-valent-dual-loopless}
+The dual graph of a planar four-valent
+combinatorial map contains no loops.
+\end{corollary}
+
+\begin{proof}
+Apply
+\cref{thm:plane-bridge-dual-loop}
+to each connected component, together
+with \cref{prop:four-valent-no-bridges}.
+\end{proof}
+
+\subsection{Existence of Faces of Small Degree}
+\label{subsec:planar-small-faces}
+
+We now obtain a useful restriction
+on the local structure of planar
+four-valent maps.
+
+\begin{theorem}
+\label{thm:planar-four-valent-small-face}
+Every nonempty planar four-valent
+combinatorial map contains a face
+of degree at most three.
+\end{theorem}
+
+\begin{proof}
+Let $M$ have $n$ vertices and
+$\kappa$ connected components.
+
+By the face handshaking lemma,
+\[
+    \sum_{f\in F(M)}\deg(f)=4n.
+\]
+
+By \cref{thm:four-valent-planarity-criterion},
+\[
+    |F(M)|=n+2\kappa.
+\]
+
+The average face degree is therefore
+\[
+    \frac{4n}{n+2\kappa}
+    =
+    4-\frac{8\kappa}{n+2\kappa}.
+\]
+
+Since $M$ is nonempty, $\kappa>0$.
+
+Consequently, the average face degree
+is strictly less than four.
+
+At least one face must therefore have
+degree one, two, or three.
+\end{proof}
+
+\begin{corollary}
+\label{cor:planar-four-valent-small-face-componentwise}
+Every connected component of a planar
+four-valent combinatorial map contains
+a monogon, bigon, or trigon.
+\end{corollary}
+
+The significance of this result to
+knot theory is considerable.
+
+Monogons, bigons, and trigons are
+precisely the types of faces which
+arise in the standard local pictures
+of the three Reidemeister moves.
+
+The theorem does not imply that every
+knot diagram admits a crossing-reducing
+Reidemeister move.
+
+The crossing assignments, the
+incidences of the boundary edges,
+and the geometric configuration must
+also be taken into account.
+
+Nevertheless, it guarantees that
+every nonempty planar four-valent
+map possesses at least one of these
+small-face configurations.
+
+\subsection{The Face Deficit Formula}
+\label{subsec:face-deficit-formula}
+
+The preceding average-degree argument
+may be strengthened considerably.
+
+Instead of considering only the average
+face degree, we associate an integer
+with each individual face.
+
+\begin{definition}
+\label{def:face-degree-deficit}
+For a face $f$ of a four-valent
+combinatorial map, define its
+\emph{degree deficit} by
+\[
+    \delta(f)=4-\deg(f).
+\]
+\end{definition}
+\index{face!degree deficit}
+
+The degree deficit is positive for
+faces of degree less than four, zero
+for faces of degree four, and negative
+for faces of greater degree.
+
+\begin{theorem}[Face Deficit Formula]
+\label{thm:four-valent-face-deficit}
+Every four-valent combinatorial map
+satisfies
+\[
+    \sum_{f\in F(M)}(4-\deg(f))
+    =
+    8\kappa(M)-8g(M).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $n=|V(M)|$.
+
+By the face handshaking lemma,
+\[
+    \sum_{f\in F(M)}\deg(f)=4n.
+\]
+
+Consequently,
+\begin{align*}
+    \sum_{f\in F(M)}(4-\deg(f))
+        &=4|F(M)|-4n\\
+        &=4\chi(M)\\
+        &=8\kappa(M)-8g(M).
+        \qedhere
+\end{align*}
+\end{proof}
+
+Recall that $f_j(M)$ denotes the
+number of faces of degree $j$.
+
+We may express the preceding identity
+in terms of the face degree
+distribution:
+\begin{equation}
+\label{eq:four-valent-face-deficit-distribution}
+    \sum_{j\geq 1}(4-j)f_j(M)
+    =
+    8\kappa(M)-8g(M).
+\end{equation}
+
+Separating the positive and negative
+contributions gives
+\begin{equation}
+\label{eq:four-valent-expanded-deficit}
+\begin{split}
+    3f_1+2f_2+f_3
+        ={}&8\kappa-8g\\
+        &+f_5+2f_6+3f_7+\cdots.
+\end{split}
+\end{equation}
+
+Faces of degree four make no
+contribution to either side of
+this equation.
+
+\begin{corollary}
+\label{cor:connected-planar-face-deficit}
+Every connected planar four-valent
+combinatorial map satisfies
+\[
+    3f_1+2f_2+f_3
+    =
+    8+f_5+2f_6+3f_7+\cdots.
+\]
+\end{corollary}
+
+\begin{corollary}
+\label{cor:planar-four-valent-small-face-bound}
+Every connected planar four-valent
+combinatorial map satisfies
+\[
+    3f_1+2f_2+f_3\geq 8.
+\]
+\end{corollary}
+
+This inequality places a substantially
+stronger restriction on planar maps
+than the mere existence of a face
+of degree at most three.
+
+\begin{corollary}
+\label{cor:planar-four-valent-eight-trigons}
+A connected planar four-valent
+combinatorial map containing neither
+monogons nor bigons contains at least
+eight trigons.
+\end{corollary}
+
+\begin{proof}
+Set $f_1=f_2=0$ in
+\cref{cor:planar-four-valent-small-face-bound}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:planar-four-valent-four-bigons}
+A connected planar four-valent
+combinatorial map containing neither
+monogons nor trigons contains at least
+four bigons.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:planar-four-valent-three-monogons}
+A connected planar four-valent
+combinatorial map containing neither
+bigons nor trigons contains at least
+three monogons.
+\end{corollary}
+
+More generally, we obtain the following
+unweighted bound.
+
+\begin{corollary}
+\label{cor:planar-four-valent-three-small-faces}
+Every connected planar four-valent
+combinatorial map contains at least
+three distinct faces of degree less
+than four.
+\end{corollary}
+
+\begin{proof}
+Each face of degree less than four
+contributes at most three to the
+positive side of the face deficit
+formula.
+
+Since
+\[
+    3f_1+2f_2+f_3\geq 8,
+\]
+we have
+\[
+    3(f_1+f_2+f_3)\geq 8.
+\]
+
+The result follows because the face
+counts are integers.
+\end{proof}
+
+\begin{example}
+\label{ex:face-deficit-octahedron}
+The graph formed by the vertices and
+edges of an octahedron is four-valent.
+
+Its standard spherical embedding has
+six vertices, twelve edges, and eight
+triangular faces.
+
+Consequently,
+\[
+    f_3=8
+\]
+and all other face counts are zero.
+
+The face deficit identity becomes
+\[
+    8(4-3)=8.
+\]
+
+Thus the lower bound of
+\cref{cor:planar-four-valent-eight-trigons}
+is attained.
+\end{example}
+
+\begin{example}
+\label{ex:face-deficit-one-vertex-maps}
+For the one-vertex planar map $M_A$,
+we have
+\[
+    f_1=2,\qquad f_2=1.
+\]
+
+Its total face deficit is
+\[
+    3(2)+2(1)=8.
+\]
+
+For the genus-one map $M_O$, we have
+only one face, of degree four.
+
+Its total face deficit is therefore
+zero, in agreement with
+\[
+    8\kappa-8g=8-8=0.
+\]
+\end{example}
+
+\begin{remark}
+The face degree deficit may be regarded
+as a simple form of combinatorial
+curvature.
+
+Faces of degree less than four make
+positive contributions, while faces
+of degree greater than four make
+negative contributions.
+
+The total contribution is determined
+by the Euler characteristic.
+
+The analogy with the Gauss--Bonnet
+Theorem is particularly suggestive,
+although the present identity requires
+no differential geometry.
+\end{remark}
+
+\index{combinatorial curvature}
+\index{Gauss--Bonnet Theorem}
+
+\subsection{Plane Checkerboard Coloring}
+\label{subsec:plane-checkerboard-coloring}
+
+A \emph{face bicoloring} assigns one of two
+colors to every face so that the two sides
+of each edge have different colors. If both
+sides of an edge belong to the same face,
+such a coloring is impossible. We identify
+the two colors with the elements of
+$\mathbb F_2$.
+
+\begin{theorem}
+\label{thm:plane-even-degree-checkerboard}
+Every planar combinatorial map whose vertices
+all have even degree admits a face bicoloring.
+\end{theorem}
+
+\begin{proof}
+Realize the map in the plane and decompose
+its finite even-degree graph into
+edge-disjoint closed trails. Splitting a
+closed trail at repeated vertices further
+decomposes its edges into simple cycles,
+including loops and cycles formed by parallel
+edges.
+
+Fix a point in one face. For any other face,
+choose a path from the fixed point to a point
+in that face, in general position with respect
+to the graph, and assign the face the parity
+of the number of edge crossings along the
+path. This parity is independent of the chosen
+path: the union of two such paths is a closed
+curve modulo two, and a closed curve crosses
+each simple plane cycle an even number of
+times. The latter fact is the mod-two
+consequence of the Jordan Curve Theorem.
+
+Crossing a single edge changes the parity.
+Therefore the faces on the two sides of every
+edge receive different colors.
+\end{proof}
+
+\begin{theorem}
+\label{thm:face-bicoloring-count}
+If a genus-zero combinatorial map has all
+vertices of even degree, then it has exactly
+\[
+    2^{\kappa(M)}
+\]
+face bicolorings.
+\end{theorem}
+
+\begin{proof}
+By the genus-zero planarity criterion and
+\cref{thm:plane-even-degree-checkerboard},
+at least one such coloring exists. Within
+each connected component, its dual graph is
+connected: a path between points in any two
+faces, chosen to avoid vertices and cross
+edges transversely, gives a walk in the dual.
+Consequently, once the color of one face is
+chosen, the colors of all faces in that
+component are forced. There are exactly two
+choices, related by swapping the colors.
+Different components may be colored
+independently, giving $2^{\kappa(M)}$ in all.
+\end{proof}
+
+\subsection{An Algebraic Proof of Checkerboard
+Colorability}
+\label{subsec:planar-checkerboard-algebraic}
+
+In \cref{subsec:plane-checkerboard-coloring},
+we established the existence of
+checkerboard colorings for plane maps
+whose vertices all have even degree.
+
+The proof made essential use of the
+Jordan Curve Theorem.
+
+The binary cycle-space machinery
+developed in
+\cref{subsec:genus-binary-cycle-spaces}
+now allows us to give a purely
+algebraic proof of a stronger statement.
+
+Recall the chain complex
+\[
+    C_2(M)
+    \xrightarrow{\partial_2}
+    C_1(M)
+    \xrightarrow{\partial_1}
+    C_0(M),
+\]
+defined over $\mathbb{F}_2$.
+
+\begin{definition}
+\label{def:total-edge-chain}
+The \emph{total edge chain} of a
+combinatorial map is the element
+\[
+    \omega_M
+    =
+    \sum_{e\in E(M)}e
+    \in C_1(M).
+\]
+\end{definition}
+\index{total edge chain}
+\index[notation]{omega@$\omega_M$, total edge chain}
+
+Every edge occurs in this chain
+with coefficient one.
+
+\begin{proposition}
+\label{prop:total-edge-chain-cycle}
+The total edge chain satisfies
+\[
+    \partial_1(\omega_M)=0
+\]
+if and only if every vertex of $M$
+has even degree.
+\end{proposition}
+
+\begin{proof}
+The coefficient of a vertex $v$ in
+$\partial_1(\omega_M)$ is the number
+of edge incidences at $v$, reduced
+modulo two.
+
+Thus
+\[
+    \partial_1(\omega_M)
+    =
+    \sum_{v\in V(M)}\deg(v)v,
+\]
+where the coefficients are interpreted
+in $\mathbb{F}_2$.
+
+This chain is zero precisely when
+every vertex degree is even.
+\end{proof}
+
+A binary face chain may be interpreted
+as an assignment of two colors to
+the faces.
+
+More explicitly, write
+\[
+    A=\sum_{f\in F(M)}a_f f,
+    \qquad a_f\in\mathbb{F}_2.
+\]
+
+If $e$ has incident faces $f$ and
+$f'$, then the coefficient of $e$
+in $\partial_2(A)$ is
+\[
+    a_f+a_{f'}.
+\]
+
+If the two incident faces coincide,
+this coefficient is zero.
+
+\begin{theorem}
+\label{thm:face-bicoloring-boundary-criterion}
+A combinatorial map admits a face
+bicoloring if and only if
+\[
+    \omega_M\in\operatorname{im}\partial_2.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $M$ admits a face
+bicoloring.
+
+Let $A$ be the binary face chain
+whose coefficient at each face is
+its assigned color.
+
+The two face incidences of every
+edge have distinct colors.
+
+Consequently, the coefficient of
+every edge in $\partial_2(A)$ is
+one.
+
+Hence
+\[
+    \partial_2(A)=\omega_M.
+\]
+
+Conversely, suppose that a face
+chain $A$ satisfies
+\[
+    \partial_2(A)=\omega_M.
+\]
+
+Assign to each face the color given
+by its coefficient in $A$.
+
+Since the coefficient of every edge
+in $\partial_2(A)$ is one, the
+colors of its two incident faces
+must differ.
+
+This gives a face bicoloring of $M$.
+\end{proof}
+
+This characterization is valid for
+arbitrary combinatorial maps,
+regardless of genus.
+
+\begin{theorem}
+\label{thm:genus-zero-checkerboard-algebraic}
+Let $M$ be a combinatorial map of
+genus zero.
+
+Then $M$ admits a face bicoloring
+if and only if every vertex of $M$
+has even degree.
+\end{theorem}
+
+\begin{proof}
+By \cref{prop:total-edge-chain-cycle},
+every vertex has even degree if and
+only if
+\[
+    \omega_M\in\ker\partial_1.
+\]
+
+Since $M$ has genus zero,
+\cref{cor:genus-zero-boundary-exactness}
+gives
+\[
+    \ker\partial_1
+    =
+    \operatorname{im}\partial_2.
+\]
+
+Thus
+\[
+    \omega_M\in\ker\partial_1
+    \iff
+    \omega_M\in\operatorname{im}\partial_2.
+\]
+
+The latter condition is equivalent
+to face bicolorability by
+\cref{thm:face-bicoloring-boundary-criterion}.
+\end{proof}
+
+Notice that the proof requires neither
+a geometric realization of the map
+nor the Jordan Curve Theorem.
+
+It depends only upon finite-dimensional
+linear algebra and the combinatorial
+properties of the defining permutations.
+
+\begin{corollary}
+\label{cor:genus-zero-four-valent-colorability}
+Every genus-zero four-valent
+combinatorial map admits a face
+bicoloring.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:genus-zero-four-valent-coloring-count}
+A genus-zero four-valent combinatorial
+map with $\kappa$ connected components
+admits precisely
+\[
+    2^\kappa
+\]
+distinct face bicolorings.
+\end{corollary}
+
+\begin{proof}
+Existence follows from
+\cref{cor:genus-zero-four-valent-colorability}.
+
+The count follows from
+\cref{thm:face-bicoloring-count}.
+\end{proof}
+
+\subsection{The Obstruction in Positive Genus}
+\label{subsec:checkerboard-homological-obstruction}
+
+Suppose that every vertex of a
+combinatorial map $M$ has even degree.
+
+The total edge chain $\omega_M$ is
+then an element of $\ker\partial_1$.
+
+It therefore determines a class
+\[
+    [\omega_M]
+    \in
+    \ker\partial_1/
+    \operatorname{im}\partial_2.
+\]
+
+\begin{theorem}
+\label{thm:checkerboard-homological-obstruction}
+Let $M$ be a combinatorial map whose
+vertices all have even degree.
+
+Then $M$ admits a face bicoloring
+if and only if
+\[
+    [\omega_M]=0
+\]
+in the quotient space
+\[
+    \ker\partial_1/
+    \operatorname{im}\partial_2.
+\]
+\end{theorem}
+
+\begin{proof}
+The class $[\omega_M]$ is zero
+precisely when
+\[
+    \omega_M\in\operatorname{im}\partial_2.
+\]
+
+Apply
+\cref{thm:face-bicoloring-boundary-criterion}.
+\end{proof}
+
+\index{homological obstruction}
+\index{checkerboard coloring!obstruction}
+
+In genus zero, this quotient space
+is trivial, so the obstruction
+necessarily vanishes.
+
+In positive genus, the quotient space
+has dimension $2g(M)$.
+
+The obstruction need not vanish,
+even when every vertex has even degree.
+
+\begin{example}
+\label{ex:checkerboard-obstruction-genus-one}
+Consider the one-vertex genus-one
+map $M_O$.
+
+Since both edges are loops,
+\[
+    \partial_1=0.
+\]
+
+The unique face traverses each edge
+twice, so
+\[
+    \partial_2=0
+\]
+over $\mathbb{F}_2$.
+
+Consequently,
+\[
+    \ker\partial_1/
+    \operatorname{im}\partial_2
+    \cong\mathbb{F}_2^2.
+\]
+
+The total edge chain is the sum of
+the two distinct edge basis vectors
+and is therefore nonzero.
+
+Its class in the quotient space is
+nonzero, so the map admits no face
+bicoloring.
+\end{example}
+
+This example illustrates how the
+failure of a purely local condition
+to guarantee a global coloring may
+be explained by the genus of the
+associated surface.
+
+Positive genus does not itself
+preclude a checkerboard coloring.
+
+Rather, it allows a nontrivial
+obstruction to the existence of
+such a coloring.
+
+\subsection{A Computational Planarity Test}
+\label{subsec:computational-map-planarity}
+
+We conclude this section with a
+summary of the computations required
+to determine the planarity of a
+combinatorial map.
+
+Given $M=(D,\sigma,\alpha)$, proceed
+as follows:
+\begin{enumerate}
+    \item Count the cycles of $\sigma$
+          to obtain $|V(M)|$.
+    \item Determine $|E(M)|=|D|/2$.
+    \item Construct the face permutation
+          $\phi=\sigma\circ\alpha$.
+    \item Count the cycles of $\phi$
+          to obtain $|F(M)|$.
+    \item Determine the connected
+          components of $M$ to obtain
+          $\kappa(M)$.
+    \item Compute the Euler
+          characteristic and genus.
+\end{enumerate}
+
+The map is planar precisely when its
+genus is zero.
+
+\begin{proposition}
+\label{prop:map-planarity-linear-computation}
+Suppose that the darts of a combinatorial
+map are represented by integer indices,
+that permutation evaluation takes
+constant time, and that visited darts
+may be recorded in an indexed array.
+
+Then the genus and planarity of the
+map may be determined using time
+and auxiliary storage proportional
+to $|D|$.
+\end{proposition}
+
+\begin{proof}
+The cycle decomposition of a
+permutation may be obtained by
+following each unvisited dart
+until its cycle closes.
+
+Every dart is visited exactly once.
+
+The vertex and face counts can
+therefore be computed in linear
+time.
+
+The connected components may
+similarly be determined by the
+worklist algorithm described in
+\cref{subsec:computing-map-components}.
+
+Each dart is processed once, and
+each processing step requires
+only a bounded number of permutation
+evaluations and array operations.
+
+The remaining computations involve
+only the resulting incidence counts.
+
+Under the usual unit-cost model
+for integer indices and counts,
+these computations require linear
+time and auxiliary storage.
+\end{proof}
+
+For the four-valent representation,
+the rotation permutation is already
+determined by the dart labels.
+
+The only permutation that need be
+supplied as data is the edge
+involution.
+
+Thus a finite collection of paired
+darts provides sufficient information
+to determine the number of vertices,
+edges, faces, connected components,
+and the genus of a map.
+
+The geometric interpretation of the
+result is supplied by
+\cref{thm:map-planarity-genus-zero}.
+
+\subsection{Exercises}
+\label{subsec:planarity-exercises}
+
+\begin{exercise}
+\label{ex:planarity-face-count-bounds}
+Let $M$ be a connected four-valent
+combinatorial map with $n$ vertices.
+
+Show that
+\[
+    1\leq |F(M)|\leq n+2
+\]
+and that
+\[
+    |F(M)|\equiv n\pmod 2.
+\]
+
+Determine the resulting upper bound
+on $g(M)$ separately for even and
+odd values of $n$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-quadrangular-genus}
+Suppose every face of a connected
+four-valent combinatorial map has
+degree four.
+
+Show that the map has genus one.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-triangular-four-valent}
+Suppose every face of a connected
+four-valent combinatorial map has
+degree three.
+
+Show that the map has genus zero,
+six vertices, twelve edges, and
+eight faces.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-no-small-faces}
+Suppose every face of a nonempty
+four-valent combinatorial map has
+degree at least four.
+
+Show that
+\[
+    g(M)\geq\kappa(M).
+\]
+
+Show further that equality holds
+if and only if every face has
+degree four.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-one-large-face}
+Let $M$ be a connected planar
+four-valent combinatorial map
+having a face of degree $r>4$.
+
+Show that
+\[
+    3f_1+2f_2+f_3\geq r+4.
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-monogon-bigon-free}
+Let $M$ be a connected planar
+four-valent combinatorial map
+containing neither monogons nor
+bigons.
+
+Show that $M$ contains at least
+six vertices.
+\end{exercise}
+
+\begin{hint}
+Apply the face handshaking lemma
+and the face count formula, using
+the fact that every face has
+degree at least three.
+\end{hint}
+
+\begin{exercise}
+\label{ex:planarity-checkerboard-linear-system}
+Let $B$ be the edge-by-face matrix
+of $\partial_2$ over $\mathbb{F}_2$.
+
+Show that a face bicoloring exists
+if and only if the linear system
+\[
+    Bx=\mathbf{1}
+\]
+is consistent.
+
+Interpret the solution set when
+the system is consistent, and show
+that it has cardinality
+$2^{\kappa(M)}$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-face-color-class-degree}
+Let $M$ admit a face bicoloring,
+and let $F_0$ and $F_1$ be the
+two color classes.
+
+Show that
+\[
+    \sum_{f\in F_0}\deg(f)
+    =
+    \sum_{f\in F_1}\deg(f)
+    =
+    |E(M)|.
+\]
+
+Deduce that in a four-valent map
+with $n$ vertices, each face color
+class contains precisely $2n$
+darts.
+\end{exercise}
+
+\subsection{From Planar Maps to Knot Universes}
+\label{subsec:planar-maps-to-universes}
+
+We have now developed the principal
+combinatorial machinery needed for
+our study of knot universes.
+
+Beginning with a finite set and two
+permutations, we have obtained:
+\begin{itemize}
+    \item vertices and their local
+          cyclic orderings;
+    \item edges and their incidences;
+    \item connected components;
+    \item faces and their boundary
+          traversals;
+    \item vertex and face degrees;
+    \item dual maps;
+    \item Euler characteristic and
+          genus;
+    \item a computational criterion
+          for planarity;
+    \item checkerboard colorings
+          and their algebraic
+          obstructions.
+\end{itemize}
+
+In particular, a four-valent map
+of genus zero possesses nearly all
+the combinatorial information needed
+to describe the projection of a
+knot or link.
+
+One important distinction remains.
+
+The connected components of a
+four-valent graph are not necessarily
+the components of the knot or link
+whose projection it describes.
+
+At a crossing, a strand continues
+through the opposite dart rather
+than through an arbitrary incident
+dart.
+
+The rotation permutation allows
+us to identify this opposite dart
+without introducing any geometric
+coordinates.
+
+In the four-valent case, the
+opposition operation is simply
+\[
+    \sigma^2.
+\]
+
+Combining opposition with the edge
+involution yields another natural
+permutation:
+\[
+    \psi=\sigma^2\circ\alpha.
+\]
+
+The study of this permutation, its
+orbits, and their relationship with
+the strands of a knot universe
+will be among the principal subjects
+of the following chapter.

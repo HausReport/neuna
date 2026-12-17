@@ -1,0 +1,165 @@
+\section{Permutations}
+\label{sec:permutations}
+
+\begin{definition}
+\label{def:permutation}
+A \emph{permutation} of a set $X$ is a bijection
+\[
+    p\colon X\longrightarrow X.
+\]
+\end{definition}
+
+\index{permutation}
+
+Since $p$ is bijective, it possesses an inverse
+\[
+    p^{-1}\colon X\longrightarrow X
+\]
+satisfying
+\[
+    p^{-1}\circ p
+    =
+    p\circ p^{-1}
+    =
+    \operatorname{id}_X.
+\]
+
+The identity permutation is defined by
+\[
+    \operatorname{id}_X(x)=x
+\]
+for every $x\in X$.
+
+\begin{definition}
+Let $p$ and $q$ be permutations of a set $X$.
+Their \emph{composition} is the permutation
+\[
+    p\circ q\colon X\longrightarrow X
+\]
+defined by
+\[
+    (p\circ q)(x)=p(q(x)).
+\]
+\end{definition}
+
+\index{permutation!composition}
+\index[notation]{composition@$\circ$, function composition}
+
+\marginnote{Permutations are composed from right
+to left throughout this volume.}
+
+Composition of permutations is associative, but
+need not be commutative.
+
+\begin{example}
+Let $X=\{0,1,2\}$, and let $p$ and $q$ be
+the permutations specified by
+\[
+\begin{array}{c|ccc}
+    x    & 0 & 1 & 2\\ \hline
+    p(x) & 1 & 0 & 2\\
+    q(x) & 0 & 2 & 1
+\end{array}
+\]
+
+Then
+\[
+    (p\circ q)(0)=1,
+\]
+whereas
+\[
+    (q\circ p)(0)=2.
+\]
+
+Hence $p\circ q\ne q\circ p$.
+\end{example}
+
+\begin{definition}
+The set of all permutations of $X$, equipped with
+composition, is called the \emph{symmetric group}
+on $X$, and is denoted by
+\[
+    \mathfrak{S}(X).
+\]
+\end{definition}
+
+\index{symmetric group}
+\index[notation]{symmetric@$\mathfrak{S}(X)$,
+    symmetric group on $X$}
+
+If $X=\{1,2,\ldots,n\}$, we shall also use the
+conventional notation $\mathfrak{S}_n$.
+
+\begin{proposition}
+If $X$ is a finite set with $n$ elements, then
+\[
+    |\mathfrak{S}(X)|=n!.
+\]
+\end{proposition}
+
+\begin{proof}
+Enumerate the elements of $X$ as
+$x_1,\ldots,x_n$.
+
+There are $n$ possible choices for the image of
+$x_1$. Having chosen this image, there remain
+$n-1$ possible choices for the image of $x_2$,
+since a permutation is injective.
+
+Continuing in this manner, we obtain
+\[
+    n(n-1)\cdots 2\cdot 1=n!
+\]
+possible permutations.
+
+For the empty set, there is precisely one
+permutation, in agreement with $0!=1$.
+\end{proof}
+
+\subsection{Powers of a Permutation}
+
+Given a permutation $p$ of $X$, we define its
+nonnegative integer powers recursively by
+\[
+    p^0=\operatorname{id}_X
+\]
+and
+\[
+    p^{n+1}=p\circ p^n.
+\]
+
+Negative powers are defined using the inverse
+permutation:
+\[
+    p^{-n}=(p^{-1})^n.
+\]
+
+Thus $p^k$ is defined for every integer $k$.
+
+\index{permutation!powers}
+\index[notation]{p@$p^k$, iterated permutation}
+
+\begin{proposition}
+Let $p$ be a permutation and let $i,j\in\mathbb{Z}$.
+Then
+\[
+    p^{i+j}=p^i\circ p^j.
+\]
+\end{proposition}
+
+Although arbitrary permutations need not commute,
+powers of a single permutation always commute:
+\[
+    p^i\circ p^j
+    =
+    p^{i+j}
+    =
+    p^{j+i}
+    =
+    p^j\circ p^i.
+\]
+
+This elementary observation will frequently simplify
+our arguments concerning traversal.
+
+
