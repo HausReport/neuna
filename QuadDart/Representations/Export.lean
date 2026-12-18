@@ -13,7 +13,9 @@ The exported encounters are a permutation of the two local visits per vertex.
 
 namespace QuadDart.Representations
 
-open Neuna QuadDart.Traversal
+open Neuna.CombinatorialMaps
+
+open Neuna Neuna.CombinatorialMaps.Traversal
 open Neuna.Representations
 
 variable {n : ℕ} (D : OrientedDiagram n)
@@ -106,7 +108,8 @@ end Gauss
 open Gauss
 
 theorem BasedDiagram.walk_eq (B : BasedDiagram) (k : ℕ) (d : Dart B.n) :
-    B.walk k d = (QuadDart.Traversal.walk (incomingPerm B.diagram) k d).map B.read := by
+    B.walk k d =
+      (Neuna.CombinatorialMaps.Traversal.walk (incomingPerm B.diagram) k d).map B.read := by
   induction k generalizing d with
   | zero => rfl
   | succ k ih =>

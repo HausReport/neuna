@@ -11,6 +11,7 @@ public section
 
 namespace QuadDart.Representations
 
+open Neuna.CombinatorialMaps
 open Neuna
 open Neuna.Representations
 

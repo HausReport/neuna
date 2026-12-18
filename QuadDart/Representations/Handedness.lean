@@ -24,6 +24,7 @@ Closing south to east and west to north gives the negative curl.
 
 namespace QuadDart.Representations
 
+open Neuna.CombinatorialMaps
 open Neuna
 open Neuna.Representations
 

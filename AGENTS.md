@@ -19,8 +19,11 @@ Read this file before making changes and revisit it when the task scope changes.
 
 ## Layout and namespaces
 
-- `Neuna/` owns the library. Topic modules use nested namespaces under `Neuna`: `GraphTheory`, `Representations`, `Bracket`, `Metrics`, and `Algebra`; the named-knot catalog remains under `Neuna.Knots`.
-- `Neuna.lean` is the library import root. Keep examples out of its imports.
+- `Neuna/` owns the library. Topic modules use nested namespaces under `Neuna`: `GraphTheory`, `Representations`, `Bracket`, `Metrics`, `Algebra`, `CombinatorialMaps`, and `KnotUniverses`; the named-knot catalog remains under `Neuna.Knots`.
+- Chapter-II map primitives and theory live under `Neuna/CombinatorialMaps/` in `Neuna.CombinatorialMaps`. Its umbrella is `Neuna.CombinatorialMaps`; map-specific traversal and homology support are nested beneath that directory.
+- Chapter-III universe construction, enumeration, soundness/completeness, and bicycle universes live under `Neuna/KnotUniverses/` in `Neuna.KnotUniverses`. Its umbrella is `Neuna.KnotUniverses`.
+- Neuna core modules must not import `QuadDart.*`. The remaining `QuadDart/` sources are integration bridges, diagnostics, worked examples, and QuadDart-specific modules; they may import canonical Neuna APIs. Do not restore old flat Neuna or `QuadDart.GraphTheory` import facades.
+- `Neuna.lean` is the library import root and re-exports the canonical topic umbrellas, including combinatorial maps and knot universes. Keep examples out of its imports.
 - `Examples/` contains the existing worked examples and their accompanying checks, with `Examples.<file>` namespaces and `open Neuna`. `Examples.lean` imports these files. Place standalone regression tests in `Tests/`.
 - `Tests/check_json_parser.lean` probes the pinned JSON parser; `Tests/GaussCode.lean` and `Tests/LabelHistory.lean` contain extracted regression tests. `Tests.lean` imports these suites.
 - `CLI/VerifyExpansion.lean` is the compiled launcher, which runs `CLI/VerifyExpansionRun.lean` through `lake env lean --run` from this checkout.

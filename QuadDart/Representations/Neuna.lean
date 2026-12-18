@@ -1,7 +1,7 @@
 module
 
 public import QuadDart.OrientedDiagram
-public import QuadDart.GroupTheory.Traversal
+public import Neuna.CombinatorialMaps.GroupTheory.Traversal
 public import Neuna.Representations.GaussCode
 
 /-!
@@ -18,6 +18,8 @@ Only the map supplies the successive encounters, their roles and signs.
 @[expose] public section
 
 namespace QuadDart.Representations
+
+open Neuna.CombinatorialMaps
 
 open Neuna
 open Neuna.Representations
@@ -55,41 +57,45 @@ def withOverFirst (D : OrientedDiagram n) (walk : List (Dart n)) : OrientedDiagr
 /-- Walk one directed strand component, based at `start`. Choosing a dart
 from the opposite traversal starts the walk in the reverse direction. -/
 noncomputable def universeWalk (M : Map4 n) (start : Dart n) : List (Dart n) :=
-  QuadDart.Traversal.cycle (pathPerm M) start
+  Neuna.CombinatorialMaps.Traversal.cycle (pathPerm M) start
 
 /-- A walk around the unique strand component encounters every crossing. -/
 theorem universeWalk_covers (M : Map4 n) (start : Dart n)
-    (hcomponents : QuadDart.componentCount M = 1) :
+    (hcomponents : Neuna.CombinatorialMaps.componentCount M = 1) :
     ∀ v, ∃ d ∈ universeWalk M start, d.1 = v := by
   intro v
   let d : Dart n := (v, 0)
-  have hcard : (QuadDart.components M).card = 1 := by
-    rw [QuadDart.card_components]
+  have hcard : (Neuna.CombinatorialMaps.components M).card = 1 := by
+    rw [Neuna.CombinatorialMaps.card_components]
     exact hcomponents
   obtain ⟨c, hc, huniq⟩ := Finset.card_eq_one_iff_existsUnique.mp hcard
-  have hdset : QuadDart.componentOf M d ∈ QuadDart.components M :=
+  have hdset : Neuna.CombinatorialMaps.componentOf M d ∈ Neuna.CombinatorialMaps.components M :=
     Finset.mem_image.mpr ⟨d, Finset.mem_univ _, rfl⟩
-  have hsset : QuadDart.componentOf M start ∈ QuadDart.components M :=
+  have hsset : Neuna.CombinatorialMaps.componentOf M start ∈ Neuna.CombinatorialMaps.components M :=
     Finset.mem_image.mpr ⟨start, Finset.mem_univ _, rfl⟩
-  have hcomp : QuadDart.componentOf M d = QuadDart.componentOf M start :=
+  have hcomp :
+      Neuna.CombinatorialMaps.componentOf M d =
+        Neuna.CombinatorialMaps.componentOf M start :=
     (huniq _ hdset).trans (huniq _ hsset).symm
-  have hd : d ∈ QuadDart.componentOf M start := by
+  have hd : d ∈ Neuna.CombinatorialMaps.componentOf M start := by
     rw [← hcomp]
-    exact Finset.mem_union_left _ ((QuadDart.mem_pathOf M).mpr (.refl _ _))
+    exact Finset.mem_union_left _ ((Neuna.CombinatorialMaps.mem_pathOf M).mpr (.refl _ _))
   rcases Finset.mem_union.mp hd with hforward | hreverse
   · have hs : (pathPerm M).SameCycle start d :=
-      (QuadDart.mem_pathOf M).mp hforward
-    exact ⟨d, (QuadDart.Traversal.mem_cycle _).mpr hs, rfl⟩
-  · rw [← QuadDart.reversePath_pathOf M start] at hreverse
+      (Neuna.CombinatorialMaps.mem_pathOf M).mp hforward
+    exact ⟨d, (Neuna.CombinatorialMaps.Traversal.mem_cycle _).mpr hs, rfl⟩
+  · rw [← Neuna.CombinatorialMaps.reversePath_pathOf M start] at hreverse
     obtain ⟨e, he, hed⟩ := Finset.mem_image.mp hreverse
     have hs : (pathPerm M).SameCycle start (pathPerm M e) :=
-      ((QuadDart.mem_pathOf M).mp he).trans
+      ((Neuna.CombinatorialMaps.mem_pathOf M).mp he).trans
         ((Equiv.Perm.SameCycle.refl (pathPerm M) e).apply_right)
-    have hmem : opposite d ∈ QuadDart.pathOf M start :=
-      (QuadDart.mem_pathOf M).mpr
-        (by simpa [QuadDart.pathPerm_apply, QuadDart.pathNext, hed] using hs)
-    exact ⟨opposite d, (QuadDart.Traversal.mem_cycle _).mpr
-      ((QuadDart.mem_pathOf M).mp hmem), by simp [d, opposite]⟩
+    have hmem : opposite d ∈ Neuna.CombinatorialMaps.pathOf M start :=
+      (Neuna.CombinatorialMaps.mem_pathOf M).mpr
+        (by
+          simpa [Neuna.CombinatorialMaps.pathPerm_apply,
+            Neuna.CombinatorialMaps.pathNext, hed] using hs)
+    exact ⟨opposite d, (Neuna.CombinatorialMaps.Traversal.mem_cycle _).mpr
+      ((Neuna.CombinatorialMaps.mem_pathOf M).mp hmem), by simp [d, opposite]⟩
 
 /-- Give the first visit on the chosen directed component the over-strand. -/
 noncomputable def withOverFirstFrom (D : OrientedDiagram n) (start : Dart n) :
@@ -178,7 +184,7 @@ theorem universeWalk_first_over (D : OrientedDiagram n) (start : Dart n)
 /-- Every crossing of a one-component universe receives a first-visit
 over-strand, regardless of the chosen basepoint and traversal direction. -/
 theorem withOverFirstFrom_covers (D : OrientedDiagram n) (start : Dart n)
-    (hcomponents : QuadDart.componentCount D.toMap4 = 1) :
+    (hcomponents : Neuna.CombinatorialMaps.componentCount D.toMap4 = 1) :
     ∀ v, ∃ d, firstEncounter (universeWalk D.toMap4 start) v = some d ∧
       isOver (withOverFirstFrom D start) d = true :=
   firstEncounter_covers D _ (universeWalk_covers D.toMap4 start hcomponents)
@@ -186,7 +192,7 @@ theorem withOverFirstFrom_covers (D : OrientedDiagram n) (start : Dart n)
 /-- The first-encounter assignment is the unique assignment that makes each
 crossing's first visit over on a one-component universe. -/
 theorem withOverFirstFrom_unique (D : OrientedDiagram n) (start : Dart n)
-    (hcomponents : QuadDart.componentCount D.toMap4 = 1) (chooseOver : Fin n → Bool)
+    (hcomponents : Neuna.CombinatorialMaps.componentCount D.toMap4 = 1) (chooseOver : Fin n → Bool)
     (hfirst : ∀ v d, firstEncounter (universeWalk D.toMap4 start) v = some d →
       (chooseOver v == (d.2 == 0 || d.2 == 2)) = true) :
     chooseOver = overFirst (universeWalk D.toMap4 start) :=
@@ -331,12 +337,12 @@ def incomingPerm (D : OrientedDiagram n) : Equiv.Perm (Dart n) :=
 
 /-- Stop before revisiting the starting dart, retaining singleton orbits. -/
 def orbit (D : OrientedDiagram n) (start : Dart n) : ℕ → Dart n → List (Dart n) :=
-  QuadDart.Traversal.bounded (incomingPerm D) start
+  Neuna.CombinatorialMaps.Traversal.bounded (incomingPerm D) start
 
 /-- Pick the first unvisited incoming dart of each strand. -/
 def traversals (D : OrientedDiagram n) (seen ds : List (Dart n)) :
     List (Option (Traversal n)) :=
-  (QuadDart.Traversal.starts (incomingPerm D) (2 * n) seen ds).map fun d =>
+  (Neuna.CombinatorialMaps.Traversal.starts (incomingPerm D) (2 * n) seen ds).map fun d =>
     some ⟨d, (orbit D d (2 * n) d).length⟩
 
 end Gauss
@@ -351,7 +357,8 @@ def toNeuna (D : OrientedDiagram n) : Diagram :=
   (withDefaultBases D).toNeuna
 
 theorem toNeuna_unlink (m : ℕ) : toNeuna (OrientedDiagram.unlink m) = List.replicate m [] := by
-  simp [toNeuna, withDefaultBases, Gauss.visits, Gauss.traversals, QuadDart.Traversal.starts,
+  simp [toNeuna, withDefaultBases, Gauss.visits, Gauss.traversals,
+    Neuna.CombinatorialMaps.Traversal.starts,
     BasedDiagram.toNeuna,
     OrientedDiagram.unlink]
 

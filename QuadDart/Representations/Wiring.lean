@@ -1,6 +1,6 @@
 module
 
-public import QuadDart.GroupTheory.Rebasing
+public import Neuna.CombinatorialMaps.GroupTheory.Rebasing
 public import QuadDart.Representations.Export
 
 /-!
@@ -14,7 +14,7 @@ public section
 
 namespace QuadDart.Representations.Gauss
 
-open QuadDart.Traversal
+open Neuna.CombinatorialMaps Neuna.CombinatorialMaps.Traversal
 
 variable {n : ℕ} {cs : List (List (Dart n))}
 

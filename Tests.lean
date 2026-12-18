@@ -11,6 +11,7 @@ public import Tests.LabelHistory
 public import Tests.LaurentPolynomial
 public import Tests.Polynomials
 public import Tests.Knots
+public import Tests.GraphTheory
 public import Tests.IO
 public import Tests.Verifier
 public import Tests.BracketSolution

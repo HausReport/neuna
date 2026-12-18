@@ -5,16 +5,16 @@ Authors: T.J. Willis
 -/
 module
 
-import QuadDart.BicycleUniverse
-meta import QuadDart.BicycleUniverse
-meta import QuadDart.GroupTheory.Traversal
-meta import QuadDart.Path
-meta import QuadDart.Face
-meta import QuadDart.Component
+import Neuna.KnotUniverses.BicycleUniverse
+meta import Neuna.KnotUniverses.BicycleUniverse
+meta import Neuna.CombinatorialMaps.GroupTheory.Traversal
+meta import Neuna.CombinatorialMaps.Path
+meta import Neuna.CombinatorialMaps.Face
+meta import Neuna.CombinatorialMaps.Component
 
 /-! Executable checks of the bicycle wiring against the general map algorithms. -/
 
-open QuadDart
+open Neuna.KnotUniverses Neuna.CombinatorialMaps Neuna.CombinatorialMaps.Traversal
 
 set_option linter.hashCommand false
 #guard faceDegreesSorted (bicycleUniverse 1) == [1, 1, 2]

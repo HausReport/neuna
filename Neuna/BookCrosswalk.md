@@ -21,9 +21,9 @@ modules move or the book's active structure changes.
 
 | Book location | Current Lean or computational home | Alignment and remaining work |
 |---|---|---|
-| **Part I, Chapter I: Graphs** (`book/chapters/foundations.tex`) | `Neuna/GraphTheory/` for generic finite endpoint multigraphs; `QuadDart/GraphSearch.lean` and `QuadDart/Basic.lean` for map-specific graph search and four-valent darts | ~~The general handshaking lemma is formalized as `Neuna.GraphTheory.EndpointGraph.degree_sum_eq_two_mul_card`; edge indices preserve parallel edges, and degree counts loops twice.~~ Identify which further graph concepts have reusable formal counterparts; expand the formal library to mirror expository coverage inasmuch as it improves the library. |
-| **Part I, Chapter II: Combinatorial Maps** (`book/chapters/combinatorial-maps.tex`) | `QuadDart/Basic.lean`, `QuadDart/Face.lean`, and related material in `QuadDart/Connectivity.lean`, `QuadDart/GraphSearch.lean`, `QuadDart/GroupTheory/`, and `QuadDart/Homology/`; generic graph foundations are in `Neuna/GraphTheory/` | This is the closest subject match to QuadDart's core. Record section-level correspondences and identify which modules form the minimal combinatorial-map API. `QuadDart/QuadDart.lean` currently re-exports `Basic` and `Face`, not every QuadDart topic area. |
-| **Part I, Chapter III: Knot Universes** (`book/chapters/knot-universe.tex`) | `QuadDart/Universes.lean`, `QuadDart/UniversesSoundness.lean`, `QuadDart/UniversesCompleteness.lean`; executable enumeration in `book/code/canonical_universes.py` | The Lean files formalize construction and characterization results; the Python program is a separate computational artifact, not a verified canonicalization procedure. Map the book's construction and algorithm sections to the relevant definitions, theorems, and validation boundaries. |
+| **Part I, Chapter I: Graphs** (`book/chapters/foundations.tex`) | `Neuna/GraphTheory/` for generic finite endpoint multigraphs; `Neuna/CombinatorialMaps/GraphSearch.lean` for map-specific graph search over four-valent darts | ~~The general handshaking lemma is `Neuna.GraphTheory.EndpointGraph.degree_sum_eq_two_mul_card`; cut size modulo two is the degree sum on the chosen vertex set, and even-degree vertex sets have even cuts (`EndpointGraph.edgeCut_card_mod_two`, `EndpointGraph.edgeCut_card_even_of_even_degrees`). `Tests/GraphTheory.lean` checks loops and parallel edges.~~ Identify further useful correspondences and apply cut parity to bridge exclusion; expand the formal library to mirror expository coverage inasmuch as it improves the library. |
+| **Part I, Chapter II: Combinatorial Maps** (`book/chapters/combinatorial-maps.tex`) | `Neuna/CombinatorialMaps/` in `Neuna.CombinatorialMaps`, including map primitives, face/edge/path theory, connectivity, Euler characteristic and genus, duality, checkerboard coloring, graph search/components, traversal, and homology | ~~The Chapter-II map API has canonical module paths and namespace. Map-specific `GroupTheory/` traversal and `Homology/` support, including the linear-algebra exactness dependency, are within this area. The category umbrella is `Neuna.CombinatorialMaps`; generic graph foundations remain in `Neuna/GraphTheory/`.~~ Record section-level correspondences and identify more useful links between the chapter and API. |
+| **Part I, Chapter III: Knot Universes** (`book/chapters/knot-universe.tex`) | `Neuna/KnotUniverses/` in `Neuna.KnotUniverses` for construction, enumeration, soundness/completeness, and bicycle universes; executable enumeration in `book/code/canonical_universes.py` | ~~The Lean universe modules have canonical paths and namespace, and their umbrella is `Neuna.KnotUniverses`.~~ The Lean files formalize construction and characterization results; the Python program is a separate computational artifact, not a verified canonicalization procedure. Map the book's construction and algorithm sections to the relevant definitions, theorems, and validation boundaries. |
 | **Part II, Chapter IV: Knots and Links** (`book/chapters/knots-and-links.tex`) | `Neuna/Representations/`, `Neuna/Knots/`, `Neuna/Bracket/`, `Neuna/Metrics/`, and `Neuna/Algebra/`; interoperability in `QuadDart/Representations/` | Neuna owns the signed Gauss-code representation and most knot/link invariant calculations. Relate each book section to its primary API and tests, while keeping named-knot examples separate from general theory. Representation bridges remain an integration layer. |
 
 The table is a subject-level map. In particular, a row does not claim that every
@@ -39,27 +39,34 @@ Neuna/
   Bracket/              # smoothing and symbolic bracket solution modules
   Metrics/              # writhe, Kauffman bracket, and Jones calculations
   Algebra/               # sparse Laurent arithmetic and interpretation
+  CombinatorialMaps/     # 4-valent maps, topology, traversal, and homology
+  KnotUniverses/         # universe construction and characterization
   Knots/                 # existing named-knot catalog
 ```
 
 - ~~[x] The listed module families have canonical nested namespaces: `Neuna.GraphTheory`, `Neuna.Representations`, `Neuna.Bracket`, `Neuna.Metrics`, and `Neuna.Algebra`.~~
 - ~~[x] Category umbrellas (`Neuna.GraphTheory`, `Neuna.Representations`, `Neuna.Bracket`, `Neuna.Metrics`, and `Neuna.Algebra`) are re-exported by `Neuna.lean`.~~
-- ~~[x] Former flat Neuna module paths and former `QuadDart.GraphTheory` module paths remain thin import facades. Moved declarations use their canonical namespaces; old fully qualified names are not duplicated as aliases.~~
-- ~~[x] The graph handshaking result is `Neuna.GraphTheory.EndpointGraph.degree_sum_eq_two_mul_card`; edge indices preserve parallel edges and degree counts loops twice. Map-specific graph connectivity and search remain in `QuadDart`.~~
+- ~~[x] Removed former flat Neuna module facades and former `QuadDart.GraphTheory` import facades. Moved declarations use their canonical namespaces; old fully qualified names are not duplicated as aliases.~~
+- ~~[x] The graph handshaking result is `Neuna.GraphTheory.EndpointGraph.degree_sum_eq_two_mul_card`; edge indices preserve parallel edges and degree counts loops twice. Map-specific connectivity and search are in `Neuna.CombinatorialMaps`.~~
+
+The migration leaves `QuadDart/` for oriented diagrams, representation
+interoperability, diagnostics, worked examples, and remaining QuadDart-specific
+modules. Its sources may depend on canonical Neuna APIs; no Neuna source imports
+QuadDart. The old map-only umbrellas were removed or replaced by the root
+`QuadDart` umbrella for these remaining integration modules.
 
 ## Remaining work
 
 - [ ] Expand the crosswalk to section-level correspondences, citing primary
   declarations and tests where clear. Unmatched exposition is not automatically
   missing formalization.
-- [ ] Identify a minimal canonical `Neuna.CombinatorialMaps` API and migrate
-  dependency-light map foundations without creating a Neuna-to-QuadDart cycle.
-- [ ] Map the knot-universe construction and soundness/completeness modules
-  after the combinatorial-map boundary is stable; keep Python computation
-  distinct from Lean-verified results.
-- [ ] Continue adding useful graph results from Chapter I when they improve the
-  library, beginning with cut parity and its application to bridges.
-- [ ] Retire the `QuadDart` compatibility root or target only after its
-  remaining consumers and external compatibility requirements are resolved.
+- ~~[x] Identify the canonical `Neuna.CombinatorialMaps` API and migrate map
+  foundations, traversal, and homology support without creating a
+  Neuna-to-QuadDart cycle.~~
+- ~~[x] Migrate the knot-universe construction and soundness/completeness
+  modules under `Neuna.KnotUniverses`; keep Python computation distinct from
+  Lean-verified results.~~
+- [ ] Apply cut parity to the bridge result from Chapter I, with an explicit
+  connectivity/deletion definition that handles disconnected graphs.
 - [ ] Keep the distinction between formal theorems, concrete regressions,
   worked examples, and external computation explicit in future mappings.

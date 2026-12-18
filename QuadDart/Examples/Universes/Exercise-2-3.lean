@@ -1,6 +1,6 @@
 module
 
-public import QuadDart.Alternating
+public import Neuna.CombinatorialMaps.Alternating
 
 /-!
 # Kauffman — On Knots, Exercise 2.3
@@ -76,12 +76,14 @@ public section
 
 namespace QuadDart.Examples.KauffmanOnKnots
 
+open Neuna.CombinatorialMaps
+
 /-- Every planar universe admits an alternating crossing
 assignment. [Kauffman1987, Exercise 2.3]. -/
 theorem alternating_assignment_exists
     (M : Map4 n) (hp : IsPlanar M) :
     ∃ a : CrossingAssignment n, IsAlternating M a :=
-  QuadDart.alternating_assignment_exists M hp
+  Neuna.CombinatorialMaps.alternating_assignment_exists M hp
 
 /-- On a connected nonempty universe, the alternating assignment is unique
 up to globally exchanging over and under. -/
@@ -90,6 +92,6 @@ theorem alternating_assignment_exists_unique
     ∃ a : CrossingAssignment n, IsAlternating M a ∧
       ∀ b, IsAlternating M b →
         ∃ c : ZMod 2, ∀ d, b.label d = a.label d + c :=
-  QuadDart.alternating_assignment_exists_unique M hp hn hc
+  Neuna.CombinatorialMaps.alternating_assignment_exists_unique M hp hn hc
 
 end QuadDart.Examples.KauffmanOnKnots

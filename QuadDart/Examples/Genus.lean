@@ -1,6 +1,6 @@
 module
 
-public import QuadDart.GraphComponents
+public import Neuna.CombinatorialMaps.GraphComponents
 import QuadDart.OrientedDiagram
 
 /-!
@@ -8,6 +8,8 @@ import QuadDart.OrientedDiagram
 -/
 
 namespace QuadDart.Examples
+
+open Neuna.CombinatorialMaps
 
 example : (OrientedDiagram.unlink 1).componentCount = 1 := by simp
 example : IsPlanar (OrientedDiagram.unlink 1).toMap4 := isPlanar_empty _

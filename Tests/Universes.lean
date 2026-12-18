@@ -5,12 +5,12 @@ Authors: T.J. Willis
 -/
 module
 
-import QuadDart.Universes
-meta import QuadDart.Universes
+import Neuna.KnotUniverses.Universes
+meta import Neuna.KnotUniverses.Universes
 
 /-! Small growth levels from the book's enumeration table. -/
 
-open QuadDart
+open Neuna.KnotUniverses Neuna.CombinatorialMaps
 
 set_option linter.hashCommand false
 

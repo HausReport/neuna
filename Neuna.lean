@@ -12,6 +12,8 @@ public import Neuna.Bracket
 public import Neuna.Metrics
 public import Neuna.Algebra
 public import Neuna.GraphTheory
+public import Neuna.CombinatorialMaps
+public import Neuna.KnotUniverses
 
 /-!
 # Neuna: finite signed Gauss codes and trusted smoothing verification

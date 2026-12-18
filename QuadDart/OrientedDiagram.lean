@@ -1,6 +1,6 @@
 module
 
-public import QuadDart.Orientation
+public import Neuna.CombinatorialMaps.Orientation
 
 /-!
 # Oriented diagrams on arbitrary orientable surfaces
@@ -12,6 +12,8 @@ or connectivity condition is imposed.
 @[expose] public section
 
 namespace QuadDart
+
+open Neuna.CombinatorialMaps
 
 /-- Crossing information and a strand orientation on a four-valent map. -/
 structure OrientedDiagram (n : ℕ) extends Map4 n where
@@ -28,7 +30,7 @@ namespace OrientedDiagram
 
 /-- Count all strand components, including those with no darts. -/
 def componentCount (D : OrientedDiagram n) : ℕ :=
-  QuadDart.componentCount D.toMap4 + D.freeCircles
+  Neuna.CombinatorialMaps.componentCount D.toMap4 + D.freeCircles
 
 /-- The unlink of m circles has no crossings. The unknot is unlink 1. -/
 def unlink (m : ℕ) : OrientedDiagram 0 where
@@ -39,8 +41,8 @@ def unlink (m : ℕ) : OrientedDiagram 0 where
   freeCircles := m
 
 @[simp] theorem componentCount_unlink (m : ℕ) : (unlink m).componentCount = m := by
-  change QuadDart.componentCount (oppositeMap 0) + m = m
-  have h : QuadDart.componentCount (oppositeMap 0) = 0 := by decide
+  change Neuna.CombinatorialMaps.componentCount (oppositeMap 0) + m = m
+  have h : Neuna.CombinatorialMaps.componentCount (oppositeMap 0) = 0 := by decide
   rw [h, zero_add]
 
 end OrientedDiagram

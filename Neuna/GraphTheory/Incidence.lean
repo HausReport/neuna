@@ -33,6 +33,56 @@ theorem EndpointGraph.degree_sum_eq_two_mul_card
   simp [Finset.sum_add_distrib, eq_comm]
   omega
 
+/-- The edges with exactly one endpoint in `S`. Loops never belong to the
+cut, and parallel edges are counted separately. -/
+def EndpointGraph.edgeCut [DecidableEq V] [Fintype E]
+    (G : EndpointGraph V E) (S : Finset V) : Finset E :=
+  Finset.univ.filter fun e =>
+    (G.tail e ∈ S ∧ G.head e ∉ S) ∨
+    (G.tail e ∉ S ∧ G.head e ∈ S)
+
+/-- Modulo two, the size of an edge cut is the sum of the degrees in its
+vertex set: each internal edge contributes two ends and each cut edge one. -/
+theorem EndpointGraph.edgeCut_card_mod_two [DecidableEq V]
+    [Fintype E] (G : EndpointGraph V E) (S : Finset V) :
+    ((G.edgeCut S).card : ZMod 2) =
+      ∑ v ∈ S, (G.degree v : ZMod 2) := by
+  classical
+  have hdegree :
+      (∑ v ∈ S, (G.degree v : ZMod 2)) =
+        ∑ e : E,
+          ((if G.tail e ∈ S then (1 : ZMod 2) else 0) +
+           (if G.head e ∈ S then (1 : ZMod 2) else 0)) := by
+    simp_rw [EndpointGraph.degree, Nat.cast_sum, Nat.cast_add]
+    rw [Finset.sum_comm]
+    simp [Finset.sum_add_distrib, eq_comm]
+  calc
+    ((G.edgeCut S).card : ZMod 2) =
+        ∑ e : E, if e ∈ G.edgeCut S then (1 : ZMod 2) else 0 := by
+          simp
+    _ = ∑ e : E,
+          ((if G.tail e ∈ S then (1 : ZMod 2) else 0) +
+           (if G.head e ∈ S then (1 : ZMod 2) else 0)) := by
+          apply Finset.sum_congr rfl
+          intro e he
+          have h11 : (1 : ZMod 2) + 1 = 0 := by decide
+          by_cases ht : G.tail e ∈ S <;>
+            by_cases hh : G.head e ∈ S <;>
+            simp [EndpointGraph.edgeCut, ht, hh, h11]
+    _ = ∑ v ∈ S, (G.degree v : ZMod 2) := hdegree.symm
+
+/-- Every edge cut whose vertices all have even degree has even size. -/
+theorem EndpointGraph.edgeCut_card_even_of_even_degrees
+    [DecidableEq V] [Fintype E]
+    (G : EndpointGraph V E) (S : Finset V)
+    (heven : ∀ v ∈ S, Even (G.degree v)) :
+    Even (G.edgeCut S).card := by
+  apply ZMod.natCast_eq_zero_iff_even.mp
+  rw [EndpointGraph.edgeCut_card_mod_two]
+  apply Finset.sum_eq_zero
+  intro v hv
+  exact ZMod.natCast_eq_zero_iff_even.mpr (heven v hv)
+
 /-- The incidence matrix over the field F₂.
     Each entry counts incident edge-ends modulo two. -/
 def incidenceMatrix {V E : Type*} [DecidableEq V]

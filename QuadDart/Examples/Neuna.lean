@@ -2,16 +2,18 @@ module
 
 public import QuadDart.Representations.Neuna
 public import Neuna.Knots
-import QuadDart.Face
+import Neuna.CombinatorialMaps.Face
 meta import QuadDart.Representations.Neuna
 meta import Neuna.Knots
-meta import QuadDart.Face
+meta import Neuna.CombinatorialMaps.Face
 
 /-!
 # Regression checks for the Neuna adapter
 -/
 
 namespace QuadDart.Examples
+
+open Neuna.CombinatorialMaps
 
 open Neuna Representations
 

@@ -1,7 +1,7 @@
 module
 
 public import QuadDart.Representations.Neuna
-public import QuadDart.GraphSearch
+public import Neuna.CombinatorialMaps.GraphSearch
 public import Neuna.Representations.GaussCodeIO
 public import Neuna.Metrics.JonesPolynomial
 
@@ -16,6 +16,8 @@ No classical realizability test is imposed.
 @[expose] public section
 
 namespace QuadDart
+
+open Neuna.CombinatorialMaps
 
 open Representations
 

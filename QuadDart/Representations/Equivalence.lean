@@ -13,6 +13,7 @@ of first encounter. Neither relation includes Reidemeister moves.
 
 namespace QuadDart.Representations
 
+open Neuna.CombinatorialMaps
 open Neuna.Representations
 
 /-- A dart bijection commuting with rotation maps each vertex to a vertex

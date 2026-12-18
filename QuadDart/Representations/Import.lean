@@ -14,7 +14,9 @@ public section
 
 namespace QuadDart.Representations
 
-open Neuna Gauss QuadDart.Traversal
+open Neuna.CombinatorialMaps
+
+open Neuna Gauss Neuna.CombinatorialMaps.Traversal
 open Neuna.Representations
 
 private theorem distinct_labels (xs : List ℕ) : xs.eraseDups.Nodup := by

@@ -13,6 +13,8 @@ meta import Neuna.Knots
 
 namespace QuadDart.Examples
 
+open Neuna.CombinatorialMaps
+
 open Representations Neuna
 open Neuna.Representations
 
