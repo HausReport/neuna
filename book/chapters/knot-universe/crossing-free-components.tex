@@ -1,0 +1,358 @@
+\section{Crossing-Free Components}
+\label{sec:universe-crossing-free-components}
+
+Our representation of a universe has so far begun with its crossings.
+Each crossing supplies four darts, and the edge involution describes
+how the passages through the crossings are connected. This is a
+particularly convenient description of a strand which encounters at
+least one crossing during its traversal.
+
+There is, however, a simple and important exception. Consider a circle
+in the plane which meets neither itself nor any other strand. It has
+no crossing at which to place a vertex, and consequently contributes
+no darts to our representation. The simplest knot diagram, that of
+the unknot without crossings, is an example of precisely this kind.
+
+The difficulty becomes especially apparent when we begin to transform
+knot diagrams. A transformation which removes the last crossing of
+a strand must not also remove the strand itself. We therefore need
+a means of distinguishing the absence of crossings from the absence
+of strands.
+
+\subsection{Extending the Representation}
+
+One possible solution would be to introduce an artificial vertex of
+degree two on every crossing-free circle. This would allow us to
+represent such a circle by an ordinary multigraph, but would destroy
+the convenient uniformity of our four-valent dart representation.
+Moreover, a vertex of this kind would have an entirely different
+meaning from a crossing.
+
+Instead, we retain the four-valent map and record the exceptional
+components separately.
+
+\begin{definition}\label{def:extended-universe}
+An \emph{extended universe} is a pair
+\[
+    U=(M,z),\qquad z\in\mathbb N,
+\]
+where $M=(D,\sigma,\alpha)$ is a finite four-valent combinatorial
+map of genus zero and $z$ is the number of crossing-free strand
+components. We call such a component a \emph{free circle}.
+\end{definition}
+\index{universe!extended}\index{crossing-free component}\index{free circle}
+\index[notation]{z@$z$, number of free circles}
+
+We identify an ordinary universe $M$ with $(M,0)$. The empty map,
+which we denote by $M_\varnothing$, has no vertices, edges, darts
+or strand components. Nevertheless, the extended universe
+$(M_\varnothing,z)$ has $z$ strand components. In particular,
+$(M_\varnothing,0)$ is the empty universe, whereas
+$(M_\varnothing,1)$ describes the crossing-free projection of the
+unknot.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.82]
+    \begin{scope}
+        \draw[gray,dashed] (-0.8,-0.65) rectangle (0.8,0.65);
+        \node at (0,0) {$\varnothing$};
+        \node[below] at (0,-0.92) {$z=0$};
+    \end{scope}
+    \begin{scope}[xshift=3.2cm]
+        \draw[thick] (0,0) circle (0.66);
+        \node[below] at (0,-0.92) {$z=1$};
+    \end{scope}
+    \begin{scope}[xshift=7cm]
+        \draw[thick] (-0.8,0) circle (0.66);
+        \draw[thick] (0.8,0) circle (0.66);
+        \node[below] at (0,-0.92) {$z=2$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Three distinct extended universes with the same empty
+four-valent map. The dashed box indicates the absence of strands,
+not a component of the universe.}
+\label{fig:crossing-free-universes}
+\end{figure}
+
+\begin{definition}\label{def:extended-strand-components}
+The set of strand components of $U=(M,z)$ is the disjoint union
+\[
+    \mathcal S(U)=\mathcal S(M)\sqcup Z_z,
+    \qquad Z_z=\{j\in\mathbb N: j<z\}.
+\]
+The second summand indexes the free circles. We write
+$s(U)=|\mathcal S(U)|$ for the total strand component count.
+\end{definition}
+\index{strand component!crossing-free}
+
+The disjoint union distinguishes a free-circle index from a
+component of the dart set. The indices are convenient for
+assigning data to individual circles; they need not be regarded
+as intrinsic labels of an unoriented universe.
+
+\begin{proposition}\label{prop:extended-universe-component-count}
+An extended universe $U=(M,z)$ satisfies
+\begin{equation}\label{eq:extended-strand-component-count}
+    s(U)=s(M)+z=\frac{c(\psi)}{2}+z,
+    \qquad \psi=\sigma^2\circ\alpha.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first equality follows from the cardinality of a disjoint
+union. The second follows from
+\cref{thm:unoriented-strand-component-count} applied to $M$.
+\end{proof}
+
+In particular, the condition that a universe represent a single
+strand becomes $s(M)+z=1$. There are two possibilities: either
+$M$ has one strand component and $z=0$, or $M$ is empty and $z=1$.
+A nonempty four-valent map always contains at least one strand
+component, since every dart belongs to one.
+
+\subsection{Lengths and Incidence Counts}
+
+The length of a strand measures the number of passages through
+crossings, counted with multiplicity. It does not measure the
+geometric length of a curve in the plane or in space. We therefore
+extend the length function to the new components by setting
+\[
+    \ell(j)=0\qquad (j\in Z_z),
+\]
+while retaining the length of each component of $M$ as in
+\cref{def:strand-length}.
+
+\begin{proposition}\label{prop:extended-strand-length-sum}
+If $U=(M,z)$ has $n$ crossings, then
+\[
+    \sum_{C\in\mathcal S(U)}\ell(C)=2n.
+\]
+\end{proposition}
+\begin{proof}
+The components of $M$ contribute $2n$ by
+\cref{thm:strand-length-sum}. Each free circle contributes zero.
+\end{proof}
+
+The vertex multiplicity of a free circle at every crossing is
+zero. Consequently, a free circle has neither self-intersection
+vertices nor mixed intersections with any other strand component.
+All the identities involving vertex multiplicities and
+intersection counts remain valid with this convention.
+
+The incidence counts of $M$, including its combinatorial face
+count, are unchanged. In particular, $\kappa(M)$ continues to
+count graph components containing vertices, rather than all
+connected pieces of a geometric projection of $U$. A regular plane
+realization of $U$ has $\kappa(M)+z$ connected pieces. The free
+circles are not additional vertices, edges or faces of $M$.
+
+\begin{remark}\label{rem:free-circle-nesting}
+The extended universe does not record the relative placement of
+its free circles. For example, two disjoint circles and two nested
+circles describe the same extended universe. This is consistent
+with our convention that a disconnected combinatorial map does not
+record the relative nesting of its connected components.
+If a particular plane drawing, its complementary regions, or the
+emptiness of the interior of a proposed local transformation is
+of interest, the required placement information must be supplied
+or justified separately.
+\end{remark}
+
+\subsection{Orientations and Basepoints}
+
+Although a free circle has no darts, it admits two directions of
+traversal. We may represent each free circle by a standard abstract
+circle with a fixed reference direction, and record a sign in
+$\{-1,+1\}$ indicating the choice of direction relative to that
+reference. These signs are not incoming or outgoing dart labels,
+nor are they crossing signs.
+
+\begin{definition}\label{def:extended-universe-orientation}
+An orientation of $U=(M,z)$ consists of a compatible strand
+orientation $\varepsilon\in\mathcal O(M)$ and a function
+\[
+    \eta:Z_z\longrightarrow\{-1,+1\}.
+\]
+We denote the set of these orientation assignments by
+$\mathcal O(U)$.
+\end{definition}
+\index{strand orientation!free circle}
+
+\begin{theorem}\label{thm:extended-universe-orientation-count}
+Every extended universe is orientable, and its number of
+orientation assignments is
+\begin{equation}\label{eq:extended-universe-orientation-count}
+    |\mathcal O(U)|=2^{s(M)+z}=2^{s(U)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+By \cref{thm:orientation-assignments}, there are $2^{s(M)}$
+compatible orientations of $M$. Each of the $z$ indexed free
+circles admits two independent choices. Their product gives the
+stated count, which is positive even when $M$ is empty.
+\end{proof}
+
+We must also extend our convention for basepoints. Recall that a
+basepoint on a component containing crossings specifies a resolved
+position and a direction of departure. A free circle has no such
+resolved positions. Nevertheless, a based geometric circle can
+be obtained by marking an arbitrary point and specifying a direction.
+
+There is no reason to introduce a continuous choice of position
+into our finite representation. On the standard model of a free
+circle we choose a single reference point once and for all, for
+example $1\in S^1\subset\mathbb C$. Its direction is specified
+by the sign $\eta(j)$. The reference point is a mark on the model
+circle, not a new crossing or a new dart of $M$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \begin{scope}
+        \draw[thick] (0,0) circle (0.85);
+        \fill (0.85,0) circle (1.8pt);
+        \draw[thick,->] (28:0.85) arc (28:95:0.85);
+        \node[right] at (0.91,0) {$b$};
+        \node[below] at (0,-1.04) {$\eta=+1$};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \draw[thick] (0,0) circle (0.85);
+        \fill (0.85,0) circle (1.8pt);
+        \draw[thick,->] (95:0.85) arc (95:28:0.85);
+        \node[right] at (0.91,0) {$b$};
+        \node[below] at (0,-1.04) {$\eta=-1$};
+    \end{scope}
+\end{tikzpicture}
+\caption{A reference point on a free circle, together with either
+of the two directions. The point is not a crossing.}
+\label{fig:free-circle-basepoint}
+\end{figure}
+
+\begin{definition}\label{def:extended-based-universe}
+A based extended universe consists of $U=(M,z)$, a basepoint
+assignment $b\in\mathcal B(M)$, and a sign function
+$\eta:Z_z\longrightarrow\{-1,+1\}$. Each free circle has the
+reference basepoint just described.
+\end{definition}
+\index{basepoint!free circle}
+
+As before, a based universe determines an orientation: $b$
+determines the direction on each component of $M$, and $\eta$
+supplies the remaining directions. For a fixed orientation there
+is one admissible discrete basepoint choice on each free circle.
+
+\begin{corollary}\label{cor:extended-basepoint-count}
+The number of based assignments on a fixed extended universe is
+\begin{equation}\label{eq:extended-basepoint-count}
+    |\mathcal B(U)|=2^{s(U)}
+       \prod_{C\in\mathcal S(M)}\ell(C).
+\end{equation}
+For a fixed orientation the count is simply the product in this
+formula.
+\end{corollary}
+\begin{proof}
+Apply \cref{prop:based-orientation-count} to $M$, and multiply
+by two for each free circle when its direction is unspecified.
+When all directions are fixed, free circles contribute a factor
+of one instead.
+\end{proof}
+
+Notice that the product ranges only over components containing
+crossings. Including the zero lengths of the free circles would
+incorrectly make the number of assignments vanish. The counts
+refer to choices on a fixed representation with indexed free
+circles; they do not count geometric basepoint positions or
+isomorphism classes of oriented or based universes.
+
+\subsection{Isomorphism and Sequential Representations}
+
+\begin{proposition}\label{prop:extended-universe-isomorphism}
+Two unoriented extended universes $U=(M,z)$ and $U'=(M',z')$
+are isomorphic precisely when
+\[
+    M\cong M'\qquad\text{and}\qquad z=z'.
+\]
+\end{proposition}
+\begin{proof}
+An isomorphism consists of a map isomorphism on the parts
+containing crossings and a bijection of their free-circle index
+sets. The latter exists precisely when the two counts agree.
+Conversely, these two bijections together determine an
+isomorphism of the extended representations.
+\end{proof}
+
+For oriented or based representations the corresponding map
+isomorphism must preserve the orientation or basepoint data on
+$M$. A bijection of the free circles must preserve the chosen
+directions relative to their standard models. These conventions
+concern the finite representation, rather than ambient isotopy
+of a spatial realization.
+
+A free circle also has a natural sequential description. Starting
+at its reference point and traveling once around it, we encounter
+no crossings. Its crossing word is therefore the empty word,
+which we denote by $()$. The empty word is a component of the
+collection of words; it must not be discarded.
+
+\begin{example}\label{ex:free-circle-empty-words}
+A based trefoil universe together with two free circles can have
+vertex words
+\[
+    \bigl((0,1,2,0,1,2),\ (),\ ()\bigr),
+\]
+where we have chosen an order for displaying the components.
+This describes three strand components, not one. Similarly, a
+collection of $z$ empty words represents $z$ crossing-free
+components, whereas an empty collection of words represents the
+empty universe. Orientation and other diagram data are retained
+separately when required.
+\end{example}
+
+This distinction will be essential when we develop Gauss codes
+for links and subsequently describe transformations of those codes.
+
+\subsection{The Geometric Interpretation}
+
+The desingularization $R(M)$ separates the passages through the
+crossings into ordinary graph cycles. The free circles are already
+separated and require no such operation. The natural geometric
+strand domain of an extended universe is therefore
+\begin{equation}\label{eq:extended-resolved-strand-domain}
+    X_U=|R(M)|\sqcup\bigsqcup_{j\in Z_z} S^1_j,
+\end{equation}
+where each $S^1_j$ is a copy of the circle.
+
+A plane realization of $M$ supplies the projection of the first
+summand. The additional circles may be realized as pairwise
+disjoint simple closed curves in the complement of this drawing.
+Such a choice always exists: the finite graph has a compact
+realization, and we may place the additional circles in disjoint
+small disks outside it. No extra crossings are introduced.
+
+Later, when we specify the height order at each crossing and lift
+this projection into three-dimensional space, the free circles
+will require no crossing data. In particular, they can be placed
+in disjoint disks away from the rest of the lifted link. The
+crossing-free one-component universe thus supplies the standard
+unknot, and the entirely crossing-free universe with $z$ components
+supplies the $z$-component unlink.
+
+\begin{exercise}\label{ex:extended-free-circle-count}
+Let $M$ have two strand components of lengths four and six.
+Adjoin three free circles. Determine the total strand count,
+the total strand length, the number of orientation assignments,
+and the number of based assignments.
+\end{exercise}
+\begin{solution}
+There are $2+3=5$ strands, with total length $4+6=10$.
+There are $2^5=32$ orientations and $32\cdot4\cdot6=768$
+based assignments on the fixed indexed representation.
+\end{solution}
+
+The extension completes our combinatorial description of strands,
+including those which never encounter a crossing. We shall next
+justify the geometric interpretation of the resolved graph cycles:
+each is a realization of the circle $S^1$. With the free circles
+included, this will give a domain consisting of exactly $s(U)$
+circles from which the planar projection, and ultimately a spatial
+knot or link, may be constructed.

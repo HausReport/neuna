@@ -1,0 +1,382 @@
+\section{Strand Traversal}
+\label{sec:universe-strand-traversal}
+
+Connectivity of a combinatorial map permits us to move from
+one dart to any other dart incident to the same vertex.
+A strand traversal is more restrictive: upon entering a
+vertex, we must leave through the opposite dart.
+In particular, two strands may meet at a vertex without
+being joined into a single strand.
+
+Recall that the edge involution $\alpha$ and the opposition
+permutation $\rho=\sigma^2$ are both fixed-point-free
+involutions. Throughout this section and the next, we may
+work with an arbitrary finite four-valent combinatorial map.
+Neither planarity nor a choice of strand orientation is
+required for the basic construction.
+
+\subsection{The Strand Traversal Permutation}
+
+\begin{definition}\label{def:strand-traversal-permutation}
+Let $M=(D,\sigma,\alpha)$ be a four-valent combinatorial map.
+The \emph{strand traversal permutation} of $M$ is
+\begin{equation}\label{eq:strand-traversal-permutation}
+    \psi=\rho\circ\alpha=\sigma^2\circ\alpha.
+\end{equation}
+Thus
+\[
+    \psi(d)=\rho(\alpha(d))
+\]
+for every dart $d\in D$.
+\end{definition}
+\index{strand traversal}\index[notation]{psi@$\psi$, strand traversal permutation}
+
+Beginning at a dart $d$, we first follow its edge to
+$\alpha(d)$. At the arriving vertex, we select the dart
+opposite to $\alpha(d)$. This is the dart from which the
+next step begins.
+The two applications of permutations constitute one
+step of the traversal.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \draw (-0.65,0)--(4.9,0);
+    \draw (0,-0.75)--(0,0.75);
+    \draw (3.8,-0.75)--(3.8,0.75);
+    \node[vertex] at (0,0) {};
+    \node[vertex] at (3.8,0) {};
+    \fill (0.55,0) circle (1.6pt);
+    \fill (3.25,0) circle (1.6pt);
+    \fill (4.35,0) circle (1.6pt);
+    \node[below] at (0.55,-0.05) {$d$};
+    \node[below] at (3.12,-0.05) {$\alpha(d)$};
+    \node[below] at (4.55,-0.05) {$\psi(d)$};
+    \draw[->] (0.55,0.35)--node[above] {$\alpha$} (3.25,0.35);
+    \draw[->] (3.25,0.35) to[bend left=48]
+        node[above] {$\rho$} (4.35,0.35);
+\end{tikzpicture}
+\caption{One strand traversal step follows an edge and
+then selects the opposite dart at the arriving vertex.
+The marked positions represent darts schematically.}
+\label{fig:strand-traversal-step}
+\end{figure}
+
+The construction is analogous to the face traversal
+$\phi=\sigma\circ\alpha$ developed in Chapter~2.
+The difference is local: a face traversal turns to the
+next dart in cyclic order, whereas a strand traversal
+passes through the opposite pair.
+
+\begin{proposition}\label{prop:strand-traversal-inverse}
+The map $\psi$ is a permutation of $D$, with inverse
+\[
+    \psi^{-1}=\alpha\circ\rho.
+\]
+\end{proposition}
+\begin{proof}
+A composition of permutations is a permutation.
+Since $\alpha^{-1}=\alpha$ and $\rho^{-1}=\rho$, we have
+\[
+    (\rho\circ\alpha)^{-1}
+      =\alpha^{-1}\circ\rho^{-1}
+      =\alpha\circ\rho.\qedhere
+\]
+\end{proof}
+
+In the standard dart representation, the definition
+requires only an edge lookup and the addition of two
+to the port coordinate modulo four.
+The Lean declarations \leanref{QuadDart.pathNext} and
+\leanref{QuadDart.pathPerm} implement the step and its
+associated permutation, respectively. The latter uses
+\lean{M.edge.trans (oppositePerm n)}, since
+\lean{Equiv.trans} applies its first equivalence before
+its second.
+
+\subsection{Directed Traversal Cycles}
+
+\begin{definition}\label{def:directed-strand-cycle}
+The \emph{directed traversal cycle} containing a dart $d$
+is the orbit
+\[
+    P_M(d)=\{\psi^k(d):k\in\mathbb Z\}.
+\]
+We write $\mathcal P(M)$ for the collection of all such
+orbits. Each orbit inherits its cyclic ordering from
+$\psi$.
+\end{definition}
+\index{strand traversal!directed cycle}
+\index[notation]{P@$P_M(d)$, directed traversal cycle}
+
+The word directed refers here to the direction in which
+the orbit traverses the edges. It does not imply that an
+orientation function has already been chosen for $M$.
+Even an unoriented map possesses directed traversal
+cycles.
+
+If $d$ has period $r$ under $\psi$, its orbit is enumerated by
+\[
+    d,\psi(d),\ldots,\psi^{r-1}(d).
+\]
+These darts are distinct, and the next step returns to $d$.
+The initial dart is a choice made by the observer, not
+part of the cycle itself.
+
+\begin{proposition}\label{prop:strand-traversal-partition}
+The directed traversal cycles partition $D$. If $M$ has
+$n$ vertices, then
+\[
+    |\mathcal P(M)|=c(\psi),\qquad
+    \sum_{P\in\mathcal P(M)} |P|=4n.
+\]
+\end{proposition}
+\begin{proof}
+These are the orbit partition and cycle counting results
+of Chapter~2 applied to $\psi$ on the dart set of $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:strand-traversal-walk}
+Every directed traversal cycle determines a closed walk
+in the underlying multigraph of $M$.
+\end{proposition}
+\begin{proof}
+Let $d_i=\psi^i(d)$, with indices interpreted modulo
+$r=|P_M(d)|$. Set
+\[
+    v_i=\iota_M(d_i),\qquad e_i=[d_i]_\alpha.
+\]
+As opposition preserves incidence,
+\[
+    v_{i+1}=\iota_M(\rho(\alpha(d_i)))
+            =\iota_M(\alpha(d_i)).
+\]
+Thus $e_i$ joins $v_i$ to $v_{i+1}$, and
+\[
+    v_0,e_0,v_1,e_1,\ldots,v_{r-1},e_{r-1},v_0
+\]
+is a closed walk. At every vertex it respects opposition.
+\end{proof}
+
+We shall shortly show that this walk never repeats an
+edge. It may, however, visit a vertex twice: the two
+visits then use its two different opposite pairs.
+Thus a strand traversal need not be a graph cycle in
+the sense of Chapter~1.
+
+\subsection{Compatibility with Strand Orientations}
+
+Suppose now that $M$ has a strand-compatible orientation
+$\varepsilon:D\to\{-1,+1\}$. Write
+\[
+    D^+=\{d\in D:\varepsilon(d)=+1\},\qquad
+    D^-=\{d\in D:\varepsilon(d)=-1\}.
+\]
+Recall that both $\alpha$ and $\rho$ reverse the value of
+$\varepsilon$.
+
+\begin{theorem}\label{thm:strand-traversal-preserves-orientation}
+The strand traversal permutation preserves orientation:
+\[
+    \varepsilon(\psi(d))=\varepsilon(d)
+\]
+for every dart $d$.
+\end{theorem}
+\begin{proof}
+By the two compatibility conditions,
+\[
+    \varepsilon(\rho(\alpha(d)))
+      =-\varepsilon(\alpha(d))=\varepsilon(d).\qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:strand-traversal-oriented-restrictions}
+Every directed traversal cycle consists entirely of
+outgoing darts or entirely of incoming darts. The
+restrictions
+\[
+    \psi_+=\psi|_{D^+},\qquad \psi_-=\psi|_{D^-}
+\]
+are permutations of their respective sets.
+If $M$ has $n$ vertices, each of those sets has
+cardinality $2n$.
+\end{corollary}
+\begin{proof}
+Orientation is constant along every orbit of $\psi$.
+Consequently both subsets are invariant under $\psi$
+and its inverse. At each vertex there are two darts
+of each orientation.
+\end{proof}
+
+The restriction $\psi_+$ traverses the directed edges
+in the specified strand orientation. The restriction
+$\psi_-$ traverses those same strands in the opposite
+direction. The underlying traversal permutation is
+independent of the choice of orientation function.
+
+\begin{example}[Traversal of the Trefoil Universe]
+\label{ex:trefoil-strand-traversal}
+Recall the three-vertex universe from the beginning of
+this chapter, with edge pairings
+\[
+    (v,0)\longleftrightarrow(v+1,3),\qquad
+    (v,1)\longleftrightarrow(v+1,2),
+\]
+where vertex indices are taken modulo three.
+Ports zero and one are outgoing. On these darts,
+\[
+    \psi_+(v,0)=(v+1,1),\qquad
+    \psi_+(v,1)=(v+1,0).
+\]
+Beginning at $(0,0)$, the successive departures are
+\[
+\begin{array}{c|c|c}
+    i & d_i & \alpha(d_i)\\ \hline
+    0 & (0,0)&(1,3)\\
+    1 & (1,1)&(2,2)\\
+    2 & (2,0)&(0,3)\\
+    3 & (0,1)&(1,2)\\
+    4 & (1,0)&(2,3)\\
+    5 & (2,1)&(0,2)
+\end{array}
+\]
+The next departure is again $(0,0)$. Hence all six
+outgoing darts belong to one cycle of $\psi_+$.
+The underlying vertex walk is
+\[
+    0,1,2,0,1,2,0.
+\]
+Returning to vertex zero after three steps is not the
+same as returning to the initial dart. A second
+circuit is required to complete the traversal.
+\end{example}
+
+\subsection{Reversing a Traversal}
+
+\begin{proposition}\label{prop:strand-traversal-conjugation}
+The edge involution conjugates the traversal permutation
+to its inverse:
+\begin{equation}\label{eq:strand-traversal-conjugation}
+    \alpha\circ\psi\circ\alpha=\psi^{-1}.
+\end{equation}
+Consequently, for every integer $k$,
+\[
+    \alpha\circ\psi^k=\psi^{-k}\circ\alpha.
+\]
+\end{proposition}
+\begin{proof}
+Since $\alpha^2=\operatorname{id}_D$,
+\[
+    \alpha\circ(\rho\circ\alpha)\circ\alpha
+      =\alpha\circ\rho=\psi^{-1}.
+\]
+Conjugation respects integer powers of a permutation,
+which gives the second identity.
+\end{proof}
+
+In particular, if $P=P_M(d)$, then
+\[
+    \alpha(P)=P_M(\alpha(d)).
+\]
+The application of $\alpha$ to every dart of a traversal
+reverses the edges being followed. The conjugation
+identity shows that their cyclic order is also reversed.
+Thus $\alpha(P)$ describes the reverse traversal, and
+$|\alpha(P)|=|P|$.
+
+It is natural to ask whether a directed traversal could
+coincide with its own reverse. In an oriented universe,
+the two sets have opposite orientations and are therefore
+disjoint. The following stronger result does not depend
+on the prior existence of an orientation.
+
+\begin{theorem}\label{thm:two-traversals-per-strand}
+For every dart $d$ of a finite four-valent combinatorial
+map,
+\[
+    P_M(d)\cap P_M(\alpha(d))=\varnothing.
+\]
+Consequently, the reverse of a directed traversal cycle
+is always a distinct directed traversal cycle.
+\end{theorem}
+\begin{proof}
+If these two orbits intersect, they coincide. In that
+case, there is a nonnegative integer $k$ such that
+\[
+    \alpha(d)=\psi^k(d).
+\]
+First suppose $k=2j$. Put $x=\psi^j(d)$. By
+\cref{prop:strand-traversal-conjugation},
+\[
+    \alpha(x)=\psi^{-j}(\alpha(d))
+             =\psi^j(d)=x,
+\]
+contradicting the absence of fixed points of $\alpha$.
+
+Now suppose $k=2j+1$, and again put $x=\psi^j(d)$.
+Then
+\[
+    \alpha(x)=\psi^{-j}(\alpha(d))
+             =\psi^{j+1}(d)=\psi(x).
+\]
+Since $\psi=\rho\circ\alpha$, this implies
+$\alpha(x)=\rho(\alpha(x))$, contradicting the absence
+of fixed points of $\rho$.
+Both cases lead to a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:strand-traversal-paired-cycles}
+The operation $P\mapsto\alpha(P)$ is a fixed-point-free
+involution on $\mathcal P(M)$, preserving the length of
+every cycle. In particular, $c(\psi)$ is even.
+\end{corollary}
+\begin{proof}
+Applying the operation twice returns $P$, because
+$\alpha^2=\operatorname{id}_D$. The preceding theorem
+excludes fixed points, so it partitions the finite set
+$\mathcal P(M)$ into pairs of cycles.
+\end{proof}
+
+\begin{corollary}\label{cor:strand-traversal-closed-trail}
+The closed walk associated with a directed traversal cycle
+is a closed trail: it never traverses the same edge twice.
+\end{corollary}
+\begin{proof}
+The darts in a traversal cycle are distinct. A repeated
+edge would therefore require the cycle to contain both
+$d$ and $\alpha(d)$ for some dart $d$, contrary to
+\cref{thm:two-traversals-per-strand}.
+\end{proof}
+
+In the formal development, \leanref{QuadDart.pathOf} and
+\leanref{QuadDart.paths} represent the individual traversal
+cycles and their collection. The conjugation identity and
+absence of self-reversing cycles are established in
+\leanref{QuadDart.edge_conj_pathPerm} and
+\leanref{QuadDart.not_sameCycle_edge}, respectively.
+The reverse cycle is represented by
+\leanref{QuadDart.reversePath}. The dart-counting identity
+is proved in \leanref{QuadDart.sum_path_lengths}.
+
+\begin{exercise}\label{ex:trefoil-reverse-traversal}
+Find the cycle of $\psi_-$ containing $(1,3)$ in
+\cref{ex:trefoil-strand-traversal}. Verify that it is the
+reverse of the cycle of $\psi_+$.
+\end{exercise}
+\begin{hint}
+Apply $\alpha$ to the darts of the outgoing traversal
+cycle and reverse their cyclic order.
+\end{hint}
+\begin{solution}
+The cycle is
+\[
+ ((1,3)\ (0,2)\ (2,3)\ (1,2)\ (0,3)\ (2,2)).
+\]
+Its darts are the edge partners of the six outgoing darts,
+listed in reverse traversal order.
+\end{solution}
+
+We have established that the traversal cycles occur in
+distinct pairs. We now give an intrinsic definition of a
+strand that does not distinguish its two directions of
+travel.

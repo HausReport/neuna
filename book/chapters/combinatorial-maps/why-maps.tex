@@ -1,0 +1,136 @@
+% !TeX root = ../../main.tex
+\section*{Why combinatorial maps?}
+\label{sec:why-combinatorial-maps}
+
+Suppose you are following the boundary of a region in a knot diagram.
+You reach a crossing. Which way do you turn? Now imagine following
+the string itself to the same crossing. Which way do you go this time?
+
+A drawing makes both answers look easy. To give a computer the same
+instructions, or to prove in Lean that a walk closes, we need to say
+exactly what we can read from the picture. We can stretch an edge or
+change the angles at a crossing. We must keep track of which ends meet,
+which ends belong to the same edge, and the circular order of the ends
+at each crossing. For now we set aside which strand passes over.
+
+\medskip
+\noindent\textbf{Two moves.}
+Imagine cutting every edge at its midpoint. Each half, still attached
+to a vertex, represents a \emph{dart}. Give each dart a name and record
+two instructions. The first, $\alpha$, takes us to the other half of
+the same edge. The second, $\sigma$, takes us to the next dart clockwise
+at the same vertex. Both moves are reversible, so each is a permutation
+of the darts. The pairs of $\alpha$ recover the edges. Following $\sigma$
+around once recovers all the darts at a vertex, in order.
+
+\medskip
+\noindent\textbf{Our running example.}
+The drawing below comes from a trefoil diagram with the overpasses and
+underpasses erased. We call this the \emph{trefoil universe}, $B_3$.
+The three vertices are numbered clockwise. The two edges from vertex~0
+to vertex~1 are distinct. How can we tell the computer which one to take?
+\index{trefoil universe}
+\input{figures/maps/views}
+The small digits name ports. At each vertex, port~0 takes the outer
+edge to the next vertex. Number the rest clockwise. Thus $(0,1)$
+takes the inner edge to vertex~1. In the table, vertex numbers wrap
+around modulo three.
+\newpage
+\noindent\textbf{Writing down the picture.}
+Write $(v,i)$ for port $i$ at vertex $v$. Add vertex numbers modulo
+three and port numbers modulo four. The information we keep fits into
+three rules:
+\[
+\begin{aligned}
+ \sigma(v,i)&=(v,i+1),\\
+ (v,0)&\overset{\alpha}{\longleftrightarrow}(v+1,3),\\
+ (v,1)&\overset{\alpha}{\longleftrightarrow}(v+1,2).
+\end{aligned}
+\]
+Read each double arrow in either direction. For example, the other end
+of $(0,2)$ is $(2,1)$, since vertex~2 comes just before vertex~0.
+You can check the wiring by counting. Each of the twelve darts occurs
+in exactly one of the six pairs.
+\label{page:trefoil-wiring}
+
+Try the two walks from $(0,1)$. Both cross the inner edge and arrive
+at $(1,2)$. For a face boundary, turn one port clockwise to $(1,3)$.
+For the string, go straight through to $(1,0)$, two ports clockwise.
+The difference between these walks is a single extra application of
+$\sigma$. We will follow both to the end.
+
+\medskip
+\noindent\textbf{Where the questions came from.}
+How many regions on a surface can all be neighbors? Heffter studied
+this question in 1891 \cite{heffter1891}. To test a proposed arrangement
+we need to know how edges fit together around each vertex. Edmonds's
+1960 thesis gave a combinatorial description of oriented polyhedral
+surfaces \cite{edmonds1960}. Youngs studied embeddings of least genus
+in 1963 \cite{youngs1963}. Ringel and Youngs announced their solution
+of the Heawood map-coloring problem in 1968 \cite{ringelyoungs1968}.
+
+The same finite data invite other questions. How many maps are there?
+Tutte counted rooted planar maps in 1963 \cite{tutte1963}. How much
+topology can we recover by multiplying permutations? Jacques studied
+the genus of a pair of permutations in 1968 and developed the algebraic
+theory further in his 1969 thesis \cite{jacques1968,jacques1969}.
+In his 1984 \emph{Esquisse}, Grothendieck proposed studying Galois
+symmetries through \emph{dessins d'enfants}, graphs with black and
+white vertices embedded in oriented surfaces \cite{grothendieck1984}.
+
+Knot theory offers a different starting point. Walk along a closed
+curve and write down the label of each crossing as you meet it.
+Which such sequences can arise in the plane? Gauss studied this question.
+Today we call the sequence a \emph{Gauss word}. In the nineteenth
+century Tait and his collaborators tabulated knots by crossing number
+\cite{epple1999}. Number the visits instead, pairing the two
+numbers at each crossing. This is the idea behind the
+\emph{Dowker--Thistlethwaite code} for knot projections (1983)
+\cite{dowker1983}. Our two permutations let us switch from a walk along
+a strand to a walk around a face without redrawing the diagram.
+
+\newpage
+\noindent\textbf{\large A route through the chapter}\par\medskip
+We assume familiarity with finite sets, functions, and undergraduate
+graph theory. A first course in groups helps with the language of
+orbits. You can follow the calculations by tracing arrows.
+
+\begin{description}
+\item[Review] \Cref{sec:permutations,sec:permutation-orbits,sec:permutation-cycle-decomposition}
+recall composition, iteration, and disjoint cycles. If you know these,
+remember that $p\circ q$ applies $q$ first.
+\item[Core] Start with \cref{sec:cyclic-orderings} and read through
+\cref{sec:face-degrees}. In \cref{sec:map-planarity}, follow the ribbon
+construction, the genus-zero criterion, and the computational test.
+\item[Optional on a first reading] Return to
+\cref{subsec:map-duality,subsec:genus-binary-cycle-spaces} for duality and
+binary cycle spaces. See \cref{subsec:checkerboard-homological-obstruction}
+for what can go wrong with checkerboard coloring in positive genus.
+\end{description}
+
+\begin{center}
+\begin{tikzpicture}[
+  stage/.style={draw=black!65,rounded corners=2pt,inner ysep=6pt,
+    text width=.85\linewidth,align=center,font=\small},
+  link/.style={-{Stealth[length=5pt]},thick}]
+  \node[stage,fill=black!5] (p) {\textbf{Permutations}\\
+    Follow each unused dart until it returns. Count fixed points too.};
+  \node[stage,below=6mm of p] (r) {\textbf{Vertices and edges}\\
+    $\sigma$ turns at a vertex. $\alpha$ crosses an edge.\\
+    Count their cycles to get $V$ and $E$.};
+  \node[stage,below=6mm of r] (f) {\textbf{Faces}\\
+    \mbox{$\phi=\sigma\circ\alpha$}. Cross first, then turn at the far end.\\
+    Count the cycles of $\phi$ to get $F$.};
+  \node[stage,below=6mm of f] (g) {\textbf{Euler characteristic and genus}\\
+    Count graph components $\kappa$ using both moves freely.\\
+    \mbox{$\chi=V-E+F\qquad g=\kappa-\chi/2$}};
+  \node[stage,fill=black!5,below=6mm of g] (t) {\textbf{Planarity test}\\
+    Can we draw this map in the plane with its prescribed rotations?\\
+    Yes exactly when $g=0$, or equivalently \mbox{$\chi=2\kappa$}.};
+  \foreach \u/\v in {p/r,r/f,f/g,g/t} \draw[link] (\u)--(\v);
+\end{tikzpicture}
+\end{center}
+Here $V,E,F$ stand for counts. For disconnected maps we count face
+cycles separately on each component. For a connected map the target
+value of $\chi$ is simply~$2$.
+\clearpage

@@ -1,0 +1,429 @@
+\section{Combinatorial Desingularization}
+\label{sec:universe-combinatorial-desingularization}
+
+A knot is a circle embedded in three-dimensional space.
+Its projection into the plane, however, may pass through
+one point more than once. At a crossing of a knot diagram,
+the two passages through the crossing correspond to two
+\emph{distinct} points of the original circle. In a link,
+these points may even belong to different circles.
+
+Our four-valent combinatorial maps describe the projection
+rather than the original collection of circles. In particular,
+the two passages through a crossing have been identified
+with a single vertex of degree four. We now seek to undo
+that identification without changing the way in which the
+strands pass through the crossing.
+
+This construction has two purposes. First, it will allow us
+to apply the theory of two-regular multigraphs developed in
+Chapter~1 to the strands of a universe. Second, it will
+provide a natural domain for the geometric realizations and
+three-dimensional embeddings to be considered later.
+Neither purpose requires us to decide, at this stage,
+which passage lies above the other.
+
+\subsection{Separating the Opposite Pairs}
+
+Let $M=(D,\sigma,\alpha)$ be a finite four-valent
+combinatorial map, with opposition $\rho=\sigma^2$.
+Each vertex of $M$ contains exactly two opposite pairs
+of darts. Replace the vertex by two distinct vertices,
+one for each of these pairs, and leave all edge pairings
+unchanged. Perform this operation at every vertex.
+
+\begin{definition}\label{def:universe-desingularization}
+The \emph{combinatorial desingularization} of a four-valent
+map $M=(D,\sigma,\alpha)$ is the combinatorial map
+\begin{equation}\label{eq:universe-desingularization}
+    R(M)=(D,\rho,\alpha),\qquad \rho=\sigma^2.
+\end{equation}
+We call $R(M)$ the \emph{resolved map} of $M$.
+\end{definition}
+\index{combinatorial desingularization}
+\index{resolved map}
+\index[notation]{R@$R(M)$, resolved map}
+
+The definition is especially simple in our permutation
+representation. We retain both the dart set and the edge
+involution; only the permutation which determines the
+vertices is changed.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw (-1,0)--(1,0);
+        \draw (0,-1)--(0,1);
+        \node[vertex] at (0,0) {};
+        \node[above] at (0,1) {$d_0$};
+        \node[right] at (1,0) {$d_1$};
+        \node[below] at (0,-1) {$d_2$};
+        \node[left] at (-1,0) {$d_3$};
+        \node[below right] at (0.05,0) {$v$};
+        \node at (0,-1.85) {Original vertex};
+    \end{scope}
+    \draw[->] (1.85,0)--(2.85,0);
+    \begin{scope}[xshift=4.9cm]
+        \draw (-0.85,0.7)--(0.85,0.7);
+        \node[vertex] at (0,0.7) {};
+        \node[above] at (0,0.7) {$[d_0]_\rho$};
+        \node[left] at (-0.85,0.7) {$d_0$};
+        \node[right] at (0.85,0.7) {$d_2$};
+        \draw (-0.85,-0.7)--(0.85,-0.7);
+        \node[vertex] at (0,-0.7) {};
+        \node[above] at (0,-0.7) {$[d_1]_\rho$};
+        \node[left] at (-0.85,-0.7) {$d_1$};
+        \node[right] at (0.85,-0.7) {$d_3$};
+        \node at (0,-1.85) {Resolved vertices};
+    \end{scope}
+\end{tikzpicture}
+\caption{Combinatorial desingularization replaces a
+four-valent vertex by two degree-two vertices. The
+opposite pairs and the original edge incidences are
+retained. The right-hand drawing records the local
+incidence data, not a planar deformation of the left-hand
+drawing.}
+\label{fig:universe-desingularization}
+\end{figure}
+
+\begin{proposition}\label{prop:resolved-map-incidence}
+The resolved map $R(M)$ is a two-valent combinatorial map.
+Its vertices are the opposite pairs of $M$, and its edges
+are precisely the edges of $M$. If $M$ has $n$ vertices,
+then
+\[
+    |V(R(M))|=2n,\qquad |E(R(M))|=2n.
+\]
+\end{proposition}
+\begin{proof}
+The permutation $\rho$ is a fixed-point-free involution,
+so every orbit of $\rho$ has cardinality two. These orbits
+are the vertices of $R(M)$, and each has degree two.
+The edge involution is unchanged. Both $\rho$ and $\alpha$
+partition the $4n$ darts into pairs, giving the two
+cardinality identities.
+\end{proof}
+
+\begin{remark}\label{rem:desingularization-versus-smoothing}
+This operation is not either of the adjacent-pair resolutions
+used in \cref{subsec:planar-vertex-resolution}. Those
+resolutions reconnect adjacent darts in order to remove a
+vertex locally in the plane, and may change the strands.
+Combinatorial desingularization retains opposition, and
+therefore the original strands. It is an operation on the
+incidence structure, not a smoothing of the drawing.
+\end{remark}
+
+\subsection{Recovering the Original Map}
+
+Although the resolved map has twice as many vertices as
+the original, each of its vertices has a well-defined
+original vertex. This gives a natural projection at the
+level of graphs.
+
+\begin{definition}\label{def:resolved-vertex-projection}
+Define the vertex projection
+\begin{equation}\label{eq:resolved-vertex-projection}
+    q_V:V(R(M))\longrightarrow V(M),\qquad
+    [d]_\rho\longmapsto [d]_\sigma.
+\end{equation}
+On edges, let $q_E:E(R(M))\longrightarrow E(M)$ be the
+identity, since both edge sets consist of the same orbits
+of $\alpha$.
+\end{definition}
+\index{resolved map!vertex projection}
+
+\begin{proposition}\label{prop:resolved-vertex-projection}
+The map $q_V$ is well-defined and surjective, with exactly
+two preimages for every vertex of $M$. Together, $q_V$ and
+$q_E$ preserve edge incidence.
+\end{proposition}
+\begin{proof}
+Since $\rho=\sigma^2$, the two darts in any orbit of $\rho$
+belong to the same orbit of $\sigma$. Hence the definition
+of $q_V$ does not depend on the representative dart.
+Each four-element orbit of $\sigma$ is the disjoint union
+of two orbits of $\rho$. This establishes surjectivity and
+the cardinality of each fiber.
+
+An edge $[d]_\alpha$ of $R(M)$ has endpoints
+$[d]_\rho$ and $[\alpha(d)]_\rho$. Applying $q_V$ to these
+endpoints gives $[d]_\sigma$ and $[\alpha(d)]_\sigma$,
+which are precisely the endpoints of the same edge in $M$.
+\end{proof}
+
+In particular, the underlying graph of $M$ can be recovered
+by identifying each pair of resolved vertices with the same
+image under $q_V$. To recover the full combinatorial map,
+we retain the original rotation system as well. The resolved
+map alone need not record which pairs of its vertices
+are to be identified or how the four darts were cyclically
+ordered at those vertices.
+
+\subsection{The Resolved Components}
+
+The purpose of the desingularization is to turn strand
+connectivity into ordinary graph connectivity.
+
+\begin{theorem}\label{thm:resolved-components-are-strands}
+The connected components of $R(M)$, regarded as sets of
+darts, are precisely the strand components of $M$. In
+particular,
+\begin{equation}\label{eq:resolved-component-count}
+    \kappa(R(M))=s(M).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The group generated by the rotation and edge permutations
+of $R(M)$ is
+\[
+    \Gamma(R(M))=\langle\rho,\alpha\rangle
+                =\Gamma_{\mathrm{str}}(M).
+\]
+Its orbits are, by definition, the connected components of
+$R(M)$ and the strand components of $M$, respectively.
+The two partitions are therefore identical.
+\end{proof}
+
+\begin{theorem}\label{thm:resolved-components-are-cycles}
+For every strand component $C\in\mathcal S(M)$, the
+corresponding component of $R(M)$ is a cycle of length
+$\ell(C)$. In particular, $R(M)$ is a disjoint union of
+$s(M)$ cycles.
+\end{theorem}
+\begin{proof}
+By \cref{prop:resolved-map-incidence}, every vertex of
+$R(M)$ has degree two. Its connected components are finite
+connected two-regular multigraphs. By the cycle theorem of
+Chapter~1, each such graph consists of a single cycle.
+
+The dart set of the component corresponding to $C$ is
+$C$ itself, and the edge involution is unchanged. Thus this
+cycle contains $|C|/2=\ell(C)$ edges, as asserted.
+\end{proof}
+
+This is a useful distinction. A strand of the original
+universe may revisit a vertex and is not necessarily a
+cycle in the graph-theoretic sense. After desingularization,
+the two visits are visits to distinct vertices. The
+corresponding strand really is a cycle, with no repeated
+vertices other than the initial and terminal vertices.
+
+\begin{corollary}\label{cor:resolved-vertex-multiplicity}
+Let $C$ be a strand component of $M$ and $v$ a vertex
+of $M$. The number of vertices in the resolved component
+corresponding to $C$ which project to $v$ is $m_C(v)$.
+\end{corollary}
+\begin{proof}
+These vertices are precisely the orbits of $\rho$ contained
+in $C\cap D_v$. Since $C$ is invariant under $\rho$, and
+each orbit has two elements, their number is
+$|C\cap D_v|/2=m_C(v)$.
+\end{proof}
+
+\begin{example}\label{ex:resolved-one-vertex-universe}
+Let $D=\{0,1,2,3\}$, $\sigma=(0\ 1\ 2\ 3)$ and
+$\alpha=(0\ 3)(1\ 2)$. This is the one-vertex figure-eight
+universe. In the resolved map the two vertices are
+\[
+    u=\{0,2\},\qquad w=\{1,3\}.
+\]
+Both edges, $\{0,3\}$ and $\{1,2\}$, join $u$ to $w$.
+The resolved graph is a single cycle of length two.
+The projection $q_V$ identifies its two vertices,
+recovering the original degree-four vertex.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw (0,0) .. controls (-1.65,1.5) and
+            (-1.65,-1.5) .. (0,0);
+        \draw (0,0) .. controls (1.65,1.5) and
+            (1.65,-1.5) .. (0,0);
+        \node[vertex] at (0,0) {};
+        \node at (0,-1.45) {Figure-eight universe};
+    \end{scope}
+    \draw[->] (1.5,0)--(2.5,0);
+    \begin{scope}[xshift=4.3cm]
+        \draw (-0.85,0) to[bend left=65] (0.85,0);
+        \draw (-0.85,0) to[bend right=65] (0.85,0);
+        \node[vertex] at (-0.85,0) {};
+        \node[vertex] at (0.85,0) {};
+        \node[left] at (-0.85,0) {$u$};
+        \node[right] at (0.85,0) {$w$};
+        \node at (0,-1.45) {Resolved cycle};
+    \end{scope}
+\end{tikzpicture}
+\caption{Separating the two visits to the crossing of
+a one-strand universe gives a two-vertex cycle. The two
+resolved vertices belong to the same component.}
+\label{fig:resolved-one-vertex-universe}
+\end{figure}
+
+\subsection{Planarity of the Resolved Map}
+
+The word ``planar'' must be used with some care in this
+construction. An abstract cycle can always be embedded
+in the plane. That does not mean that a drawing of the
+original strand, with its original crossing locations,
+can be made into an embedding in the plane without
+changing the drawing. Indeed, on the boundary of a small
+disk about a crossing, the two opposite pairs alternate.
+By the Jordan Curve Theorem, an arc joining one pair
+inside the disk separates the endpoints of the other.
+Thus the two passages cannot be separated within that
+disk while retaining the four boundary incidences.
+
+The resolved map is planar even when the original
+four-valent map is not. This follows immediately from
+our permutation description of genus.
+
+\begin{theorem}\label{thm:resolved-map-planar}
+For any finite four-valent combinatorial map $M$, its
+resolved map $R(M)$ has genus zero. More precisely,
+\[
+    |F(R(M))|=2s(M),\qquad
+    \chi(R(M))=2s(M).
+\]
+\end{theorem}
+\begin{proof}
+The face permutation of $R(M)$ is
+\[
+    \rho\circ\alpha=\psi.
+\]
+Thus the directed traversal cycles of $M$ are precisely
+the combinatorial faces of the resolved map. By
+\cref{thm:unoriented-strand-component-count},
+$|F(R(M))|=c(\psi)=2s(M)$.
+Using \cref{prop:resolved-map-incidence}, we obtain
+\[
+    \chi(R(M))=2n-2n+2s(M)=2s(M).
+\]
+By \cref{thm:resolved-components-are-strands}, this is
+$2\kappa(R(M))$. The genus-zero characterization of
+planarity in Chapter~2 completes the proof.
+\end{proof}
+
+This statement concerns the existence of a planar
+embedding of the resolved map. It says nothing about
+preserving the projection of $M$. In fact, the genus of
+$M$ is not required to be zero for the theorem to hold.
+The planar realizations of the resolved cycles need not
+retain any of the original intersection information.
+
+\subsection{From Abstract Cycles to Spatial Strands}
+
+We now return to our original motivation. Suppose $M$ is
+a universe, and choose a polygonal plane embedding of
+its underlying graph realizing its rotation system, as
+in Chapter~2. In what follows, $|M|$ denotes the geometric
+realization of the underlying graph, rather than the
+cardinality of a set.
+
+The projection of vertices defined above extends naturally
+to a continuous map of graph realizations
+\[
+    q:|R(M)|\longrightarrow |M|.
+\]
+On the interior of each edge it is the identity under the
+natural identification of corresponding edge intervals.
+It identifies precisely the two resolved vertices associated
+with each original vertex and makes no other identifications.
+Writing $j:|M|\hookrightarrow\mathbb R^2$ for the chosen
+plane embedding, the resulting strand projection is
+\begin{equation}\label{eq:resolved-strand-projection}
+    p=j\circ q:|R(M)|\longrightarrow\mathbb R^2.
+\end{equation}
+
+In a later section we shall identify the realization of
+a connected two-regular multigraph with the circle $S^1$.
+Consequently, the domain of $p$ is a disjoint union of
+circles, one for each strand component. At every crossing,
+two distinct points of this domain have the same image
+under $p$. They may lie on the same circle or on distinct
+circles.
+
+It is in this sense that a universe is a projection of
+strands: the graph is embedded in the plane, but the
+collection of circles obtained by separating its crossings
+is not embedded there by the map $p$ when crossings are
+present.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,x={(1cm,0cm)},y={(0.46cm,0.37cm)},z={(0cm,1cm)}]
+    % The reference plane and the projections of the two passages.
+    \draw[gray!65] (-1.7,-1.7,0)--(1.7,-1.7,0)--
+        (1.7,1.7,0)--(-1.7,1.7,0)--cycle;
+    \draw[gray,dashed] (-1.5,0,0)--(1.5,0,0);
+    \draw[gray,dashed] (0,-1.5,0)--(0,1.5,0);
+    \node[below right] at (1.7,-1.7,0) {$xy$-plane};
+    % Two disjoint lifted local passages, at distinct heights.
+    \draw[thick] (0,-1.5,0.55)--(0,1.5,0.55);
+    \draw[thick] (-1.5,0,1.65)--(1.5,0,1.65);
+    \draw[densely dotted] (0,0,0)--(0,0,1.65);
+    \node[vertex] at (0,0,0.55) {};
+    \node[vertex] at (0,0,1.65) {};
+    \fill (0,0,0) circle (1.4pt);
+    \node[right] at (0.08,0,0.55) {$b$};
+    \node[above] at (0,0,1.65) {$a$};
+    \node[below] at (0,0,0) {$p(a)=p(b)$};
+    \draw[->] (1.7,1.7,0)--(1.7,1.7,2.1)
+        node[above] {$z$};
+\end{tikzpicture}
+\caption{Spatial separation of two passages through a crossing.
+The points have the same planar projection but distinct
+heights. The universe does not specify their height order.}
+\label{fig:resolved-strand-spatial-lift}
+\end{figure}
+
+To separate the two points while retaining their planar
+coordinates, introduce a continuous height function
+$h:|R(M)|\longrightarrow\mathbb R$ and consider the map
+\begin{equation}\label{eq:resolved-strand-lift}
+    L(x)=(p(x),h(x))\in\mathbb R^3.
+\end{equation}
+For each pair of distinct resolved vertices $a,b$ with
+$p(a)=p(b)$, we require $h(a)\ne h(b)$.
+There are no other distinct points with equal planar
+projections, so this condition is sufficient for injectivity.
+
+Once an overpass and an underpass are chosen at each
+crossing, assign their resolved vertices heights one and
+zero, respectively, and interpolate along the edge intervals.
+The resulting continuous injective map from a compact
+union of circles to $\mathbb R^3$ is a topological embedding.
+
+Different height orderings can give inequivalent knots
+or links. We return to this construction in our study of
+crossing assignments.
+
+\begin{exercise}\label{ex:resolve-two-strand-universe}
+Determine the connected components of the resolved map
+of the connected two-strand universe in
+\cref{ex:connected-two-strand-universe}. How many vertices,
+edges and faces does the resolved map have?
+\end{exercise}
+\begin{solution}
+There are two components, each a cycle of length two.
+The resolved map has four vertices, four edges and four
+faces. Its Euler characteristic is four, in agreement with
+\cref{thm:resolved-map-planar}.
+\end{solution}
+
+\begin{exercise}\label{ex:desingularization-reversal}
+Show that a four-valent map and its reversal have identical
+resolved maps on the same dart set. Deduce that the resolved
+map does not, by itself, recover the cyclic ordering at the
+original vertices.
+\end{exercise}
+\begin{hint}
+Use $(\sigma^{-1})^2=\sigma^2$ and recall that a four-cycle
+is distinct from its inverse.
+\end{hint}
+
+Next we choose a direction on each resolved cycle to
+construct and count compatible strand orientations.

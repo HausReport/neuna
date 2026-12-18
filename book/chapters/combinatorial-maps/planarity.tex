@@ -171,6 +171,8 @@ edges, and faces counted in
 \cref{eq:map-euler-genus-incidence}.
 \end{proof}
 
+\input{figures/maps/bands}
+
 \begin{corollary}
 \label{cor:map-genus-zero-sphere}
 If $M$ is connected, then $g(M)=0$ if and
@@ -216,6 +218,8 @@ Its vertices are the faces of $M$, its edges
 are the edges of $M$, and its faces correspond
 to the vertices of $M$.
 \end{definition}
+
+\input{figures/maps/dual}
 
 The face permutation of $M^*$ is
 $(\sigma\circ\alpha)\circ\alpha=\sigma$,
@@ -791,22 +795,22 @@ regions, however, may differ.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}
+\begin{tikzpicture}[scale=1.16]
     \begin{scope}
         \foreach \x in {-1.4,0,1.4}{
             \draw[thick] (\x,0) circle (0.55);
             \node[vertex] at (\x,0.55) {};
         }
-        \node at (0,-1.1) {Disjoint interiors};
-        \node at (0,-1.5) {$r(G)=4$};
+        \node at (0,-1.75) {Disjoint interiors};
+        \node at (0,-2.2) {$r(G)=4$};
     \end{scope}
-    \begin{scope}[xshift=5.3cm]
+    \begin{scope}[xshift=6.3cm]
         \foreach \r in {0.35,0.75,1.15}{
             \draw[thick] (0,0) circle (\r);
             \node[vertex] at (0,\r) {};
         }
-        \node at (0,-1.5) {Nested interiors};
-        \node at (0,-1.9) {$r(G)=4$};
+        \node at (0,-1.75) {Nested interiors};
+        \node at (0,-2.2) {$r(G)=4$};
     \end{scope}
 \end{tikzpicture}
 \caption{Different placements of three connected
@@ -1142,22 +1146,16 @@ whether the map is planar.
 
 \begin{example}
 \label{ex:four-valent-trefoil-counts}
-A connected planar four-valent map
-with three vertices has
+Can we certify the planarity of $B_3$ from the wiring alone?
+We reached all twelve darts in \cref{sec:map-connectivity}, so
+$\kappa=1$. The two permutations give three vertices and six edges.
+We counted five face cycles in \cref{ex:trefoil-face-cycles}, including
+the outside triangle. Thus
 \[
-    |V|=3,\qquad
-    |E|=6,\qquad
-    |F|=5.
+   \chi(B_3)=3-6+5=2,\qquad g(B_3)=1-\frac{2}{2}=0.
 \]
-
-These are the incidence counts of
-the familiar three-crossing projection
-of the trefoil.
-
-They depend only upon the underlying
-combinatorial map, independently of
-any assignment of overpasses and
-underpasses.
+The prescribed rotation system is planar. We needed no information
+about which strand passes over at any vertex.
 \end{example}
 
 \begin{proposition}
@@ -1894,6 +1892,8 @@ Rather, it allows a nontrivial
 obstruction to the existence of
 such a coloring.
 
+\input{figures/maps/checker}
+
 \subsection{A Computational Planarity Test}
 \label{subsec:computational-map-planarity}
 
@@ -2175,8 +2175,25 @@ permutation:
     \psi=\sigma^2\circ\alpha.
 \]
 
-The study of this permutation, its
-orbits, and their relationship with
-the strands of a knot universe
-will be among the principal subjects
-of the following chapter.
+\input{figures/maps/strand}
+
+Return to the question at the beginning of the chapter. With $d_{vi}=(v,i)$,
+at $d_{01}$
+the face walk took us to $d_{13}$. The strand walk takes us to $d_{10}$.
+Continuing straight through each crossing gives the two cycles
+\[
+\begin{aligned}
+ \psi={}&(d_{00}\,d_{11}\,d_{20}\,d_{01}\,d_{10}\,d_{21})\\
+        &{}(d_{13}\,d_{02}\,d_{23}\,d_{12}\,d_{03}\,d_{22}).
+\end{aligned}
+\]
+Why two cycles for one string? The first departure in the second row,
+$d_{13}=\alpha(d_{00})$, takes the first edge of the top row in reverse.
+It then takes the last edge of the top row backward, and so on.
+Each row uses all six edges exactly once. They trace the same strand
+in opposite directions.
+
+Consequently a diagram on this universe, with no extra crossing-free
+circles, has one component. To decide \emph{which} knot it represents
+we still need the overpasses and underpasses. The next chapter explains
+why directed strand cycles always come in reversal pairs.

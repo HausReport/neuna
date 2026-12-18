@@ -11,6 +11,16 @@ notion of degree associated with faces.
 As we shall see, the two notions are closely
 related.
 
+Trace a finger around each region of the trefoil universe in
+\cref{ex:trefoil-face-cycles}. Each triangle takes three steps.
+A region between parallel edges takes two, one along each edge.
+Such a two-sided face is called a \emph{bigon}. Our first check is
+\[
+       3+3+2+2+2=12=2\cdot6=4\cdot3.
+\]
+We counted two sides per edge and four darts per vertex. The face
+handshaking lemma below explains why the first count always works.
+
 \subsection{Degree of a Face}
 \label{subsec:degree-of-face}
 
@@ -127,8 +137,8 @@ the two sides of an edge.
         \node[vertex] at (-1.25,0) {};
         \node[vertex] at (1.25,0) {};
 
-        \draw[->] (-0.85,0.22)--(0.85,0.22);
-        \draw[->] (0.85,-0.22)--(-0.85,-0.22);
+        \draw[walk] (-0.85,0.22)--(0.85,0.22);
+        \draw[walk] (0.85,-0.22)--(-0.85,-0.22);
 
         \node at (0,0.6) {$f_1$};
         \node at (0,-0.6) {$f_2$};
@@ -140,8 +150,8 @@ the two sides of an edge.
         \node[vertex] at (-1.25,0) {};
         \node[vertex] at (1.25,0) {};
 
-        \draw[->] (-0.85,0.22)--(0.85,0.22);
-        \draw[->] (0.85,-0.22)--(-0.85,-0.22);
+        \draw[walk] (-0.85,0.22)--(0.85,0.22);
+        \draw[walk] (0.85,-0.22)--(-0.85,-0.22);
 
         \node at (0,0.6) {$f$};
         \node at (0,-0.6) {$f$};

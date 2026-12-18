@@ -1,0 +1,51 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\foreach \x/\name in {0/A,4.6/O}{
+ \begin{scope}[xshift=\x cm]
+ \node at (0,2.25) {$M_{\name}$};
+ \fill[black!10] (-.83,-.83) rectangle (.83,.83);
+ \foreach \ang/\j in {90/0,0/1,-90/2,180/3}{
+  \node at (\ang:.56) {$\j$};
+  \begin{scope}[rotate=\ang]
+   \draw[MapWalk,very thick] (.83,.22)--(.83,.83)--(.22,.83);
+  \end{scope}}
+ \end{scope}}
+\foreach \r in {0,180}{
+ \begin{scope}[rotate=\r]
+ \fill[MapEdge!23,rounded corners=3pt] (-.22,.83)--(-.22,1.72)--(1.72,1.72)--(1.72,-.22)--(.83,-.22)
+ --(.83,.22)--(1.28,.22)--(1.28,1.28)--(.22,1.28)--(.22,.83)--cycle;
+ \foreach \t in {-.22,.22}
+  \draw[MapWalk,very thick,rounded corners=3pt] (\t,.83)--(\t,1.5-\t)--(1.5-\t,1.5-\t)--(1.5-\t,\t)--(.83,\t);
+ \end{scope}}
+\begin{scope}[xshift=4.6cm]
+\foreach \r in {0,90,180,270}{
+ \begin{scope}[rotate=\r]
+ \fill[MapEdge!23] (.83,-.22) rectangle (1.72,.22);
+ \foreach \t in {-.22,.22}\draw[MapWalk,very thick] (.83,\t)--(1.72,\t);
+ \end{scope}}
+\foreach \t in {-1.72,1.72}{
+ \draw[dashed,oriented=.78] (-1.72,\t)--(1.72,\t);
+ \draw[dashed,oriented=.78] (\t,-1.72)--(\t,1.72);}
+\end{scope}
+\begin{scope}[xshift=9.2cm]
+\node at (0,2.25) {$M_O$ after capping};
+\MapSquare
+\node at (0,0) {one face};
+\foreach \x/\y/\j in {-1.09/-.65/0,-.65/-1.09/1,-1/.85/2,.85/-1/3}
+ \node at (\x,\y) {$\j$};
+\end{scope}
+\node at (0,-2.15) {$(0\,2)\ (1)\ (3)$};
+\node at (4.6,-2.15) {$(0\,3\,2\,1)$};
+\node at (9.2,-2.15) {one vertex};
+\node at (0,-2.75) {$1-2+3=2$ (sphere)};
+\node at (4.6,-2.75) {$1-2+1=0$ (torus)};
+\end{tikzpicture}
+\caption[From bands to closed surfaces]{Attach blue bands to a grey disk and trace the green boundary.
+At left, two short circuits and one long circuit each receive a cap.
+In the middle, continue through each dashed side at the same position
+on the opposite side. All four corners of the disk lie on one circuit.
+At right, cutting the capped torus along the two loops gives a square.
+Match parallel arrows to recover the torus.}
+\label{fig:map-bands}
+\end{figure}

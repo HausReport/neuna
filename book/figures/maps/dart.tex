@@ -1,0 +1,25 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \x/\lab in {0/u,5/v}{
+ \begin{scope}[xshift=\x cm]
+ \draw[dart] (0,0)--(0,-1.15);
+ \ifnum\x=0
+  \draw[dart] (0,0)--(0,1.15) (0,0)--(-1.15,0);
+ \else
+  \draw[dart] (0,0)--(1.15,0);
+ \fi
+ \node[vertex] at (0,0) {};
+ \node at ({.29*sign(\x-2)},-.29) {$\lab$};
+ \end{scope}}
+\draw[MapEdge,map arrow] (0,0)--(2.43,0) node[midway,below] {$d=(u,1)$};
+\draw[MapEdge,map arrow] (5,0)--(2.57,0) node[midway,below] {$(v,3)$};
+\draw[MapEdge,map arrow] (1.15,.18) to[bend left=38] node[above] {$\alpha$} (3.85,.18);
+\draw[turn] (4.26,.06) arc (175:95:.74) node[midway,above left] {$\sigma$};
+\draw[walk] (5,0)--(5,1.15) node[above] {$\phi(d)=(v,0)$};
+\end{tikzpicture}
+\caption[Anatomy of a dart]{Both halves point away from their own vertices.
+Crossing changes the base vertex from $u$ to $v$. The clockwise turn
+starts at $\alpha(d)$, which points back toward $u$.}
+\label{fig:dart-anatomy}
+\end{figure}

@@ -1,0 +1,18 @@
+\begin{center}
+\begin{tikzpicture}[baseline=(base)]
+\coordinate (base) at (0,1);
+\coordinate (A) at (0,0);\coordinate (B) at (3.5,0);\coordinate (C) at (1.75,2.8);
+\foreach \u/\v/\pos in {A/B/below,B/C/above right,C/A/above left}{
+ \draw[MapEdge,thick] (\u)--(\v) node[pos=.18,\pos] {$\u_0$} node[pos=.82,\pos] {$\v_1$};
+ \node[vertex] at (\u) {};}
+\foreach \u/\v in {A/B,B/C,C/A}
+ \draw[walk] ($(\u)!.27!(1.75,1)$)--($(\v)!.27!(1.75,1)$);
+\end{tikzpicture}\qquad
+\small$\begin{array}{ccccc}
+d & \iota_M(d) & \color{MapEdge}\alpha(d) & \iota_M(\alpha(d)) &
+    \color{MapWalk}\phi(d) \\ \hline
+A_0 & A & B_1 & B & B_0 \\
+B_0 & B & C_1 & C & C_0 \\
+C_0 & C & A_1 & A & A_0
+\end{array}$
+\end{center}

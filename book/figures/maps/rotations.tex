@@ -1,0 +1,37 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \x/\east/\south in {0/b/c,6.3/c/b}{
+ \begin{scope}[xshift=\x cm]
+ \foreach \ang/\lab in {90/a,0/\east,-90/\south,180/d}{
+  \draw[dart] (0,0)--(\ang:1.12) node[pos=1.24] {$\lab$};
+  \draw[turn] (\ang-9:.84) arc (\ang-9:\ang-81:.84);}
+ \node[vertex] at (0,0) {};
+ \end{scope}}
+\begin{scope}[yshift=-3.45cm]
+\foreach \r in {0,180}{
+ \begin{scope}[rotate=\r]
+ \draw[MapEdge,fill=MapWalk!12,very thick] (0,0)..controls (0,1.9) and (1.27,1.64)..(1.27,.87)
+ ..controls (1.27,.18) and (.9,0)..(0,0);
+ \end{scope}}
+\node[vertex] at (0,0) {};
+\foreach \ang/\lab in {90/a,0/b,-90/c,180/d}\node at (\ang+26:.72) {$\lab$};
+\node[MapWalk] at (0,-1.9) {$(a\,c)\ (b)\ (d)$};
+\begin{scope}[xshift=6.3cm]
+\MapSquare
+\node at (0,0) {one face};
+\node[right] at (-1.35,-.87) {$a$};
+\node[above] at (-.85,-1.35) {$c$};
+\node[right] at (-1.35,.87) {$b$};
+\node[above] at (.85,-1.35) {$d$};
+\node[MapWalk] at (0,-1.9) {$(a\,d\,b\,c)$};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption[Two rotations of the same graph]{Pair $a$ with $b$ and $c$ with $d$ in both drawings.
+On the left the loops enclose two regions and share an exterior.
+On the right glue opposite sides in the directions shown. All four corners
+become one vertex. From the lower left, $a$ goes up and $c$ goes right.
+The cycles below record the face walks studied later in this chapter.}
+\label{fig:distinct-local-rotations}
+\end{figure}

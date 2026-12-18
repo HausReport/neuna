@@ -1,0 +1,20 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\MapSites
+\MapLenses{black!65}
+\node at (0,-2.1) {$B_3$};
+\begin{scope}[xshift=6cm]
+\MapSquare
+\foreach \x in {-1.05,1.05}\fill (\x,.52) circle (2pt);
+\draw[dotted,thick] (-1.05,.52)--(1.05,.52);
+\node at (0,-.3) {same face};
+\node at (0,-2.1) {$M_O$};
+\end{scope}
+\end{tikzpicture}
+\caption[Checkerboard colouring and its obstruction]{On the trefoil every edge separates a dark bigon from a white triangle.
+On the torus the dots lie on opposite sides of the same glued edge.
+The dotted path joins them inside a single face, which would have to
+receive both colours.}
+\label{fig:checkerboard-comparison}
+\end{figure}

@@ -1,0 +1,28 @@
+\definecolor{MapEdge}{HTML}{175B99}
+\definecolor{MapTurn}{HTML}{B34709}
+\definecolor{MapWalk}{HTML}{00685A}
+\definecolor{MapStrand}{HTML}{76349A}
+\tikzset{map arrow/.style={very thick,-{Stealth[length=5pt]}},
+ turn/.style={map arrow,MapTurn},walk/.style={map arrow,MapWalk},
+ port tag/.style={fill=white,circle,inner sep=.6pt,font=\scriptsize}}
+% Clockwise vertex order. The left bend is the outer edge.
+\newcommand{\MapSites}{%
+ \foreach \j/\ang in {0/90,1/-30,2/-150}
+   \coordinate (v\j) at (\ang:1.8);
+ \foreach \j/\k in {0/1,1/2,2/0}
+   \coordinate (b\j) at ($(v\j)!.5!(v\k)$);}
+\newcommand{\MapDots}{%
+ \foreach \j in {0,1,2}\node[vertex] at (v\j) {};}
+\newcommand{\MapLabels}{\MapDots
+ \foreach \j/\pos in {0/above,1/below right,2/below left}
+  \node[\pos,font=\small] at (v\j) {$\j$};}
+\newcommand{\MapLenses}[1]{%
+ \foreach \j/\k in {0/1,1/2,2/0}
+  \draw[fill=#1,thick] (v\j) to[bend left=23] (v\k) to[bend left=23] (v\j)--cycle;
+ \MapDots}
+\newcommand{\MapSquare}{%
+ \fill[MapWalk!8] (-1.35,-1.35) rectangle (1.35,1.35);
+ \foreach \j in {-1.35,1.35}{
+  \draw[MapEdge,very thick,oriented=.53] (-1.35,\j)--(1.35,\j);
+  \draw[MapEdge,very thick,oriented=.53] (\j,-1.35)--(\j,1.35);
+  \foreach \k in {-1.35,1.35}\node[vertex] at (\j,\k) {};}}

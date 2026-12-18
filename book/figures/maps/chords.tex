@@ -1,0 +1,22 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \x/\name/\first/\second in {0/A/1/3,4.4/B/3/1,8.8/O/2/3}{
+ \begin{scope}[xshift=\x cm]
+ \draw (0,0) circle (1.28);
+ \foreach \j/\ang in {0/90,1/0,2/-90,3/180}{
+  \coordinate (p\j) at (\ang:1.28);
+  \node at (\ang:1.58) {$\j$};}
+ \draw[MapEdge,very thick] (p0)--(p\first);
+ \ifnum\first=2 \draw[MapEdge,very thick] (p1)--(p3);
+ \else \draw[MapEdge,very thick] (p2)--(p\second);\fi
+ \foreach \j in {0,...,3}\node[vertex] at (p\j) {};
+ \node at (0,-2.15) {$\alpha_{\name}$};
+ \end{scope}}
+\end{tikzpicture}
+\caption[Three pairings at a four-valent vertex]{The rim records clockwise order.
+Each chord joins the ends of one loop. Only $\alpha_O$ has alternating
+endpoints. Its chords must cross even if we bend them within the disk.
+The intersection carries no vertex.}
+\label{fig:map-two-loops}
+\end{figure}

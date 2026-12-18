@@ -1,0 +1,286 @@
+\section{Orientability and Orientation Assignments}
+\label{sec:universe-orientability}
+
+A universe specifies how strands pass through its vertices, but an
+unoriented universe does not specify the direction in which any strand
+is to be traversed. To speak of an incoming or outgoing passage, and
+later of the sign of a crossing, we must choose such directions.
+
+The existence of a balanced orientation of the underlying graph,
+established in Chapter~1, is not by itself sufficient for this purpose.
+At each vertex we require the incoming dart of a passage to be paired
+with the outgoing dart opposite to it. We shall see that this additional
+condition introduces no obstruction: a direction may be chosen
+independently for each strand component.
+
+Throughout this section let $M=(D,\sigma,\alpha)$ be a finite
+four-valent combinatorial map, with $\rho=\sigma^2$ and
+$\psi=\rho\circ\alpha$. Planarity is not required.
+
+\subsection{Compatible Orientations}
+
+Recall that a strand orientation is a function
+\[
+    \varepsilon:D\longrightarrow\{-1,+1\}
+\]
+satisfying
+\begin{equation}\label{eq:compatible-strand-orientation}
+    \varepsilon(\alpha(d))=-\varepsilon(d),\qquad
+    \varepsilon(\rho(d))=-\varepsilon(d)
+\end{equation}
+for every dart $d$. Positive darts are outgoing and negative darts
+are incoming.
+Write $\mathcal O(M)$ for the set of such functions.
+\index{strand orientation}
+\index[notation]{O@$\mathcal O(M)$, compatible strand orientations}
+
+The first condition assigns a direction to each edge. The second
+requires that each opposite pair contain one incoming and one outgoing
+dart. In particular, the choice is made on the darts, not merely on the
+ordered endpoints of an edge: even a loop has two distinct darts, and
+its two directions are distinguishable.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \begin{scope}
+        \draw[->,thick] (-1,0)--(-0.16,0);
+        \draw[->,thick] (0.16,0)--(1,0);
+        \draw[->,thick] (0,-1)--(0,-0.16);
+        \draw[->,thick] (0,0.16)--(0,1);
+        \node[vertex] at (0,0) {};
+        \node[above] at (-0.7,0) {$-$};
+        \node[above] at (0.7,0) {$+$};
+        \node[right] at (0,-0.7) {$-$};
+        \node[right] at (0,0.7) {$+$};
+        \node[below] at (0,-1.22) {Compatible};
+    \end{scope}
+    \begin{scope}[xshift=5cm]
+        \draw[->,thick] (-1,0)--(-0.16,0);
+        \draw[->,thick] (1,0)--(0.16,0);
+        \draw[->,thick] (0,-0.16)--(0,-1);
+        \draw[->,thick] (0,0.16)--(0,1);
+        \node[vertex] at (0,0) {};
+        \node[above] at (-0.7,0) {$-$};
+        \node[above] at (0.7,0) {$-$};
+        \node[right] at (0,-0.7) {$+$};
+        \node[right] at (0,0.7) {$+$};
+        \node[below] at (0,-1.22) {Balanced only};
+    \end{scope}
+\end{tikzpicture}
+\caption{Both vertices have two incoming and two outgoing darts.
+Only the first assignment respects the opposition permutation.}
+\label{fig:compatible-versus-balanced-orientation}
+\end{figure}
+
+By \cref{thm:resolved-components-are-cycles}, the connected
+components of the desingularization $R(M)=(D,\rho,\alpha)$ are
+cycles. An orientation of the resolved graph with one incoming and
+one outgoing dart at each of its vertices is therefore precisely a
+strand orientation of the original map. One may visualize the
+construction as directing each resolved circle and then identifying
+the two resolved vertices associated with each original crossing.
+
+\subsection{Orientability}
+
+We give an algebraic proof of orientability which does not require
+constructing a geometric realization of those circles.
+
+\begin{theorem}[Orientability]\label{thm:strand-orientability}
+Every finite four-valent combinatorial map admits a compatible
+strand orientation. In particular, every unoriented knot universe
+admits an orientation.
+\end{theorem}
+\begin{proof}
+By \cref{thm:strand-component-two-cycles}, each strand component
+$C\in\mathcal S(M)$ is the disjoint union of two directed traversal
+cycles, each the image of the other under $\alpha$.
+Choose one of these cycles, denoted $P_C$, for each component.
+Define
+\[
+    \varepsilon(d)=
+    \begin{cases}
+        +1,& d\in P_C,\\
+        -1,& d\in\alpha(P_C),
+    \end{cases}
+    \qquad C=C_M(d).
+\]
+The strand components partition $D$, and the two cycles in each
+component are disjoint, so the function is well-defined.
+
+The involution $\alpha$ interchanges $P_C$ and $\alpha(P_C)$.
+Consequently $\varepsilon(\alpha(d))=-\varepsilon(d)$.
+The permutation $\psi$ preserves each traversal cycle, and hence
+$\varepsilon(\psi(d))=\varepsilon(d)$. Since
+$\rho=\psi\circ\alpha$, it follows that
+\[
+    \varepsilon(\rho(d))
+      =\varepsilon(\psi(\alpha(d)))
+      =\varepsilon(\alpha(d))
+      =-\varepsilon(d).
+\]
+Thus both compatibility conditions hold.
+\end{proof}
+
+The proof applies equally to disconnected maps and maps of positive
+genus. In particular, the orientability of a strand is distinct from
+any question concerning the genus of the surface in which the
+original map is realized.
+
+For the empty map the unique orientation is the empty function.
+Crossing-free strand components, which have no darts in our present
+representation, will be accommodated separately.
+
+\subsection{Enumeration of Orientation Assignments}
+
+The preceding construction proves more than existence. It also
+identifies the complete set of possible orientations.
+
+\begin{definition}\label{def:strand-orientation-choice}
+For each $C\in\mathcal S(M)$, let
+\[
+    \mathcal P_C=\{P\in\mathcal P(M):P\subseteq C\}.
+\]
+A \emph{traversal choice} is an assignment of one element of
+$\mathcal P_C$ to every strand component $C$.
+\end{definition}
+
+Every set $\mathcal P_C$ has precisely two elements. In the following
+correspondence the chosen traversal is regarded as the outgoing one.
+
+\begin{theorem}[Orientation Assignments]\label{thm:orientation-assignments}
+There is a natural bijection
+\[
+    \mathcal O(M)\ \cong\
+    \prod_{C\in\mathcal S(M)}\mathcal P_C.
+\]
+In particular, a map with $s=s(M)$ strand components admits
+precisely
+\begin{equation}\label{eq:orientation-assignment-count}
+    |\mathcal O(M)|=2^s
+\end{equation}
+compatible strand orientations.
+\end{theorem}
+\begin{proof}
+Given an orientation $\varepsilon$, the value of $\varepsilon$ is
+constant along each traversal cycle by
+\cref{thm:strand-traversal-preserves-orientation}. The two cycles
+in a strand component are interchanged by $\alpha$, so exactly
+one of them has positive orientation. This determines a unique
+traversal choice.
+
+Conversely, a traversal choice determines an orientation by the
+construction in \cref{thm:strand-orientability}. These two
+constructions are inverse: the positive traversal determines the
+sign of every dart in the component, and the components partition
+$D$.
+
+Each factor of the product has cardinality two. The multiplication
+principle gives the stated count, with the empty product equal to
+one.
+\end{proof}
+
+\begin{proposition}\label{prop:reverse-strand-orientations}
+Let $\varepsilon\in\mathcal O(M)$ and let
+$A\subseteq\mathcal S(M)$. Reversing the orientation on each
+component in $A$ gives a compatible orientation
+\[
+    \varepsilon_A(d)=
+    \begin{cases}
+        -\varepsilon(d),&C_M(d)\in A,\\
+        \varepsilon(d),&C_M(d)\notin A.
+    \end{cases}
+\]
+Every compatible orientation is obtained from $\varepsilon$ by
+reversing a unique subset of the strand components.
+\end{proposition}
+\begin{proof}
+Both $\alpha$ and $\rho$ preserve each strand component, so either
+both sides of each compatibility equation are negated or neither
+is. Hence the new orientation is compatible.
+By \cref{thm:orientation-assignments}, on any given component a
+second orientation either chooses the same outgoing traversal or
+the reverse one. The set of components on which the choices differ
+is the required unique subset $A$.
+\end{proof}
+
+After a reference orientation has been fixed, the orientations can
+thus be represented by binary vectors indexed by the components.
+Reversal of a subset corresponds to addition modulo two in those
+coordinates. The choice of reference orientation is arbitrary;
+the unoriented map does not in general distinguish one.
+
+\begin{example}\label{ex:strand-orientation-counts}
+The trefoil universe in \cref{ex:trefoil-strand-traversal} has one
+strand component and therefore two orientations. Reversing the
+strand exchanges the two choices.
+The connected two-strand universe in
+\cref{ex:connected-two-strand-universe} has four orientations:
+choose either direction for its first component, independently of
+the direction chosen for its second component.
+\end{example}
+
+\begin{remark}\label{rem:orientation-count-up-to-iso}
+The number $2^s$ counts assignments on a fixed dart set, not
+oriented isomorphism classes. An isomorphism $f:M\to M'$ transports
+an orientation by $\varepsilon'=\varepsilon\circ f^{-1}$.
+In particular, automorphisms of $M$ may permute strand components
+or interchange their traversal cycles. Two different assignments
+on $M$ can consequently describe isomorphic oriented universes.
+The isomorphism classes of orientations of a fixed map are the
+orbits of this action of $\operatorname{Aut}(M)$ on $\mathcal O(M)$.
+\end{remark}
+
+\subsection{Computing an Orientation}
+
+The linear-time traversal procedure from
+\cref{sec:universe-strand-components} also gives a direct way to
+construct an orientation. Choose a dart not yet assigned a sign,
+follow its $\psi$-cycle, and mark every dart in that cycle positive.
+Mark the edge partners of those darts negative. Repeat until no
+unassigned dart remains.
+
+The two cycles are distinct, and the assigned darts constitute an
+entire strand component. Hence no conflict can occur. Under the
+constant-time dart lookup and membership assumptions used earlier,
+each dart is processed a bounded number of times, and an orientation
+can be constructed in $O(n)$ time and stored in $O(n)$ space.
+If a deterministic choice is desired, always begin with the least
+unassigned dart in the standard representation. This convention
+depends on the labeling and is not asserted to be isomorphism
+invariant.
+
+To enumerate all assignments, retain the pairs of traversal cycles
+and enumerate the binary choices of
+\cref{thm:orientation-assignments}. Explicitly writing a sign for
+each dart of each orientation requires $\Theta(n2^s)$ time when
+$n>0$; the output itself has that size. One may instead represent an
+assignment by its $s$ choices and expand it only when needed.
+
+In Lean, \leanref{QuadDart.IsOrientation} expresses compatibility
+using a Boolean function whose true values denote incoming darts.
+The equivalence between compatible orientations and traversal
+choices is established by
+\par\noindent\leanref{QuadDart.pathChoiceEquivOrientation}.
+\par
+The existence theorem is \leanref{QuadDart.orientation_exists}.
+The Lean convention selects the incoming rather than the outgoing
+cycle; taking the other cycle gives the convention used here.
+The numerical counting formula above is a mathematical consequence
+of that correspondence; we do not claim a separate formalized
+cardinality theorem here.
+
+\begin{exercise}\label{ex:orientation-reversal-subsets}
+Fix an orientation $\varepsilon$ on $M$. Show that for two subsets
+$A,B\subseteq\mathcal S(M)$, reversing first the components of
+$A$ and then those of $B$ has the same effect as reversing the
+components of the symmetric difference $A\mathbin{\triangle}B$.
+\end{exercise}
+\begin{hint}
+A sign is negated twice precisely on the components in $A\cap B$.
+\end{hint}
+
+We have chosen a direction of travel on each strand, but a direction
+alone does not distinguish a starting point. To obtain an ordinary
+finite sequence from a cyclic traversal we must choose one more
+piece of information.

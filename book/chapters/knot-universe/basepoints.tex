@@ -1,0 +1,353 @@
+\section{Basepoints}
+\label{sec:universe-basepoints}
+
+The orbit of a dart under $\psi$ describes a cyclically ordered
+traversal of a strand. No particular element of the orbit is
+intrinsically first. This is natural geometrically: a circle has no
+distinguished initial point. For computational purposes, however,
+we shall often want to describe a strand by a finite sequence of
+crossings, beginning at a specified position and proceeding in a
+specified direction.
+
+We therefore introduce a basepoint on each strand component.
+Our dart representation permits a convenient convention: a single
+dart specifies both the starting position and the direction of
+traversal. No independent orientation function need be supplied.
+
+\subsection{Based Orientations}
+
+Let $M=(D,\sigma,\alpha)$ be a finite four-valent map, and write
+$\rho=\sigma^2$, $\psi=\rho\circ\alpha$ as before.
+In the resolved map $R(M)$ a vertex is an opposite pair
+$[d]_\rho=\{d,\rho(d)\}$. Choosing one member of this pair
+specifies not only the resolved vertex at which we begin, but
+also the edge incidence along which we depart.
+
+\begin{definition}\label{def:strand-basepoint}
+A \emph{basepoint} of a strand component $C$ is a dart $b\in C$,
+regarded as the initial outgoing dart of a traversal of $C$.
+Its underlying resolved position is $[b]_\rho$.
+\end{definition}
+\index{basepoint}\index{basepoint!resolved position}
+
+This convention includes a direction at the basepoint. In
+particular, $b$ and $\rho(b)$ mark the same resolved vertex but
+specify opposite directions. They must not be confused with an
+arbitrary choice of an original vertex: a strand passing twice
+through that vertex has two distinct resolved positions there.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \draw[thick] (-2,0)--(2,0);
+    \draw[gray] (0,-0.95)--(0,0.95);
+    \node[vertex] at (0,0) {};
+    \fill (-0.65,0) circle (1.8pt);
+    \fill (0.65,0) circle (1.8pt);
+    \node[below] at (-0.65,-0.07) {$\rho(b)$};
+    \node[below] at (0.65,-0.07) {$b$};
+    \draw[->,thick] (0.14,0.36)--(1.55,0.36);
+    \draw[->,thick] (-0.14,0.36)--(-1.55,0.36);
+    \node[above] at (1.17,0.42) {departure};
+    \node[above] at (-1.17,0.42) {reverse};
+\end{tikzpicture}
+\caption{The darts $b$ and $\rho(b)$ specify the same resolved
+position and opposite departures. The other passage through the
+original crossing is shown in gray. Dart positions are schematic.}
+\label{fig:basepoint-and-reversed-basepoint}
+\end{figure}
+
+A basepoint in this sense is discrete. It does not require choosing
+coordinates or a point in the interior of an edge of a geometric
+realization. If a geometric basepoint away from the crossings is
+required later, one can instead place it in the interior of the
+edge specified by the departure dart.
+
+\begin{definition}\label{def:based-universe}
+A \emph{based four-valent map} is a map $M$ together with a
+function
+\[
+    b:\mathcal S(M)\longrightarrow D
+    \qquad\text{such that}\qquad b(C)\in C
+\]
+for every strand component $C$. A based map of genus zero is a
+\emph{based universe}. We denote the set of all basepoint
+assignments on $M$ by $\mathcal B(M)$.
+\end{definition}
+\index{based universe}\index{basepoint!assignment}
+\index[notation]{B@$\mathcal B(M)$, basepoint assignments}
+
+The components need not be ordered to make this definition. Each
+component is an intrinsic subset of the dart set, and the function
+specifies a dart belonging to that subset.
+
+\begin{theorem}\label{thm:basepoints-induce-orientation}
+Every basepoint assignment on $M$ determines a unique compatible
+strand orientation for which all basepoint darts are outgoing.
+\end{theorem}
+\begin{proof}
+For each component $C$, select the traversal $P_M(b(C))$ as its
+outgoing cycle. The correspondence of
+\cref{thm:orientation-assignments} determines a compatible
+orientation with the required property.
+Conversely, in any orientation making $b(C)$ outgoing, every dart
+in its traversal cycle must be outgoing, and every dart in the
+reverse traversal must be incoming. Thus the orientation is
+uniquely determined on each component and therefore on all of $D$.
+\end{proof}
+
+Consequently, a based universe is automatically oriented. If an
+orientation has already been specified, we require each basepoint
+to be chosen from its outgoing darts. The two descriptions are
+consistent: specifying a basepoint dart alone is equivalent to
+specifying a direction and then a starting position in that
+direction.
+
+\subsection{Counting Basepoint Assignments}
+
+Write $\ell(C)$ for the length of a strand component, as defined
+in \cref{def:strand-length}. The component has $\ell(C)$ resolved
+vertices and $2\ell(C)$ darts.
+
+\begin{proposition}\label{prop:based-orientation-count}
+For a fixed orientation $\varepsilon\in\mathcal O(M)$, the number
+of compatible basepoint assignments is
+\begin{equation}\label{eq:fixed-orientation-basepoint-count}
+    \prod_{C\in\mathcal S(M)}\ell(C).
+\end{equation}
+If the orientation is not fixed in advance, then the total number
+of basepoint assignments is
+\begin{equation}\label{eq:basepoint-assignment-count}
+    |\mathcal B(M)|
+      =\prod_{C\in\mathcal S(M)}2\ell(C)
+      =2^{s(M)}\prod_{C\in\mathcal S(M)}\ell(C).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a fixed orientation there is exactly one outgoing dart in each
+opposite pair, and the outgoing traversal cycle of $C$ has
+$\ell(C)$ darts. Each is an admissible basepoint.
+The choices for different components are independent, giving the
+first product.
+
+Without a prescribed orientation, any of the $2\ell(C)$ darts of
+$C$ can be chosen. Equivalently, by
+\cref{thm:basepoints-induce-orientation}, one may first choose
+one of the $2^{s(M)}$ orientations and then choose a compatible
+basepoint assignment. This gives the second formula.
+\end{proof}
+
+All products are over the components containing crossings, as in
+our present representation. The empty map has one empty
+assignment. Crossing-free circles will require a separate
+basepoint convention, since they have no darts.
+
+\begin{example}\label{ex:basepoint-counts}
+The trefoil universe has a single strand of length six. It has six
+possible basepoints for each of its two orientations, or twelve
+based orientations altogether.
+
+The connected two-strand universe has two strands, each of length
+two. There are four basepoint assignments for each fixed orientation,
+and sixteen assignments when the orientations are allowed to vary.
+\end{example}
+
+These counts do not identify basepoint assignments related by
+map automorphisms. We return to that distinction below.
+
+\subsection{From Cyclic Traversals to Sequences}
+
+A based traversal determines an ordinary ordered list of darts.
+This is the first step towards the sequential representations of
+knot and link diagrams that we shall study subsequently.
+
+\begin{definition}\label{def:based-strand-sequence}
+Let $C$ be a strand component and let $b\in C$ be its basepoint.
+The \emph{based traversal sequence} is
+\begin{equation}\label{eq:based-strand-sequence}
+    W_C(b)=(d_0,d_1,\ldots,d_{\ell(C)-1}),
+    \qquad d_i=\psi^i(b).
+\end{equation}
+Its associated vertex sequence is
+\[
+    (\iota_M(d_0),\iota_M(d_1),\ldots,
+      \iota_M(d_{\ell(C)-1})).
+\]
+\end{definition}
+\index{strand traversal!based sequence}
+
+The next step after the last entry returns to the initial dart.
+We omit this repeated entry from the sequence. Each entry specifies
+an outgoing dart, and hence one passage through a crossing and the
+edge along which the traversal continues.
+
+\begin{proposition}\label{prop:based-sequence-multiplicity}
+In the vertex sequence of a based traversal of $C$, each vertex
+$v$ occurs precisely $m_C(v)$ times. Across the vertex sequences
+of a based map, every vertex occurs precisely twice.
+\end{proposition}
+\begin{proof}
+The based traversal contains precisely one outgoing dart from
+each opposite pair in $C$. A vertex occurs once for every opposite
+pair of that vertex belonging to $C$. This number is $m_C(v)$.
+Summing over the strand components gives two by
+\cref{prop:strand-vertex-multiplicity}.
+\end{proof}
+
+Thus the vertex sequences form a collection of words in which each
+vertex label occurs twice in total. These words anticipate Gauss
+codes. They do not yet constitute a full representation of a knot
+diagram: local port information and, subsequently, crossing
+information must also be taken into account.
+
+\begin{example}\label{ex:based-trefoil-sequence}
+In the trefoil universe of \cref{ex:trefoil-strand-traversal},
+choose the dart $(0,0)$ as the basepoint. The traversal sequence is
+\[
+    ((0,0),(1,1),(2,0),(0,1),(1,0),(2,1)).
+\]
+The vertex sequence is $(0,1,2,0,1,2)$. Each vertex occurs twice
+because the trefoil universe has a single strand passing through
+both opposite pairs at every vertex.
+
+The two occurrences of vertex zero correspond to distinct resolved
+vertices. Merely specifying vertex zero as the starting point
+would not distinguish between them, even if the orientation had
+already been fixed.
+\end{example}
+
+\subsection{Changing a Basepoint and Reversing a Strand}
+
+The arbitrary choice of starting position should not affect the
+unbased strand. We now make the corresponding transformations of
+its sequence explicit.
+
+\begin{proposition}\label{prop:change-strand-basepoint}
+Let $b$ be a basepoint of $C$ and write $r=\ell(C)$.
+For any integer $k$, replacing $b$ by $\psi^k(b)$ preserves the
+orientation and cyclically shifts the traversal sequence:
+\[
+    W_C(\psi^k(b))=(d_k,d_{k+1},\ldots,d_{k+r-1}),
+\]
+where subscripts are interpreted modulo $r$.
+Every compatible basepoint on $C$ is obtained in this manner,
+with a unique $k$ modulo $r$.
+\end{proposition}
+\begin{proof}
+The powers of a permutation satisfy
+$\psi^i(\psi^k(b))=\psi^{i+k}(b)$. The outgoing traversal cycle
+has period $r$, and its $r$ darts are all distinct. The result
+follows.
+\end{proof}
+
+To reverse the orientation while retaining the underlying resolved
+position, replace $b$ by $\rho(b)$. This is different from using
+$\alpha(b)$: the latter reverses the same edge, but begins at its
+other endpoint incidence.
+
+\begin{proposition}\label{prop:reverse-based-strand}
+The basepoint $\rho(b)$ determines the reverse orientation on $C$
+and the same resolved starting vertex as $b$. Its traversal sequence
+has entries
+\begin{equation}\label{eq:reverse-based-strand}
+    d'_i=\rho(d_{-i}),\qquad 0\leq i<r,
+\end{equation}
+with subscripts modulo $r$. In particular, if the original vertex
+sequence is $(v_0,v_1,\ldots,v_{r-1})$, the new vertex sequence is
+$(v_0,v_{r-1},\ldots,v_1)$.
+\end{proposition}
+\begin{proof}
+The opposite dart belongs to the same resolved vertex and has the
+opposite orientation. From $\psi=\rho\circ\alpha$ and the
+involutivity of $\rho$ and $\alpha$,
+\[
+    \rho\circ\psi\circ\rho
+      =\alpha\circ\rho=\psi^{-1}.
+\]
+Consequently $\psi^i\circ\rho=\rho\circ\psi^{-i}$ for every
+integer $i$, giving $d'_i=\psi^i(\rho(b))=\rho(d_{-i})$.
+Since opposition preserves the original incident vertex, the
+claim about the vertex sequence follows.
+\end{proof}
+
+\subsection{Isomorphisms of Based Maps}
+
+An isomorphism $f:M\to M'$ commutes with opposition and intertwines
+strand traversal, and therefore maps each strand component $C$
+bijectively onto a strand component $f(C)$ of $M'$. It is natural
+to require it to preserve the additional basepoint data as well.
+
+\begin{definition}\label{def:based-map-isomorphism}
+An isomorphism of based maps $(M,b)$ and $(M',b')$ is a map
+isomorphism $f:M\to M'$ satisfying
+\[
+    f(b(C))=b'(f(C))\qquad(C\in\mathcal S(M)).
+\]
+\end{definition}
+\index{isomorphism!based maps}
+
+Such an isomorphism automatically preserves the induced strand
+orientations, by uniqueness in \cref{thm:basepoints-induce-orientation}.
+It maps each based traversal sequence to the corresponding sequence
+with dart labels transported by $f$.
+
+\begin{proposition}\label{prop:based-map-rigidity}
+A based map has no nonidentity basepoint-preserving automorphism
+that fixes every strand component setwise. In particular, a based
+map having precisely one strand component has trivial automorphism
+group.
+\end{proposition}
+\begin{proof}
+An automorphism fixing every strand component setwise fixes each
+basepoint dart by \cref{def:based-map-isomorphism}. Each graph
+component contains at least one strand component by
+\cref{prop:strand-contained-in-graph-component}, so the
+automorphism fixes at least one dart in every graph component.
+A map automorphism fixing a dart fixes all darts reachable from it
+by applications of $\sigma$ and $\alpha$. Thus it fixes every
+dart of $M$.
+\end{proof}
+
+For several strand components a based isomorphism can still permute
+components, carrying their basepoints with them. If required, we
+can distinguish the components by ordering or labeling them; such
+extra data are not part of our definition of a based universe.
+
+Notice the difference between a rooted map, which distinguishes a
+single dart of the entire map, and a based map, which distinguishes
+one dart per strand component. For a map with exactly one strand
+component the two notions coincide. In general they serve different
+purposes: rooting facilitates canonical labeling, whereas basing
+facilitates sequential traversal.
+
+\begin{exercise}\label{ex:reverse-trefoil-basepoint}
+Determine the sequence obtained from the basepoint $(0,2)$ of the
+trefoil universe. Compare its vertex sequence with that of
+\cref{ex:based-trefoil-sequence}.
+\end{exercise}
+\begin{solution}
+The dart $(0,2)$ is opposite to $(0,0)$. Applying
+\cref{prop:reverse-based-strand} gives
+\[
+    ((0,2),(2,3),(1,2),(0,3),(2,2),(1,3)).
+\]
+The vertex sequence is $(0,2,1,0,2,1)$, the reverse of the
+original sequence with its initial position retained.
+\end{solution}
+
+\begin{exercise}\label{ex:basepoint-bicycle-count}
+Suppose a map consists of $s$ strand components, each of length
+$k>0$. Find the number of basepoint assignments with and without
+an orientation fixed in advance. What happens if the component
+lengths are not equal?
+\end{exercise}
+\begin{hint}
+Apply \cref{prop:based-orientation-count}. The components may
+have common original vertices but their dart sets are disjoint.
+\end{hint}
+
+We now have a finite description of each strand as an oriented,
+based cycle. One exceptional case remains: a circle having no
+crossings contains no darts of a four-valent map. In the next
+section we shall extend our representation to include such
+components without introducing artificial crossings.

@@ -1,0 +1,510 @@
+\section{Strand Components}
+\label{sec:universe-strand-components}
+
+A universe has two natural notions of connectedness.
+The first concerns the underlying graph: at a vertex,
+we may continue along any incident edge. The second
+concerns the passage of strands: at a vertex, we may
+continue only through the opposite pair of darts.
+It is the latter notion that will distinguish the
+components of a link.
+
+\subsection{Intrinsic Strand Components}
+
+\begin{definition}\label{def:intrinsic-strand-component}
+Let $M=(D,\sigma,\alpha)$ be a finite four-valent
+combinatorial map with opposition $\rho=\sigma^2$.
+Define the subgroup
+\[
+    \Gamma_{\mathrm{str}}(M)=\langle\rho,\alpha\rangle
+    \leq S(D).
+\]
+The \emph{strand component} containing a dart $d$ is
+its orbit under this group:
+\[
+    C_M(d)=\{g(d):g\in\Gamma_{\mathrm{str}}(M)\}.
+\]
+We denote the collection of distinct strand components
+by $\mathcal S(M)$, and its cardinality by $s(M)$.
+\end{definition}
+\index{strand component}
+\index[notation]{C@$C_M(d)$, strand component}
+\index[notation]{S@$\mathcal S(M)$, set of strand components}
+\index[notation]{s@$s(M)$, strand component count}
+
+The definition is analogous to that of a graph component
+in Chapter~2, with opposition in place of the full
+rotation permutation. It regards a strand as a set of
+darts without privileging either direction of traversal.
+
+\begin{theorem}\label{thm:strand-component-two-cycles}
+For every dart $d$,
+\begin{equation}\label{eq:strand-component-two-cycles}
+    C_M(d)=P_M(d)\,\sqcup\,P_M(\alpha(d)),
+\end{equation}
+where $\sqcup$ denotes disjoint union. In particular,
+each strand component contains exactly two directed
+traversal cycles, which are reverses of one another.
+\end{theorem}
+\begin{proof}
+Since $\psi=\rho\circ\alpha$, every power of $\psi$
+belongs to $\Gamma_{\mathrm{str}}(M)$. Hence both
+$P_M(d)$ and $P_M(\alpha(d))$ lie in $C_M(d)$.
+
+Conversely, let
+\[
+    A=P_M(d)\cup P_M(\alpha(d)).
+\]
+By \cref{prop:strand-traversal-conjugation}, $\alpha$
+interchanges these two orbits. Each orbit is invariant
+under $\psi$. Since $\rho=\psi\circ\alpha$, the set $A$
+is also invariant under $\rho$. Thus $A$ contains $d$
+and is invariant under both generators of
+$\Gamma_{\mathrm{str}}(M)$. It must contain the whole
+orbit $C_M(d)$.
+
+This proves equality. The union is disjoint by
+\cref{thm:two-traversals-per-strand}.
+\end{proof}
+
+Equivalently, we may define a strand component by
+starting with one directed traversal cycle and adjoining
+its reverse. These two approaches give the same
+partition of $D$.
+
+\begin{corollary}\label{thm:unoriented-strand-component-count}
+The number of strand components is
+\begin{equation}\label{eq:strand-component-count}
+    s(M)=\frac{c(\psi)}{2}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+By \cref{thm:strand-component-two-cycles}, the map
+\[
+    \mathcal P(M)\longrightarrow\mathcal S(M),
+    \qquad P\longmapsto P\cup\alpha(P),
+\]
+is surjective, and every fiber consists of precisely two
+cycles. Thus $c(\psi)=2s(M)$.
+\end{proof}
+
+\begin{corollary}\label{cor:oriented-strand-component-count}
+If $M$ has a compatible strand orientation, then
+\[
+    s(M)=c(\psi_+)=c(\psi_-).
+\]
+\end{corollary}
+\begin{proof}
+Each strand component consists of two traversal cycles.
+Orientation is constant on either cycle and is reversed
+by $\alpha$. Therefore exactly one of the two cycles
+belongs to $D^+$ and exactly one belongs to $D^-$.
+\end{proof}
+
+\subsection{Strand Components and Graph Components}
+
+\begin{proposition}\label{prop:strand-contained-in-graph-component}
+Every strand component is contained in a unique graph
+component of $M$.
+\end{proposition}
+\begin{proof}
+Since $\rho=\sigma^2$,
+\[
+    \langle\rho,\alpha\rangle
+      \leq\langle\sigma,\alpha\rangle.
+\]
+Every orbit of the smaller group is therefore contained
+in an orbit of the larger group. Uniqueness follows
+from the partition of the dart set into graph components.
+\end{proof}
+
+\begin{corollary}\label{cor:strand-graph-component-bound}
+The graph component count satisfies
+\[
+    \kappa(M)\leq s(M).
+\]
+Equality holds if and only if each graph component
+contains precisely one strand component.
+\end{corollary}
+\begin{proof}
+Every graph component contains a dart and hence at
+least one strand component. Counting strand components
+within each graph component gives the result.
+\end{proof}
+
+In particular, a map with one strand component is
+connected, but the converse does not hold. Two strands
+may pass through common vertices while remaining
+distinct strands.
+
+\begin{example}[A Connected Two-Strand Universe]
+\label{ex:connected-two-strand-universe}
+Consider the dart set $\mathbb Z_2\times\mathbb Z_4$
+with the standard rotation. Pair the darts
+\[
+    (v,0)\longleftrightarrow(v+1,3),\qquad
+    (v,1)\longleftrightarrow(v+1,2)
+\]
+for both vertices $v$, with vertex indices modulo two.
+The underlying graph consists of two vertices joined
+by four parallel edges and is connected.
+
+The face permutation has four cycles, each of length
+two. Thus $|V|=2$, $|E|=4$, $|F|=4$, and the Euler
+characteristic is two. The map is a universe.
+
+Assign positive orientation to ports zero and one and
+negative orientation to ports two and three. The two
+outgoing traversal cycles are
+\[
+    ((0,0)\ (1,1)),\qquad ((0,1)\ (1,0)).
+\]
+Each has a distinct reverse cycle. Consequently
+$\kappa(M)=1$ whereas $s(M)=2$.
+Both strands visit both vertices, but the two strands
+have no darts or edges in common.
+\end{example}
+
+The trefoil universe of \cref{ex:trefoil-strand-traversal},
+on the other hand, has only one outgoing traversal cycle
+and hence one strand component.
+Once crossing assignments have been introduced, these
+examples will give diagrams of a knot and a two-component
+link, respectively. The strand count does not depend on
+those crossing assignments.
+
+\subsection{Strand Length and Edge Incidence}
+
+Every strand component $C$ is invariant under both
+$\alpha$ and $\rho$. In particular, if a dart belongs to
+$C$, so do its edge partner and its opposite dart.
+Therefore each edge belongs in its entirety to precisely
+one strand component, and each opposite pair belongs in
+its entirety to precisely one strand component.
+
+\begin{definition}\label{def:strand-length}
+The \emph{length} of a strand component $C$ is the
+number of edges belonging to it:
+\[
+    \ell(C)=\bigl|\{e\in E(M):e\subseteq C\}\bigr|.
+\]
+\end{definition}
+\index{strand component!length}
+\index[notation]{ell@$\ell(C)$, strand length}
+
+This is a combinatorial length. It counts edge
+traversals, not Euclidean distances.
+
+\begin{proposition}\label{prop:strand-length-equivalent}
+Let $C=P\sqcup\alpha(P)$ be a strand component.
+Then
+\[
+    \ell(C)=|P|=|\alpha(P)|=\frac{|C|}{2}.
+\]
+In particular, a single traversal of a strand uses
+precisely one dart of every edge of the strand.
+\end{proposition}
+\begin{proof}
+The involution $\alpha$ pairs every dart of $P$ with
+exactly one dart of $\alpha(P)$, and the two cycles are
+disjoint. Each edge in $C$ therefore has one dart in
+$P$ and one in $\alpha(P)$. This gives a bijection
+between $P$ and the edges of $C$. The equalities follow.
+\end{proof}
+
+\begin{theorem}\label{thm:strand-length-sum}
+For a four-valent combinatorial map with $n$ vertices,
+\begin{equation}\label{eq:strand-length-sum}
+    \sum_{C\in\mathcal S(M)}\ell(C)=2n.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The strand components partition the dart set, and
+$|C|=2\ell(C)$ for each component. Hence
+\[
+    2\sum_{C\in\mathcal S(M)}\ell(C)
+      =\sum_{C\in\mathcal S(M)}|C|=|D|=4n.
+\]
+Dividing by two gives the result.
+\end{proof}
+
+\begin{corollary}\label{cor:strand-count-bound}
+For any four-valent map with $n$ vertices,
+\[
+    \kappa(M)\leq s(M)\leq 2n.
+\]
+If $M$ has exactly one strand component, its length
+is $2n$.
+\end{corollary}
+\begin{proof}
+Every strand component contains at least one edge, so
+$s(M)$ is bounded by the sum of the strand lengths.
+Apply \cref{cor:strand-graph-component-bound,thm:strand-length-sum}.
+The single-strand case follows from the same sum.
+\end{proof}
+
+These bounds require no planarity. We shall later
+obtain a stronger bound for universes using the
+checkerboard coloring results of Chapter~2.
+
+\subsection{Vertex Incidence and Intersection}
+
+Although distinct strand components have disjoint dart
+sets and disjoint edge sets, they may contain darts
+incident to the same vertex. Moreover, a single strand
+may pass through a vertex twice.
+
+\begin{definition}\label{def:strand-vertex-multiplicity}
+Let $C$ be a strand component and let $D_v$ denote
+the four darts at a vertex $v$ of $M$.
+The \emph{multiplicity} of $C$ at $v$ is
+\begin{equation}\label{eq:strand-vertex-multiplicity}
+    m_C(v)=\frac{|C\cap D_v|}{2}.
+\end{equation}
+\end{definition}
+\index{strand component!vertex multiplicity}
+\index[notation]{mC@$m_C(v)$, strand multiplicity at a vertex}
+
+The division by two is justified by closure of $C$
+under opposition. Each pair of opposite darts in
+$C\cap D_v$ represents one passage of the strand
+through $v$.
+
+\begin{proposition}\label{prop:strand-vertex-multiplicity}
+For every strand component $C$ and vertex $v$,
+\[
+    m_C(v)\in\{0,1,2\}.
+\]
+Moreover,
+\[
+    \sum_{C\in\mathcal S(M)}m_C(v)=2,
+    \qquad
+    \sum_{v\in V(M)}m_C(v)=\ell(C).
+\]
+\end{proposition}
+\begin{proof}
+The two opposite pairs at $v$ partition $D_v$.
+Each of these pairs belongs to exactly one strand
+component. The first sum thus counts the two pairs
+at $v$.
+
+For the second sum, the sets $D_v$ partition $D$, so
+\[
+    \sum_{v\in V(M)}m_C(v)
+       =\frac{1}{2}\sum_{v\in V(M)}|C\cap D_v|
+       =\frac{|C|}{2}=\ell(C).\qedhere
+\]
+\end{proof}
+
+\begin{definition}\label{def:strand-intersection-vertices}
+A vertex $v$ is a \emph{self-intersection vertex} of
+$C$ if $m_C(v)=2$.
+It is a \emph{mixed intersection vertex} of two distinct
+strand components $C$ and $C'$ if
+\[
+    m_C(v)=m_{C'}(v)=1.
+\]
+\end{definition}
+\index{self-intersection vertex}\index{mixed intersection vertex}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+    \begin{scope}
+        \draw[very thick] (-0.85,0)--(0.85,0);
+        \draw[very thick] (0,-0.85)--(0,0.85);
+        \node[vertex] at (0,0) {};
+        \node[above] at (0,0.9) {$C$};
+        \node[right] at (0.85,0) {$C$};
+        \node[below] at (0,-1.05) {$m_C(v)=2$};
+        \node[below] at (0,-1.6) {Self-intersection};
+    \end{scope}
+    \begin{scope}[xshift=4.0cm]
+        \draw[very thick] (-0.85,0)--(0.85,0);
+        \draw[very thick,dashed] (0,-0.85)--(0,0.85);
+        \node[vertex] at (0,0) {};
+        \node[above] at (0,0.9) {$C'$};
+        \node[right] at (0.85,0) {$C$};
+        \node[below] at (0,-1.05) {$m_C(v)=m_{C'}(v)=1$};
+        \node[below] at (0,-1.6) {Mixed intersection};
+    \end{scope}
+\end{tikzpicture}
+\caption{The two possible distributions of strand
+components at a vertex. Line styles distinguish
+component membership, not overpasses and underpasses.}
+\label{fig:strand-vertex-intersection-types}
+\end{figure}
+
+\begin{corollary}\label{cor:strand-vertex-intersection-types}
+Every vertex is either a self-intersection vertex of
+one strand component or a mixed intersection vertex of
+exactly two distinct strand components.
+\end{corollary}
+\begin{proof}
+By \cref{prop:strand-vertex-multiplicity}, the sum of
+all component multiplicities at a vertex is two.
+The only possibilities are a single multiplicity of two,
+or two multiplicities of one.
+\end{proof}
+
+\begin{definition}\label{def:strand-intersection-number}
+For a strand component $C$, let
+\[
+    V(C)=\{v\in V(M):m_C(v)>0\}.
+\]
+For distinct strand components $C$ and $C'$, their
+\emph{intersection number} is
+\[
+    I(C,C')=|V(C)\cap V(C')|.
+\]
+\end{definition}
+\index{strand component!intersection number}
+\index[notation]{I@$I(C,C')$, strand intersection number}
+
+This is an unsigned count of common vertices, not an
+algebraic intersection number or a linking number.
+Since two distinct strands meeting at a vertex both
+have multiplicity one there, we may also write
+\[
+    I(C,C')=\sum_{v\in V(M)}m_C(v)m_{C'}(v).
+\]
+Let $a(C)$ be the number of self-intersection vertices
+of $C$. We obtain the following useful accounting identity.
+
+\begin{proposition}\label{prop:strand-intersection-length}
+For every strand component $C$,
+\begin{equation}\label{eq:strand-intersection-length}
+    \ell(C)=2a(C)+
+      \sum_{\substack{C'\in\mathcal S(M)\\C'\ne C}} I(C,C').
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the sum for $\ell(C)$, each self-intersection
+vertex contributes two. Each
+mixed intersection vertex contributes one and is shared
+with precisely one other strand component. These account
+for all vertices visited by $C$.
+\end{proof}
+
+\begin{example}\label{ex:strand-intersection-examples}
+The trefoil universe has one strand component $C$, with
+$\ell(C)=6$ and $a(C)=3$. In the two-vertex universe of
+\cref{ex:connected-two-strand-universe}, both strands
+have length two and no self-intersection vertices;
+their intersection number is two.
+\end{example}
+
+In a later section we shall establish that the
+intersection number of any two distinct strands of a
+planar universe is even. The preceding identity then
+implies that every strand of such a universe has even
+length. Neither assertion has been assumed in the
+present development.
+
+\subsection{Invariance and Computation}
+
+\begin{proposition}\label{prop:strand-isomorphism-invariance}
+A map isomorphism carries directed traversal cycles
+to directed traversal cycles, and strand components to
+strand components, preserving their lengths and vertex
+multiplicities. It consequently preserves the strand
+component count and the intersection numbers of
+corresponding distinct components.
+\end{proposition}
+\begin{proof}
+Let $q:M\to M'$ be an isomorphism. By the definition
+of map isomorphism, $q\circ\alpha=\alpha'\circ q$ and
+$q\circ\rho=\rho'\circ q$. Thus
+\[
+    q\circ\psi=\psi'\circ q.
+\]
+The bijection $q$ sends every orbit of $\psi$ to an
+orbit of $\psi'$ and commutes with taking the reverse
+cycle. By \cref{thm:strand-component-two-cycles},
+it carries strand components bijectively to strand
+components of the same cardinality.
+It also carries incident dart sets at vertices to the
+corresponding incident dart sets, so all multiplicities
+and the indicated intersection counts are preserved.
+\end{proof}
+
+\begin{corollary}\label{cor:strand-map-reversal}
+Reversal of the rotation system of a four-valent map
+leaves its traversal permutation and its partition into
+strand components unchanged.
+\end{corollary}
+\begin{proof}
+Reversal replaces $\sigma$ by $\sigma^{-1}$, but
+$(\sigma^{-1})^2=\sigma^2$. The edge involution and
+hence $\psi$ are unchanged.
+\end{proof}
+
+For computational purposes, the strand count can be
+obtained by computing the cycle decomposition of
+$\psi$ and dividing its cardinality by two. Alternatively,
+one may mark the darts of each traversal cycle and
+its reverse together, thereby enumerating the strand
+components directly.
+
+In a worklist or array-based implementation, choose an
+unvisited dart, follow $\psi$ until that dart is reached
+again, and mark the encountered darts and their edge
+partners. Repeat until every dart is marked.
+Each component is visited exactly once, by
+\cref{thm:strand-component-two-cycles}.
+Under constant-time dart indexing, edge lookup and
+membership tests, this algorithm takes $O(n)$ time and
+$O(n)$ auxiliary space on a map with $n$ vertices.
+This bound concerns the described algorithm, not the
+cost of every possible implementation of cycle
+membership.
+
+In QuadDart, \leanref{QuadDart.componentOf} constructs a
+strand component by taking the union of the two traversal
+cycles in \cref{eq:strand-component-two-cycles}.
+The collection is represented by \leanref{QuadDart.components}.
+The theorem \leanref{QuadDart.pathCount_eq_twice_components}
+establishes the two-to-one counting identity, and
+\leanref{QuadDart.card_components} proves that the
+computed component count agrees with the cardinality
+of this collection.
+
+The declaration \leanref{QuadDart.componentIntersection}
+computes the common vertices of two components.
+
+\begin{exercise}\label{ex:strand-length-four-valent-nonplanar}
+Consider the one-vertex map with
+$\sigma=(0\ 1\ 2\ 3)$ and $\alpha=(0\ 2)(1\ 3)$.
+Compute its strand traversal permutation, its strand
+components and their lengths. Is the map planar?
+\end{exercise}
+\begin{solution}
+Here $\rho=\alpha$, so $\psi=\operatorname{id}_D$.
+There are four singleton traversal cycles and two strand
+components, $\{0,2\}$ and $\{1,3\}$, each of length one.
+They meet at the single vertex. The face permutation
+has one cycle, so $\chi=1-2+1=0$; the connected map
+has genus one and is not planar.
+\end{solution}
+
+\begin{exercise}\label{ex:strand-intersection-total}
+Let $A$ be the total number of self-intersection vertices
+of a four-valent map. Show that
+\[
+    n=A+\sum_{\{C,C'\}\subseteq\mathcal S(M)} I(C,C'),
+\]
+where the sum is over unordered pairs of distinct strand
+components.
+\end{exercise}
+\begin{hint}
+Classify each vertex using
+\cref{cor:strand-vertex-intersection-types}.
+\end{hint}
+
+The intrinsic strands of a four-valent map are now
+well-defined, independently of an orientation or a
+geometric drawing. We next separate the two passages
+at every vertex into distinct vertices of degree two.
+This will allow us to identify the strands with the
+ordinary graph components of a resolved map, and to
+use the cycle theory developed in Chapter~1.

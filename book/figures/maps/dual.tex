@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.28]
+\MapSites
+\fill[orange!14] (-2.75,-2.5) rectangle (2.75,2.18);
+\MapLenses{blue!21}
+\coordinate (outside) at (0,-2.04);
+\begin{scope}[MapWalk,very thick,densely dashed]
+\foreach \j in {0,1,2}\draw (0,0)--(b\j);
+\draw (b1)--(outside);
+\foreach \j/\s in {0/1,2/-1}
+ \draw (b\j)..controls (3.18*\s,1.95) and (3.18*\s,-2.04)..(outside);
+\end{scope}
+\foreach \p in {b0,b1,b2,outside,0:0}\fill[MapWalk] (\p) circle (2.4pt);
+\node[right] at (3.15,.5) {degree 3};
+\node[right] at (3.15,-.5) {degree 2};
+\filldraw[fill=orange!14] (2.78,.37) rectangle (3.1,.63);
+\filldraw[fill=blue!21] (2.78,-.63) rectangle (3.1,-.37);
+\end{tikzpicture}
+\caption[The trefoil and its dual]{Put a green point in each face, including the exterior.
+Each dashed edge crosses one solid edge. Each of the three bigons
+touches both triangular faces, so the dual is $K_{2,3}$.}
+\label{fig:trefoil-dual}
+\end{figure}
