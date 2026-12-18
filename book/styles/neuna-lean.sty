@@ -4,6 +4,7 @@
 \DeclareRobustCommand{\lean}[1]{{\leanfont\detokenize{#1}}}
 \newcommand{\leanref}[1]{\lean{#1}\index[declarations]{\detokenize{#1}@\protect\lean{#1}}}
 \newcounter{leanlisting}
+\counterwithin{leanlisting}{section}
 \crefname{leanlisting}{listing}{listings}
 \Crefname{leanlisting}{Listing}{Listings}
 \newswitch{lol}

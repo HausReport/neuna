@@ -33,6 +33,8 @@
 \patchcmd{\@starttoc}{\ifx\contentsname}{\phantomsection\ifx\contentsname}
   {}{\PackageWarning{book}{Review AMS list anchors}}
 \makeatother
+% Roman chapter numbers and Arabic section numbers.
+\renewcommand{\thechapter}{\Roman{chapter}}
 \renewcommand{\thesection}{\thechapter.\arabic{section}}
 \InputIfFileExists{generated/version.tex}{}{%
     \newcommand{\BookVersion}{Unversioned draft}
