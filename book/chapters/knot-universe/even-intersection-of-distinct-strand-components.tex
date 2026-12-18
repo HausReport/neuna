@@ -1,0 +1,668 @@
+% !TeX root = ../../main.tex
+\section{Even Intersection of Distinct Strand Components}
+\label{sec:universe-even-intersection}
+
+We have seen that a strand of a planar universe encounters an
+even number of crossings, counted with multiplicity. We now
+establish a stronger and particularly useful parity property:
+any two distinct strand components of a planar universe meet
+at an even number of crossings.
+
+This is a statement about the universe itself. It involves
+neither an orientation of the strands nor a choice of overpasses
+and underpasses. Nevertheless, it will be essential when we
+define the linking number of a pair of oriented link components.
+
+Recall from \cref{def:strand-intersection-number} that for distinct
+strand components $A$ and $B$,
+\[
+    V(A)=\{v\in V(M):m_A(v)>0\},\qquad
+    I(A,B)=|V(A)\cap V(B)|.
+\]
+The number $I(A,B)$ is the unsigned count of common vertices.
+
+\begin{theorem}[Even Intersection Theorem]
+\label{thm:universe-even-intersection}
+If $A$ and $B$ are distinct strand components of a knot
+universe $M$, then
+\begin{equation}\label{eq:universe-even-intersection}
+    I(A,B)\equiv 0\pmod 2.
+\end{equation}
+\end{theorem}
+\index{strand component!even intersection}
+
+The same conclusion holds for extended universes, since a free
+circle meets no other strand.
+
+We give two proofs. The first explains the geometric intuition;
+the second expresses the same idea entirely in terms of the
+permutations and cellular chain complex of the universe.
+
+\subsection{A Geometric Proof}
+\label{subsec:universe-even-intersection-geometric}
+
+Realize the universe in the plane as in
+\cref{thm:planar-map-pl-realization}, and consider only the
+image of strand $A$. It is a closed curve which may intersect
+itself, rather than necessarily a simple closed curve.
+
+Choose a direction on $A$ temporarily, and let $w_A(x)$ denote
+the winding number of $A$ about a point $x$ not on the curve.
+We use only its parity:
+\[
+    f_A(x)=w_A(x)\bmod 2\in\mathbb Z_2.
+\]
+This function is constant on each complementary region of $A$.
+On crossing an ordinary arc of $A$, the winding number changes
+by one in absolute value, so its parity changes. Reversing
+the direction chosen for $A$ negates the winding number and
+therefore leaves $f_A$ unchanged.
+
+There is also an elementary way to understand this colouring
+without invoking the full theory of winding numbers. The edges
+of $A$ form a finite plane graph with degrees two or four
+at its vertices. Split its directed traversal at repeated vertices to obtain
+edge-disjoint directed simple cycles. By the Jordan Curve
+Theorem, each such cycle has an inside and an outside, and its
+winding number is $+1$ or $-1$ inside and zero outside. Winding
+numbers add under the decomposition. Thus the mod-two winding
+number is the parity of the number of these cycles whose
+interiors contain the point. Crossing the interior of a single
+edge changes exactly one of the inside--outside contributions.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+    % A simple representative A separates the two colour regions.
+    \fill[black!13] (0,0) circle (1.3);
+    \draw[thick] (0,0) circle (1.3);
+    % B is another entire circle. These two circles have two
+    % transverse intersections at x=.7, y=+/-sqrt(1.2).
+    \draw[thick,densely dashed] (1.4,0) circle (1.3);
+    \fill (0.7,{sqrt(1.2)}) circle (1.7pt);
+    \fill (0.7,{-sqrt(1.2)}) circle (1.7pt);
+    \node[left] at (-1.3,0) {$A$};
+    \node[right] at (2.7,0) {$B$};
+    \node[font=\small] at (-0.65,0) {$f_A=1$};
+    \node[font=\small] at (1.85,0) {$f_A=0$};
+    \node[above] at (0.7,1.19) {$v_1$};
+    \node[below] at (0.7,-1.19) {$v_2$};
+    \node[above] at (1.85,1.32) {$0\to1$};
+    \node[below] at (1.85,-1.32) {$1\to0$};
+    % Direction of B is counterclockwise.
+    \draw[thick,->] (2.7,0) arc (0:18:1.3);
+    \node[below] at (0.7,-2.0) {Colour changes along $B$};
+\end{tikzpicture}
+\caption{Colouring the complement of $A$ alone. When a directed
+traversal of $B$ crosses $A$, it passes into a region of the
+other colour. This illustrates the case of a simple $A$;
+the mod-two winding number also provides the colouring when
+$A$ has self-intersections. The dashed strand is not an
+underpass designation.}
+\label{fig:universe-intersection-geometric-colouring}
+\end{figure}
+
+\begin{proof}[Geometric proof of \cref{thm:universe-even-intersection}]
+Choose a starting point of $B$ away from its intersections with
+$A$, and follow $B$ once around its closed traversal.
+
+Every common vertex of $A$ and $B$ is a mixed intersection:
+each strand occupies one opposite pair of darts. The two pairs
+alternate in the cyclic order. Consequently, in a small disk
+about that vertex, the passage of $B$ enters on one side of
+$A$ and leaves on the other. The value of $f_A$ changes by one.
+
+Every other point of $B$ lies in the complement of $A$.
+In particular, a self-intersection of $B$ causes no change
+of $f_A$, because $A$ does not pass through that vertex.
+
+At each common vertex $B$ has multiplicity one, so the traversal
+passes through it exactly once. Thus the total number of colour
+changes is $I(A,B)$. Returning to the initial point returns us
+to the initial colour. There must therefore have been an even
+number of changes.
+\end{proof}
+
+Notice that we have coloured the complement of \emph{one strand},
+not the complement of the entire universe. An edge belonging
+to $B$ and not to $A$ does not change this colouring when
+crossed. This is different from the ordinary checkerboard
+colouring, in which crossing any edge of the universe changes
+the colour.
+
+\subsection{The Cellular Chain of a Strand}
+\label{subsec:strand-cellular-chain}
+
+The geometric argument is short, but it involves the topology
+of curves in the plane. We now construct a finite analogue of
+the same colouring by using the binary cellular chain complex
+developed in Chapter~II.
+
+Work over $\mathbb Z_2=\mathbb F_2$, and recall the chain complex
+\[
+    C_2(M)\xrightarrow{\partial_2}
+    C_1(M)\xrightarrow{\partial_1}
+    C_0(M).
+\]
+Its basis elements are the faces, edges and vertices,
+respectively. In particular, the boundary of an edge is the
+sum of its two endpoint incidences, reduced modulo two.
+A loop contributes its vertex twice, and hence contributes
+zero to its boundary.
+
+\begin{definition}\label{def:strand-component-edge-chain}
+For a strand component $A$, define its edge chain
+\begin{equation}\label{eq:strand-component-edge-chain}
+    \omega_A=\sum_{e\in E(A)}e\in C_1(M),
+    \qquad
+    E(A)=\{[d]_\alpha:d\in A\}.
+\end{equation}
+Equivalently, its coefficient on the edge $[d]_\alpha$ is
+\[
+    \omega_A([d]_\alpha)=
+    \begin{cases}
+        1,& d\in A,\\
+        0,& d\notin A.
+    \end{cases}
+\]
+\end{definition}
+\index{strand component!edge chain}
+\index[notation]{omegaA@$\omega_A$, strand edge chain}
+
+The coefficient description is well-defined because a strand
+component is invariant under the edge involution. Each edge
+of the strand occurs once in the chain, regardless of its
+chosen direction.
+
+\begin{lemma}\label{lem:strand-component-cellular-cycle}
+The edge chain of every strand component is a cellular cycle:
+\[
+    \partial_1(\omega_A)=0.
+\]
+\end{lemma}
+\begin{proof}
+At a vertex $v$, the coefficient of $\partial_1(\omega_A)$
+is the number of incidences belonging to $A$, reduced
+modulo two. This number is
+\[
+    |A\cap D_v|=2m_A(v)\in\{0,2,4\}.
+\]
+It is even at every vertex, so every coefficient of the
+boundary is zero.
+\end{proof}
+
+No planarity hypothesis was needed for this lemma. A closed
+strand determines a cellular one-cycle even if the original
+map has positive genus.
+
+\begin{proposition}\label{prop:planar-strand-chain-boundary}
+Let $A$ be a strand component of a knot universe $M$.
+There exists a face chain
+\[
+    Q_A=\sum_{f\in F(M)}q_A(f)f\in C_2(M)
+\]
+such that
+\begin{equation}\label{eq:planar-strand-chain-boundary}
+    \partial_2(Q_A)=\omega_A.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \cref{lem:strand-component-cellular-cycle},
+$\omega_A\in\ker\partial_1$. Since $M$ has genus zero,
+\cref{cor:genus-zero-boundary-exactness} gives
+\[
+    \ker\partial_1=\operatorname{im}\partial_2.
+\]
+Thus $\omega_A$ is the boundary of some face chain.
+\end{proof}
+
+\subsection{A Strand-Specific Face Colouring}
+\label{subsec:strand-specific-face-colouring}
+
+The coefficients $q_A(f)$ of the face chain take values in
+$\mathbb Z_2$, so they may again be interpreted as two colours.
+The boundary equation in
+\cref{prop:planar-strand-chain-boundary} tells us precisely
+where these colours change.
+
+Let $b_A:D\to\mathbb Z_2$ be the function
+\[
+    b_A(d)=q_A([d]_\phi),
+    \qquad \phi=\sigma\circ\alpha.
+\]
+This function is constant on face orbits. The coefficient of
+the boundary of $Q_A$ on the edge $[x]_\alpha$ is the sum of
+the coefficients of its two incident faces. Consequently,
+\begin{equation}\label{eq:strand-specific-edge-toggle}
+    b_A(x)+b_A(\alpha(x))=\omega_A([x]_\alpha).
+\end{equation}
+
+By the face identity $\sigma=\phi\circ\alpha$, we also have
+$b_A(\sigma(x))=b_A(\alpha(x))$. Thus
+\begin{equation}\label{eq:strand-specific-rotation-toggle}
+    b_A(x)+b_A(\sigma(x))=\omega_A([x]_\alpha).
+\end{equation}
+
+These identities summarize the distinction between the two
+colourings we have used.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Colouring & Across an edge of $A$ & Across another edge \\
+\midrule
+Checkerboard & Flips & Flips \\
+Strand-specific & Flips & Preserves \\
+\bottomrule
+\end{tabular}
+\caption{An ordinary checkerboard colouring has the total
+edge chain as its boundary. The strand-specific colouring
+has only the edge chain of $A$ as its boundary.}
+\label{tab:checkerboard-versus-component-colouring}
+\end{table}
+
+In this sense, both colourings express the same homological
+principle: the boundary of a binary face chain is the set
+of edges across which its coefficient changes.
+
+\subsection{Following the Side of a Strand}
+\label{subsec:strand-side-toggle}
+
+Let $B$ be distinct from $A$, and choose one of its two
+directed traversal cycles. If $d$ is a departure dart in
+that cycle, its next departure is
+\[
+    \psi(d)=\sigma^2(\alpha(d)).
+\]
+We record a face on a consistent side of the directed
+edge by defining
+\[
+    s_A(d)=b_A(\sigma(d)).
+\]
+This is the coefficient of the other incident face from
+$b_A(d)$: indeed $b_A(\sigma(d))=b_A(\alpha(d))$.
+It will serve as the colour of the chosen side of $B$.
+
+\begin{lemma}[Side Toggle]\label{lem:strand-side-toggle}
+For a departure dart $d$ of $B$, put
+\[
+    x=\sigma^{-1}(\alpha(d))=\sigma(\psi(d)).
+\]
+Then
+\begin{equation}\label{eq:strand-side-toggle}
+    s_A(d)+s_A(\psi(d))
+        =\omega_A([x]_\alpha).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\sigma$ has order four,
+\[
+    \sigma(\psi(d))=\sigma^3(\alpha(d))
+                   =\sigma^{-1}(\alpha(d))=x.
+\]
+Also, $\sigma(x)=\alpha(d)$. Therefore
+\[
+    s_A(\psi(d))=b_A(x),\qquad
+    s_A(d)=b_A(\alpha(d))=b_A(\sigma(x)).
+\]
+Apply \cref{eq:strand-specific-rotation-toggle} to $x$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    % View the crossing from the incoming B dart on the south.
+    % Clockwise rotation takes S to W, so sigma^{-1}(S)=E.
+    \fill[black!14] (-1.4,0) rectangle (1.65,1.15);
+    \draw[very thick] (-1.45,0)--(1.45,0);
+    \draw[thick,densely dashed] (0,-1.35)--(0,1.35);
+    \node[vertex] at (0,0) {};
+    \node[above] at (0,1.35) {$\psi(d)$};
+    \node[below] at (0,-1.35) {$\alpha(d)$};
+    \node[left] at (-1.45,0) {$\rho(x)$};
+    % x is the port to the east; sigma(x)=south, already labelled.
+    \node[right] at (1.45,0) {$x$};
+    \node[right] at (0.14,-0.59) {$s_A(d)$};
+    \node[right] at (0.14,0.59) {$s_A(\psi(d))$};
+    \node[above left] at (-0.75,0.05) {$A$};
+    \node[left] at (-0.38,1.12) {$B$};
+    \draw[->,thick] (-0.16,-1.10)--(-0.16,-0.55);
+    \draw[->,thick] (-0.16,0.55)--(-0.16,1.10);
+\end{tikzpicture}
+\caption{A local mixed intersection, with the side of $B$
+on the right of the drawing. Moving along $B$ passes across
+exactly one edge incidence of $A$, namely $x$, and changes
+the strand-specific face colour. The incoming dart itself is
+$\alpha(d)$; $d$ is at the preceding vertex.}
+\label{fig:strand-side-toggle}
+\end{figure}
+
+\begin{lemma}\label{lem:strand-side-toggle-intersection-indicator}
+For a departure dart $d$ of $B$, the right-hand side of
+\cref{eq:strand-side-toggle} is one precisely when the
+vertex incident to $\psi(d)$ is a common vertex of $A$
+and $B$.
+\end{lemma}
+\begin{proof}
+At the vertex in question, $\alpha(d)$ and $\psi(d)$
+are the opposite pair belonging to the passage of $B$.
+The dart $x=\sigma(\psi(d))$ lies in the other opposite pair.
+
+If $x\in A$, the vertex belongs to both components.
+Conversely, suppose that the vertex belongs to $A$ as
+well as $B$. The two distinct components are disjoint as
+sets of darts and both are closed under opposition.
+Thus $A$ must occupy the other opposite pair, including
+$x$. The result follows from
+\cref{def:strand-component-edge-chain}.
+\end{proof}
+
+The lemma isolates the essential local combinatorial fact.
+There is no need to determine whether a drawn curve enters
+or leaves a particular geometric region. Membership of a
+single dart in a strand component determines the colour change.
+
+\subsection{The Combinatorial Proof}
+\label{subsec:universe-even-intersection-combinatorial}
+
+\begin{proof}[Combinatorial proof of \cref{thm:universe-even-intersection}]
+Choose a directed traversal of $B$,
+\[
+    d_0,d_1,\ldots,d_{r-1},
+    \qquad d_{j+1}=\psi(d_j),\quad d_r=d_0.
+\]
+Write $x_j=\sigma^{-1}(\alpha(d_j))$. Summing
+\cref{eq:strand-side-toggle} around the closed traversal gives
+\begin{align*}
+    \sum_{j=0}^{r-1}\omega_A([x_j]_\alpha)
+       &=\sum_{j=0}^{r-1}
+           \bigl(s_A(d_j)+s_A(d_{j+1})\bigr)\\
+       &=2\sum_{j=0}^{r-1}s_A(d_j)\\
+       &=0
+       \qquad\text{in }\mathbb Z_2.
+\end{align*}
+The second equality uses the fact that the successor merely
+cyclically permutes the traversal entries.
+
+By \cref{lem:strand-side-toggle-intersection-indicator}, a summand
+on the left is one precisely when the next crossing belongs
+to $A$ as well as $B$. Every mixed intersection vertex is visited
+exactly once during the traversal of $B$: it has multiplicity
+one in $B$. At a self-intersection of $B$ there are two visits,
+but neither contributes a nonzero summand.
+
+Hence the sum on the left is the reduction of the unsigned
+intersection number $I(A,B)$ modulo two. Since the sum is
+zero, $I(A,B)$ is even.
+\end{proof}
+
+This proof is the algebraic counterpart of changing colours
+along a closed curve. Planarity is used only once, to obtain
+the face chain bounding $\omega_A$. Everything that follows
+is a calculation involving the defining permutations.
+
+\begin{corollary}\label{cor:even-intersection-boundary-component}
+In a four-valent map of arbitrary genus, if the edge chain
+of a strand $A$ belongs to $\operatorname{im}\partial_2$,
+then $A$ has an even number of common crossing vertices
+with every other strand.
+\end{corollary}
+\begin{proof}
+The boundary hypothesis supplies $Q_A$ directly. The remainder
+of the combinatorial proof is unchanged.
+\end{proof}
+
+\paragraph{Lean.}
+In QuadDart, the definition and the cycle and boundary results
+are
+\par\noindent\leanref{QuadDart.Homology.componentChain},
+\par\noindent\leanref{QuadDart.Homology.boundary1_componentChain},
+\par\noindent\leanref{QuadDart.Homology.componentChain_is_boundary}.
+\par
+The local correspondence is established by
+\par\noindent\leanref{QuadDart.Homology.componentSideToggle_eq_vertex_indicator},
+\par
+the closed-traversal sum vanishes by
+\par\noindent\leanref{QuadDart.Homology.componentSideToggle_sum_eq_zero},
+\par
+and the bijection between toggles and common vertices gives
+\par\noindent\leanref{QuadDart.Homology.componentSideToggleDarts_card}.
+\par
+The completed parity theorem is
+\par\noindent\leanref{QuadDart.Homology.componentIntersection_even}.
+\par
+In the formalization two distinct components are expressed as
+disjoint component dart sets, represented by chosen initial
+darts. This is equivalent to distinctness of the intrinsic
+strand components, which partition the dart set.
+
+\subsection{A Toroidal Counterexample}
+\label{subsec:toroidal-intersection-counterexample}
+
+The assumption of planarity cannot be removed from
+\cref{thm:universe-even-intersection}. In fact, the smallest
+possible counterexample has only one vertex.
+
+\begin{example}[Two Generators of the Torus]
+\label{ex:toroidal-one-crossing-intersection}
+Consider the four-valent map with
+\[
+    D=\mathbb Z_4,\qquad
+    \sigma(i)=i+1,\qquad
+    \alpha(i)=i+2.
+\]
+This is the one-vertex genus-one map encountered in
+\cref{ex:checkerboard-obstruction-genus-one}.
+Its opposition permutation equals its edge involution:
+$\rho=\sigma^2=\alpha$. The face and strand permutations
+are therefore
+\[
+    \phi(i)=i+3,\qquad
+    \psi(i)=i.
+\]
+There is one vertex, two edges and one face. Consequently,
+\[
+    \chi=1-2+1=0,\qquad g=1.
+\]
+The two intrinsic strand components are
+\[
+    A=\{0,2\},\qquad B=\{1,3\}.
+\]
+Each consists of a single loop in the resolved map.
+They have exactly one common vertex, so
+\[
+    I(A,B)=1.
+\]
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.90,line cap=round,line join=round]
+    \begin{scope}
+        % A torus of major radius 2 and tube radius .62,
+        % seen from elevation 40 degrees.
+        % Orthographic coordinates:
+        % X=(R+r cos v)cos u,
+        % Y=cos(40) r sin v - sin(40)(R+r cos v)sin u.
+        % The normal is perpendicular to the viewing direction
+        % when v=atan(-cot(40) sin u) modulo 180 degrees.
+        \def\torusR{2}
+        \def\torusr{0.62}
+        \draw[line width=.65pt]
+          plot[domain=0:360,samples=121,variable=\u,smooth]
+          ({(\torusR+\torusr*cos(atan(-(cos(40)/sin(40))*sin(\u))))*cos(\u)},
+           {cos(40)*\torusr*sin(atan(-(cos(40)/sin(40))*sin(\u)))
+          -(\torusR+\torusr*cos(atan(-(cos(40)/sin(40))*sin(\u))))*sin(\u)*sin(40)});
+        \draw[line width=.65pt]
+          plot[domain=0:360,samples=121,variable=\u,smooth]
+          ({(\torusR-\torusr*cos(atan(-(cos(40)/sin(40))*sin(\u))))*cos(\u)},
+           {-cos(40)*\torusr*sin(atan(-(cos(40)/sin(40))*sin(\u)))
+          -(\torusR-\torusr*cos(atan(-(cos(40)/sin(40))*sin(\u))))*sin(\u)*sin(40)});
+        % Restrained pen-style hatching on the near tube surface.
+        \foreach \q in {12,22,32,62,72,82,92,102,112,122,132,142,152,162,172} {
+            \pgfmathsetmacro{\va}{atan(-(cos(40)/sin(40))*sin(\q))+12}
+            \pgfmathsetmacro{\vb}{atan(-(cos(40)/sin(40))*sin(\q))+46}
+            \draw[black!60,line width=.25pt]
+              plot[domain=\va:\vb,samples=9,variable=\v,smooth]
+              ({(\torusR+\torusr*cos(\v))*cos(\q)},
+               {cos(40)*\torusr*sin(\v)
+              -(\torusR+\torusr*cos(\v))*sin(\q)*sin(40)});
+        }
+        % Longitude is the entire top circle v=90, hence visible.
+        \draw[line width=1.0pt]
+          plot[domain=0:360,samples=121,variable=\u,smooth]
+          ({\torusR*cos(\u)},
+           {cos(40)*\torusr-\torusR*sin(\u)*sin(40)});
+        % Meridian u=45 degrees: choose its visible semicircle
+        % using the sign of the dot product of normal and view.
+        \pgfmathsetmacro{\vstart}{atan(1/((cos(40)/sin(40))*sin(45)))-90}
+        \pgfmathsetmacro{\vend}{\vstart+180}
+        \pgfmathsetmacro{\vstop}{\vstart+360}
+        \draw[densely dashed,line width=.75pt]
+          plot[domain=\vend:\vstop,samples=51,variable=\v,smooth]
+          ({(\torusR+\torusr*cos(\v))*cos(45)},
+           {cos(40)*\torusr*sin(\v)
+            -(\torusR+\torusr*cos(\v))*sin(45)*sin(40)});
+        \draw[line width=1.0pt]
+          plot[domain=\vstart:\vend,samples=51,variable=\v,smooth]
+          ({(\torusR+\torusr*cos(\v))*cos(45)},
+           {cos(40)*\torusr*sin(\v)
+            -(\torusR+\torusr*cos(\v))*sin(45)*sin(40)});
+        \fill ({\torusR*cos(45)},
+               {cos(40)*\torusr-\torusR*sin(45)*sin(40)}) circle (2pt);
+        \node[above left] at (-1.64,1.21) {$a$};
+        \node[right] at (2.10,-1.19) {$b$};
+        \node at (0,-2.44) {(a) On the torus};
+    \end{scope}
+    \begin{scope}[xshift=5.50cm,yshift=-1.77cm]
+        \draw[line width=.7pt] (0,0) rectangle (2.9,2.9);
+        % Opposite sides are identified with matched arrows.
+        \foreach \h in {0,2.9} {
+            \draw[->,line width=.75pt] (0.30,\h)--(0.88,\h);
+        }
+        \foreach \k in {0,2.9} {
+            \draw[->,line width=.75pt] (\k,0.33)--(\k,0.72);
+            \draw[->,line width=.75pt] (\k,0.83)--(\k,1.22);
+        }
+        \draw[very thick] (0,1.45)--(2.9,1.45);
+        \draw[very thick] (1.45,0)--(1.45,2.9);
+        \node[vertex] at (1.45,1.45) {};
+        \node[above] at (2.4,1.45) {$a$};
+        \node[right] at (1.45,2.4) {$b$};
+        \node[below right] at (1.47,1.44) {$v$};
+        \node at (1.45,-0.67) {(b) Identified sides};
+    \end{scope}
+\end{tikzpicture}
+\caption{Meridian and longitude on a torus, and their
+representation in a square with opposite sides identified.
+Both curves close up to circles, and they share precisely one
+surface point, marked by the black dot. The dashed part of the
+meridian is hidden from view; an apparent overlap in the planar
+illustration is not another intersection on the torus. No
+overpass or underpass information has been assigned.}
+\label{fig:toroidal-one-crossing-intersection}
+\end{figure}
+
+Geometrically, these two loops represent the longitude and
+meridian of $T^2=S^1\times S^1$. In the square model they
+are the horizontal and vertical lines through the centre.
+Opposite sides of the square are identified, so each of
+these lines becomes a closed curve. Their single intersection
+illustrates exactly what is impossible in the plane.
+
+Algebraically, both edges have boundary zero because they
+are loops. The single face traverses both edges twice, so
+its boundary is zero over $\mathbb Z_2$. Thus
+\[
+    \ker\partial_1=C_1(M)\cong\mathbb Z_2^2,
+    \qquad
+    \operatorname{im}\partial_2=\{0\}.
+\]
+Neither of the two nonzero strand edge chains is a boundary.
+The face chain needed in the combinatorial proof cannot exist.
+
+We may informally refer to this object as a \emph{toroidal
+universe}: it has the same local four-valent strand structure
+as a knot universe, but its supporting surface is a torus.
+Our unqualified term \emph{universe} continues to require
+planarity. Four-valent maps on other surfaces retain much of
+the strand theory developed in this chapter, but not all of
+its planar parity properties.
+
+\subsection{Towards the Linking Number}
+\label{subsec:even-intersection-towards-linking}
+
+The even intersection theorem already has a useful
+arithmetical consequence, independently of any particular
+convention for crossing signs.
+
+\begin{corollary}\label{cor:universe-even-signed-intersection}
+For distinct strand components $A,B$ of a knot universe,
+assign an arbitrary sign $\varepsilon_v\in\{-1,+1\}$ to
+each common vertex. Then
+\begin{equation}\label{eq:universe-even-signed-intersection}
+    \frac12\sum_{v\in V(A)\cap V(B)}\varepsilon_v\in\mathbb Z.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Both possible signs are congruent to one modulo two. Hence
+the signed sum is congruent to $I(A,B)$ modulo two, which
+vanishes by \cref{thm:universe-even-intersection}.
+\end{proof}
+
+This is the integrality behind the usual formula for the linking
+number. In the next part of the book we shall orient the strands,
+assign overpasses and underpasses, and prescribe crossing signs.
+With appropriate signs, the half-sum above defines the linking
+number of the two components. Establishing its invariance under
+the transformations of knot diagrams is a separate task.
+The corresponding evenness result for signed crossings is already
+formalized as
+\par\noindent\leanref{QuadDart.Representations.signedCrossingSum_even}.
+\par
+
+If one of the two components is a free circle, their common
+vertex set is empty, so both the unsigned count and the signed
+sum are zero.
+
+\begin{exercise}\label{ex:even-intersection-three-strands}
+Suppose that a four-valent map has three strands and every
+pair of distinct strands shares exactly one crossing.
+Assume that there are no self-intersection vertices.
+Determine the length of each strand. Can the map be a knot
+universe?
+\end{exercise}
+\begin{solution}
+Each strand has length two because it meets each of the
+other two strands once. Thus the even strand length condition
+is satisfied. However, each pair has an odd intersection
+number, contrary to \cref{thm:universe-even-intersection}.
+The map cannot be planar. This illustrates that even total
+strand lengths alone do not imply even pairwise intersections.
+\end{solution}
+
+\begin{exercise}\label{ex:even-intersection-signed-count}
+Two distinct components of an oriented planar link diagram
+share six crossings. Without yet imposing a rule for the
+crossing signs, determine the possible values of the
+half-sum of six signs in $\{-1,+1\}$.
+\end{exercise}
+\begin{solution}
+If $k$ of the six signs are positive, the signed sum is
+$k-(6-k)=2k-6$. Its half is $k-3$, so the possible values
+of this arithmetic expression are $-3,-2,-1,0,1,2,3$.
+This exercise concerns arbitrary sign assignments, rather
+than which assignments a specified diagram realizes.
+\end{solution}
+
+\medskip
+
+With this result we conclude our foundational development of
+knot universes. We have obtained a finite description of their
+crossings, faces, strands, orientations and basepoints, and
+identified the topological domain of their strands as a disjoint
+union of circles. The underlying map does not yet decide which
+passage at a crossing lies above the other. Supplying that
+additional information will take us from universes to knot
+and link diagrams, the subject of the next part.

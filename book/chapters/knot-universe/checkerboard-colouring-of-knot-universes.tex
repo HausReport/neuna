@@ -1,0 +1,383 @@
+% !TeX root = ../../main.tex
+\section{Checkerboard Colouring of Knot Universes}
+\label{sec:universe-checkerboard-colouring}
+
+In \cref{sec:map-checkerboard} we established the existence of a
+face bicolouring for planar combinatorial maps whose vertices
+have even degree. Every knot universe satisfies these hypotheses.
+We now examine the consequences of such a colouring for the
+strands of a universe.
+
+The principal observation is that the colours alternate not
+only across edges of the map, but also along the passages of
+each strand. This will allow us to construct alternating knot
+diagrams in the next chapter.
+
+\subsection{Colouring the Darts}
+
+Let $M=(D,\sigma,\alpha)$ be a universe, with face permutation
+$\phi=\sigma\circ\alpha$, opposition $\rho=\sigma^2$, and
+strand traversal $\psi=\rho\circ\alpha$.
+
+By \cref{thm:genus-zero-checkerboard-algebraic}, there exists a
+face bicolouring
+\[
+    c:F(M)\longrightarrow\mathbb Z_2,
+\]
+where $\mathbb Z_2=\mathbb Z/2\mathbb Z=\mathbb F_2$.
+The two colours are denoted by zero and one. All additions
+involving colour values are taken modulo two.
+
+\begin{definition}\label{def:universe-dart-colouring}
+The \emph{dart colouring} induced by a face bicolouring $c$
+is the function
+\begin{equation}\label{eq:universe-dart-colouring}
+    b:D\longrightarrow\mathbb Z_2,
+    \qquad b(d)=c([d]_\phi),
+\end{equation}
+where $[d]_\phi$ denotes the face containing $d$ in its
+boundary traversal.
+\end{definition}
+\index{checkerboard coloring!dart coloring}
+\index{dart!coloring}
+
+The face permutation preserves a face, and $d$ and $\alpha(d)$
+represent the two sides of the same edge. Consequently,
+\[
+    b(\phi(d))=b(d),\qquad
+    b(\alpha(d))=b(d)+1.
+\]
+
+\begin{proposition}\label{prop:universe-colouring-permutations}
+The dart colouring induced by any face bicolouring of a
+four-valent map satisfies
+\begin{align}
+    b(\alpha(d))&=b(d)+1,\label{eq:colour-edge-flip}\\
+    b(\sigma(d))&=b(d)+1,\label{eq:colour-rotation-flip}\\
+    b(\rho(d))&=b(d),\label{eq:colour-opposition-preserved}\\
+    b(\phi(d))&=b(d),\label{eq:colour-face-preserved}\\
+    b(\psi(d))&=b(d)+1.\label{eq:colour-strand-flip}
+\end{align}
+\end{proposition}
+\begin{proof}
+The identities for $\alpha$ and $\phi$ follow directly from
+the definition of a face bicolouring.
+
+Since $\alpha^2=\operatorname{id}$, we have
+$\sigma=\phi\circ\alpha$. Hence
+\[
+    b(\sigma(d))=b(\phi(\alpha(d)))
+                =b(\alpha(d))=b(d)+1.
+\]
+Applying this rotation identity twice gives
+\[
+    b(\rho(d))=b(\sigma^2(d))=b(d)+1+1=b(d).
+\]
+Finally,
+\[
+    b(\psi(d))=b(\rho(\alpha(d)))
+              =b(\alpha(d))=b(d)+1.
+\]
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\toprule
+Operation & Permutation & Effect on colour \\
+\midrule
+Edge involution & $\alpha$ & Flips \\
+Rotation & $\sigma$ & Flips \\
+Opposition & $\rho=\sigma^2$ & Preserves \\
+Face traversal & $\phi=\sigma\circ\alpha$ & Preserves \\
+Strand traversal & $\psi=\rho\circ\alpha$ & Flips \\
+\bottomrule
+\end{tabular}
+\caption{The action of the five fundamental permutations on
+a dart colouring induced by a face bicolouring.}
+\label{tab:universe-dart-colour-identities}
+\end{table}
+
+At a crossing, adjacent darts therefore have different colours,
+whereas opposite darts have the same colour. The latter observation
+is particularly useful: the colour of a passage is independent
+of which of its two opposite darts we use to describe it.
+
+\subsection{Parity of Strand Lengths}
+
+The simple identity for $\psi$ gives a restriction on all
+traversals in a planar universe.
+
+\begin{lemma}\label{lem:strand-iterate-colour}
+For every dart $d$ and nonnegative integer $j$,
+\[
+    b(\psi^j(d))=b(d)+\overline{j},
+\]
+where $\overline{j}$ is the reduction of $j$ modulo two.
+\end{lemma}
+\begin{proof}
+The assertion for $j=0$ is immediate. The identity
+\cref{eq:colour-strand-flip} gives the induction step, since
+\[
+    b(\psi^{j+1}(d))
+        =b(\psi^j(d))+1=b(d)+\overline{j+1}.
+\]
+\end{proof}
+
+\begin{theorem}[Even Strand Length]\label{thm:universe-even-strand-length}
+Every strand component of a knot universe has even length.
+\end{theorem}
+\begin{proof}
+Let $C$ be a strand component of $M$ and choose a dart $d\in C$.
+By \cref{prop:strand-length-equivalent}, the traversal cycle
+containing $d$ has length $r=\ell(C)$, which is the period
+of $d$ under $\psi$. In particular, $\psi^r(d)=d$.
+By \cref{lem:strand-iterate-colour},
+\[
+    b(d)=b(\psi^r(d))=b(d)+\overline r.
+\]
+Cancelling $b(d)$ yields $\overline r=0$. Hence $r$ is even.
+
+In an extended universe, each additional free circle has length
+zero, so the conclusion also holds for these components.
+\end{proof}
+
+\begin{corollary}\label{cor:strand-equal-colour-incidences}
+In any directed traversal of a strand of positive length $r$,
+exactly $r/2$ of the departure darts have colour zero and
+exactly $r/2$ have colour one.
+\end{corollary}
+\begin{proof}
+The colours alternate by \cref{lem:strand-iterate-colour},
+and $r$ is even by \cref{thm:universe-even-strand-length}.
+Each consecutive pair of entries contains one of each colour.
+\end{proof}
+
+Recall that length counts visits to crossings with multiplicity,
+not just the number of distinct crossing vertices. Thus a
+strand passing twice through a self-crossing contributes two
+visits to its length.
+
+The argument uses planarity only to guarantee the existence of
+a face bicolouring. In particular, the same even-length theorem
+holds for a four-valent map of positive genus whenever such a
+colouring exists. Conversely, the presence of a strand of odd
+length obstructs checkerboard colourability.
+
+\subsection{From Colours to Alternating Passages}
+
+A universe does not yet specify which of the two passages at
+a crossing is above the other. Nevertheless, a dart colouring
+suggests a natural way of supplying precisely that information.
+
+\begin{definition}\label{def:alternating-passage-assignment}
+A \emph{passage assignment} on a four-valent map is a function
+$a:D\to\mathbb Z_2$ satisfying
+\[
+    a(\sigma(d))=a(d)+1
+    \qquad(d\in D).
+\]
+The value one denotes an overpass, and zero denotes an underpass.
+The assignment is \emph{alternating} if
+\[
+    a(\psi(d))=a(d)+1
+    \qquad(d\in D).
+\]
+\end{definition}
+\index{crossing assignment}
+\index{alternating diagram}
+
+The condition on $\sigma$ ensures that opposite darts have
+the same label and that exactly one opposite pair at each
+crossing is designated as the overpass. The condition on
+$\psi$ means that successive crossing visits along a strand
+alternate between over and under.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    \begin{scope}
+        % With clockwise rotation N,E,S,W, the face of d
+        % occupies the sector from sigma^{-1}(d) to d.
+        \fill[black!22] (-1.05,0) rectangle (0,1.05);
+        \fill[black!22] (0,-1.05) rectangle (1.05,0);
+        \draw[thick] (-1.05,0)--(1.05,0);
+        \draw[thick] (0,-1.05)--(0,1.05);
+        \node[vertex] at (0,0) {};
+        \node at (-0.55,0.55) {$1$};
+        \node at (0.55,0.55) {$0$};
+        \node at (0.55,-0.55) {$1$};
+        \node at (-0.55,-0.55) {$0$};
+        \node[above] at (0,1.05) {$d_0$};
+        \node[right] at (1.05,0) {$d_1$};
+        \node[below] at (0,-1.05) {$d_2$};
+        \node[left] at (-1.05,0) {$d_3$};
+        \node[below] at (0,-1.67) {Face colouring};
+    \end{scope}
+    \draw[->] (1.75,0)--(2.9,0);
+    \begin{scope}[xshift=4.65cm]
+        \draw[thick] (-1.05,0)--(-0.18,0);
+        \draw[thick] (0.18,0)--(1.05,0);
+        \draw[thick] (0,-1.05)--(0,1.05);
+        \node[above] at (0,1.05) {$1$};
+        \node[right] at (1.05,0) {$0$};
+        \node[below] at (0,-1.05) {$1$};
+        \node[left] at (-1.05,0) {$0$};
+        \node[below] at (0,-1.67) {Passage assignment};
+    \end{scope}
+\end{tikzpicture}
+\caption{A checkerboard colouring assigns the same value to
+opposite darts and different values to adjacent darts. Here
+the value one designates the vertical passage as the overpass.
+Exchanging the colours exchanges the two passages.}
+\label{fig:checkerboard-alternating-passage}
+\end{figure}
+
+\begin{theorem}[Alternating Assignment]\label{thm:universe-alternating-assignment}
+Every knot universe admits an alternating passage assignment.
+\end{theorem}
+\begin{proof}
+Choose a face bicolouring $c$ of the universe and define
+$a(d)=b(d)=c([d]_\phi)$. The two required identities are
+precisely the rotation and strand-traversal identities of
+\cref{prop:universe-colouring-permutations}.
+\end{proof}
+
+This is the combinatorial content of Kauffman's result that
+every universe can be given alternating crossings~\cite{kauffman1987}.
+No prior choice of strand orientation is required: reversing a
+strand does not change whether its crossings alternate.
+
+We leave the formal definitions of knot and link diagrams,
+crossing signs and the geometric meaning of over and under
+to the next chapter. Here we need only the finite assignment
+of the two possible passage labels.
+
+\subsection{Uniqueness up to Interchanging Over and Under}
+
+The preceding construction is reversible. Alternating passage
+assignments are not merely consequences of face bicolourings;
+they encode exactly the same data.
+
+\begin{proposition}\label{prop:alternating-checkerboard-correspondence}
+For a finite four-valent combinatorial map, passage assignments
+which are alternating are in bijection with face bicolourings
+of the map.
+\end{proposition}
+\begin{proof}
+One direction is obtained by pulling back the face colours
+to the darts and applying \cref{prop:universe-colouring-permutations}.
+
+Conversely, let $a$ be an alternating passage assignment.
+Applying the rotation condition twice yields
+$a(\rho(d))=a(d)$. Since $\psi=\rho\circ\alpha$, we obtain
+\[
+    a(\alpha(d))=a(\psi(d))=a(d)+1.
+\]
+Therefore
+\[
+    a(\phi(d))=a(\sigma(\alpha(d)))
+              =a(\alpha(d))+1=a(d).
+\]
+The function $a$ is constant along every face orbit and so
+descends to a unique function on faces, given by
+$c([d]_\phi)=a(d)$. The identity for $\alpha$ ensures that
+the two sides of every edge have distinct colours. The
+resulting function is a face bicolouring.
+
+These constructions are inverse, since the face orbits
+partition the dart set.
+\end{proof}
+
+\begin{corollary}[Counting Alternating Assignments]
+\label{cor:universe-alternating-assignment-count}
+A knot universe $M$ admits exactly $2^{\kappa(M)}$
+alternating passage assignments on its fixed dart set.
+If $M$ is connected and has at least one vertex, there
+are exactly two such assignments, related by the exchange
+\[
+    a(d)\longmapsto a(d)+1
+    \qquad(d\in D).
+\]
+\end{corollary}
+\begin{proof}
+The correspondence of
+\cref{prop:alternating-checkerboard-correspondence} identifies
+the alternating assignments with the face bicolourings counted
+in \cref{thm:face-bicoloring-count}. Adding one to every colour
+in a connected component exchanges the two choices for that
+component. If that component is nonempty, the exchange changes
+the label of every dart, so these choices are distinct.
+\end{proof}
+
+In particular, the number of independent choices depends on
+graph connectivity, rather than strand connectivity. Even a
+universe with several mutually intersecting strands has only
+two alternating assignments if its underlying graph is
+connected.
+
+For an extended universe $U=(M,z)$, free circles require no
+passage labels, and the number of assignments remains
+$2^{\kappa(M)}$. A universe with no crossings therefore has
+one (empty) passage assignment.
+
+\begin{remark}\label{rem:alternating-assignment-component-colours}
+The count concerns the combinatorial faces of $M$. For a
+disconnected map, each graph component may be coloured
+independently. This should not be confused with colouring the
+actual regions of a particular plane drawing of all the
+components at once. Such a drawing may identify regions
+belonging to different combinatorial faces, imposing further
+constraints on the choices of region colours. Nor does the
+count identify assignments under automorphisms of the map.
+\end{remark}
+
+\paragraph{Lean.}
+In QuadDart the existence of a face bicolouring is established
+by \leanref{QuadDart.checkerboard_exists}.
+The definitions \leanref{QuadDart.CrossingAssignment} and
+\leanref{QuadDart.IsAlternating} express the rotation and
+strand conditions of \cref{def:alternating-passage-assignment}.
+The existence and connected uniqueness statements are proved
+by
+\par\noindent\leanref{QuadDart.alternating_assignment_exists}
+\par\noindent and
+\leanref{QuadDart.alternating_assignment_unique_up_to_swap},
+respectively. They are combined in
+\par\noindent\leanref{QuadDart.alternating_assignment_exists_unique}.
+\par
+The bijection and general counting formula above are presented
+as mathematical consequences; we do not assert that they are
+separate formalized declarations.
+
+\begin{exercise}\label{ex:bicycle-even-traversal}
+A bicycle universe $B_n$ has $\gcd(n,2)$ strands, each of
+length $\operatorname{lcm}(n,2)$. Verify the even strand length
+theorem for this family and determine its number of alternating
+passage assignments.
+\end{exercise}
+\begin{solution}
+If $n$ is odd, there is one strand of length $2n$.
+If $n$ is even, there are two strands, each of length $n$.
+In both cases every strand length is even. The bicycle universe
+is connected and nonempty for $n>0$, so it admits exactly two
+alternating assignments.
+\end{solution}
+
+\begin{exercise}\label{ex:strand-colouring-return}
+Let a connected four-valent map have a face bicolouring and
+let $a$ and $a'$ be two alternating passage assignments.
+Give a direct proof of uniqueness up to exchange by showing
+that the function $a+a'$ is constant under both $\sigma$
+and $\alpha$.
+\end{exercise}
+\begin{hint}
+Each of the two assignments changes by one under rotation and
+under the edge involution. Their sum is therefore unchanged.
+Use graph connectivity.
+\end{hint}
+
+The parity of a strand's length is a statement about all of its
+crossing visits taken together. In the next section we shall
+prove a more refined result: any two distinct strands of a
+planar universe have an even number of common crossing vertices.
