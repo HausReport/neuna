@@ -12,8 +12,10 @@ public import Neuna.Bracket
 public import Neuna.Metrics
 public import Neuna.Algebra
 public import Neuna.GraphTheory
+public import Neuna.Diagnostics
 public import Neuna.CombinatorialMaps
 public import Neuna.KnotUniverses
+public import Neuna.Topology
 
 /-!
 # Neuna: finite signed Gauss codes and trusted smoothing verification
@@ -31,6 +33,8 @@ normalization, relabeling, and R1 deletion, together with arithmetic-refinement
 and state-sum/Jones-conversion specifications. Smoothing, expansion, JSON operations,
 and verification additionally have concrete regressions; these are not universal
 geometric-correctness, parser-correctness, or polynomial-invariance proofs.
+`Neuna.Topology` separately provides abstract lift and ambient-isotopy results
+for crossing assignments, independent of the combinatorial representation.
 Import `Tests` for extracted regression checks and `Examples` for the existing
 worked examples and their accompanying checks.
 -/

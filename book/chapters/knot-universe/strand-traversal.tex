@@ -87,8 +87,8 @@ Since $\alpha^{-1}=\alpha$ and $\rho^{-1}=\rho$, we have
 In the standard dart representation, the definition
 requires only an edge lookup and the addition of two
 to the port coordinate modulo four.
-The Lean declarations \leanref{QuadDart.pathNext} and
-\leanref{QuadDart.pathPerm} implement the step and its
+The Lean declarations \leanref{Neuna.CombinatorialMaps.pathNext} and
+\leanref{Neuna.CombinatorialMaps.pathPerm} implement the step and its
 associated permutation, respectively. The latter uses
 \lean{M.edge.trans (oppositePerm n)}, since
 \lean{Equiv.trans} applies its first equivalence before
@@ -348,15 +348,15 @@ $d$ and $\alpha(d)$ for some dart $d$, contrary to
 \cref{thm:two-traversals-per-strand}.
 \end{proof}
 
-In the formal development, \leanref{QuadDart.pathOf} and
-\leanref{QuadDart.paths} represent the individual traversal
+In the formal development, \leanref{Neuna.CombinatorialMaps.pathOf} and
+\leanref{Neuna.CombinatorialMaps.paths} represent the individual traversal
 cycles and their collection. The conjugation identity and
 absence of self-reversing cycles are established in
-\leanref{QuadDart.edge_conj_pathPerm} and
-\leanref{QuadDart.not_sameCycle_edge}, respectively.
+\leanref{Neuna.CombinatorialMaps.edge_conj_pathPerm} and
+\leanref{Neuna.CombinatorialMaps.not_sameCycle_edge}, respectively.
 The reverse cycle is represented by
-\leanref{QuadDart.reversePath}. The dart-counting identity
-is proved in \leanref{QuadDart.sum_path_lengths}.
+\leanref{Neuna.CombinatorialMaps.reversePath}. The dart-counting identity
+is proved in \leanref{Neuna.CombinatorialMaps.sum_path_lengths}.
 
 \begin{exercise}\label{ex:trefoil-reverse-traversal}
 Find the cycle of $\psi_-$ containing $(1,3)$ in

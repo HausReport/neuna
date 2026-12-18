@@ -1,6 +1,11 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
-public import QuadDart.OrientedDiagram
+public import Neuna.Representations.OrientedDiagram
 public import Neuna.CombinatorialMaps.GroupTheory.Traversal
 public import Neuna.Representations.GaussCode
 
@@ -17,7 +22,7 @@ Only the map supplies the successive encounters, their roles and signs.
 
 @[expose] public section
 
-namespace QuadDart.Representations
+namespace Neuna.Representations.GaussDart
 
 open Neuna.CombinatorialMaps
 
@@ -221,7 +226,7 @@ def BasedDiagram.walk (B : BasedDiagram) : ℕ → Dart B.n → Component
   | k + 1, d => B.read d :: B.walk k (nextIncoming B.diagram d)
 
 /-- Read ordered signed encounters from the dart wiring. -/
-def BasedDiagram.toNeuna (B : BasedDiagram) : Diagram :=
+def BasedDiagram.toGaussCode (B : BasedDiagram) : Diagram :=
   B.slots.map fun
     | none => []
     | some t => B.walk t.length t.start
@@ -298,15 +303,15 @@ end Gauss
 
 /-- A successful import certifies structural validity and exact reconstruction.
 Completeness for all well-formed codes is a separate obligation. -/
-def fromNeuna (D : Diagram) : Option BasedDiagram := do
+def fromGaussCode (D : Diagram) : Option BasedDiagram := do
   guard (wellFormedCheck D)
   let B ← Gauss.candidate D
-  guard (B.toNeuna == D)
+  guard (B.toGaussCode == D)
   return B
 
-theorem fromNeuna_sound {D : Diagram} {B : BasedDiagram} (h : fromNeuna D = some B) :
-    WellFormed D ∧ B.toNeuna = D := by
-  unfold fromNeuna at h
+theorem fromGaussCode_sound {D : Diagram} {B : BasedDiagram} (h : fromGaussCode D = some B) :
+    WellFormed D ∧ B.toGaussCode = D := by
+  unfold fromGaussCode at h
   cases hw : wellFormedCheck D with
   | false => simp [hw] at h
   | true =>
@@ -314,14 +319,14 @@ theorem fromNeuna_sound {D : Diagram} {B : BasedDiagram} (h : fromNeuna D = some
     cases hc : Gauss.candidate D with
     | none => simp [hw, hc] at h
     | some A =>
-      by_cases he : A.toNeuna = D
+      by_cases he : A.toGaussCode = D
       · have hab : A = B := by simpa [hw, hc, he] using h
         exact hab ▸ he
       · simp [hw, hc, he] at h
 
-theorem fromNeuna_injective {D E : Diagram} {B : BasedDiagram}
-    (hd : fromNeuna D = some B) (he : fromNeuna E = some B) : D = E :=
-  (fromNeuna_sound hd).2.symm.trans (fromNeuna_sound he).2
+theorem fromGaussCode_injective {D E : Diagram} {B : BasedDiagram}
+    (hd : fromGaussCode D = some B) (he : fromGaussCode E = some B) : D = E :=
+  (fromGaussCode_sound hd).2.symm.trans (fromGaussCode_sound he).2
 
 namespace Gauss
 
@@ -353,13 +358,14 @@ def withDefaultBases (D : OrientedDiagram n) : BasedDiagram :=
   ⟨n, D, fun v => v.val + 1,
     Gauss.traversals D [] (Gauss.visits D) ++ List.replicate D.freeCircles none⟩
 
-def toNeuna (D : OrientedDiagram n) : Diagram :=
-  (withDefaultBases D).toNeuna
+def toGaussCode (D : OrientedDiagram n) : Diagram :=
+  (withDefaultBases D).toGaussCode
 
-theorem toNeuna_unlink (m : ℕ) : toNeuna (OrientedDiagram.unlink m) = List.replicate m [] := by
-  simp [toNeuna, withDefaultBases, Gauss.visits, Gauss.traversals,
+theorem toGaussCode_unlink (m : ℕ) :
+    toGaussCode (OrientedDiagram.unlink m) = List.replicate m [] := by
+  simp [toGaussCode, withDefaultBases, Gauss.visits, Gauss.traversals,
     Neuna.CombinatorialMaps.Traversal.starts,
-    BasedDiagram.toNeuna,
+    BasedDiagram.toGaussCode,
     OrientedDiagram.unlink]
 
-end QuadDart.Representations
+end Neuna.Representations.GaussDart

@@ -579,26 +579,50 @@ two strictly positive differences. Each intermediate
 lift is therefore an embedding. The resulting family
 of embeddings is continuous in both $x$ and $t$.
 
-This is an isotopy of the embedded strand domain, rather
-than yet a proof of ambient isotopy of the whole of
-three-dimensional space. We will return to this distinction
-in our discussion of knot equivalence.
+This gives an isotopy of embeddings. Can we move the entire
+ambient space along with the lifted strands?
+
+\paragraph{Normalized lifts.}
+For normalized heights the answer is yes when $Y$ is also normal,
+as it is for the plane. A vertical translation moves all points
+over a given base point by the same amount. Thus we need to know
+whether the displacement $h_1-h_0$ is constant on each fiber of $p$.
+
+On a singleton fiber there is nothing to check. At a crossing both
+heights assign one to the overpass and zero to the underpass, so
+the displacement vanishes on both branches. It therefore defines
+a function on $p(X)$. This function is continuous because the
+continuous surjection $X\to p(X)$ from a compact space to a Hausdorff
+space is a quotient map. The image $p(X)$ is compact and hence closed
+in $Y$. By the Tietze extension theorem there is a continuous
+$G:Y\to\mathbb R$ with $G(p(x))=h_1(x)-h_0(x)$.
+\index{Tietze extension theorem}
+
+For $0\leq t\leq 1$ define a vertical shear of $Y\times\mathbb R$ by
+\[
+    H_t(y,z)=(y,z+tG(y)),\qquad H_t^{-1}(y,z)=(y,z-tG(y)).
+\]
+Both families are jointly continuous in time and position.
+Since $H_0$ is the identity and
+\[
+    H_t(p(x),h_0(x))=(p(x),h_t(x)),
+\]
+this is an ambient isotopy preserving the projection throughout.
+For arbitrary strict heights the gap between the branches can change.
+A translation alone cannot change that gap.
 
 \paragraph{Lean.}
-The file \texttt{QuadDart/UrysohnsLemma.lean} formalizes the
+The file \texttt{Neuna/Topology/HeightLifts.lean} formalizes the
 abstract lifting argument. Its central declarations are
-\par\noindent\leanref{QuadDart.lift_injective_iff},
-\par\noindent\leanref{QuadDart.lift_isClosedEmbedding},
-\par\noindent and
-\par\noindent\leanref{QuadDart.exists_lift_embedding}.
+\par\noindent\leanref{Neuna.Topology.lift_injective_iff},
+\par\noindent\leanref{Neuna.Topology.lift_isClosedEmbedding},
+\par\noindent and \leanref{Neuna.Topology.exists_lift_embedding}.
 \par
-The predicate \leanref{QuadDart.CrossingFibers} expresses
-the condition that distinct points in a common fiber
-constitute an over/under pair. The normalized height theorem
-uses Urysohn separation. The file also proves an ambient
-isotopy result for normalized continuous lifts of a fixed
-projection,
-\par\noindent\leanref{QuadDart.normalized_lifts_ambient_isotopic}.
+The predicate \leanref{Neuna.Topology.CrossingFibers} requires
+distinct points in a common fiber to form an over/under pair.
+Urysohn separation supplies a normalized height. The ambient
+isotopy for two normalized lifts is formalized in
+\par\noindent\leanref{Neuna.Topology.normalized_lifts_ambient_isotopic}.
 \par
 The existence of a suitable polygonal projection from a
 combinatorial universe, the geometric strand realization,

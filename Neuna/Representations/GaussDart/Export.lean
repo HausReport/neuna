@@ -1,6 +1,11 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
-public import QuadDart.Representations.Neuna
+public import Neuna.Representations.GaussDart.Basic
 
 /-!
 # Exact coverage of oriented Gauss traversals
@@ -11,7 +16,7 @@ The exported encounters are a permutation of the two local visits per vertex.
 
 @[expose] public section
 
-namespace QuadDart.Representations
+namespace Neuna.Representations.GaussDart
 
 open Neuna.CombinatorialMaps
 
@@ -117,10 +122,10 @@ theorem BasedDiagram.walk_eq (B : BasedDiagram) (k : ℕ) (d : Dart B.n) :
     rfl
 
 theorem encounters_perm :
-    (encounters (toNeuna D)).Perm ((visits D).map (withDefaultBases D).read) := by
+    (encounters (toGaussCode D)).Perm ((visits D).map (withDefaultBases D).read) := by
   apply List.Perm.trans _ ((traversal_perm D).map (withDefaultBases D).read)
   apply List.Perm.of_eq
-  simp only [encounters, toNeuna, BasedDiagram.toNeuna, withDefaultBases, traversals,
+  simp only [encounters, toGaussCode, BasedDiagram.toGaussCode, withDefaultBases, traversals,
     List.map_append, List.map_replicate, List.flatten_append, List.flatten_replicate_nil,
     List.append_nil, List.map_map, List.flatMap_def, List.map_flatten]
   congr 1
@@ -130,7 +135,7 @@ theorem encounters_perm :
   simp only [Function.comp_apply, orbit_eq_cycle D hv, BasedDiagram.walk_eq, length_cycle]
   rfl
 
-theorem encounters_length : (encounters (toNeuna D)).length = 2 * n := by
+theorem encounters_length : (encounters (toGaussCode D)).length = 2 * n := by
   erw [(encounters_perm D).length_eq, List.length_map, visits_length]
 
 /-- Each vertex contributes one encounter of each strand, sharing the same sign. -/
@@ -147,7 +152,7 @@ def vertexCode (v : Fin n) : Component :=
   [⟨v.val + 1, .over, crossingSign D v⟩, ⟨v.val + 1, .under, crossingSign D v⟩]
 
 theorem encounters_perm_vertices :
-    (encounters (toNeuna D)).Perm ((List.finRange n).flatMap (vertexCode D)) := by
+    (encounters (toGaussCode D)).Perm ((List.finRange n).flatMap (vertexCode D)) := by
   apply (encounters_perm D).trans
   erw [visits_eq, List.map_flatMap]
   generalize List.finRange n = vs
@@ -158,7 +163,7 @@ theorem encounters_perm_vertices :
     exact (read_pair D v).append ih
 
 theorem count_crossing (v : Fin n) :
-    (encounters (toNeuna D)).countP (fun e => decide (e.crossing = v.val + 1)) = 2 := by
+    (encounters (toGaussCode D)).countP (fun e => decide (e.crossing = v.val + 1)) = 2 := by
   rw [(encounters_perm_vertices D).countP_eq, List.countP_flatMap,
     List.sum_map_eq_nsmul_single v]
   · rw [List.count_eq_one_of_mem (List.nodup_finRange n) (List.mem_finRange v), one_smul]
@@ -167,25 +172,25 @@ theorem count_crossing (v : Fin n) :
     have h : w.val ≠ v.val := fun he => hw (Fin.ext he)
     simp [vertexCode, h]
 
-theorem export_nonempty_iff : toNeuna D ≠ [] ↔ 0 < n ∨ 0 < D.freeCircles := by
+theorem export_nonempty_iff : toGaussCode D ≠ [] ↔ 0 < n ∨ 0 < D.freeCircles := by
   constructor
   · contrapose!
     rintro ⟨hn, hc⟩
     obtain rfl := Nat.eq_zero_of_le_zero hn
-    simp [toNeuna, BasedDiagram.toNeuna, withDefaultBases, visits, traversals, starts,
+    simp [toGaussCode, BasedDiagram.toGaussCode, withDefaultBases, visits, traversals, starts,
       Nat.eq_zero_of_le_zero hc]
   · rintro (hn | hc) h
     · have he := encounters_length D
       rw [h] at he
       simp [encounters] at he
       omega
-    · simp [toNeuna, BasedDiagram.toNeuna, withDefaultBases] at h
+    · simp [toGaussCode, BasedDiagram.toGaussCode, withDefaultBases] at h
       omega
 
 /-- Exact domain of the exporter. The empty map with no free circles is
 the only oriented diagram that exports to a structurally invalid code. -/
-theorem toNeuna_wellFormed_iff :
-    WellFormed (toNeuna D) ↔ 0 < n ∨ 0 < D.freeCircles := by
+theorem toGaussCode_wellFormed_iff :
+    WellFormed (toGaussCode D) ↔ 0 < n ∨ 0 < D.freeCircles := by
   refine ⟨fun h => (export_nonempty_iff D).mp h.1, fun h => ⟨(export_nonempty_iff D).mpr h, ?_⟩⟩
   intro e he
   rw [(encounters_perm_vertices D).mem_iff, List.mem_flatMap] at he
@@ -197,4 +202,4 @@ theorem toNeuna_wellFormed_iff :
   · refine ⟨Nat.succ_pos _, count_crossing D v, (encounters_perm_vertices D).mem_iff.mpr ?_⟩
     exact List.mem_flatMap.mpr ⟨v, hv, List.mem_cons_self⟩
 
-end QuadDart.Representations
+end Neuna.Representations.GaussDart

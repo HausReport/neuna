@@ -1,22 +1,26 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
-public import QuadDart.Diagnostics
-public import QuadDart.Representations.Handedness
+public import Neuna.Diagnostics
+public import Neuna.Representations.GaussDart.Handedness
 public import Neuna.Knots
-meta import QuadDart.Diagnostics
-meta import QuadDart.Representations.Handedness
+meta import Neuna.Diagnostics
+meta import Neuna.Representations.GaussDart.Handedness
 meta import Neuna.Knots
 
 /-!
 # Diagnostics for independent curls and the Neuna catalog
 -/
 
-namespace QuadDart.Examples
+namespace Examples.Diagnostics
 
 open Neuna.CombinatorialMaps
 
-open Representations Neuna
-open Neuna.Representations
+open Neuna Neuna.Representations Neuna.Representations.GaussDart
 
 public def catalog : List (String × Diagram) :=
   [("Right-handed trefoil", trefoilRight), ("Left-handed trefoil", trefoilLeft),
@@ -34,12 +38,12 @@ set_option linter.hashCommand false
 #guard graphCount (adjacentAMap 2) == 2 && genus (adjacentAMap 2) == 0
 #guard graphCount (oppositeMap 2) == 2 && genus (oppositeMap 2) == 2
 #guard graphCount (oppositeMap 0) == 0 && genus (oppositeMap 0) == 0
-#guard catalog.all (fun p => (diagnosticsFromNeuna p.1 p.2).isOk)
-#guard (diagnosticsFromNeuna "Empty" []).isOk == false
+#guard catalog.all (fun p => (diagnosticsFromGaussCode p.1 p.2).isOk)
+#guard (diagnosticsFromGaussCode "Empty" []).isOk == false
 
 /-- Compare the imported wiring and orientation directly with the hand-wired curl. -/
 private def matchesCurl (s : Sign) (expected : OrientedDiagram 1) : Bool := Id.run do
-  let some B := fromNeuna [[⟨1, .over, s⟩, ⟨1, .under, s⟩]] | return false
+  let some B := fromGaussCode [[⟨1, .over, s⟩, ⟨1, .under, s⟩]] | return false
   if h : B.n = 1 then
     let D : OrientedDiagram 1 := h ▸ B.diagram
     return decide (∀ d : Dart 1, D.edge d = expected.edge d ∧
@@ -49,4 +53,4 @@ private def matchesCurl (s : Sign) (expected : OrientedDiagram 1) : Bool := Id.r
 #guard matchesCurl .positive positiveCurl
 #guard matchesCurl .negative negativeCurl
 
-end QuadDart.Examples
+end Examples.Diagnostics

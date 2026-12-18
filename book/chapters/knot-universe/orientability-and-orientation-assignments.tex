@@ -257,13 +257,14 @@ each dart of each orientation requires $\Theta(n2^s)$ time when
 $n>0$; the output itself has that size. One may instead represent an
 assignment by its $s$ choices and expand it only when needed.
 
-In Lean, \leanref{QuadDart.IsOrientation} expresses compatibility
+In Lean, \leanref{Neuna.CombinatorialMaps.IsOrientation} expresses compatibility
 using a Boolean function whose true values denote incoming darts.
 The equivalence between compatible orientations and traversal
 choices is established by
-\par\noindent\leanref{QuadDart.pathChoiceEquivOrientation}.
+\par\noindent\leanref{Neuna.CombinatorialMaps.pathChoiceEquivOrientation}.
 \par
-The existence theorem is \leanref{QuadDart.orientation_exists}.
+The existence theorem is
+\leanref{Neuna.CombinatorialMaps.orientation_exists}.
 The Lean convention selects the incoming rather than the outgoing
 cycle; taking the other cycle gives the convention used here.
 The numerical counting formula above is a mathematical consequence

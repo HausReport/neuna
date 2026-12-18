@@ -1,7 +1,12 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
 public import Neuna.CombinatorialMaps.GroupTheory.Rebasing
-public import QuadDart.Representations.Export
+public import Neuna.Representations.GaussDart.Export
 
 /-!
 # Recovering traversals from cyclic wiring
@@ -12,7 +17,7 @@ opposite pair exactly once. No assumptions on labels or signs are needed.
 
 public section
 
-namespace QuadDart.Representations.Gauss
+namespace Neuna.Representations.GaussDart.Gauss
 
 open Neuna.CombinatorialMaps Neuna.CombinatorialMaps.Traversal
 
@@ -141,4 +146,4 @@ theorem assemble_exists (h : Transversal cs) :
   · rename_i hbad
     exact (hbad ⟨fun d => (step d).1, hn, fun d => (step d).2, ho⟩).elim
 
-end QuadDart.Representations.Gauss
+end Neuna.Representations.GaussDart.Gauss

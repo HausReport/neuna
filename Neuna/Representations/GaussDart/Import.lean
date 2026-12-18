@@ -1,7 +1,12 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
-public import QuadDart.Representations.Wiring
-public import QuadDart.Representations.Circles
+public import Neuna.Representations.GaussDart.Wiring
+public import Neuna.Representations.GaussDart.Circles
 
 /-!
 # Completeness of signed Gauss code import
@@ -12,7 +17,7 @@ orientation, and the cyclic wiring determines the complete based traversal.
 
 public section
 
-namespace QuadDart.Representations
+namespace Neuna.Representations.GaussDart
 
 open Neuna.CombinatorialMaps
 
@@ -135,7 +140,7 @@ private theorem reconstruct (hw : WellFormed X) (hl : Function.Injective L)
     (hg : ∀ e ∈ encounters X, L (g e).1 = e.crossing ∧ (g e).2 = port e)
     (hs : ∀ v, L v ∈ labels X) :
     ∃ D, assemble (X.map (List.map g)) = some D ∧
-      (BasedDiagram.mk n D L ((X.map (List.map g)).map slot)).toNeuna = X := by
+      (BasedDiagram.mk n D L ((X.map (List.map g)).map slot)).toGaussCode = X := by
   let cs := X.map (List.map g)
   have ht := transversal hw hl hg hs
   obtain ⟨D, ha, hedge⟩ := assemble_exists ht
@@ -149,8 +154,8 @@ private theorem reconstruct (hw : WellFormed X) (hl : Function.Injective L)
     · contradiction
   refine ⟨D, ha, ?_⟩
   let B := BasedDiagram.mk n D L (cs.map slot)
-  change B.toNeuna = X
-  rw [BasedDiagram.toNeuna]
+  change B.toGaussCode = X
+  rw [BasedDiagram.toGaussCode]
   change ((X.map (List.map g)).map slot).map _ = X
   rw [List.map_map, List.map_map]
   conv => rhs; rw [← List.map_id X]
@@ -177,7 +182,7 @@ private theorem reconstruct (hw : WellFormed X) (hl : Function.Injective L)
 end Gauss
 private theorem candidate_complete {X : Diagram} (hw : WellFormed X)
     (L : List ℕ) (hl : L = (labels X).eraseDups) (hn : 0 < L.length) :
-    ∃ B, candidate X = some B ∧ B.toNeuna = X := by
+    ∃ B, candidate X = some B ∧ B.toGaussCode = X := by
   let g (e : Encounter) : Dart L.length :=
     (locate L e).getD (⟨0, hn⟩, 0)
   have hloc (e) (he : e ∈ encounters X) :
@@ -207,15 +212,15 @@ private theorem candidate_complete {X : Diagram} (hw : WellFormed X)
   rw [← hl, hm]
   simp [ha]
 
-/-- All structurally valid Neuna codes import successfully, including arbitrary
+/-- All structurally valid Gauss codes import successfully, including arbitrary
 positive labels, singleton components and any number of empty slots. -/
-theorem fromNeuna_complete {X : Diagram} (hw : WellFormed X) :
-    ∃ B, fromNeuna X = some B := by
+theorem fromGaussCode_complete {X : Diagram} (hw : WellFormed X) :
+    ∃ B, fromGaussCode X = some B := by
   by_cases hn : 0 < (labels X).eraseDups.length
   · obtain ⟨B, hb, he⟩ := candidate_complete hw _ rfl hn
     refine ⟨B, ?_⟩
     have hcheck := (wellFormedCheck_eq_true_iff X).mpr hw
-    simp [fromNeuna, hcheck, hb, he]
+    simp [fromGaussCode, hcheck, hb, he]
   · have hx : X = unlink X.length := by
       have hem : (labels X).eraseDups = [] := List.length_eq_zero_iff.mp (by omega)
       have hnil : ∀ c ∈ X, c = [] := by
@@ -230,7 +235,7 @@ theorem fromNeuna_complete {X : Diagram} (hw : WellFormed X) :
     obtain ⟨B, hb, _⟩ := import_unlink X.length (List.length_pos_iff.mpr hw.1)
     exact ⟨B, by rw [hx]; exact hb⟩
 
-theorem fromNeuna_iff (X : Diagram) : (∃ B, fromNeuna X = some B) ↔ WellFormed X :=
-  ⟨fun ⟨_, h⟩ => (fromNeuna_sound h).1, fromNeuna_complete⟩
+theorem fromGaussCode_iff (X : Diagram) : (∃ B, fromGaussCode X = some B) ↔ WellFormed X :=
+  ⟨fun ⟨_, h⟩ => (fromGaussCode_sound h).1, fromGaussCode_complete⟩
 
-end QuadDart.Representations
+end Neuna.Representations.GaussDart

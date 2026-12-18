@@ -1,6 +1,11 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
-public import QuadDart.Representations.Neuna
+public import Neuna.Representations.GaussDart.Basic
 
 /-!
 # Changes of coordinates for oriented diagrams and signed Gauss codes
@@ -11,7 +16,7 @@ of first encounter. Neither relation includes Reidemeister moves.
 
 @[expose] public section
 
-namespace QuadDart.Representations
+namespace Neuna.Representations.GaussDart
 
 open Neuna.CombinatorialMaps
 open Neuna.Representations
@@ -85,4 +90,4 @@ def diagramSetoid : Setoid LinkDiagram where
   iseqv := ⟨fun _ => ⟨DiagramIso.refl _⟩, fun ⟨f⟩ => ⟨f.symm⟩,
     fun ⟨f⟩ ⟨g⟩ => ⟨f.trans g⟩⟩
 
-end QuadDart.Representations
+end Neuna.Representations.GaussDart

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
 public import Neuna.CombinatorialMaps.Alternating
@@ -74,7 +79,7 @@ theorem.
 
 public section
 
-namespace QuadDart.Examples.KauffmanOnKnots
+namespace Examples.KauffmanExercise23
 
 open Neuna.CombinatorialMaps
 
@@ -94,4 +99,4 @@ theorem alternating_assignment_exists_unique
         ∃ c : ZMod 2, ∀ d, b.label d = a.label d + c :=
   Neuna.CombinatorialMaps.alternating_assignment_exists_unique M hp hn hc
 
-end QuadDart.Examples.KauffmanOnKnots
+end Examples.KauffmanExercise23

@@ -163,7 +163,7 @@ tangles, and matched oriented sides for fundamental polygons. See `figures/local
 `\Jones{D}`, `\Quandle{K}` and `\diagramiso`. Composition acts right to left.
 Ports increase clockwise from north. A southbound overpass and eastbound
 underpass give positive determinant in the right/up frame. This follows
-QuadDart's `Representations/Handedness.lean` and `Representations/Neuna.lean`.
+Neuna’s Handedness.lean and Basic.lean in Neuna/Representations/GaussDart/.
 Neuna's `Smoothing.lean` preserves traversal for positive A and negative B.
 
 ### Bibliography and indexes

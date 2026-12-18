@@ -1,15 +1,20 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
 public import Neuna.CombinatorialMaps.GraphComponents
-import QuadDart.OrientedDiagram
+import Neuna.Representations.OrientedDiagram
 
 /-!
 # Small maps distinguishing Euler characteristic from planarity
 -/
 
-namespace QuadDart.Examples
+namespace Examples.Genus
 
-open Neuna.CombinatorialMaps
+open Neuna.CombinatorialMaps Neuna.Representations
 
 example : (OrientedDiagram.unlink 1).componentCount = 1 := by simp
 example : IsPlanar (OrientedDiagram.unlink 1).toMap4 := isPlanar_empty _
@@ -66,4 +71,4 @@ example : eulerChar mixed = 2 ∧ totalGenus mixed = 1 ∧ ¬ IsPlanar mixed := 
   rw [IsPlanar]
   omega
 
-end QuadDart.Examples
+end Examples.Genus

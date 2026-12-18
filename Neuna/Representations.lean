@@ -9,3 +9,5 @@ public import Neuna.Representations.GaussCode
 public import Neuna.Representations.ReidemeisterOne
 public import Neuna.Representations.LabelHistory
 public import Neuna.Representations.GaussCodeIO
+public import Neuna.Representations.OrientedDiagram
+public import Neuna.Representations.GaussDart

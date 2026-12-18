@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
 public import Neuna.CombinatorialMaps.Orientation
@@ -11,7 +16,7 @@ or connectivity condition is imposed.
 
 @[expose] public section
 
-namespace QuadDart
+namespace Neuna.Representations
 
 open Neuna.CombinatorialMaps
 
@@ -46,4 +51,4 @@ def unlink (m : ℕ) : OrientedDiagram 0 where
   rw [h, zero_add]
 
 end OrientedDiagram
-end QuadDart
+end Neuna.Representations

@@ -1,6 +1,11 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
-public import QuadDart.Representations.Equivalence
+public import Neuna.Representations.GaussDart.Equivalence
 public import Neuna.Knots.Unlink
 
 /-!
@@ -9,19 +14,19 @@ public import Neuna.Knots.Unlink
 
 public section
 
-namespace QuadDart.Representations
+namespace Neuna.Representations.GaussDart
 
 open Neuna.CombinatorialMaps
 open Neuna
 open Neuna.Representations
 
 theorem export_unlink_wellFormed (m : ℕ) (hm : 0 < m) :
-    WellFormed (toNeuna (OrientedDiagram.unlink m)) := by
-  rw [toNeuna_unlink]
+    WellFormed (toGaussCode (OrientedDiagram.unlink m)) := by
+  rw [toGaussCode_unlink]
   exact unlink_wellFormed m hm
 
 theorem import_unlink (m : ℕ) (hm : 0 < m) :
-    ∃ B, fromNeuna (unlink m) = some B ∧ B.n = 0 ∧ B.diagram.freeCircles = m := by
+    ∃ B, fromGaussCode (unlink m) = some B ∧ B.n = 0 ∧ B.diagram.freeCircles = m := by
   have hw := (wellFormedCheck_eq_true_iff _).mpr (unlink_wellFormed m hm)
   have hf : encounters (unlink m) = [] := by simp [encounters, unlink]
   have hc : (unlink m).mapM (List.mapM (Gauss.locate [])) =
@@ -33,11 +38,11 @@ theorem import_unlink (m : ℕ) (hm : 0 < m) :
       unfold unlink at *
       simp [List.replicate_succ, List.mapM_cons, ih]
   unfold unlink at hw hf hc ⊢
-  unfold fromNeuna Gauss.candidate
+  unfold fromGaussCode Gauss.candidate
   rw [hw, hf]
   rw [show (List.map Encounter.crossing []).eraseDups = [] from rfl]
   dsimp only
   rw [hc]
-  simp [Gauss.assemble, Gauss.slot, BasedDiagram.toNeuna]
+  simp [Gauss.assemble, Gauss.slot, BasedDiagram.toGaussCode]
 
-end QuadDart.Representations
+end Neuna.Representations.GaussDart

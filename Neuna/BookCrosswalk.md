@@ -12,9 +12,8 @@ modules move or the book's active structure changes.
 ## Completed groundwork
 
 - ~~[x] The active book structure groups Graphs, Combinatorial Maps, and Knot Universes in Part I, and Knots and Links in Part II.~~
-- ~~[x] Neuna and QuadDart have separate library roots and Lake targets.~~
-- ~~[x] Between these libraries, imports currently flow only from QuadDart to Neuna; Neuna does not import QuadDart.~~
-- ~~[x] The main interoperability seam has been identified in `QuadDart/Representations/`, including the Neuna, import/export, equivalence, wiring, handedness, and linking modules.~~
+- ~~[x] All library modules use the single `Neuna` root and canonical topic namespaces.~~
+- ~~[x] Gauss code and dart conversion now lives in `Neuna/Representations/GaussDart/`, including import/export, equivalence, wiring and handedness. Linking lives in Neuna.Metrics.~~
 - ~~[x] Establish an initial chapter-to-module-family map below.~~
 
 ## Current crosswalk
@@ -24,7 +23,7 @@ modules move or the book's active structure changes.
 | **Part I, Chapter I: Graphs** (`book/chapters/foundations.tex`) | `Neuna/GraphTheory/` for generic finite endpoint multigraphs; `Neuna/CombinatorialMaps/GraphSearch.lean` for map-specific graph search over four-valent darts | ~~The general handshaking lemma is `Neuna.GraphTheory.EndpointGraph.degree_sum_eq_two_mul_card`; cut size modulo two is the degree sum on the chosen vertex set, and even-degree vertex sets have even cuts (`EndpointGraph.edgeCut_card_mod_two`, `EndpointGraph.edgeCut_card_even_of_even_degrees`). `Tests/GraphTheory.lean` checks loops and parallel edges.~~ Identify further useful correspondences and apply cut parity to bridge exclusion; expand the formal library to mirror expository coverage inasmuch as it improves the library. |
 | **Part I, Chapter II: Combinatorial Maps** (`book/chapters/combinatorial-maps.tex`) | `Neuna/CombinatorialMaps/` in `Neuna.CombinatorialMaps`, including map primitives, face/edge/path theory, connectivity, Euler characteristic and genus, duality, checkerboard coloring, graph search/components, traversal, and homology | ~~The Chapter-II map API has canonical module paths and namespace. Map-specific `GroupTheory/` traversal and `Homology/` support, including the linear-algebra exactness dependency, are within this area. The category umbrella is `Neuna.CombinatorialMaps`; generic graph foundations remain in `Neuna/GraphTheory/`.~~ Record section-level correspondences and identify more useful links between the chapter and API. |
 | **Part I, Chapter III: Knot Universes** (`book/chapters/knot-universe.tex`) | `Neuna/KnotUniverses/` in `Neuna.KnotUniverses` for construction, enumeration, soundness/completeness, and bicycle universes; executable enumeration in `book/code/canonical_universes.py` | ~~The Lean universe modules have canonical paths and namespace, and their umbrella is `Neuna.KnotUniverses`.~~ The Lean files formalize construction and characterization results; the Python program is a separate computational artifact, not a verified canonicalization procedure. Map the book's construction and algorithm sections to the relevant definitions, theorems, and validation boundaries. |
-| **Part II, Chapter IV: Knots and Links** (`book/chapters/knots-and-links.tex`) | `Neuna/Representations/`, `Neuna/Knots/`, `Neuna/Bracket/`, `Neuna/Metrics/`, and `Neuna/Algebra/`; interoperability in `QuadDart/Representations/` | Neuna owns the signed Gauss-code representation and most knot/link invariant calculations. Relate each book section to its primary API and tests, while keeping named-knot examples separate from general theory. Representation bridges remain an integration layer. |
+| **Part II, Chapter IV: Knots and Links** (`book/chapters/knots-and-links.tex`) | `Neuna/Representations/`, `Neuna/Knots/`, `Neuna/Bracket/`, `Neuna/Metrics/`, and `Neuna/Algebra/`; interoperability in `Neuna/Representations/GaussDart/` | Neuna owns the signed Gauss-code representation and most knot/link invariant calculations. Relate each book section to its primary API and tests, while keeping named-knot examples separate from general theory. Representation bridges remain an integration layer. |
 
 The table is a subject-level map. In particular, a row does not claim that every
 statement in its chapter has been formalized, or that a listed Lean module
@@ -35,25 +34,27 @@ proves every claim made by the corresponding exposition.
 ```text
 Neuna/
   GraphTheory/          # generic incidence, rank, and cycle-space results
-  Representations/      # Gauss codes, I/O, allocation history, R1 moves
+  Representations/      # Gauss codes, oriented diagrams, conversion, I/O and R1
   Bracket/              # smoothing and symbolic bracket solution modules
-  Metrics/              # writhe, Kauffman bracket, and Jones calculations
+  Metrics/              # linking, writhe, Kauffman bracket and Jones calculations
   Algebra/               # sparse Laurent arithmetic and interpretation
   CombinatorialMaps/     # 4-valent maps, topology, traversal, and homology
   KnotUniverses/         # universe construction and characterization
+  Topology/              # abstract lift and ambient-isotopy results
   Knots/                 # existing named-knot catalog
 ```
 
 - ~~[x] The listed module families have canonical nested namespaces: `Neuna.GraphTheory`, `Neuna.Representations`, `Neuna.Bracket`, `Neuna.Metrics`, and `Neuna.Algebra`.~~
 - ~~[x] Category umbrellas (`Neuna.GraphTheory`, `Neuna.Representations`, `Neuna.Bracket`, `Neuna.Metrics`, and `Neuna.Algebra`) are re-exported by `Neuna.lean`.~~
-- ~~[x] Removed former flat Neuna module facades and former `QuadDart.GraphTheory` import facades. Moved declarations use their canonical namespaces; old fully qualified names are not duplicated as aliases.~~
+- ~~[x] Removed legacy module facades. Moved declarations use their canonical namespaces; old fully qualified names are not duplicated as aliases.~~
 - ~~[x] The graph handshaking result is `Neuna.GraphTheory.EndpointGraph.degree_sum_eq_two_mul_card`; edge indices preserve parallel edges and degree counts loops twice. Map-specific connectivity and search are in `Neuna.CombinatorialMaps`.~~
 
-The migration leaves `QuadDart/` for oriented diagrams, representation
-interoperability, diagnostics, worked examples, and remaining QuadDart-specific
-modules. Its sources may depend on canonical Neuna APIs; no Neuna source imports
-QuadDart. The old map-only umbrellas were removed or replaced by the root
-`QuadDart` umbrella for these remaining integration modules.
+Use Neuna.Representations.GaussDart.Basic for executable conversions and
+Neuna.Representations.GaussDart for the full proofs. The independent
+Neuna.Representations.OrientedDiagram model has no Gauss-code dependency.
+Neuna.Diagnostics combines graph and polynomial data. Examples.GaussDart
+and Examples.Diagnostics exercise these APIs. `Neuna/Topology/HeightLifts.lean`
+contains the representation-independent topological realization results.
 
 ## Remaining work
 
@@ -61,8 +62,7 @@ QuadDart. The old map-only umbrellas were removed or replaced by the root
   declarations and tests where clear. Unmatched exposition is not automatically
   missing formalization.
 - ~~[x] Identify the canonical `Neuna.CombinatorialMaps` API and migrate map
-  foundations, traversal, and homology support without creating a
-  Neuna-to-QuadDart cycle.~~
+  foundations, traversal, and homology support into the single library root.~~
 - ~~[x] Migrate the knot-universe construction and soundness/completeness
   modules under `Neuna.KnotUniverses`; keep Python computation distinct from
   Lean-verified results.~~

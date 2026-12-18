@@ -59,7 +59,8 @@ Here's my initial contribution. I'd eventually put this into a `ROADMAP.md` in N
 
 ### **Combinatorial topology and universes**
 
-This is a particularly fertile area given how much groundwork QuadDart already has.
+This is a particularly fertile area given how much groundwork the
+`Neuna.CombinatorialMaps` modules already provide.
 
 - Construct checkerboard colourings algorithmically.
 - Construct the dual graph of a combinatorial map.

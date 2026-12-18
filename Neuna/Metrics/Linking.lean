@@ -1,6 +1,11 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
-public import QuadDart.Representations.Handedness
+public import Neuna.Representations.GaussDart.Basic
 public import Neuna.CombinatorialMaps.Homology.Components
 
 /-!
@@ -9,11 +14,11 @@ public import Neuna.CombinatorialMaps.Homology.Components
 
 @[expose] public section
 
-namespace QuadDart.Representations
+namespace Neuna.Metrics
 
 open Neuna.CombinatorialMaps
 
-open Neuna
+open Neuna.Representations.GaussDart
 open Neuna.Representations
 
 /-- Convert the local oriented crossing sign to its integer value. -/
@@ -102,4 +107,4 @@ theorem twice_linkingNumber (D : OrientedDiagram n)
       (componentOf D.toMap4 s) (componentOf D.toMap4 t) :=
         Int.ediv_mul_cancel hdiv
 
-end QuadDart.Representations
+end Neuna.Metrics

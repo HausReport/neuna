@@ -459,17 +459,17 @@ This bound concerns the described algorithm, not the
 cost of every possible implementation of cycle
 membership.
 
-In QuadDart, \leanref{QuadDart.componentOf} constructs a
+In Neuna, \leanref{Neuna.CombinatorialMaps.componentOf} constructs a
 strand component by taking the union of the two traversal
 cycles in \cref{eq:strand-component-two-cycles}.
-The collection is represented by \leanref{QuadDart.components}.
-The theorem \leanref{QuadDart.pathCount_eq_twice_components}
+The collection is represented by \leanref{Neuna.CombinatorialMaps.components}.
+The theorem \leanref{Neuna.CombinatorialMaps.pathCount_eq_twice_components}
 establishes the two-to-one counting identity, and
-\leanref{QuadDart.card_components} proves that the
+\leanref{Neuna.CombinatorialMaps.card_components} proves that the
 computed component count agrees with the cardinality
 of this collection.
 
-The declaration \leanref{QuadDart.componentIntersection}
+The declaration \leanref{Neuna.CombinatorialMaps.componentIntersection}
 computes the common vertices of two components.
 
 \begin{exercise}\label{ex:strand-length-four-valent-nonplanar}

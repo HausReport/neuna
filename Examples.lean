@@ -9,3 +9,7 @@ public import Examples.ReidemeisterOneExamples
 public import Examples.SmoothingExamples
 public import Examples.SmoothingExpansionExamples
 public import Examples.BracketSolutions
+public import Examples.Diagnostics
+public import Examples.GaussDart
+public import Examples.Genus
+public import Examples.KauffmanExercise23

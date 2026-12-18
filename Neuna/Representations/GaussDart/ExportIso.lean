@@ -1,8 +1,13 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
 public import Neuna.CombinatorialMaps.GroupTheory.Rebasing
-public import QuadDart.Representations.Export
-public import QuadDart.Representations.Equivalence
+public import Neuna.Representations.GaussDart.Export
+public import Neuna.Representations.GaussDart.Equivalence
 
 /-!
 # Export respects oriented diagram isomorphisms
@@ -13,7 +18,7 @@ incoming cycles, up to reordering and changes of basepoint.
 
 public section
 
-namespace QuadDart.Representations
+namespace Neuna.Representations.GaussDart
 
 open Neuna.CombinatorialMaps
 
@@ -107,8 +112,8 @@ private noncomputable def component (A : OrientedDiagram n) (d : Dart n) :=
   (cycle (incomingPerm A) d).map (readDart A)
 
 private theorem export_eq (A : OrientedDiagram n) :
-    toNeuna A = (reps A).map (component A) ++ List.replicate A.freeCircles [] := by
-  simp only [toNeuna, BasedDiagram.toNeuna, withDefaultBases, traversals, List.map_append,
+    toGaussCode A = (reps A).map (component A) ++ List.replicate A.freeCircles [] := by
+  simp only [toGaussCode, BasedDiagram.toGaussCode, withDefaultBases, traversals, List.map_append,
     List.map_replicate, List.map_map]
   congr 1
   apply List.map_inj_left.mpr
@@ -147,8 +152,8 @@ private theorem append_circles {xs ys : Diagram} (m : ℕ)
   | cons h _ ih => exact .cons h ih
 
 theorem DiagramIso.export_match (f : DiagramIso D E) :
-    ∃ (r : Equiv.Perm ℕ) (Z : Diagram), r 0 = 0 ∧ Z.Perm (toNeuna E) ∧
-      List.Forall₂ List.IsRotated (relabel r (toNeuna D)) Z := by
+    ∃ (r : Equiv.Perm ℕ) (Z : Diagram), r 0 = 0 ∧ Z.Perm (toGaussCode E) ∧
+      List.Forall₂ List.IsRotated (relabel r (toGaussCode D)) Z := by
   obtain ⟨r, hz, hr⟩ := f.label_perm
   obtain ⟨zs, hp, hm⟩ := reps_match f
   refine ⟨r, zs.map (component E) ++ List.replicate E.freeCircles [], hz, ?_, ?_⟩
@@ -170,7 +175,7 @@ theorem DiagramIso.export_match (f : DiagramIso D E) :
 
 /-- Export with the proof that the code is structurally valid. -/
 def exportCode (A : LinkDiagram) : ValidCode :=
-  ⟨toNeuna A.val.2, (toNeuna_wellFormed_iff _).mpr A.property⟩
+  ⟨toGaussCode A.val.2, (toGaussCode_wellFormed_iff _).mpr A.property⟩
 
 private theorem valid_perm {X Y : Diagram} (h : X.Perm Y) (hy : WellFormed Y) :
     WellFormed X := by
@@ -199,4 +204,4 @@ theorem exportCode_respects {A B : LinkDiagram} (h : diagramSetoid.r A B) :
 def exportQuotient : Quotient diagramSetoid → Quotient gaussSetoid :=
   Quotient.map exportCode (fun _ _ => exportCode_respects)
 
-end QuadDart.Representations
+end Neuna.Representations.GaussDart

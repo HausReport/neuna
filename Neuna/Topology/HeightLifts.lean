@@ -1,9 +1,14 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
 public import Mathlib
 
 /-!
-# A topological realization lemma for crossing assignments
+# Height lifts, fiber separation and ambient isotopy
 
 This file isolates the part of crossing-assignment realization that does not
 depend on any particular combinatorial graph representation.
@@ -97,7 +102,7 @@ this extra requirement.
 
 open Set
 
-namespace QuadDart
+namespace Neuna.Topology
 
 variable {X Y Z : Type*}
 
@@ -494,4 +499,4 @@ theorem exists_ambient_flattening (hp : Continuous p) (hi : Function.Injective p
 
 end Ambient
 
-end QuadDart
+end Neuna.Topology

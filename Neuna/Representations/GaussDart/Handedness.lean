@@ -1,6 +1,11 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
 module
 
-public import QuadDart.Representations.Neuna
+public import Neuna.Representations.GaussDart.Basic
 
 /-!
 # Checking the crossing convention in the oriented plane
@@ -22,7 +27,7 @@ Closing south to east and west to north gives the negative curl.
 
 @[expose] public section
 
-namespace QuadDart.Representations
+namespace Neuna.Representations.GaussDart
 
 open Neuna.CombinatorialMaps
 open Neuna
@@ -70,10 +75,10 @@ def negativeCurl : OrientedDiagram 1 where
   consistent := by unfold IsOrientation; decide
   freeCircles := 0
 
-theorem positiveCurl_code : toNeuna positiveCurl = [[⟨1, .over, .positive⟩,
+theorem positiveCurl_code : toGaussCode positiveCurl = [[⟨1, .over, .positive⟩,
     ⟨1, .under, .positive⟩]] := by decide
 
-theorem negativeCurl_code : toNeuna negativeCurl = [[⟨1, .over, .negative⟩,
+theorem negativeCurl_code : toGaussCode negativeCurl = [[⟨1, .over, .negative⟩,
     ⟨1, .under, .negative⟩]] := by decide
 
-end QuadDart.Representations
+end Neuna.Representations.GaussDart

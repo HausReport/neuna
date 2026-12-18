@@ -76,11 +76,11 @@ left is only a display, not additional graph data.}
 
 In the formal development, the four-valent case is represented by assigning
 each dart a vertex and one of four local ports, then pairing darts across
-edges. The following excerpt shows the core data type used by QuadDart.
+edges. The following excerpt shows the core data type used by Neuna.
 
-\leaninput[caption={Darts and edge wiring in QuadDart},
-  label={lst:four-valent-map},source={QuadDart/Basic.lean},
-  firstline=12,lastline=33]{../QuadDart/Basic.lean}
+\leaninput[caption={Darts and edge wiring in Neuna},
+  label={lst:four-valent-map},source={Neuna/CombinatorialMaps/Basic.lean},
+  firstline=12,lastline=33]{../Neuna/CombinatorialMaps/Basic.lean}
 
 Here \lean{Dart n} is a vertex together with a port in $\mathbb{Z}/4\mathbb{Z}$.
 The permutation \lean{edge} pairs the two ends of each edge; its involutivity
