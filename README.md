@@ -1,116 +1,187 @@
 <p align="center">
   <img src="nuena-banner.svg"
-       alt="Neuna — computational knot theory in Lean 4"
+       alt="Neuna — Computational Knot Theory in Lean 4"
        width="100%">
 </p>
 
 # Neuna
 
-Neuna is a Lean 4 library and companion book about combinatorial and
-computational knot theory. It represents knot and link diagrams as finite data,
-provides executable operations and exact invariant calculations, and proves
-selected structural properties in Lean's kernel.
+**Computational knot theory, combinatorial mathematics, and formal proof
+in Lean 4.**
 
-The project is intentionally scoped: a formally checked calculation on a
-diagram encoding does not by itself prove that the encoding is geometrically
-realizable or that a polynomial is invariant under every Reidemeister move.
-The code distinguishes general theorems from concrete regressions and explains
-the limits of each result in its source documentation.
+Neuna is an open-source mathematical library and companion book exploring
+knot theory through finite combinatorial representations, executable
+algorithms, and machine-checked proofs.
 
-## What is here
+Beginning with graphs and combinatorial maps, the project develops the
+mathematical foundations needed to represent, construct, enumerate,
+and study knots and links computationally.
 
-The public library is re-exported by [`Neuna.lean`](Neuna.lean). Its main areas
-are:
+The library and book are developed together. The book emphasizes mathematical
+motivation and accessible proofs; the library makes those constructions
+executable and establishes selected results formally in Lean.
 
-- **Representations** — signed Gauss codes, oriented diagrams, validation, and
-  normalization.
-- **Graph theory, combinatorial maps, and knot universes** — finite structures
-  for studying diagrams, strands, and related constructions.
-- **Bracket and metrics** — smoothing and expansion, writhe, the Kauffman
-  bracket, Jones polynomials, and linking calculations.
-- **Algebra** — exact sparse Laurent-polynomial arithmetic.
-- **Knots and topology** — reusable named knot/link codes and separate
-  topological results.
-- **Verification** — JSON interchange and a command-line checker for submitted
-  smoothing expansions.
+## Mathematical scope
 
-The repository is organized around these complementary resources:
-
-| Path | Contents |
+| Area | Topics |
 | --- | --- |
-| [`Neuna/`](Neuna/) | The library, organized by mathematical subject. |
-| [`Examples/`](Examples/) | Worked examples and their accompanying checks. |
-| [`Tests/`](Tests/) | Standalone regression tests and parser probes. |
-| [`CLI/`](CLI/) | The expansion-verification launcher and fixture bridges. |
-| [`book/`](book/) | The developing LaTeX book, *Computational Knot Theory*. |
-| [`docs/`](docs/) | Supplementary notes and examples. |
-| [`docbuild/`](docbuild/) | The separate, optional HTML API-documentation project. |
+| Graph theory | Multigraphs, incidence matrices, cycle spaces |
+| Combinatorial maps | Darts, permutation representations, faces, duality, connectivity |
+| Surface topology | Euler characteristic, genus, cellular homology, planar exactness |
+| Knot universes | Strand traversal, components, orientations, checkerboard colouring |
+| Enumeration | Universe construction, canonical representations, symmetry |
+| Knot representations | Signed Gauss codes, crossing assignments, oriented diagrams |
+| Knot invariants | Writhe, linking calculations, Kauffman bracket, Jones polynomial |
+| Algebra | Exact sparse Laurent-polynomial arithmetic |
+| Verification | Executable checking of submitted smoothing expansions |
 
-## Build the Lean project
+### Selected formal results
 
-Install Lean and Lake using the [official instructions](https://lean-lang.org/install/).
-The checkout pins Lean **`v4.37.0-rc1`** in
-[`lean-toolchain`](lean-toolchain), with the matching Mathlib revision in
-[`lakefile.toml`](lakefile.toml). From the repository root:
+The library includes machine-checked results concerning:
+
+- Cellular chain complexes and exactness for spherical maps.
+- Existence of checkerboard colourings for planar knot universes.
+- Existence and connected-case uniqueness of alternating assignments,
+  up to global exchange of overpasses and underpasses.
+- Even intersection cardinality of distinct strand components
+  in planar universes.
+- Enumeration of compatible strand orientations.
+- Soundness and completeness of universe growth operations.
+- The structure, topology, and symmetries of bicycle universes.
+
+The project distinguishes general formal theorems, executable constructions,
+and regression tests on particular examples.
+
+## The book
+
+**Computational Knot Theory**
+
+*Combinatorial Representations, Algorithms, and Formal Proofs in Lean 4*
+
+By T. J. Willis.
+
+The accompanying [book](book/) develops the subject from its foundations,
+with mathematical proofs, diagrams, worked examples, exercises, algorithms,
+and connections to the Lean implementation.
+
+It is intended for advanced undergraduate and graduate students,
+mathematicians, and programmers interested in computational topology
+or formal mathematics.
+
+The book is a developing manuscript. Not every mathematical result
+presented in it has yet been formalized in Lean.
+
+## Getting started
+
+Install Lean and Lake using the
+[official installation instructions](https://lean-lang.org/install/).
 
 ```bash
+git clone https://github.com/HausReport/neuna.git
+cd neuna
 lake exe cache get
 lake build
 ```
 
-The default build checks the library, tests, examples, and
-`verify-expansion` executable. Warnings are treated as errors.
+The project pins its Lean and Mathlib versions in
+[`lean-toolchain`](lean-toolchain) and [`lakefile.toml`](lakefile.toml).
 
-For example, after importing `Neuna`, a simple calculation can be run with
-`lake env lean --run`:
+The default build checks the library, examples, tests, and verification
+executable.
+
+### First calculation
+
+Create a file named `Quickstart.lean`:
 
 ```lean
 import Neuna
 
 #eval Neuna.Metrics.writhe Neuna.trefoilRight
+-- 3
 ```
 
-## Verify a submitted expansion
-
-The command-line checker takes a trusted problem description and a submitted
-expansion:
+Then run:
 
 ```bash
-lake exe verify-expansion problem.json submission.json
+lake env lean Quickstart.lean
 ```
 
-It compares the submission with a reference computed by Neuna. Acceptance
-means agreement with the executable convention and input checks; it is not a
-proof of general smoothing correctness or geometric knot equivalence. See
-[`Neuna/Verifier.lean`](Neuna/Verifier.lean) for the API and
-[`book/README.md`](book/README.md) for the book's detailed build and authoring
-instructions.
+## Repository organization
 
-## Documentation
+| Directory | Contents |
+| --- | --- |
+| [`Neuna/`](Neuna/) | Mathematical library |
+| [`Examples/`](Examples/) | Worked computational and mathematical examples |
+| [`Tests/`](Tests/) | Regression tests |
+| [`CLI/`](CLI/) | Command-line utilities |
+| [`book/`](book/) | LaTeX source for the companion book |
+| [`docs/`](docs/) | Supplementary mathematical and technical documentation |
+| [`docbuild/`](docbuild/) | Optional HTML API documentation |
 
-Build the book from `book/` with LuaLaTeX and `latexmk`:
+The public library is re-exported through [`Neuna.lean`](Neuna.lean).
+
+## Building the book
+
+With LuaLaTeX, Biber, latexmk, and the required LaTeX packages installed,
+run from the repository root:
 
 ```bash
-cd book
-latexmk -gg -lualatex -interaction=nonstopmode -halt-on-error main.tex
+lake exe book
 ```
 
-The optional HTML API site is built from the repository root:
+This generates Git-based version information and builds the manuscript.
+
+See [`book/README.md`](book/README.md) for detailed instructions,
+including the LaTeX authoring workflow.
+
+## API documentation
+
+The optional HTML API documentation can be generated with:
 
 ```bash
 ./docbuild/build.sh
 ```
 
-See [`docbuild/README.md`](docbuild/README.md) for viewing the generated site
-and details of that separate build.
+See [`docbuild/README.md`](docbuild/README.md) for details.
+
+## Expansion verification
+
+Neuna also provides a command-line utility for checking submitted
+Kauffman bracket expansions:
+
+```bash
+lake exe verify-expansion problem.json submission.json
+```
+
+See [`Neuna/Verifier.lean`](Neuna/Verifier.lean) for the verification API.
+
+## Scope and limitations
+
+Neuna is an ongoing mathematical and formalization project.
+
+A machine-checked calculation on a diagram encoding does not, by itself,
+establish its geometric realizability or prove invariance under
+Reidemeister moves. The library distinguishes these obligations and
+documents which results have been formally established.
 
 ## Contributing
 
-Keep changes focused, preserve the pinned toolchain, and add standalone
-regressions under `Tests/`. When documenting or extending proofs, distinguish
-properties established for all inputs from checks on particular examples.
+Contributions, mathematical corrections, formal proofs, examples,
+and constructive criticism are welcome.
+
+Please preserve the pinned toolchain, keep changes focused, and
+distinguish general mathematical theorems from computational
+regression tests.
+
+## About the name
+
+Neuna takes its name from Neuna Fata, associated with Nona,
+one of the Roman Fates traditionally responsible for spinning
+the thread of life.
 
 ## License
 
-Copyright (c) 2026 T. J. Willis. Neuna is released under the
-[MIT License](LICENSE). Dependencies retain their own licenses.
+Copyright (c) 2026 T. J. Willis.
+
+Released under the [MIT License](LICENSE).
+Dependencies retain their respective licenses.
