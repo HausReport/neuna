@@ -14,6 +14,7 @@ meta import Neuna.Knots
 namespace QuadDart.Examples
 
 open Representations Neuna
+open Neuna.Representations
 
 public def catalog : List (String × Diagram) :=
   [("Right-handed trefoil", trefoilRight), ("Left-handed trefoil", trefoilLeft),

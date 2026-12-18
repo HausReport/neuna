@@ -12,6 +12,7 @@ public import QuadDart.Homology.Components
 namespace QuadDart.Representations
 
 open Neuna
+open Neuna.Representations
 
 /-- Convert the local oriented crossing sign to its integer value. -/
 def crossingSignInt (D : OrientedDiagram n) (v : Fin n) : ℤ :=

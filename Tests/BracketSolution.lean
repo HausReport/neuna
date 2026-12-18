@@ -5,10 +5,10 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.BracketSolution
+public import Neuna.Bracket.BracketSolution
 public import Neuna.Knots
 public import Examples.BracketSolutions
-public meta import Neuna.BracketSolution
+public meta import Neuna.Bracket.BracketSolution
 public meta import Neuna.Knots
 public meta import Examples.BracketSolutions
 
@@ -22,6 +22,7 @@ set_option linter.hashCommand false
 @[expose] public section
 namespace Tests.BracketSolution
 open Neuna
+open Neuna.Representations Neuna.Bracket Neuna.Metrics Neuna.Algebra
 
 /-- All displayed rows preserve the independently calculated bracket value. -/
 def rowsAgree (diagram : Diagram) : Bool :=

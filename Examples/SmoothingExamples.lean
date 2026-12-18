@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Smoothing
+public import Neuna.Bracket.Smoothing
 public import Neuna.Knots.Unknot
 public import Neuna.Knots.Unlink
 
@@ -15,6 +15,7 @@ public import Neuna.Knots.Unlink
 
 namespace Examples.SmoothingExamples
 open Neuna
+open Neuna.Representations Neuna.Bracket
 
 def positiveCurl : Diagram := [[⟨1, .over, .positive⟩, ⟨1, .under, .positive⟩]]
 def negativeCurl : Diagram := [[⟨1, .over, .negative⟩, ⟨1, .under, .negative⟩]]

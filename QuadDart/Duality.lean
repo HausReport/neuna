@@ -2,9 +2,9 @@ module
 
 public import QuadDart.Edge
 public import QuadDart.Face
-public import QuadDart.GraphTheory.Incidence
+public import Neuna.GraphTheory.Incidence
 public import QuadDart.Connectivity
-public import QuadDart.GraphTheory.IncidenceRank
+public import Neuna.GraphTheory.IncidenceRank
 
 /-!
 # Primal and dual graphs of a combinatorial map
@@ -48,7 +48,7 @@ darts of a connected map. The edge-step claims share the lemma `edge_eqvGen`.
 
 namespace QuadDart
 
-open GraphTheory
+open Neuna.GraphTheory
 
 /-- The edge associated with a dart, as an `Edge`. -/
 def edgeIndex (M : Map4 n) (d : Dart n) : Edge M :=

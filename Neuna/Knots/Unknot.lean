@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.GaussCode
+public import Neuna.Representations.GaussCode
 
 /-!
 # The crossing-free circle
@@ -13,8 +13,8 @@ public import Neuna.GaussCode
 `Neuna.unknot` is the chosen one-component code `[[]]`. Its structural-validity and
 component-count results record properties of this code. They do not recognize arbitrary unknot
 diagrams or establish a geometric classification. Concrete normalization regression tests live
-in `Tests.Knots`. The representation and general algorithms live in `Neuna.GaussCode`, which
-does not depend on this catalog entry.
+in `Tests.Knots`. The representation and general algorithms live in
+`Neuna.Representations.GaussCode`, which does not depend on this catalog entry.
 -/
 
 set_option linter.missingDocs true
@@ -22,6 +22,7 @@ set_option linter.missingDocs true
 @[expose] public section
 
 namespace Neuna
+open Neuna.Representations
 
 /--
 The chosen code for a single crossing-free oriented circle: one empty component.

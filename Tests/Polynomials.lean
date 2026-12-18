@@ -5,9 +5,9 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.JonesPolynomial
+public import Neuna.Metrics.JonesPolynomial
 public import Neuna.Knots
-public meta import Neuna.JonesPolynomial
+public meta import Neuna.Metrics.JonesPolynomial
 public meta import Neuna.Knots
 
 /-!
@@ -23,6 +23,7 @@ These concrete checks do not prove geometric invariance in general.
 
 namespace Tests.Polynomials
 open Neuna
+open Neuna.Representations Neuna.Bracket Neuna.Metrics Neuna.Algebra
 
 /-- Positive one-crossing fixture for normalization calibration. -/
 def positiveCurl : Diagram := [[⟨1, .over, .positive⟩, ⟨1, .under, .positive⟩]]

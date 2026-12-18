@@ -1,7 +1,7 @@
 module
 
 public import QuadDart.Homology.EulerExactness
-public import QuadDart.GraphTheory.CycleSpace
+public import Neuna.GraphTheory.CycleSpace
 public import QuadDart.Duality
 
 /-!
@@ -12,7 +12,7 @@ public import QuadDart.Duality
 
 namespace QuadDart
 
-open GraphTheory Homology
+open Neuna.GraphTheory Homology
 
 /-- Each vertex has four darts, counting both ends of a loop. -/
 theorem primalGraph_degree (M : Map4 n) (v : Fin n) :

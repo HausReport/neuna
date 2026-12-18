@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.SmoothingExpansionIO
+public import Neuna.Bracket.SmoothingExpansionIO
 public import Mathlib.Data.List.Sort
 
 /-!
@@ -37,6 +37,7 @@ set_option linter.missingDocs true
 @[expose] public section
 
 namespace Neuna
+open Neuna.Representations Neuna.Bracket
 open Lean
 
 /--

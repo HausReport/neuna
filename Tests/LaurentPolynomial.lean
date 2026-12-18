@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.LaurentPolynomial.Basic
+public import Neuna.Algebra.LaurentPolynomial.Basic
 
 /-!
 # Exact Laurent-arithmetic regression tests
@@ -19,6 +19,7 @@ public section
 
 namespace Tests.LaurentPolynomial
 open Neuna
+open Neuna.Algebra
 
 theorem normalize_duplicates :
     (SparseLaurent.ofTerms [(0, 3), (4, 2), (0, -3), (-7, 0), (4, -1)]).terms =

@@ -13,6 +13,8 @@ of first encounter. Neither relation includes Reidemeister moves.
 
 namespace QuadDart.Representations
 
+open Neuna.Representations
+
 /-- A dart bijection commuting with rotation maps each vertex to a vertex
 and permits cyclic changes of its local port frame. Reflections are excluded. -/
 structure DiagramIso (D : OrientedDiagram n) (E : OrientedDiagram m) where
@@ -60,12 +62,13 @@ theorem next (f : DiagramIso D E) (d : Dart n) :
 end DiagramIso
 
 /-- Well-formed codes include at least one component, possibly an empty circle. -/
-abbrev ValidCode := {D : Neuna.Diagram // Neuna.WellFormed D}
+abbrev ValidCode :=
+  {D : Neuna.Representations.Diagram // Neuna.Representations.WellFormed D}
 
 /-- Elementary representation changes preserve orientation and signed strand data. -/
 inductive CodeChange : ValidCode → ValidCode → Prop where
   | rename (D E : ValidCode) (p : Equiv.Perm ℕ) (zero : p 0 = 0)
-      (h : Neuna.relabel p D.val = E.val) : CodeChange D E
+      (h : Neuna.Representations.relabel p D.val = E.val) : CodeChange D E
   | reorder (D E : ValidCode) (h : D.val.Perm E.val) : CodeChange D E
   | rebase (D E : ValidCode) (h : List.Forall₂ List.IsRotated D.val E.val) : CodeChange D E
 

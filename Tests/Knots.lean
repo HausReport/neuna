@@ -20,6 +20,7 @@ public section
 
 namespace Tests.Knots
 open Neuna
+open Neuna.Representations
 
 /--
 Check that normalization fixes the chosen crossing-free circle.

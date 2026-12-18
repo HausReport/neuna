@@ -26,6 +26,7 @@ set_option maxHeartbeats 5000000 in
 section
 namespace Tests.Verifier
 open Neuna
+open Neuna.Representations Neuna.Bracket
 open Examples.SmoothingExpansionExamples
 
 def problem : SmoothingProblem := ⟨linked, [8,7,6]⟩

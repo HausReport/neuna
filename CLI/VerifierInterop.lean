@@ -13,6 +13,7 @@ meta import Neuna.Verifier
 public section
 
 open Lean Neuna
+open Neuna.Representations Neuna.Bracket
 
 private def cycle (D : Diagram) : Diagram := D.map fun c =>
   match c with | [] => [] | x::xs => xs ++ [x]

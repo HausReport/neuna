@@ -5,21 +5,13 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.GaussCode
+public import Neuna.Representations
 public import Neuna.Knots
-public import Neuna.ReidemeisterOne
-public import Neuna.LabelHistory
-public import Neuna.Smoothing
-public import Neuna.SmoothingExpansion
-public import Neuna.GaussCodeIO
-public import Neuna.SmoothingExpansionValidation
-public import Neuna.SmoothingExpansionIO
 public import Neuna.Verifier
-public import Neuna.LaurentPolynomial
-public import Neuna.Writhe
-public import Neuna.KauffmanBracket
-public import Neuna.JonesPolynomial
-public import Neuna.BracketSolution
+public import Neuna.Bracket
+public import Neuna.Metrics
+public import Neuna.Algebra
+public import Neuna.GraphTheory
 
 /-!
 # Neuna: finite signed Gauss codes and trusted smoothing verification

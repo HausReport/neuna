@@ -11,9 +11,9 @@ import all Init.Data.String.Defs
 import all Init.Data.ToString.Basic
 import all Init.Data.Repr
 
-public import Neuna.SmoothingExpansionIO
+public import Neuna.Bracket.SmoothingExpansionIO
 public import Examples.SmoothingExpansionExamples
-public meta import Neuna.SmoothingExpansionIO
+public meta import Neuna.Bracket.SmoothingExpansionIO
 public meta import Examples.SmoothingExpansionExamples
 
 /-! Concrete text and JSON interchange regressions. -/
@@ -25,6 +25,7 @@ set_option linter.hashCommand false
 
 namespace Tests.IO
 open Neuna
+open Neuna.Representations Neuna.Bracket
 open Lean
 
 -- Kernel reduction also unfolds the dependency-provided opaque Except equality instance.

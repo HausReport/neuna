@@ -19,7 +19,7 @@ Read this file before making changes and revisit it when the task scope changes.
 
 ## Layout and namespaces
 
-- `Neuna/` owns the library; its declarations use `namespace Neuna`.
+- `Neuna/` owns the library. Topic modules use nested namespaces under `Neuna`: `GraphTheory`, `Representations`, `Bracket`, `Metrics`, and `Algebra`; the named-knot catalog remains under `Neuna.Knots`.
 - `Neuna.lean` is the library import root. Keep examples out of its imports.
 - `Examples/` contains the existing worked examples and their accompanying checks, with `Examples.<file>` namespaces and `open Neuna`. `Examples.lean` imports these files. Place standalone regression tests in `Tests/`.
 - `Tests/check_json_parser.lean` probes the pinned JSON parser; `Tests/GaussCode.lean` and `Tests/LabelHistory.lean` contain extracted regression tests. `Tests.lean` imports these suites.
@@ -51,7 +51,7 @@ Read this file before making changes and revisit it when the task scope changes.
 - The wrapper defaults `DOCGEN_SRC=file` because this checkout has no Git remote. Do not create a Git repository or invent a remote just to satisfy doc-gen4.
 - Generated HTML is under `docbuild/.lake/build/doc/`. Serve it over HTTP for working search/navigation; see `docbuild/README.md`.
 - Use `MATHLIB_NO_CACHE_ON_UPDATE=1` for nested dependency updates. The initial documentation build includes imported dependencies and can be substantially larger than the normal build.
-- Keep `Neuna/GaussCode.lean` imports narrow (`Mathlib.Data.List.Count` and `Mathlib.Data.List.Rotate`); `Neuna/Verifier.lean` imports `Mathlib.Data.List.Sort` for its comparison routine. Importing all of `Mathlib` unnecessarily expands the documentation dependency graph.
+- Keep `Neuna/Representations/GaussCode.lean` imports narrow (`Mathlib.Data.List.Count` and `Mathlib.Data.List.Rotate`); `Neuna/Verifier.lean` imports `Mathlib.Data.List.Sort` for its comparison routine. Importing all of `Mathlib` unnecessarily expands the documentation dependency graph.
 
 ## Documentation standards
 
@@ -62,32 +62,32 @@ Read this file before making changes and revisit it when the task scope changes.
 
 ## Named knots and regression placement
 
-- `Neuna/GaussCode.lean` owns the general representation, validation, transformations, and universal preservation theorems. Keep named knot/link codes out of it.
+- `Neuna/Representations/GaussCode.lean` owns the general representation, validation, transformations, and universal preservation theorems in `Neuna.Representations`. Keep named knot/link codes out of it.
 - `Neuna/Knots/{Unknot,Unlink,Hopf,Trefoil}.lean` own the named codes and their reusable validity/count results. Concrete normalization regressions live in `Tests/Knots.lean` (`Tests.Knots`), not the catalog. `Neuna/Knots.lean` re-exports the catalog, and the `Neuna` import root exposes it. Existing names such as `Neuna.unknot` stay unchanged.
 - General move, smoothing, allocation-history, and verifier modules must not depend on the knot catalog. Import individual catalog modules explicitly in consumers that need them.
 - Concrete Gauss-code and allocation-history regression tests live in `Tests/GaussCode.lean` and `Tests/LabelHistory.lean`, in the `Tests.GaussCode` and `Tests.LabelHistory` namespaces. The user explicitly prefers regression tests in `Tests/`; keep future extracted tests there. Existing worked examples and their accompanying checks remain in `Examples/`. Keep `Neuna.lean` free of regression-library imports.
 
 ## Laurent, bracket, writhe, and Jones calculations
 
-- `Neuna/LaurentPolynomial/Basic.lean` implements `SparseLaurent` as a sorted sparse list with proof-enforced descending exponents and nonzero coefficients. Use `ofTerms` to combine duplicates/cancellations. Algebra-specific raw helpers live in `Neuna.LaurentInternal`. `Neuna/LaurentPolynomial/Mathlib.lean` owns the noncomputable interpretation and bridge proofs; `Neuna/LaurentPolynomial.lean` re-exports both for compatibility.
+- `Neuna/Algebra/LaurentPolynomial/Basic.lean` implements `SparseLaurent` as a sorted sparse list with proof-enforced descending exponents and nonzero coefficients. Use `ofTerms` to combine duplicates/cancellations. Algebra-specific raw helpers live in `Neuna.Algebra.LaurentInternal`. `Neuna/Algebra/LaurentPolynomial/Mathlib.lean` owns the noncomputable interpretation and bridge proofs; `Neuna/Algebra/LaurentPolynomial.lean` re-exports both for compatibility.
 - Runtime arithmetic is computable; the Mathlib `toMathlib` interpretation and bridge proofs are specification-only. Do not use noncomputable Mathlib arithmetic in the runtime calculator.
-- `Neuna/Writhe.lean` counts signs once per overpass, not twice per encounter pair; `writhe?` rejects malformed input. `writhe` itself is a raw total sum.
-- `Neuna/KauffmanBracket.lean` uses delta = -A^2 - A^(-2), unknot = 1, and a terminal state with c >= 1 circles contributes A^(a-b) delta^(c-1). Do not use natural-number truncation to accept an empty state or count unresolved components as circles. Reject partial expansions.
+- `Neuna/Metrics/Writhe.lean` counts signs once per overpass, not twice per encounter pair; `writhe?` rejects malformed input. `writhe` itself is a raw total sum.
+- `Neuna/Metrics/KauffmanBracket.lean` uses delta = -A^2 - A^(-2), unknot = 1, and a terminal state with c >= 1 circles contributes A^(a-b) delta^(c-1). Do not use natural-number truncation to accept an empty state or count unresolved components as circles. Reject partial expansions.
 - `kauffmanBracket?` computes its reference; `bracketOfExpansion?` only evaluates supplied structurally admissible terminal data and does not verify smoothing history. Polynomial equality must not replace expansion verification.
-- `Neuna/JonesPolynomial.lean` normalizes by (-A^3)^(-writhe), then substitutes t=A^(-4). Store integer exponents of q=sqrt(t)=A^(-2) in `JonesPolynomial.inSqrtT`; this permits half-integral powers of t for links. Exact conversion rejects odd A exponents.
+- `Neuna/Metrics/JonesPolynomial.lean` normalizes by (-A^3)^(-writhe), then substitutes t=A^(-4). Store integer exponents of q=sqrt(t)=A^(-2) in `JonesPolynomial.inSqrtT`; this permits half-integral powers of t for links. Exact conversion rejects odd A exponents.
 - The general proofs cover arithmetic interpretation, successful terminal state-sum evaluation, cyclic writhe preservation, and exact Jones conversion. They do not prove geometric invariance, general smoothing correctness, or schedule independence.
 - Polynomial regression suites are in `Tests/LaurentPolynomial.lean` and `Tests/Polynomials.lean`, including kernel-checked known values, complete schedule permutations, malformed/partial inputs, and runtime formatting guards. Keep generated API docs opt-in as above.
 
 ## Dependency-layer boundaries
 
-- `Neuna/SmoothingExpansionValidation.lean` owns pure `validateExpansion`. It imports the expansion model, not JSON/file modules. `SmoothingExpansionIO` re-exports it and supplies codecs/file wrappers. Bracket evaluation imports the pure validator directly.
-- Runtime-only Laurent consumers should import `Neuna.LaurentPolynomial.Basic`; semantic/proof consumers use `.Mathlib`. Keep Mathlib's Laurent ring and ring tactic out of `.Basic`. The complete umbrella and the main `Neuna` root preserve the existing public names.
+- `Neuna/Bracket/SmoothingExpansionValidation.lean` owns pure `validateExpansion`. It imports the expansion model, not JSON/file modules. `SmoothingExpansionIO` re-exports it and supplies codecs/file wrappers. Bracket evaluation imports the pure validator directly.
+- Runtime-only Laurent consumers should import `Neuna.Algebra.LaurentPolynomial.Basic`; semantic/proof consumers use `.Mathlib`. Keep Mathlib's Laurent ring and ring tactic out of `.Basic`. The complete umbrella and the main `Neuna` root expose the algebra APIs in `Neuna.Algebra`.
 - I/O and verifier regression suites are `Tests/IO.lean` and `Tests/Verifier.lean`, under `Tests.IO` and `Tests.Verifier`. Their old `Examples.IOExamples` / `Examples.VerifierExamples` modules were removed. Do not add aliases that reintroduce test dependencies into the example/library roots.
 - The reusable linked-trefoil fixture remains in `Examples.SmoothingExpansionExamples`; tests may import this worked example, but examples must not depend on the test library.
 
 ## Pedagogical solutions
 
 - `Neuna/Solution.lean` owns generic expression/reason rows and two-column Markdown rendering, independently of knot theory. These records are presentation data, not proof certificates.
-- `Neuna/BracketExpression.lean` owns the small symbolic AST and formatting/algebra operations; `Neuna/BracketSolution.lean` generates bracket solutions. No text parser is needed.
+- `Neuna/Bracket/BracketExpression.lean` owns the small symbolic AST and formatting/algebra operations; `Neuna/Bracket/BracketSolution.lean` generates bracket solutions. No text parser is needed.
 - Bracket-rule rows rewrite one selected bracket in left-to-right depth-first order. Keep fresh children for later rows and preserve grouping until the explicit algebra stages. Record rule/location metadata independently of English rendering.
 - Worked usage lives in `Examples/BracketSolutions.lean`; runtime regression checks, including intermediate value preservation, live in `Tests/BracketSolution.lean`. The checked-in positive-curl Markdown is a demonstration artifact; it does not require regenerating API HTML.

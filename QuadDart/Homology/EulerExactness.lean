@@ -10,7 +10,7 @@ Exactness of the cellular chain complex for spherical maps, including disconnect
 
 namespace QuadDart.Homology
 
-open QuadDart.GraphTheory
+open Neuna.GraphTheory
 open Module
 
 -- variable {n : ℕ}

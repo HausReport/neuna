@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.LabelHistory
+public import Neuna.Representations.LabelHistory
 public import Neuna.Knots.Unknot
 
 /-!
@@ -14,7 +14,7 @@ public import Neuna.Knots.Unknot
 Deleting the displayed highest-label curl retains its allocation ceiling, so
 the next label remains fresh rather than being reset after the diagram becomes
 crossing-free. These fixtures complement the general freshness and preservation
-proofs in `Neuna.LabelHistory`; they do not implement insertion or authenticate
+proofs in `Neuna.Representations.LabelHistory`; they do not implement insertion or authenticate
 an external allocation history.
 -/
 
@@ -24,6 +24,7 @@ public section
 
 namespace Tests.LabelHistory
 open Neuna
+open Neuna.Representations
 
 /--
 Regression deleting the displayed curl at label 8 while retaining ceiling 8.

@@ -5,14 +5,15 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.SmoothingExpansionIO
-meta import Neuna.SmoothingExpansionIO
+public import Neuna.Bracket.SmoothingExpansionIO
+meta import Neuna.Bracket.SmoothingExpansionIO
 
 /-! Executable fixture bridge used by check_io_python.py, not a submission verifier. -/
 
 public section
 
 open Lean Neuna
+open Neuna.Representations Neuna.Bracket
 
 private def result (request : Json) : Except String Json := do
   let kind ← (← request.getObjVal? "kind").getStr?

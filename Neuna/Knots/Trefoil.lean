@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.GaussCode
+public import Neuna.Representations.GaussCode
 
 /-!
 # The named right and left trefoil codes
@@ -14,7 +14,7 @@ The catalog supplies single-component three-crossing codes with positive and neg
 and structural-validity proofs for both. Concrete normalization regression tests live in
 `Tests.Knots`. These results concern the displayed signed Gauss data; they do not prove
 chirality, mirror equivalence, planar realizability, or a trefoil classification. General
-normalization remains in `Neuna.GaussCode`.
+normalization remains in `Neuna.Representations.GaussCode`.
 -/
 
 set_option linter.missingDocs true
@@ -22,6 +22,7 @@ set_option linter.missingDocs true
 @[expose] public section
 
 namespace Neuna
+open Neuna.Representations
 
 /--
 The standard single-component, three-positive-crossing right-trefoil example.

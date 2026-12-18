@@ -1,0 +1,645 @@
+% !TeX root = ../../main.tex
+\section{Spatial Realization of Diagrams}
+\label{sec:spatial-realization-of-diagrams}
+
+We have reached the point at which the combinatorial data of
+a diagram must be shown to describe an actual collection of
+curves in three-dimensional space. It is not sufficient to
+draw the overpassing strand above the underpassing strand
+at each crossing. We must show that the decisions made at
+all the crossings are compatible with one another, and that
+no unintended intersections arise along the intervening edges.
+
+Our construction will retain the entire plane projection,
+not just the positions of the crossings. The sole additional
+coordinate is height. This restriction is the key to the proof.
+
+\subsection{The Projection and Its Fibers}
+\label{subsec:lift-projection-fibers}
+
+Let $\mathcal D=(U,o,a)$ be an oriented combinatorial link diagram,
+with extended universe $U=(M,z)$ and crossing assignment $a$.
+The orientation $o$ determines directions of traversal but will
+play no role in the construction of the lift.
+
+Recall the geometric strand domain $X_U$ from
+\cref{cor:extended-strand-domain-circles}. It is a compact
+space homeomorphic to a disjoint union of $s(U)$ circles.
+The part containing crossings is the realization of the
+resolved map $R(M)$. Each original crossing $v$ has two
+distinct preimages in this realization. Write these as
+\[
+    u_v^+,\qquad u_v^-,
+\]
+where $\widetilde a(u_v^+)=1$ and
+$\widetilde a(u_v^-)=0$. The superscripts in this notation
+designate over and under, not orientation or crossing sign.
+
+By \cref{thm:planar-map-pl-realization}, choose a polygonal plane
+embedding $j:|M|\hookrightarrow\mathbb R^2$ realizing the
+rotation system of $M$. Separately realize each free circle
+as a simple polygon in a disjoint disk away from the rest of
+the drawing. For piecewise-linear purposes, we give a free
+circle the subdivision of a polygonal cycle, rather than
+regarding its round model in $\mathbb R^2$ as a polygon.
+
+The projection defined in
+\cref{eq:resolved-strand-projection} extends to the free circles
+and gives a piecewise-linear map
+\begin{equation}\label{eq:spatial-lift-planar-projection}
+    p_U:X_U\longrightarrow\mathbb R^2.
+\end{equation}
+On the resolved map it is the composition $j\circ q$, where
+$q$ is the map which identifies the two resolved vertices
+above each original vertex. Its restriction to a free circle
+is the chosen polygonal embedding.
+
+If desired, the drawing near each crossing may be chosen
+to have two straight, transverse branches. To arrange this,
+take a small polygonal neighbourhood of each vertex,
+meeting the graph in just its four incident arms. The
+neighbourhoods may be chosen disjoint. Place a smaller
+polygon inside each, introduce a straight cross in its
+interior, and connect its four ends to the original four
+boundary incidences in cyclic order. Disjoint polygonal
+connections in the intervening annulus exist because the
+two boundary lists have the same cyclic order. For example,
+one can subdivide the two polygonal boundaries at the
+marked points and use a piecewise-linear identification
+of the annulus with a subdivided circular strip.
+This changes neither the rotation system nor the incidences.
+Once the plane drawing is chosen, we keep it fixed.
+
+\begin{definition}\label{def:lift-crossing-fiber}
+For a map $p:X\to Y$, the \emph{fiber over $y\in Y$} is the set
+\[
+    p^{-1}(\{y\})=\{x\in X:p(x)=y\}.
+\]
+We call a fiber containing two or more distinct points
+a multiple fiber.
+\end{definition}
+\index{fiber}
+\index{projection!crossing fiber}
+
+\begin{proposition}\label{prop:lift-projection-fibers}
+For the chosen plane realization, the only multiple fibers of
+$p_U$ are
+\begin{equation}\label{eq:lift-double-fiber}
+    p_U^{-1}(\{j(v)\})=\{u_v^+,u_v^-\},
+    \qquad v\in V(M).
+\end{equation}
+In particular, no interior point of an edge belongs to
+a multiple fiber.
+\end{proposition}
+\begin{proof}
+The map $q$ identifies exactly the two resolved vertices
+above each original vertex; on edge interiors it makes no
+identifications. The subsequent map $j$ is an embedding,
+and hence injective. The disjoint polygonal free circles
+introduce no further identifications.
+\end{proof}
+
+Notice that a crossing is a single point of the image in
+the plane, but it is two distinct points of the strand domain.
+This statement remains true when both passages belong to
+the same strand.
+
+\subsection{The Height Construction}
+\label{subsec:lift-height-construction}
+
+We work in $\mathbb R^3=\mathbb R^2\times\mathbb R$ and write
+\[
+    \pi_{xy}(x,y,t)=(x,y).
+\]
+The coordinate $t$ measures height. We use $t$ here to avoid
+confusing it with the number $z$ of free circles in $U$.
+
+\begin{definition}\label{def:diagram-height-lift}
+A \emph{height lift} of $p_U$ is a map
+\begin{equation}\label{eq:diagram-height-lift}
+    H:X_U\longrightarrow\mathbb R^3,\qquad
+    H(x)=(p_U(x),h(x)),
+\end{equation}
+for some continuous height function $h:X_U\to\mathbb R$.
+It respects the crossing assignment if
+\[
+    h(u_v^+)>h(u_v^-)
+    \qquad(v\in V(M)).
+\]
+A \emph{normalized height} takes values in $[0,1]$
+and has $h(u_v^+)=1$ and $h(u_v^-)=0$ at every crossing.
+\end{definition}
+\index{height lift}
+\index{spatial realization}
+\index[notation]{Hlift@$H$, spatial lift}
+
+The lift is a graph of a function over the strand domain,
+not a graph of a function over the plane: at a crossing
+there are two different heights above the same planar point.
+By construction, the following triangle commutes:
+\[
+    \begin{array}{ccc}
+        X_U & \xrightarrow{\ H\ } & \mathbb R^3\\
+        & \searrow_{\!p_U} & \downarrow\scriptstyle{\pi_{xy}}\\
+        & & \mathbb R^2 .
+    \end{array}
+\]
+That is,
+\begin{equation}\label{eq:lift-retains-projection}
+    \pi_{xy}\circ H=p_U.
+\end{equation}
+
+\begin{figure}[!htbp]
+\centering
+% A concrete two-component example. The heavy curves are the
+% actual PL lift; the light lines below are the same xy paths.
+% Every coordinate in the spatial panel is an explicit point
+% in R^3, displayed using a fixed oblique projection.
+\begin{tikzpicture}[scale=0.94]
+    \begin{scope}[x={(1.03cm,0cm)},y={(0.43cm,0.49cm)},
+                  z={(0cm,1.85cm)}]
+        % A translated copy of the xy plane below the unit slab
+        % makes the entire projection legible.
+        \fill[black!4] (-3.65,-2.65,-1.5)--
+            (3.65,-2.65,-1.5)--(3.65,2.65,-1.5)--
+            (-3.65,2.65,-1.5)--cycle;
+        \draw[black!50,thin] (-3.65,-2.65,-1.5)--
+            (3.65,-2.65,-1.5)--(3.65,2.65,-1.5)--
+            (-3.65,2.65,-1.5)--cycle;
+        % Projected closed polygons; both lie in the same plane.
+        \draw[black!53,line width=0.85pt]
+            (-3,-1,-1.5)--(1,-1,-1.5)--(1,2,-1.5)--
+            (-3,2,-1.5)--cycle;
+        \draw[black!53,line width=0.85pt]
+            (-1,-2,-1.5)--(3,-2,-1.5)--(3,1,-1.5)--
+            (-1,1,-1.5)--cycle;
+        % Vertical guides for the two double fibers.
+        \draw[thin,densely dashed,black!58]
+            (-1,-1,-1.5)--(-1,-1,1);
+        \draw[thin,densely dashed,black!58]
+            (1,1,-1.5)--(1,1,1);
+        \fill[black!70] (-1,-1,-1.5) circle (1.5pt);
+        \fill[black!70] (1,1,-1.5) circle (1.5pt);
+        \node[below left,font=\small] at (-1,-1,-1.5) {$c$};
+        \node[below right,font=\small] at (1,1,-1.5) {$d$};
+        \node[below right,font=\small] at (3.5,-2.65,-1.5)
+            {projection plane};
+        % 3D polygons (the vertices at c,d are the crossing
+        % preimages; ALL other vertices have height 1/2).
+        % The following draw order and small white strokes
+        % indicate depth in this particular oblique view.
+        \draw[line width=1.45pt,line join=round,line cap=round,
+              black!58]
+            (-1,-2,0.5)--(3,-2,0.5)--(3,1,0.5)--
+            (1,1,1)--(-1,1,0.5)--(-1,-1,0)--cycle;
+        \draw[line width=1.55pt,line join=round,line cap=round,
+              black]
+            (-3,-1,0.5)--(-1,-1,1)--(1,-1,0.5)--
+            (1,1,0)--(1,2,0.5)--(-3,2,0.5)--cycle;
+        % At the three apparent overlaps in this oblique
+        % view, repaint the nearer segment over a small white
+        % halo. Depth increases towards smaller y along a
+        % viewing line. These halos are display conventions,
+        % not breaks in the spatial polygonal curves.
+        \draw[white,line width=3.9pt,line cap=butt]
+            (-0.4321,-1,0.858)--(-0.2195,-1,0.8049);
+        \draw[black,line width=1.55pt]
+            (-0.4321,-1,0.858)--(-0.2195,-1,0.8049);
+        \draw[white,line width=3.9pt,line cap=butt]
+            (0.1657,1,0.791425)--(-0.0468,1,0.7383);
+        \draw[black!58,line width=1.45pt]
+            (0.1657,1,0.791425)--(-0.0468,1,0.7383);
+        \draw[white,line width=3.9pt,line cap=butt]
+            (-0.5084,-2,0.5)--(-0.2754,-2,0.5);
+        \draw[black!58,line width=1.45pt]
+            (-0.5084,-2,0.5)--(-0.2754,-2,0.5);
+        % Mark and label the two crossing fibers.
+        \fill (-1,-1,1) circle (2.1pt);
+        \fill[black!58] (-1,-1,0) circle (2.1pt);
+        \fill[black!58] (1,1,1) circle (2.1pt);
+        \fill (1,1,0) circle (2.1pt);
+        \node[above left,font=\small] at (-1,-1,1) {$u_c^+$};
+        \node[below left,font=\small] at (-1,-1,0) {$u_c^-$};
+        \node[above,font=\small] at (1,1,1) {$u_d^+$};
+        \node[right,xshift=3pt,font=\small] at (1,1,0) {$u_d^-$};
+        \node[left] at (-3,0.4,0.5) {$A$};
+        \node[right,text=black!75] at (3,-0.5,0.5) {$B$};
+        % A height reference beside the slab.
+        \draw[<->,thin] (3.65,2.65,0)--(3.65,2.65,1);
+        \draw[thin] (3.46,2.65,0)--(3.84,2.65,0);
+        \draw[thin] (3.46,2.65,1)--(3.84,2.65,1);
+        \node[right,font=\small] at (3.84,2.65,0) {$0$};
+        \node[right,font=\small] at (3.84,2.65,1) {$1$};
+        \node[right,font=\small] at (3.9,2.65,0.5) {height};
+    \end{scope}
+    % The same example as seen directly from above.
+    \begin{scope}[shift={(0,-5.6)},scale=0.61]
+        \draw[line width=1.3pt,line join=round]
+            (-3,-1)--(1,-1)--(1,0.84);
+        \draw[line width=1.3pt,line join=round]
+            (1,1.16)--(1,2)--(-3,2)--(-3,-1);
+        \draw[line width=1.3pt,black!58,line join=round]
+            (-1,-1.16)--(-1,-2)--(3,-2)--(3,1)--
+            (-1,1)--(-1,-0.84);
+        \node[above left] at (-1,-1) {$c$};
+        \node[above right] at (1,1) {$d$};
+        \node[left] at (-3,0.6) {$A$};
+        \node[right] at (3,-0.6) {$B$};
+        \node[below,font=\small] at (0,-2.25) {View directly from above};
+    \end{scope}
+\end{tikzpicture}
+\caption{A normalized polygonal lift of a two-component diagram.
+The black component $A$ passes over at $c$ and under at $d$;
+the grey component $B$ does the reverse. Crossing heights are zero and one; the other corners have
+height $1/2$. The light polygons show the exact plane projection,
+translated downwards for clarity. Dashed lines are vertical guides.
+Small gaps in the oblique view indicate depth, not breaks in the
+spatial curves. The lower drawing shows the same diagram from above.}
+\label{fig:spatial-lift-hero}
+\end{figure}
+
+We now give an explicit algorithm for constructing $h$.
+
+\begin{enumerate}
+    \item Subdivide each edge interval at all breakpoints of the
+    piecewise-linear projection, including every change of
+    direction and of affine parameterization. Include the
+    two resolved vertices over each crossing
+    among the subdivision vertices. Subdivide the free
+    circles at their polygonal corners.
+
+    \item Assign height one to $u_v^+$ and height zero to
+    $u_v^-$ for every original crossing $v$.
+
+    \item At all other subdivision vertices assign any
+    height in $[0,1]$, for example $1/2$. At each vertex
+    of the resolved domain use a \emph{single} height for
+    both incident subedges.
+
+    \item On each subedge interpolate affinely between
+    its two assigned endpoint heights.
+\end{enumerate}
+
+More explicitly, let a subedge have endpoints $u,w$ in
+the strand domain, and let $x_s$ be its point of parameter
+$s\in[0,1]$, measured from $u$ to $w$. Set
+\begin{equation}\label{eq:lift-affine-height}
+    h(x_s)=(1-s)h(u)+s h(w).
+\end{equation}
+The subedge inherits an affine parameter from its original
+edge interval. By the choice of subdivision, its projection
+is affine in that parameter:
+\[
+    p_U(x_s)=(1-s)p_U(u)+s p_U(w).
+\]
+Consequently,
+\begin{equation}\label{eq:lift-affine-subedge}
+    H(x_s)=(1-s)H(u)+sH(w).
+\end{equation}
+
+The height is continuous along every subedge. At any shared
+endpoint all incident formulas give the same prescribed
+value, so they glue to a continuous function on $X_U$.
+Moreover, $[0,1]$ is convex, so the interpolation stays in
+the unit slab. Both $p_U$ and $h$ are affine on every
+subedge, and hence $H$ is piecewise-linear.
+The complete construction for a two-component diagram is
+illustrated in \cref{fig:spatial-lift-hero}.
+
+\subsection{Why the Lift Cannot Introduce Intersections}
+\label{subsec:lift-no-intersections}
+
+The following observation is independent of piecewise-linearity
+and of the particular height-construction algorithm.
+
+\begin{lemma}[Fiber Separation]\label{lem:lift-fiber-separation}
+Let $p:X\to Y$ and $h:X\to Z$ be functions. The map
+$H:X\to Y\times Z$ defined by $H(x)=(p(x),h(x))$ is
+injective if and only if
+\begin{equation}\label{eq:lift-fiber-separation}
+    x\ne y,\quad p(x)=p(y)
+    \quad\Longrightarrow\quad h(x)\ne h(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $H$ is injective, two distinct points cannot have both
+coordinates equal. Conversely, if $H(x)=H(y)$, then
+$p(x)=p(y)$ and $h(x)=h(y)$. The displayed condition excludes
+$x\ne y$, so $x=y$.
+\end{proof}
+
+\begin{theorem}[Spatial Realization of a Diagram]
+\label{thm:spatial-realization-of-diagrams}
+Every combinatorial knot or link diagram on an extended
+universe admits a piecewise-linear embedding
+\[
+    H:X_U\hookrightarrow\mathbb R^3
+\]
+which realizes its prescribed crossing assignment.
+More strongly, for every polygonal plane realization
+$p_U$ of the kind constructed above, the embedding may
+be chosen to satisfy $\pi_{xy}\circ H=p_U$, with all
+heights in $[0,1]$ and the two crossing heights normalized
+to one and zero.
+\end{theorem}
+\begin{proof}
+Construct $h$ by affine interpolation on the finite
+subdivision as above. The resulting map $H=(p_U,h)$ is
+continuous and piecewise-linear and has the required
+projection and heights.
+
+Suppose, for a contradiction, that there are distinct points
+$x,y\in X_U$ with $H(x)=H(y)$. Applying the planar projection
+$\pi_{xy}$ to this equality gives
+\[
+    p_U(x)=p_U(y).
+\]
+By \cref{prop:lift-projection-fibers}, there is an original
+crossing $v$ for which $\{x,y\}=\{u_v^+,u_v^-\}$.
+But the two prescribed heights there are
+\[
+    h(u_v^+)=1,\qquad h(u_v^-)=0.
+\]
+They cannot give equal spatial points. This contradiction
+establishes injectivity, equivalently by
+\cref{lem:lift-fiber-separation}.
+
+The strand domain $X_U$ is compact and $\mathbb R^3$ is
+Hausdorff. Hence a continuous injective map from $X_U$
+to $\mathbb R^3$ is a homeomorphism onto its image, and
+therefore a topological embedding. We have already
+established that the map is piecewise-linear.
+\end{proof}
+
+The proof gives a direct answer to a possible objection.
+
+\begin{remark}[Could two lifted edges touch?]
+\label{rem:lift-edges-cannot-touch}
+Suppose that two lifted subedges, or two edges each composed
+of several subedges, appear to intersect somewhere in space.
+Let $x$ and $y$ be the two points of their domain intervals
+that would give this alleged meeting.
+
+\begin{itemize}
+    \item If their planar projections are different, the
+    spatial points are different: equality in three-space
+    requires equality in both planar coordinates.
+
+    \item If their planar projections are equal at a crossing
+    and the passages are different, their heights differ by one.
+    Again the spatial points cannot be equal.
+
+    \item If both descriptions refer to the same point of the
+    strand domain, for example a shared subdivision vertex,
+    the meeting is intentional. These are two descriptions
+    of one point, not two different points which have collided.
+\end{itemize}
+
+These possibilities exhaust the cases. In particular, for
+any two closed edges or subedges $e,f\subset X_U$ the
+injectivity of $H$ gives the exact intersection formula
+\begin{equation}\label{eq:lift-edge-intersection}
+    \boxed{H(e)\cap H(f)=H(e\cap f).}
+\end{equation}
+Every point on the right is visibly on the left. Conversely,
+if $H(x)=H(y)$ for $x\in e$ and $y\in f$, injectivity
+gives $x=y\in e\cap f$. Thus the only meetings in space
+are those already required by the resolved domain.
+
+In particular, the interior of one original edge cannot
+meet the interior of another, nor can it meet a crossing
+vertex, because that would already be a forbidden
+intersection in the plane embedding $j$. The same reasoning
+excludes an edge folding back and meeting itself in space.
+It applies to loops, parallel edges, different components
+and the two passages of a self-crossing alike.
+
+The statement that the heights vary continuously between
+zero and one is \emph{not} by itself a guarantee of
+disjointness. The decisive property is that the projection
+of every point of every lifted edge is fixed throughout
+the construction.
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.89]
+    \begin{scope}[x={(1.05cm,0cm)},y={(0.42cm,0.53cm)},
+                  z={(0cm,1.6cm)}]
+        % Two disjoint projective segments at the same range
+        % of heights: changing height does not change xy.
+        \draw[black!40] (-2,-2.2,-0.5)--(2,-2.2,-0.5)--
+            (2,1.6,-0.5)--(-2,1.6,-0.5)--cycle;
+        \draw[black!50,thick] (-1.6,-0.75,-0.5)--(1.6,-0.75,-0.5);
+        \draw[black!50,thick] (-1.6,0.75,-0.5)--(1.6,0.75,-0.5);
+        \draw[black,very thick] (-1.6,-0.75,0.15)--(1.6,-0.75,0.85);
+        \draw[black!65,very thick] (-1.6,0.75,0.95)--(1.6,0.75,0.05);
+        % Their projected images as drawn on the page appear
+        % to cross, but the black edge is nearer (smaller y).
+        \draw[white,line width=4.2pt,line cap=butt]
+            (1.2,-0.75,0.7625)--(1.46,-0.75,0.819375);
+        \draw[black,very thick]
+            (1.2,-0.75,0.7625)--(1.46,-0.75,0.819375);
+        % Mark equal-height points with different plane coordinates.
+        \coordinate (P) at (0,-0.75,0.5);
+        \coordinate (Q) at (0,0.75,0.5);
+        \draw[densely dashed,black!60] (P)--(0,-0.75,-0.5);
+        \draw[densely dashed,black!60] (Q)--(0,0.75,-0.5);
+        \fill (P) circle (1.8pt) node[above left] {$H(x)$};
+        \fill (Q) circle (1.8pt) node[above right] {$H(y)$};
+        \fill (0,-0.75,-0.5) circle (1.5pt)
+            node[below left,font=\small] {$p_U(x)$};
+        \fill (0,0.75,-0.5) circle (1.5pt)
+            node[below right,font=\small] {$p_U(y)$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Two subedges whose heights vary in opposite directions.
+The marked points have equal heights but different planar
+coordinates. Their planar projections are disjoint, so no choice
+of heights can make the spatial subedges touch. The projection
+plane is drawn below the subedges for visibility.}
+\label{fig:lift-disjoint-projections}
+\end{figure}
+
+\subsection{Why Subdivision Matters}
+\label{subsec:lift-why-subdivision}
+
+Suppose an original edge is represented by a bent polygonal
+arc in the plane. Why not lift its endpoints and replace
+the entire edge by the straight segment joining those two
+spatial points?
+
+The projection of that straight segment would be the
+straight chord between the original endpoints. It would
+not, in general, be the given polygonal arc. Such a
+replacement may introduce new intersections with other
+projected edges. It would destroy the hypothesis on which
+the fiber-separation argument depends.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.76]
+    \begin{scope}
+        % Two polygonal arcs with interleaved endpoint
+        % coordinates but disjoint interiors and endpoints.
+        \draw[very thick,line join=round] (0,0)--(1,3)--(2,3)--(2,2);
+        \draw[very thick,black!58,line join=round]
+            (0,2)--(-0.8,2)--(-0.8,-0.8)--(2,-0.8)--(2,0);
+        \foreach \x/\y in {0/0,1/3,2/3,2/2}{
+            \fill (\x,\y) circle (1.7pt);
+        }
+        \foreach \x/\y in {0/2,-0.8/2,-0.8/-0.8,2/-0.8,2/0}{
+            \fill[black!58] (\x,\y) circle (1.7pt);
+        }
+        \node[below right] at (0,0) {$u$};
+        \node[right] at (2,2) {$v$};
+        \node[above left] at (0,2) {$a$};
+        \node[right] at (2,0) {$b$};
+        \node[align=center] at (0.6,-1.65) {Keep every bend};
+    \end{scope}
+    \begin{scope}[xshift=5.7cm]
+        \draw[black!22,line width=0.9pt,densely dashed]
+            (0,0)--(1,3)--(2,3)--(2,2);
+        \draw[black!22,line width=0.9pt,densely dashed]
+            (0,2)--(-0.8,2)--(-0.8,-0.8)--(2,-0.8)--(2,0);
+        \draw[very thick] (0,0)--(2,2);
+        \draw[very thick,black!58] (0,2)--(2,0);
+        \fill (1,1) circle (2pt);
+        \node[below right] at (0,0) {$u$};
+        \node[right] at (2,2) {$v$};
+        \node[above left] at (0,2) {$a$};
+        \node[right] at (2,0) {$b$};
+        \node[align=center] at (0.6,-1.65) {Do not replace by chords};
+    \end{scope}
+\end{tikzpicture}
+\caption{Two disjoint polygonal edges in the plane (left).
+The chords joining their original endpoints intersect (right),
+even though the original edges do not. A lift must preserve
+the polygonal projection, including its bends, rather than
+replace the edges by arbitrary straight chords.}
+\label{fig:lift-chords-counterexample}
+\end{figure}
+
+Our algorithm does something different. It subdivides each
+original edge at every breakpoint of its PL projection.
+The projection of the spatial segment belonging to each
+subedge is then \emph{exactly} the corresponding planar
+segment, by \cref{eq:lift-affine-subedge}.
+No projected point is moved, omitted or introduced.
+
+This also explains why an edge that begins and ends at
+a single crossing (a loop of the universe) presents no
+special problem. Its original polygonal arc is retained
+in its entirety; only the heights of the lifted points
+are changed.
+
+The construction is in a slab bounded by two parallel
+planes, not in the union of those two planes. An edge
+connecting heights zero and one may pass through every
+intermediate height. A literal realization using only
+horizontal arcs and vertical connectors would require a
+different parameterization and additional care: a vertical
+connector projects to a single point. No such connectors
+are needed here.
+
+\subsection{The Topological Form of the Result}
+\label{subsec:lift-topological-form}
+
+The fiber argument is in fact more general than the
+polygonal construction. Suppose $X$ is compact Hausdorff,
+$Y$ is Hausdorff, and $p:X\to Y$ is continuous. Suppose
+that two disjoint finite sets $P_+,P_-\subset X$ have been
+specified, and every pair of distinct points in the same
+fiber consists of one member of each of these sets.
+
+Because a compact Hausdorff space is normal and its finite
+subsets are closed, Urysohn's lemma supplies a continuous
+function $h:X\to[0,1]$ equal to one on $P_+$ and zero on
+$P_-$. Fiber separation then proves that
+\[
+    x\longmapsto (p(x),h(x))
+\]
+is a continuous injection, and compactness makes it an
+embedding. Thus the abstract topological lifting result
+does not need a graph or a finite subdivision. The explicit
+interpolation construction used earlier has the further
+advantage of producing a piecewise-linear embedding.
+
+\paragraph{Choice of heights.}
+There is a further useful observation. If two continuous
+heights $h_0,h_1$ respect the same crossing assignment on
+a fixed projection, then so does
+\[
+    h_t(x)=(1-t)h_0(x)+t h_1(x),
+    \qquad 0\leq t\leq 1.
+\]
+Indeed, the difference of the heights at an overpass and
+its corresponding underpass is a convex combination of
+two strictly positive differences. Each intermediate
+lift is therefore an embedding. The resulting family
+of embeddings is continuous in both $x$ and $t$.
+
+This is an isotopy of the embedded strand domain, rather
+than yet a proof of ambient isotopy of the whole of
+three-dimensional space. We will return to this distinction
+in our discussion of knot equivalence.
+
+\paragraph{Lean.}
+The file \texttt{QuadDart/UrysohnsLemma.lean} formalizes the
+abstract lifting argument. Its central declarations are
+\par\noindent\leanref{QuadDart.lift_injective_iff},
+\par\noindent\leanref{QuadDart.lift_isClosedEmbedding},
+\par\noindent and
+\par\noindent\leanref{QuadDart.exists_lift_embedding}.
+\par
+The predicate \leanref{QuadDart.CrossingFibers} expresses
+the condition that distinct points in a common fiber
+constitute an over/under pair. The normalized height theorem
+uses Urysohn separation. The file also proves an ambient
+isotopy result for normalized continuous lifts of a fixed
+projection,
+\par\noindent\leanref{QuadDart.normalized_lifts_ambient_isotopic}.
+\par
+The existence of a suitable polygonal projection from a
+combinatorial universe, the geometric strand realization,
+and the piecewise-linear interpolation construction are
+additional dependencies. We do not claim that the entire
+spatial realization theorem of this section has yet been
+formalized in Lean.
+
+\begin{exercise}\label{ex:lift-interior-meeting}
+Two projected subedges are disjoint. Suppose that the
+first is lifted with heights increasing from zero to one,
+and the second with heights decreasing from one to zero.
+Can the lifted subedges meet at height $1/2$?
+\end{exercise}
+\begin{solution}
+No. Their heights may both equal $1/2$, but the planar
+coordinates of points on the two subedges are distinct.
+Equality of height is necessary but not sufficient for
+equality in three-space.
+\end{solution}
+
+\begin{exercise}\label{ex:lift-same-height-choice}
+Show that, with a fixed normalized assignment at the
+crossing preimages, any choices of the heights of the
+other subdivision vertices in $[0,1]$ give a PL
+embedding. Which part of the proof would fail if we
+were permitted to change their planar coordinates as well?
+\end{exercise}
+\begin{solution}
+Affine interpolation yields a continuous PL height and
+does not change its prescribed values at crossings.
+Fiber separation therefore applies regardless of the
+auxiliary heights. Moving the planar coordinates could
+introduce new multiple fibers whose points need not
+have different heights, so the proof of injectivity
+would no longer apply.
+\end{solution}
+
+We have now constructed an embedded collection of circles
+from the finite data of a diagram. If the strand domain
+consists of one circle, its image is a polygonal knot;
+if there are several circles, its image is a polygonal
+link. The next section makes these geometric notions
+precise.

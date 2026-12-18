@@ -8,7 +8,7 @@ public import QuadDart.Duality
 
 namespace QuadDart.Homology
 
-open QuadDart.GraphTheory
+open Neuna.GraphTheory
 open Module
 open scoped BigOperators
 

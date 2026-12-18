@@ -14,6 +14,7 @@ The exported encounters are a permutation of the two local visits per vertex.
 namespace QuadDart.Representations
 
 open Neuna QuadDart.Traversal
+open Neuna.Representations
 
 variable {n : ℕ} (D : OrientedDiagram n)
 

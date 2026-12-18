@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.GaussCode
+public import Neuna.Representations.GaussCode
 
 /-!
 # The named Hopf-link code
@@ -22,6 +22,7 @@ set_option linter.missingDocs true
 @[expose] public section
 
 namespace Neuna
+open Neuna.Representations
 
 /--
 The two-component, two-positive-crossing Hopf-link example in traversal order.

@@ -1,0 +1,138 @@
+% !TeX root = ../../main.tex
+\section{Crossing Assignments}
+\label{sec:diagram-crossing-assignments}
+
+A knot universe describes the incidences and cyclic ordering of
+the strands at their crossings. It does not distinguish which
+passage at a crossing lies above the other. To obtain a knot
+or link diagram, we must supply this additional information.
+
+Recall that the opposite pairs at a vertex $v=[d]_\sigma$ are
+\[
+    \{d,\sigma^2(d)\},\qquad
+    \{\sigma(d),\sigma^3(d)\}.
+\]
+There are exactly two ways of designating one of these pairs
+as the upper passage and the other as the lower passage. The
+choices at different vertices are independent.
+
+\begin{definition}\label{def:crossing-assignment}
+A \emph{crossing assignment} on $M=(D,\sigma,\alpha)$
+is a passage assignment in the sense of
+\cref{def:alternating-passage-assignment}; that is, a function
+\begin{equation}\label{eq:crossing-assignment}
+    a:D\longrightarrow \mathbb Z_2,
+    \qquad a(\sigma(d))=a(d)+1
+    \quad(d\in D).
+\end{equation}
+The value one designates the upper passage, and zero designates
+the lower passage. We write $\mathcal A(M)$ for the set of crossing
+assignments on $M$.
+\end{definition}
+\index{crossing assignment}
+\index[notation]{Aassign@$\mathcal A(M)$, crossing assignments}
+
+Applying the rotation condition twice gives
+\[
+    a(\rho(d))=a(d),
+    \qquad \rho=\sigma^2.
+\]
+Thus the label belongs to the passage through a crossing rather
+than to a particular direction of traversal. Each opposite pair
+has a single label, and the two pairs at a vertex have different
+labels.
+
+In the standard dart representation
+$D=\{0,\ldots,n-1\}\times\mathbb Z_4$, where
+$\sigma(v,i)=(v,i+1)$, it suffices to record one bit at each
+vertex. Define $\lambda(v)=a(v,0)$. Then
+\begin{equation}\label{eq:crossing-assignment-port-bit}
+    a(v,i)=\lambda(v)+\overline i,
+\end{equation}
+where $\overline i$ is the reduction of $i$ modulo two.
+If $\lambda(v)=1$, ports zero and two form the upper passage.
+If $\lambda(v)=0$, ports one and three form the upper passage.
+
+\begin{proposition}\label{prop:crossing-assignment-count}
+A four-valent map with $n$ vertices admits exactly $2^n$
+crossing assignments on its fixed dart set. In particular,
+this number is independent of planarity, graph connectivity,
+strand connectivity and the orientation of the strands.
+\end{proposition}
+\begin{proof}
+Choosing one dart at each vertex determines a local reference
+port. The label of that dart can be chosen independently to
+be zero or one. The rotation condition uniquely determines
+the remaining three labels, and consistency on returning
+to the reference port follows from $4=0$ in $\mathbb Z_2$.
+There are consequently two choices per vertex, giving $2^n$
+assignments.
+\end{proof}
+
+For an extended universe $U=(M,z)$ we set
+$\mathcal A(U)=\mathcal A(M)$, since the free circles contribute
+no crossings. In particular, a crossing-free universe has one
+crossing assignment, namely the empty function.
+
+\begin{definition}\label{def:oriented-link-diagram}
+An \emph{oriented combinatorial link diagram} is a triple
+\begin{equation}\label{eq:oriented-combinatorial-diagram}
+    \mathcal D=(U,o,a),
+    \qquad o\in\mathcal O(U),\quad a\in\mathcal A(U),
+\end{equation}
+where $U$ is an extended knot universe with $s(U)>0$. Here $o$ is
+a compatible orientation, including the directions of any
+free circles as in \cref{def:extended-universe-orientation}.
+A diagram with $s(U)=1$ is called a \emph{knot diagram}.
+\end{definition}
+\index{link diagram!oriented}
+\index{knot diagram!combinatorial}
+
+By forgetting $o$ we obtain an unoriented diagram; by forgetting
+$a$ we recover the oriented universe. Neither forgetting operation
+changes the dart wiring or the number of strand components.
+A based diagram may be obtained by retaining the basepoint data
+introduced in the preceding chapter, with directions compatible
+with $o$.
+
+Here the term diagram refers to finite combinatorial data, rather than
+to a particular drawing of those data in the plane. For disconnected
+universes the relative placement of their connected pieces, in
+particular the nesting of free circles, is not recorded
+(see \cref{rem:free-circle-nesting}). Whenever a result depends
+upon a specific drawing we shall supply the required geometric
+information separately. We shall establish the existence of a
+spatial realization of a diagram shortly.
+
+\begin{corollary}\label{cor:oriented-diagram-assignment-count}
+On a fixed extended universe $U$ with $n$ vertices and
+$s=s(U)>0$ strand components, there are $2^n$ unoriented crossing-decorated
+diagrams, and $2^{n+s}$ choices of oriented diagram data.
+For a fixed orientation there are again $2^n$ choices.
+\end{corollary}
+\begin{proof}
+By \cref{prop:crossing-assignment-count}, the crossing assignment
+has $2^n$ possibilities. By
+\cref{thm:extended-universe-orientation-count}, the orientation
+has $2^s$ possibilities. Neither choice constrains the other.
+\end{proof}
+
+These are counts on fixed data, with indexed free circles and
+reference directions for their orientations. They are not counts
+of diagram isomorphism classes, still less of distinct knots or
+links in space. An isomorphism of maps transports crossing labels
+along with the darts, and a symmetry of the universe may identify
+different assignments.
+
+\paragraph{Lean.}
+The dart-label formulation is implemented in
+\par\noindent\leanref{QuadDart.CrossingAssignment}.
+\par
+The structure \leanref{QuadDart.OrientedDiagram} instead stores
+a Boolean choice at each vertex, as in
+\cref{eq:crossing-assignment-port-bit}, and an incoming-dart
+orientation satisfying the compatibility conditions.
+Its field \texttt{freeCircles} records the number of additional
+crossing-free components. Individual free-circle orientations and
+planarity are not included in that Lean structure; these are
+extra data and conditions in the present mathematical description.

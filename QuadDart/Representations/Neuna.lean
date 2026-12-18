@@ -2,7 +2,7 @@ module
 
 public import QuadDart.OrientedDiagram
 public import QuadDart.GroupTheory.Traversal
-public import Neuna.GaussCode
+public import Neuna.Representations.GaussCode
 
 /-!
 # Signed Gauss codes and oriented darts
@@ -20,6 +20,7 @@ Only the map supplies the successive encounters, their roles and signs.
 namespace QuadDart.Representations
 
 open Neuna
+open Neuna.Representations
 
 /-- A based traversal of a nonempty component. -/
 structure Traversal (n : ℕ) where

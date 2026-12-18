@@ -16,6 +16,7 @@ public section
 namespace QuadDart.Representations
 
 open Neuna Gauss QuadDart.Traversal
+open Neuna.Representations
 
 variable {n m : ℕ} {D : OrientedDiagram n} {E : OrientedDiagram m}
 

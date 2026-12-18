@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.GaussCode
+public import Neuna.Representations.GaussCode
 
 /-!
 # Concrete Gauss-code regressions
@@ -14,7 +14,7 @@ These kernel-checked fixtures exercise sparse labels, overpass priority,
 underpass fallback, cyclic starts, and malformed crossings. Each result covers
 its displayed finite data. In particular, the all-rotations fixture is not a
 general cyclic-invariance theorem. General preservation proofs belong to
-`Neuna.GaussCode`; named knot codes belong to `Neuna.Knots`.
+`Neuna.Representations.GaussCode`; named knot codes belong to `Neuna.Knots`.
 -/
 
 set_option linter.missingDocs true
@@ -23,6 +23,7 @@ public section
 
 namespace Tests.GaussCode
 open Neuna
+open Neuna.Representations
 
 /--
 Regression showing that sparse labels 4 and 9 survive a specific rotation

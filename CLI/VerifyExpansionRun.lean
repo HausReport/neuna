@@ -13,6 +13,7 @@ meta import Neuna.Verifier
 public section
 
 open Neuna
+open Neuna.Representations Neuna.Bracket
 
 private def run (args : List String) : IO VerificationResult := do
   let [problemFile, submissionFile] := args |

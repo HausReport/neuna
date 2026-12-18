@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.SmoothingExpansion
+public import Neuna.Bracket.SmoothingExpansion
 
 /-! Concrete kernel-checked expansions. The linked expected codes are explicit
 fixtures from examples/linked_trefoils_876.json, not computed by the Lean solver.
@@ -15,6 +15,7 @@ The remaining fixtures exercise validation, normalization, history and ordering.
 
 namespace Examples.SmoothingExpansionExamples
 open Neuna
+open Neuna.Representations Neuna.Bracket
 def linked : DiagramState := ⟨[[⟨1, .over, .positive⟩,⟨2, .under, .positive⟩,⟨3, .over,
     .positive⟩,⟨8, .under, .positive⟩,⟨7, .over, .positive⟩,⟨1, .under, .positive⟩,⟨2, .over,
     .positive⟩,⟨3, .under, .positive⟩],[⟨4, .over, .negative⟩,⟨5, .under, .negative⟩,⟨6, .over,

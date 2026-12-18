@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.ReidemeisterOne
+public import Neuna.Representations.ReidemeisterOne
 public import Neuna.Knots
 
 /-! Kernel-checked edge cases for the reductive R1 algorithm. -/
@@ -14,6 +14,7 @@ public import Neuna.Knots
 
 namespace Examples.ReidemeisterOneExamples
 open Neuna
+open Neuna.Representations
 
 theorem remove_positive_over_under :
     removeR1? [[⟨1, .over, .positive⟩, ⟨1, .under, .positive⟩]] 1 =

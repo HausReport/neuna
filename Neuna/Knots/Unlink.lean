@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.GaussCode
+public import Neuna.Representations.GaussCode
 
 /-!
 # The family of crossing-free component codes
@@ -22,6 +22,7 @@ set_option linter.missingDocs true
 @[expose] public section
 
 namespace Neuna
+open Neuna.Representations
 
 /--
 The raw code of `n` crossing-free components. Zero returns the empty diagram,

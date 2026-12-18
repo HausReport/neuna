@@ -12,6 +12,7 @@ public section
 namespace QuadDart.Representations
 
 open Neuna
+open Neuna.Representations
 
 theorem export_unlink_wellFormed (m : ℕ) (hm : 0 < m) :
     WellFormed (toNeuna (OrientedDiagram.unlink m)) := by

@@ -25,6 +25,7 @@ Closing south to east and west to north gives the negative curl.
 namespace QuadDart.Representations
 
 open Neuna
+open Neuna.Representations
 
 /-- Tangent toward the crossing from a specified compass port. -/
 def tangent (i : ZMod 4) : ℤ × ℤ :=

@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.BracketSolution
+public import Neuna.Bracket.BracketSolution
 
 /-! # A one-crossing worked pedagogical solution
 
@@ -16,6 +16,7 @@ structured expressions and reasons; Markdown is only one presentation.
 @[expose] public section
 namespace Examples.BracketSolutions
 open Neuna
+open Neuna.Representations Neuna.Bracket Neuna.Metrics Neuna.Algebra
 
 /-- Positive curl, retaining its crossing for the pedagogical expansion. -/
 def positiveCurl : Diagram := [[⟨1, .over, .positive⟩, ⟨1, .under, .positive⟩]]

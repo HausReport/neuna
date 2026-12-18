@@ -1,0 +1,180 @@
+% !TeX root = ../../main.tex
+\section{Overpasses and Underpasses}
+\label{sec:diagram-overpasses-underpasses}
+
+We now associate geometric terminology with the two labels of
+a crossing assignment. Let $\mathcal D=(U,o,a)$ be a diagram,
+where $U=(M,z)$ and $M=(D,\sigma,\alpha)$.
+
+\begin{definition}\label{def:overpass-underpass}
+At a crossing $v$, a \emph{passage} is one of the two opposite
+pairs $[d]_\rho=\{d,\rho(d)\}$ at that vertex. It is an
+\emph{overpass} when $a(d)=1$ and an \emph{underpass} when
+$a(d)=0$.
+\end{definition}
+\index{passage!at a crossing}
+\index{overpass}
+\index{underpass}
+
+The definition is independent of the representative of $[d]_\rho$,
+since opposite darts have the same label. In a drawing of a diagram,
+we conventionally interrupt the line representing the underpass
+near the crossing and draw the overpass without interruption.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+    % The cyclic port order is clockwise: N, E, S, W.
+    \begin{scope}
+        \draw[thick] (-1,0)--(-0.18,0);
+        \draw[thick] (0.18,0)--(1,0);
+        \draw[thick] (0,-1)--(0,1);
+        \node[above] at (0,1) {$d_0$};
+        \node[right] at (1,0) {$d_1$};
+        \node[below] at (0,-1) {$d_2$};
+        \node[left] at (-1,0) {$d_3$};
+        \node[align=center] at (0,-2.25)
+            {$\lambda(v)=1$\\$[d_0]_\rho$ over $[d_1]_\rho$};
+    \end{scope}
+    \begin{scope}[xshift=4.5cm]
+        \draw[thick] (-1,0)--(1,0);
+        \draw[thick] (0,-1)--(0,-0.18);
+        \draw[thick] (0,0.18)--(0,1);
+        \node[above] at (0,1) {$d_0$};
+        \node[right] at (1,0) {$d_1$};
+        \node[below] at (0,-1) {$d_2$};
+        \node[left] at (-1,0) {$d_3$};
+        \node[align=center] at (0,-2.25)
+            {$\lambda(v)=0$\\$[d_1]_\rho$ over $[d_0]_\rho$};
+    \end{scope}
+\end{tikzpicture}
+\caption{The two crossing assignments on the same four-valent
+vertex. The interruption in the drawing indicates the underpass;
+it does not represent a break in the underlying strand.}
+\label{fig:diagram-local-crossing-choices}
+\end{figure}
+
+The terms overpass and underpass are local to a crossing. A
+strand may be above another at one crossing and below it at the
+next. Even the two passages at one crossing may belong to the
+same strand.
+
+Direction and height are also distinct notions. In an oriented
+diagram each passage has exactly one incoming and one outgoing
+dart. These two darts have the same crossing label. Reversing a
+strand interchanges incoming and outgoing darts, but leaves its
+overpass and underpass designations unchanged.
+
+\subsection{Reading the Passage Labels}
+
+The vertices of the resolved map $R(M)$ are precisely the
+passages of $M$, so the assignment induces a function
+\begin{equation}\label{eq:resolved-passage-assignment}
+    \widetilde a:V(R(M))\longrightarrow\mathbb Z_2,
+    \qquad \widetilde a([d]_\rho)=a(d).
+\end{equation}
+For each $v\in V(M)$, one of the two vertices of
+$q_V^{-1}(v)$ is labelled one and the other zero, where $q_V$
+is the projection of \cref{def:resolved-vertex-projection}.
+
+Consequently, a diagram with $n$ crossings contains exactly $n$
+overpass visits and $n$ underpass visits across all its strands,
+counted with multiplicity. A self-crossing contributes two visits
+on the same strand, one of each kind. A free circle contributes
+no visits.
+
+For a compatible direction and an outgoing base dart $d$, the
+successive outgoing darts of a strand of length $r>0$ are
+\[
+    d,\ \psi(d),\ \ldots,\ \psi^{r-1}(d),
+    \qquad \psi=\rho\circ\alpha.
+\]
+Reading the crossing data at these darts yields the cyclic
+sequence of passage labels
+\[
+    a(d),\ a(\psi(d)),\ \ldots,\ a(\psi^{r-1}(d)).
+\]
+This sequence records whether each visit is over or under.
+A particular linear sequence is obtained by retaining the
+basepoint. To recover a diagram from sequential data we also need
+the identities of the crossings and their local cyclic and
+orientation information. We shall develop such an encoding later.
+
+The function $a$ need not be constant across an edge: an edge may
+join an overpass to an overpass, an overpass to an underpass, or
+two underpasses. These labels describe its endpoints rather
+than the edge itself.
+
+\begin{definition}\label{def:alternating-diagram}
+A diagram is \emph{alternating} if its crossing assignment is
+alternating in the sense of
+\cref{def:alternating-passage-assignment}, namely
+\begin{equation}\label{eq:alternating-diagram}
+    a(\psi(d))=a(d)+1\qquad(d\in D).
+\end{equation}
+\end{definition}
+\index{diagram!alternating}
+
+Thus the successive visits on every strand alternate between
+overpasses and underpasses, including the transition from the
+last visit to the first. This condition is independent of the
+choice of basepoint or direction. It is vacuously satisfied on
+a free circle.
+
+We have already established in
+\cref{thm:universe-alternating-assignment} that every knot
+universe admits an alternating assignment. By
+\cref{cor:universe-alternating-assignment-count}, there are
+exactly two alternating assignments on a fixed connected,
+nonempty four-valent planar map, and $2^{\kappa(M)}$ on a
+general universe. These choices may be constructed directly
+from a checkerboard colouring.
+
+\begin{example}\label{ex:trefoil-crossing-assignments}
+Consider the trefoil universe of \cref{ex:trefoil-universe}.
+Its three vertices admit $2^3=8$ crossing assignments.
+In the port coordinates of that example, the outgoing darts
+have ports zero and one, and the permutation $\psi$ alternates
+between them. Both constant bit vectors
+\[
+    (1,1,1)\qquad\text{and}\qquad(0,0,0)
+\]
+therefore give alternating assignments. By the connected
+uniqueness result these are the only two; the other six
+assignments are nonalternating. This counts assignments on
+the given labelled universe, not eight distinct knot types.
+\end{example}
+
+\paragraph{Lean.}
+The Boolean function \leanref{QuadDart.Representations.isOver} reads
+the vertex bit and port parity to determine whether a dart
+belongs to an overpass. The alternating condition is
+\leanref{QuadDart.IsAlternating}.
+
+\subsection{From Passage Labels to Heights}
+
+The intrinsic domain of the strands of $U$ is the space $X_U$
+from the preceding chapter. By
+\cref{cor:extended-strand-domain-circles}, this space is
+homeomorphic to a disjoint union of $s(U)$ circles. A regular
+plane drawing of the universe identifies the two resolved
+vertices above each crossing $v$ with the same point in the
+plane.
+
+The crossing assignment tells us how these two points are to
+be separated in three-dimensional space. If $u_1$ is the
+overpass vertex and $u_0$ is the underpass vertex in
+$q_V^{-1}(v)$, their height coordinates must satisfy
+\[
+    h(u_1)>h(u_0).
+\]
+Notice that this is a local comparison between the two passages
+at the same crossing. There is no required ordering between
+heights at different crossings.
+
+Assigning heights to these distinguished points is only the
+beginning of the geometric construction. We must extend the
+heights along the strands in such a way that the resulting
+map is continuous and piecewise linear, and prove that
+distinct points of the strand domain never coincide in space.
+This is the subject of the following section.

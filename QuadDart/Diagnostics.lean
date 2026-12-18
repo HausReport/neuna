@@ -2,8 +2,8 @@ module
 
 public import QuadDart.Representations.Neuna
 public import QuadDart.GraphSearch
-public import Neuna.GaussCodeIO
-public import Neuna.JonesPolynomial
+public import Neuna.Representations.GaussCodeIO
+public import Neuna.Metrics.JonesPolynomial
 
 /-!
 # Diagnostic reports for oriented diagrams
@@ -21,13 +21,13 @@ open Representations
 
 structure Invariants where
   writhe : ℤ
-  bracket : Neuna.SparseLaurent
-  jones : Neuna.JonesPolynomial
+  bracket : Neuna.Algebra.SparseLaurent
+  jones : Neuna.Metrics.JonesPolynomial
 
-def Invariants.compute (code : Neuna.Diagram) : Except String Invariants := do
-  let w := Neuna.writhe code
-  let bracket ← Neuna.kauffmanBracket? code
-  let jones ← Neuna.jonesFromNormalized? (Neuna.normalizeBracket w bracket)
+def Invariants.compute (code : Neuna.Representations.Diagram) : Except String Invariants := do
+  let w := Neuna.Metrics.writhe code
+  let bracket ← Neuna.Metrics.kauffmanBracket? code
+  let jones ← Neuna.Metrics.jonesFromNormalized? (Neuna.Metrics.normalizeBracket w bracket)
   return ⟨w, bracket, jones⟩
 
 def OrientedDiagram.invariants (D : OrientedDiagram n) : Except String Invariants :=
@@ -36,9 +36,10 @@ def OrientedDiagram.invariants (D : OrientedDiagram n) : Except String Invariant
 def Diagnostics.fieldLine (name value : String) : String :=
   name ++ ":" ++ String.ofList (List.replicate (22 - name.length) ' ') ++ value
 
-def Diagnostics.report (title : String) (D : OrientedDiagram n) (code : Neuna.Diagram) :
+def Diagnostics.report (title : String) (D : OrientedDiagram n)
+    (code : Neuna.Representations.Diagram) :
     Except String String := do
-  let text ← Neuna.printCode code
+  let text ← Neuna.Representations.printCode code
   let inv ← Invariants.compute code
   let M := D.toMap4
   return String.intercalate "\n" [
@@ -60,8 +61,9 @@ def OrientedDiagram.diagnostics (D : OrientedDiagram n) (title : String) : Excep
   Diagnostics.report title D (toNeuna D)
 
 /-- Retain input labels and component ordering when starting from Neuna. -/
-def diagnosticsFromNeuna (title : String) (code : Neuna.Diagram) : Except String String := do
-  unless Neuna.wellFormedCheck code do throw "Malformed signed Gauss code"
+def diagnosticsFromNeuna (title : String) (code : Neuna.Representations.Diagram) :
+    Except String String := do
+  unless Neuna.Representations.wellFormedCheck code do throw "Malformed signed Gauss code"
   let some B := fromNeuna code | throw "Dart construction or reconstruction failed"
   Diagnostics.report title B.diagram B.toNeuna
 
