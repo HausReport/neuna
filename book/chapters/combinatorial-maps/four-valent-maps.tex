@@ -1,0 +1,647 @@
+% !TeX root = ../../main.tex
+\section{Four-Valent Maps}
+\label{sec:four-valent-maps}
+\index{combinatorial map!four-valent}
+
+In \cref{sec:four-valent-graphs} we counted the ends at each vertex.
+Now we also know their clockwise order. What can we learn about the
+surface and the strands from the wiring alone?
+
+\subsection{From Wiring to Genus}
+\label{subsec:planarity-four-valent-maps}
+
+In the coordinates of \cref{subsec:fixed-rotation-representation},
+the labels already tell us how to turn:
+$\sigma(v,i)=(v,i+1)$, with ports read modulo four. Once we know
+$n$, the only permutation we need to supply is the edge pairing
+$\alpha$. Count the cycles of $\phi=\sigma\circ\alpha$ to get the
+faces. Allow both moves freely to find the graph components, as in
+\cref{subsec:computational-map-planarity}.
+
+For a map $M$ with $n$ vertices,
+\cref{cor:four-regular-edge-count,cor:four-regular-dart-count} give
+\[
+ |E(M)|=2n,\qquad |D|=4n,\qquad
+ \chi(M)=n-2n+|F(M)|=|F(M)|-n.
+\]
+Write $\kappa(M)$ for the number of graph components and $g(M)$
+for the sum of their genera.
+
+\begin{theorem}
+\label{thm:four-valent-face-count-genus}
+Let $M$ be a four-valent combinatorial
+map with $n$ vertices.
+
+Then
+\[
+    |F(M)|=n+2\kappa(M)-2g(M).
+\]
+\end{theorem}
+
+\begin{proof}
+Substitute $|V(M)|=n$ and
+$|E(M)|=2n$ into
+\cref{eq:map-euler-genus-incidence}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:four-valent-genus-formula}
+The genus of a four-valent
+combinatorial map is
+\[
+    g(M)
+    =
+    \frac{n+2\kappa(M)-|F(M)|}{2}.
+\]
+\end{corollary}
+
+\begin{corollary}
+\label{cor:four-valent-face-parity}
+The number of faces of a four-valent
+combinatorial map satisfies
+\[
+    |F(M)|\equiv n\pmod 2.
+\]
+\end{corollary}
+
+\begin{theorem}
+\label{thm:four-valent-planarity-criterion}
+A four-valent combinatorial map with
+$n$ vertices is planar if and only if
+\[
+    |F(M)|=n+2\kappa(M).
+\]
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:four-valent-face-count-genus},
+the stated equality holds precisely
+when $g(M)=0$.
+
+Apply \cref{thm:map-planarity-genus-zero}.
+\end{proof}
+
+For connected four-valent maps, the
+criterion takes the particularly
+simple form
+\begin{equation}
+\label{eq:connected-four-valent-planarity}
+    |F(M)|=n+2.
+\end{equation}
+
+The empty map also satisfies the general criterion, with $n=\kappa=|F|=g=0$.
+
+\begin{example}
+\label{ex:four-valent-trefoil-counts}
+Can we certify the planarity of $B_3$ from the wiring alone?
+We reached all twelve darts in \cref{sec:map-connectivity}, so
+$\kappa=1$. The two permutations give three vertices and six edges.
+We counted five face cycles in \cref{ex:trefoil-face-cycles}, including
+the outside triangle. Thus
+\[
+   \chi(B_3)=3-6+5=2,\qquad g(B_3)=1-\frac{2}{2}=0.
+\]
+The prescribed rotation system is planar. We needed no information
+about which strand passes over at any vertex.
+\end{example}
+
+\subsection{Existence of Faces of Small Degree}
+\label{subsec:planar-small-faces}
+
+The average in \cref{ex:four-valent-average-face-degree} gives
+a quick way to find a small face.
+
+\begin{theorem}
+\label{thm:planar-four-valent-small-face}
+Every nonempty planar four-valent
+combinatorial map contains a face
+of degree at most three.
+\end{theorem}
+
+\begin{proof}
+Let $M$ have $n$ vertices and
+$\kappa$ connected components.
+
+By \cref{thm:face-handshaking},
+\[
+    \sum_{f\in F(M)}\deg(f)=4n.
+\]
+
+By \cref{thm:four-valent-planarity-criterion},
+\[
+    |F(M)|=n+2\kappa.
+\]
+
+The average face degree is therefore
+\[
+    \frac{4n}{n+2\kappa}
+    =
+    4-\frac{8\kappa}{n+2\kappa}.
+\]
+
+Since $M$ is nonempty, $\kappa>0$.
+
+Consequently, the average face degree
+is strictly less than four.
+
+At least one face must therefore have
+degree one, two, or three.
+\end{proof}
+
+\begin{corollary}
+\label{cor:planar-four-valent-small-face-componentwise}
+Every connected component of a planar
+four-valent combinatorial map contains
+a monogon, bigon, or trigon.
+\end{corollary}
+
+The significance of this result to
+knot theory is considerable.
+
+Monogons, bigons, and trigons are
+precisely the types of faces which
+arise in the standard local pictures
+of the three Reidemeister moves.
+
+The theorem does not imply that every
+knot diagram admits a crossing-reducing
+Reidemeister move.
+
+The crossing assignments, the
+incidences of the boundary edges,
+and the geometric configuration must
+also be taken into account.
+
+Nevertheless, it guarantees that
+every nonempty planar four-valent
+map possesses at least one of these
+small-face configurations.
+
+\subsection{The Face Deficit Formula}
+\label{subsec:face-deficit-formula}
+
+The preceding average-degree argument
+may be strengthened considerably.
+
+Instead of considering only the average
+face degree, we associate an integer
+with each individual face.
+
+\begin{definition}
+\label{def:face-degree-deficit}
+For a face $f$ of a four-valent
+combinatorial map, define its
+\emph{degree deficit} by
+\[
+    \delta(f)=4-\deg(f).
+\]
+\end{definition}
+\index{face!degree deficit}
+
+The degree deficit is positive for
+faces of degree less than four, zero
+for faces of degree four, and negative
+for faces of greater degree.
+
+\begin{theorem}[Face Deficit Formula]
+\label{thm:four-valent-face-deficit}
+Every four-valent combinatorial map
+satisfies
+\[
+    \sum_{f\in F(M)}(4-\deg(f))
+    =
+    8\kappa(M)-8g(M).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $n=|V(M)|$.
+
+By \cref{thm:face-handshaking},
+\[
+    \sum_{f\in F(M)}\deg(f)=4n.
+\]
+
+Consequently,
+\begin{align*}
+    \sum_{f\in F(M)}(4-\deg(f))
+        &=4|F(M)|-4n\\
+        &=4\chi(M)\\
+        &=8\kappa(M)-8g(M).
+        \qedhere
+\end{align*}
+\end{proof}
+
+Recall that $f_j(M)$ denotes the
+number of faces of degree $j$.
+
+We may express the preceding identity
+in terms of the face degree
+distribution:
+\begin{equation}
+\label{eq:four-valent-face-deficit-distribution}
+    \sum_{j\geq 1}(4-j)f_j(M)
+    =
+    8\kappa(M)-8g(M).
+\end{equation}
+
+Separating the positive and negative
+contributions gives
+\begin{equation}
+\label{eq:four-valent-expanded-deficit}
+\begin{split}
+    3f_1+2f_2+f_3
+        ={}&8\kappa-8g\\
+        &+f_5+2f_6+3f_7+\cdots.
+\end{split}
+\end{equation}
+
+Faces of degree four make no
+contribution to either side of
+this equation.
+
+\begin{corollary}
+\label{cor:connected-planar-face-deficit}
+Every connected planar four-valent
+combinatorial map satisfies
+\[
+    3f_1+2f_2+f_3
+    =
+    8+f_5+2f_6+3f_7+\cdots.
+\]
+\end{corollary}
+
+\begin{corollary}
+\label{cor:planar-four-valent-small-face-bound}
+Every connected planar four-valent
+combinatorial map satisfies
+\[
+    3f_1+2f_2+f_3\geq 8.
+\]
+\end{corollary}
+
+This inequality places a substantially
+stronger restriction on planar maps
+than the mere existence of a face
+of degree at most three.
+
+\begin{corollary}
+\label{cor:planar-four-valent-eight-trigons}
+A connected planar four-valent
+combinatorial map containing neither
+monogons nor bigons contains at least
+eight trigons.
+\end{corollary}
+
+\begin{proof}
+Set $f_1=f_2=0$ in
+\cref{cor:planar-four-valent-small-face-bound}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:planar-four-valent-four-bigons}
+A connected planar four-valent
+combinatorial map containing neither
+monogons nor trigons contains at least
+four bigons.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:planar-four-valent-three-monogons}
+A connected planar four-valent
+combinatorial map containing neither
+bigons nor trigons contains at least
+three monogons.
+\end{corollary}
+
+More generally, we obtain the following
+unweighted bound.
+
+\begin{corollary}
+\label{cor:planar-four-valent-three-small-faces}
+Every connected planar four-valent
+combinatorial map contains at least
+three distinct faces of degree less
+than four.
+\end{corollary}
+
+\begin{proof}
+Each face of degree less than four
+contributes at most three to the
+positive side of the face deficit
+formula.
+
+Since
+\[
+    3f_1+2f_2+f_3\geq 8,
+\]
+we have
+\[
+    3(f_1+f_2+f_3)\geq 8.
+\]
+
+The result follows because the face
+counts are integers.
+\end{proof}
+
+\begin{example}
+\label{ex:face-deficit-octahedron}
+The graph formed by the vertices and
+edges of an octahedron is four-valent.
+
+Its standard spherical embedding has
+six vertices, twelve edges, and eight
+triangular faces.
+
+Consequently,
+\[
+    f_3=8
+\]
+and all other face counts are zero.
+
+The face deficit identity becomes
+\[
+    8(4-3)=8.
+\]
+
+Thus the lower bound of
+\cref{cor:planar-four-valent-eight-trigons}
+is attained.
+\end{example}
+
+\begin{example}
+\label{ex:face-deficit-one-vertex-maps}
+For the one-vertex planar map $M_A$,
+we have
+\[
+    f_1=2,\qquad f_2=1.
+\]
+
+Its total face deficit is
+\[
+    3(2)+2(1)=8.
+\]
+
+For the genus-one map $M_O$, we have
+only one face, of degree four.
+
+Its total face deficit is therefore
+zero, in agreement with
+\[
+    8\kappa-8g=8-8=0.
+\]
+\end{example}
+
+\begin{remark}
+The face degree deficit may be regarded
+as a simple form of combinatorial
+curvature.
+
+Faces of degree less than four make
+positive contributions, while faces
+of degree greater than four make
+negative contributions.
+
+The total contribution is determined
+by the Euler characteristic.
+
+The analogy with the Gauss--Bonnet
+Theorem is particularly suggestive,
+although the present identity requires
+no differential geometry.
+\end{remark}
+
+\index{combinatorial curvature}
+\index{Gauss--Bonnet Theorem}
+
+\subsection{Dual Edges and Face Colors}
+\label{subsec:four-valent-dual-colors}
+
+By \cref{prop:four-valent-no-bridges}, the underlying graph has no
+bridges, whatever the genus. In the planar case this gives a restriction
+on the dual.
+
+\begin{corollary}
+\label{cor:planar-four-valent-dual-loopless}
+The dual graph of a planar four-valent
+combinatorial map contains no loops.
+\end{corollary}
+
+\begin{proof}
+Apply
+\cref{thm:plane-bridge-dual-loop}
+to each connected component, together
+with \cref{prop:four-valent-no-bridges}.
+\end{proof}
+
+In general a loopless graph can still contain an odd cycle. A face bicoloring
+requires the dual to be bipartite, since adjacent dual vertices must
+have different colors. Here the even degrees of the original map
+give us exactly what we need.
+
+\begin{corollary}
+\label{cor:genus-zero-four-valent-colorability}
+Every genus-zero four-valent
+combinatorial map admits a face
+bicoloring.
+\end{corollary}
+
+\begin{proof}
+Apply \cref{thm:plane-even-degree-checkerboard} to a plane realization.
+\end{proof}
+
+\begin{corollary}
+\label{cor:genus-zero-four-valent-coloring-count}
+A genus-zero four-valent combinatorial
+map with $\kappa$ connected components
+admits precisely
+\[
+    2^\kappa
+\]
+distinct face bicolorings.
+\end{corollary}
+
+\begin{proof}
+Existence follows from
+\cref{cor:genus-zero-four-valent-colorability}.
+
+The count follows from
+\cref{thm:face-bicoloring-count}.
+\end{proof}
+
+What changes if we draw two disjoint copies of the trefoil?
+Each copy has three bigons and two triangles, so its deficit is
+$3(4-2)+2(4-3)=8$. The deficits add. The coloring counts multiply
+because we can interchange black and white independently on each copy.
+
+\begin{table}[htbp]
+\centering
+\caption{Face cycles, total deficit and face bicolorings with named colors}
+\label{tab:four-valent-comparison}
+\small
+\begin{tabular}{lrrrrrr}
+\hline
+Map & $n$ & $\kappa$ & $|F|$ & $g$ & Deficit & Colorings\\
+\hline
+Trefoil shadow & 3 & 1 & 5 & 0 & 8 & 2\\
+Two disjoint copies & 6 & 2 & 10 & 0 & 16 & 4\\
+Opposite pairing $M_O$ & 1 & 1 & 1 & 1 & 0 & 0\\
+\hline
+\end{tabular}
+\end{table}
+
+The middle row of \cref{tab:four-valent-comparison} counts ten face
+cycles. In the plane the two copies share an exterior region when
+drawn side by side, giving only nine regions. In the last row the
+single face of $M_O$ meets itself across each edge. That is why no
+coloring works. The empty map has no faces and exactly one coloring,
+the empty assignment.
+
+\subsection{Exercises}
+\label{subsec:planarity-exercises}
+
+\begin{exercise}
+\label{ex:planarity-face-count-bounds}
+Let $M$ be a connected four-valent
+combinatorial map with $n$ vertices.
+
+Show that
+\[
+    1\leq |F(M)|\leq n+2
+\]
+and that
+\[
+    |F(M)|\equiv n\pmod 2.
+\]
+
+Determine the resulting upper bound
+on $g(M)$ separately for even and
+odd values of $n$.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-quadrangular-genus}
+Suppose every face of a connected
+four-valent combinatorial map has
+degree four.
+
+Show that the map has genus one.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-triangular-four-valent}
+Suppose every face of a connected
+four-valent combinatorial map has
+degree three.
+
+Show that the map has genus zero,
+six vertices, twelve edges, and
+eight faces.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-no-small-faces}
+Suppose every face of a nonempty
+four-valent combinatorial map has
+degree at least four.
+
+Show that
+\[
+    g(M)\geq\kappa(M).
+\]
+
+Show further that equality holds
+if and only if every face has
+degree four.
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-one-large-face}
+Let $M$ be a connected planar
+four-valent combinatorial map
+having a face of degree $r>4$.
+
+Show that
+\[
+    3f_1+2f_2+f_3\geq r+4.
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{ex:planarity-monogon-bigon-free}
+Let $M$ be a connected planar
+four-valent combinatorial map
+containing neither monogons nor
+bigons.
+
+Show that $M$ contains at least
+six vertices.
+\end{exercise}
+
+\begin{hint}
+Apply the face handshaking lemma
+and the face count formula, using
+the fact that every face has
+degree at least three.
+\end{hint}
+
+\begin{exercise}
+\label{ex:planarity-face-color-class-degree}
+Let $M$ admit a face bicoloring,
+and let $F_0$ and $F_1$ be the
+two color classes.
+
+Show that
+\[
+    \sum_{f\in F_0}\deg(f)
+    =
+    \sum_{f\in F_1}\deg(f)
+    =
+    |E(M)|.
+\]
+
+Deduce that in a four-valent map
+with $n$ vertices, each face color
+class contains precisely $2n$
+darts.
+\end{exercise}
+
+\newpage
+\subsection{From Planar Maps to Knot Universes}
+\label{subsec:planar-maps-to-universes}
+
+At a crossing we can follow the boundary of a face or the string
+itself. Both walks begin by crossing an edge. At the far end the face
+walk turns one port clockwise, while the strand walk takes the
+opposite port, two steps clockwise:
+\[
+  \underbrace{\phi=\sigma\circ\alpha}_{\text{follow a face}}
+  \qquad\qquad
+  \underbrace{\psi=\sigma^2\circ\alpha}_{\text{follow a strand}}.
+\]
+Counting graph components allows any turn at the crossing.
+Following opposite ports can therefore give several strands even
+when the graph is connected.
+
+\input{figures/maps/strand}
+
+Return to the trefoil and write $d_{vi}=(v,i)$. From $d_{01}$ both
+walks cross to $d_{12}$. The face walk turns to $d_{13}$, while the
+strand walk continues to $d_{10}$.
+Continuing straight through each crossing gives the two cycles
+\[
+\begin{aligned}
+ \psi={}&(d_{00}\,d_{11}\,d_{20}\,d_{01}\,d_{10}\,d_{21})\\
+        &{}(d_{13}\,d_{02}\,d_{23}\,d_{12}\,d_{03}\,d_{22}).
+\end{aligned}
+\]
+Why two cycles for one string? The first departure in the second row,
+$d_{13}=\alpha(d_{00})$, takes the first edge of the top row in reverse.
+It then takes the last edge of the top row backward, and so on.
+Each row uses all six edges exactly once. They trace the same strand
+in opposite directions.
+
+Consequently a diagram on this universe, with no extra crossing-free
+circles, has one component. To decide \emph{which} knot it represents
+we still need the overpasses and underpasses. The next chapter explains
+why directed strand cycles always come in reversal pairs.

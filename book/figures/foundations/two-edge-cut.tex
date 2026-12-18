@@ -1,0 +1,23 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \fill[MapEdge!8] (-2.15,-1.32) rectangle (1.8,1.32);
+  \draw[dashed,thick] (1.8,-1.32)--(1.8,1.32);
+  \node[MapEdge] at (-1.64,1) {$S$};
+  \foreach \x/\sign/\name in {0/-1/u,3.6/1/v}{
+    \begin{scope}[shift={(\x,0)},xscale=\sign]
+      \draw[strand] (0,0)..controls (1.08,1.17) and (1.72,.87)..(1.72,0)
+        ..controls (1.72,-.87) and (1.08,-1.17)..(0,0);
+    \end{scope}
+    \node[vertex,label=below:$\name$] at (\x,0) {};
+  }
+  \draw[very thick,MapEdge] (0,0) to[bend left=34] node[pos=.7,above] {$e$} (3.6,0);
+  \draw[very thick,MapEdge] (0,0) to[bend right=34] node[pos=.7,below] {$f$} (3.6,0);
+  \node[align=center] at (7.55,0) {$S=\{u\}$\\[4pt]$\delta_G(S)=\{e,f\}$\\[4pt]$4=2\cdot 1+2$};
+\end{tikzpicture}
+\caption[A cut of size two]{Only the two parallel edges cross the dashed line.
+The loop at $u$ contributes both its ends to the shaded side.
+Deleting either joining edge leaves a route from $u$ to $v$.
+Deleting both separates the vertices.}
+\label{fig:four-valent-two-edge-cut}
+\end{figure}

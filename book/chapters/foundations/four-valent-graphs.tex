@@ -1,0 +1,190 @@
+% !TeX root = ../../main.tex
+\section{Useful Properties of Four-Valent Graphs}
+\label{sec:four-valent-graphs}
+\index{graph!four-valent}
+
+Draw a simple closed curve around a few crossings of a knot diagram.
+Can the string cross the curve an odd number of times? Can all the crossings inside be
+connected to the rest by a single edge? We can answer both questions
+just by counting ends.
+
+Throughout this section $G$ is a finite four-valent multigraph with
+$n$ vertices. Loops and parallel edges are allowed. For a directed graph
+we use total degree and forget the directions when counting edges.
+A directed loop contributes one incoming and one outgoing end.
+
+\subsection{Counting ends}
+\begin{corollary}
+\label{cor:four-regular-edge-count}
+A four-valent graph has $|E|=2n$ edges.
+\end{corollary}
+\begin{proof}
+Count ends first by vertex and then by edge. By \cref{thm:handshaking},
+$4n=\sum_{v\in V}\deg(v)=2|E|$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:four-regular-dart-count}
+A four-valent graph has $|D|=4n$ darts.
+\end{corollary}
+\begin{proof}
+Each of the $2n$ edges gives two darts by \cref{prop:dart-count}.
+\end{proof}
+
+The trefoil in \cref{fig:trefoil-edges} has three vertices, six edges
+and twelve darts. For the empty graph all three counts are zero.
+
+\subsection{Cuts and bridges}
+\begin{definition}
+\label{def:edge-cut}
+For $S\subseteq V$, write $E(S)$ for the edges with both ends in $S$.
+The \emph{edge cut} $\delta_G(S)$ consists of the edges with exactly
+one end in $S$.
+\end{definition}
+\index{cut, edge}\index{edge cut|see {cut, edge}}
+
+Count parallel edges separately. A loop never belongs to a cut.
+An edge may wander across a drawn curve several times. Suppose the curve
+avoids vertices and crosses edges finitely often, without tangencies.
+Each crossing changes sides. Thus an edge crosses an odd number of times exactly when it
+belongs to the cut determined by the vertices inside.
+
+\begin{proposition}
+\label{prop:four-valent-cut-parity}
+Every cut of a four-valent graph has even size.
+\end{proposition}
+\begin{proof}
+Count just the ends incident to vertices in $S$. An internal edge
+contributes two ends and an edge of the cut contributes one. Hence
+\[
+  4|S|=\sum_{v\in S}\deg(v)=2|E(S)|+|\delta_G(S)|.
+\]
+Subtracting $2|E(S)|$ leaves an even number. The same argument works
+whenever every vertex has even degree.
+\end{proof}
+
+Taking $S=V$ recovers the handshaking count. Taking $S$ to be the
+vertices inside our curve shows that the total number of crossings
+of the curve is even.
+
+\input{figures/foundations/two-edge-cut}
+
+\begin{definition}
+\label{def:graph-bridge}
+A \emph{bridge} is an edge whose deletion increases the number of
+connected components. Deleting an edge leaves all vertices in place.
+\end{definition}
+\index{bridge}
+
+\begin{proposition}
+\label{prop:four-valent-no-bridges}
+A four-valent graph has no bridges.
+\end{proposition}
+\begin{proof}
+If deleting $e$ split a component, let $S$ be the vertices of one
+of the resulting pieces. In the original graph the only edge leaving
+$S$ was $e$. This contradicts \cref{prop:four-valent-cut-parity}.
+\end{proof}
+
+In a connected graph every nonempty proper vertex set has at least
+one edge to its complement. Four-valence raises this minimum to two.
+\Cref{fig:four-valent-two-edge-cut} shows that two is attainable.
+
+\subsection{Traversals and orientations}
+\begin{corollary}
+\label{cor:four-regular-eulerian}
+Every connected undirected four-valent graph admits an Eulerian circuit.
+\end{corollary}
+\begin{proof}
+Every degree is even, so \cref{thm:eulerian} applies.
+\end{proof}
+
+In a disconnected graph take one circuit per component. The empty
+graph has no components to traverse. If $n>0$, there are edges, and
+the decomposition of \cref{thm:even-degree-cycle-decomposition}
+supplies at least one cycle.
+
+\begin{corollary}
+\label{cor:four-valent-balanced-orientation}
+Every undirected four-valent graph admits a balanced orientation.
+\end{corollary}
+\begin{proof}
+This is \cref{cor:balanced-orientation-exists} in degree four.
+To construct such an orientation, follow an Eulerian circuit in each
+component and direct each edge as you go. Each arrival has a matching
+departure, including the final arrival paired with the first departure.
+\end{proof}
+
+\begin{corollary}
+\label{cor:balanced-four-regular}
+A directed four-valent graph is balanced exactly when two ends enter
+and two leave at each vertex.
+\end{corollary}
+\begin{proof}
+The indegree and outdegree sum to four. They are equal exactly when
+both are two.
+\end{proof}
+
+If directions are already assigned, they may prevent an Eulerian tour.
+In \cref{fig:four-valent-two-edge-cut}, direct both joining edges from
+$u$ to $v$. The loop gives $u$ its only arrival, against three departures.
+Reverse one joining edge and both vertices become balanced. In general,
+by \cref{thm:directed-eulerian}, a weakly connected directed four-valent
+graph has a directed Eulerian circuit exactly when it is balanced.
+
+\begin{corollary}
+\label{cor:balanced-cut-flow}
+In a balanced orientation, as many edges leave $S$ as enter it.
+\end{corollary}
+\begin{proof}
+Write $\delta^+(S)$ for edges leaving $S$ and $\delta^-(S)$ for edges
+entering it. Each internal edge contributes once with each sign, so
+\[
+ 0=\sum_{v\in S}\bigl(\deg^+(v)-\deg^-(v)\bigr)
+   =|\delta^+(S)|-|\delta^-(S)|.
+\]
+\end{proof}
+
+The balanced two-edge cut has one edge each way. The total is even,
+although each direction contributes an odd number.
+
+\begin{exercise}
+\label{ex:four-valent-join}
+Take two disjoint copies of the trefoil graph in \cref{fig:trefoil-edges}.
+Can you join them by adding one edge while keeping every degree four?
+Instead, remove $x_1$ from each copy and join corresponding exposed
+vertices across the two copies. Count the vertices, edges and darts.
+How many Eulerian circuits are needed to cover all edges before and
+after this operation?
+\end{exercise}
+\begin{hint}
+Count the ends lost at vertices $0$ and $1$. Which edge still joins
+these vertices in each copy?
+\end{hint}
+\begin{solution}
+One joining edge would give a cut of size one. Removing $x_1$ leaves
+$x_2$ in each copy, so each copy stays connected. Joining $0$ to its
+copy and $1$ to its copy restores all four degrees and joins the two
+components. Both graphs have six vertices, twelve edges and twenty-four
+darts. Initially we need two circuits. Now one suffices.
+\end{solution}
+
+\begin{exercise}
+\label{ex:four-valent-local-balance}
+At one crossing label the four ends $0,1,2,3$ clockwise. How many
+ways can you mark two ends incoming and the other two outgoing?
+How many allow a traveller to go straight through on both strands?
+Count local choices only.
+\end{exercise}
+\begin{hint}
+Group the ends into the opposite pairs $\{0,2\}$ and $\{1,3\}$.
+\end{hint}
+\begin{solution}
+There are $\binom{4}{2}=6$ balanced choices. For straight passage,
+choose one incoming end from each opposite pair. This gives
+$2\cdot2=4$ choices. In the other two, both ends of one strand point in.
+\end{solution}
+
+Recall the arrival along $z_1$ in \cref{fig:strand-split}. The Eulerian
+circuit turns onto $z_2$, while the strand continues along $x_2$.
+What tells us which ends are opposite?
