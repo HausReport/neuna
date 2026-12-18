@@ -1,0 +1,27 @@
+\begin{example}[Counting the trefoil edges]
+\label{ex:graph-trefoil}
+Return to the trefoil in \cref{fig:knot-shadows}. At each of its three
+vertices two edges lead to each neighbour. Thus every degree is four,
+and \cref{cor:four-regular-edge-count} gives $|E|=2|V|=6$.
+Name the edges by their endpoints as in \cref{fig:trefoil-edges}.
+\end{example}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\MapSites
+\foreach \j/\k/\letter in {0/1/x,1/2/y,2/0/z}{
+ \draw[MapEdge,very thick] (v\j) to[bend left=23] node[midway,fill=white,inner sep=1pt] {$\letter_1$} (v\k);
+ \draw[MapTurn,very thick] (v\j) to[bend right=23] node[midway,fill=white,inner sep=1pt] {$\letter_2$} (v\k);}
+\MapLabels
+\node at (5,.2) {$\begin{array}{c|c}
+\text{edges}&\text{endpoints}\\\hline
+ x_1,x_2 & [0,1]\\
+ y_1,y_2 & [1,2]\\
+ z_1,z_2 & [2,0]
+\end{array}$};
+\end{tikzpicture}
+\caption[The doubled triangle]{The subscript distinguishes the two edges of each pair.
+In this drawing the outer edges have subscript 1 and the inner edges have subscript 2.
+At vertex~0 we count $x_1,x_2,z_1,z_2$.}
+\label{fig:trefoil-edges}
+\end{figure}

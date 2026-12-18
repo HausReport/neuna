@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\foreach \n/\x/\y/\name/\note in {
+ 0/0/0/Simple graph/No loops or parallel edges,
+ 1/6.5/0/Digraph/Ordered pairs allow loops,
+ 2/0/-3.25/Directed multigraph/Two arcs with the same ends,
+ 3/6.5/-3.25/Multigraph/Forget direction but keep both edges}{
+ \begin{scope}[shift={(\x,\y)}]
+ \node[font=\small\bfseries] at (0,1.52) {\name};
+ \node[vertex,label=left:$u$] (u) at (-1.15,0) {};
+ \node[vertex,label=right:$v$] (v) at (1.15,0) {};
+ \ifnum\n=0 \draw[thick] (u)--(v);\else
+  \ifnum\n=3 \tikzset{arc edge/.style={thick}}
+  \else \tikzset{arc edge/.style={thick,oriented=.65}}\fi
+  \draw[arc edge] (v)..controls +(135:1.32) and +(45:1.32)..(v);
+  \ifnum\n=1 \draw[arc edge] (u)--(v);
+  \else
+   \draw[arc edge] (u) to[bend left=25] node[above] {$e_1$} (v);
+   \draw[arc edge] (u) to[bend right=25] node[below] {$e_2$} (v);
+  \fi
+ \fi
+ \node[font=\footnotesize] at (0,-1.1) {\note};
+ \end{scope}}
+\end{tikzpicture}
+\caption[Four ways to specify edges]{The top row specifies edges by endpoints alone.
+In the bottom row each edge has its own identity. Removing the arrows
+leaves enough information to distinguish $e_1$ from $e_2$.}
+\label{fig:graph-models}
+\end{figure}

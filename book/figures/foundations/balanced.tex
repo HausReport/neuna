@@ -1,0 +1,25 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \s/\col in {-1/MapEdge,1/MapTurn}{
+ \begin{scope}[xshift=\s*1.55cm]
+ \draw[\col,very thick,oriented=.52] (0,1.05) to[bend left=48] (0,-1.05);
+ \draw[\col,very thick,oriented=.52] (0,-1.05) to[bend left=48] (0,1.05);
+ \node[vertex] at (0,1.05) {};\node[vertex] at (0,-1.05) {};
+ \end{scope}}
+\draw[->,thick] (2.9,0)--(4.2,0);
+\begin{scope}[xshift=6.6cm]
+\foreach \r/\col in {0/MapEdge,90/MapTurn}{
+ \begin{scope}[rotate=\r]
+ \draw[\col,very thick,oriented=.53] (-1.3,0)--(0,0);
+ \draw[\col,very thick,oriented=.53] (0,0)--(1.3,0);
+ \end{scope}}
+\node[vertex,label=below right:$v$] at (0,0) {};
+\end{scope}
+\end{tikzpicture}
+\caption[Orienting one cycle at a time]{Orient two parallel-edge cycles.
+Identify their top vertices to form $v$ and magnify the four ends there.
+Each cycle supplies one arrival and one departure. Reversing either
+cycle preserves balance.}
+\label{fig:cycle-orientation}
+\end{figure}

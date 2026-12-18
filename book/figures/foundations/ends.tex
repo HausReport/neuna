@@ -1,0 +1,27 @@
+% Common geometry for the handshaking and dart figures.
+\newcommand{\GraphEnds}{%
+ \node[vertex,label=left:$u$] (u) at (0,0) {};
+ \node[vertex,label=below:$v$] (v) at (4,0) {};
+ \foreach \s in {-1,1}{
+  \draw[MapEdge,very thick] (u).. controls (.6,\s*.6) and (1.28,\s*.79)..(1.9,\s*.8);
+  \draw[MapTurn,very thick] (v).. controls (3.4,\s*.6) and (2.72,\s*.79)..(2.1,\s*.8);
+  \fill[MapEdge] (1.9,\s*.8) circle (2pt);
+  \fill[MapTurn] (2.1,\s*.8) circle (2pt);}
+ \draw[MapEdge,very thick] (v)..controls (5.5,1.35) and (6.3,1.04)..(6.3,.1);
+ \draw[MapTurn,very thick] (v)..controls (5.5,-1.35) and (6.3,-1.04)..(6.3,-.1);
+ \fill[MapEdge] (6.3,.1) circle (2pt);
+ \fill[MapTurn] (6.3,-.1) circle (2pt);}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\GraphEnds
+\node at (2,1.18) {$e_1$};
+\node at (2,-1.18) {$e_2$};
+\node at (5.49,0) {$e_3$};
+\node[align=left] at (9.52,0) {By vertex\quad $2+4$\\[5pt]By edge\quad $2+2+2$};
+\end{tikzpicture}
+\caption[Counting the same six ends twice]{Cut each edge of \cref{fig:parallel-edge-and-loop} at its midpoint.
+Each edge supplies one blue source end and one orange target end.
+Trace the two halves of $e_3$ back to their vertex. Both count at $v$.}
+\label{fig:count-ends}
+\end{figure}

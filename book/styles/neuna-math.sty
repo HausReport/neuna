@@ -6,6 +6,9 @@
 
 \counterwithin{figure}{section}
 \counterwithin{table}{section}
+% Reserve space for section-based labels such as II.10.12 in the lists.
+\def\l@figure{\@tocline{0}{3pt plus2pt}{0pt}{3.5pc}{}}
+\let\l@table\l@figure
 \counterwithin{equation}{section}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]

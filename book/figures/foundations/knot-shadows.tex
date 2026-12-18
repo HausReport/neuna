@@ -1,0 +1,68 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\node at (0,1.58) {Diagram};
+\node at (4,1.58) {Shadow};
+\node at (7.75,1.58) {Multigraph edges};
+\foreach \y/\name in {0/Trefoil,-3.05/Figure-eight,-6.15/Hopf link,-8.75/Kinked unknot}{
+ \node[anchor=east,font=\footnotesize] at (-1.53,\y) {\name};
+ \foreach \x in {1.65,5.45}\draw[->,black!60] (\x,\y)--++(.48,0);}
+\foreach \mode in {0,1}{
+ \begin{scope}[xshift=\mode*4cm]
+ % Three double points, with alternate passages over.
+ \begin{scope}[scale=.88]
+ \draw[strand] plot[domain=0:360,samples=181,variable=\t]
+ ({2*\t+30}:{1+.45*cos(3*\t)})--cycle;
+ \foreach \t/\j/\pos in {30/0/above,150/1/below right,270/2/below left}{
+  \ifnum\mode=0
+   \draw[crossing] plot[domain=\t-6:\t+6,samples=9,variable=\w]
+    ({2*\w+30}:{1+.45*cos(3*\w)});
+  \else
+   \node[vertex,label=\pos:$\j$] at ({2*\t+30}:1) {};
+  \fi}
+ \end{scope}
+ % Closure of the alternating three-strand braid.
+ \begin{scope}[yshift=-3.05cm,yscale=.48,xscale=.69]
+ \foreach \i/\x/\j/\pos in {0/-1/A/right,1/0/B/left,2/-1/C/right,3/0/D/left}{
+  \begin{scope}[shift={(\x,2-\i)}]
+  \draw[strand] (0,0)--(1,-1) (1,0)--(0,-1);
+  \ifnum\x=0
+   \draw[strand] (-1,0)--(-1,-1);
+   \ifnum\mode=0 \draw[crossing] (.78,-.22)--(.22,-.78);\fi
+  \else
+   \draw[strand] (2,0)--(2,-1);
+   \ifnum\mode=0 \draw[crossing] (.22,-.22)--(.78,-.78);\fi
+  \fi
+  \ifnum\mode=1 \node[vertex] at (.5,-.5) {};
+    \node[font=\scriptsize,inner sep=6.5pt,\pos] at (.5,-.5) {$\j$};\fi
+  \end{scope}}
+ \draw[strand,rounded corners=2pt] (-1,2)--(-1,2.4)--(-1.6,2.4)--(-1.6,-2.4)--(-1,-2.4)--(-1,-2)
+ (1,2)--(1,2.4)--(1.6,2.4)--(1.6,-2.4)--(1,-2.4)--(1,-2)
+ (0,2)--(0,2.9)--(2.1,2.9)--(2.1,-2.9)--(0,-2.9)--(0,-2);
+ \end{scope}
+ \begin{scope}[yshift=-6.15cm]
+ \draw[strand] (-.5,0) circle (1) (.5,0) circle (1);
+ \ifnum\mode=0
+  \draw[crossing] ($( -.5,0)+(48:1)$) arc (48:72:1);
+  \draw[crossing] ($(.5,0)+(228:1)$) arc (228:252:1);
+ \else
+  \node[vertex,label=above:$u$] at (0,.866) {};
+  \node[vertex,label=below:$v$] at (0,-.866) {};
+ \fi
+ \end{scope}
+ \begin{scope}[yshift=-8.75cm]
+ \draw[strand] plot[domain=0:360,samples=121,variable=\t] ({1.25*sin(\t)},{.64*sin(2*\t)});
+ \ifnum\mode=0 \draw[crossing] (-.15,-.152)--(.15,.152);
+ \else \node[vertex,label=above:$v$] at (0,0) {};\fi
+ \end{scope}
+ \end{scope}}
+\node[align=center] at (7.75,0) {$01,\ 12,\ 20$\\twice each};
+\node[align=center] at (7.75,-3.05) {$AB,\ BC,\ CD,\ DA$\\$AC,\ AC,\ BD,\ BD$};
+\node at (7.75,-6.15) {$uv,\ uv,\ uv,\ uv$};
+\node at (7.75,-8.75) {$vv,\ vv$};
+\end{tikzpicture}
+\caption[From diagrams to shadows and multigraphs]{First erase the over/under information. Then keep only the endpoints of each edge.
+Here $uv$ means the unordered pair $[u,v]$. Each occurrence names a
+separate edge. Try tracing the four arcs from $u$ to $v$ in the Hopf link.}
+\label{fig:knot-shadows}
+\end{figure}

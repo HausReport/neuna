@@ -1,0 +1,30 @@
+\begin{example}[Twelve darts of the trefoil]
+\label{ex:trefoil-dart-table}
+Give the edges of \cref{fig:trefoil-edges} reference directions
+$0\to1$, $1\to2$ and $2\to0$ for $x,y,z$, respectively.
+Each of the six edges contributes two darts. The following table gives
+all twelve values of $\alpha$ by reading each row in both directions.
+\[
+\begin{array}{c|c@{\quad}c@{\quad}c|c}
+\text{vertex}&\text{source dart}&\alpha&\text{target dart}&\text{vertex}\\\hline
+0&(x_1,0)&\longleftrightarrow&(x_1,1)&1\\
+0&(x_2,0)&\longleftrightarrow&(x_2,1)&1\\
+1&(y_1,0)&\longleftrightarrow&(y_1,1)&2\\
+1&(y_2,0)&\longleftrightarrow&(y_2,1)&2\\
+2&(z_1,0)&\longleftrightarrow&(z_1,1)&0\\
+2&(z_2,0)&\longleftrightarrow&(z_2,1)&0
+\end{array}
+\]
+At vertex~0 the clockwise order, starting with the outer edge to~1, is
+\[
+ (x_1,0),\quad (x_2,0),\quad (z_2,1),\quad (z_1,1).
+\]
+The next chapter names darts by vertex and port. In the same order we get
+\[
+ (0,0),\quad (0,1),\quad (0,2),\quad (0,3).
+\]
+Crossing an edge applies
+$\alpha$. Moving two places around the arrival vertex applies
+$\sigma^2$. Together they give the strand step $\psi=\sigma^2\circ\alpha$
+illustrated in \cref{fig:strand-split}.
+\end{example}

@@ -29,6 +29,9 @@ $[u,v]$. Thus
 \[
     [u,v]=[v,u].
 \]
+In plain language, this forgets the order of the
+endpoints but allows them to coincide, so $[v,v]$
+can represent the two ends of a loop.
 
 \begin{definition}
 \label{def:multigraph}
@@ -45,6 +48,14 @@ and
 is the endpoint function.
 \end{definition}
 \index{multigraph}
+
+The edge set $E$ is separate from the endpoint pairs
+for a reason. A set of ordinary two-element subsets
+cannot represent loops, and a set of pairs in
+$\operatorname{Sym}^2(V)$ cannot distinguish parallel
+edges with identical endpoints. Giving each edge its
+own element of $E$ and recording its endpoints with
+$\partial$ preserves both.
 
 An edge $e$ is a loop if
 \[
@@ -71,3 +82,9 @@ the endpoints of each edge.
 Unless otherwise stated, the term \emph{multigraph}
 shall refer to an undirected multigraph.
 
+
+A simple graph permits at most one edge between any two distinct
+vertices and has no loops. Compare its edge data with the three models
+we have just defined in \cref{fig:graph-models}.
+
+\input{figures/foundations/models}

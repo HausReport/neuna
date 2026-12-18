@@ -1,0 +1,20 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,scale=1.35]
+\GraphEnds
+\foreach \s/\j/\side in {1/1/above,-1/2/below}{
+ \node[\side] at (1.1,.8*\s) {$(e_\j,0)$};
+ \node[\side] at (2.9,.8*\s) {$(e_\j,1)$};}
+\node[above] at (5.6,.95) {$(e_3,0)$};
+\node[below] at (5.6,-.95) {$(e_3,1)$};
+\draw[MapEdge,<->,thick] (1.68,1.11)--(2.32,1.11) node[midway,above] {$\alpha$};
+\draw[MapEdge,<->,thick] (6.55,.34)--(6.55,-.34) node[midway,right] {$\alpha$};
+\draw[->,dashed] (1.47,.54)--(.37,.05) node[midway,below] {$\iota$};
+\draw[->,dashed] (5.71,.64)--(4.38,.03) node[midway,below] {$\iota$};
+\end{tikzpicture}
+\caption[Six darts, including two at a loop]{Follow a dashed arrow back to the incident vertex.
+The double arrows preview the edge involution $\alpha$ of
+\cref{sec:edge-involution}. It exchanges the two halves even when
+$\iota(e_3,0)=\iota(e_3,1)=v$.}
+\label{fig:edge-darts}
+\end{figure}

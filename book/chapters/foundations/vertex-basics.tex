@@ -17,16 +17,22 @@ additional information. Two such associations are
 particularly useful.
 
 \begin{definition}
-Let $X$ be a space. A \emph{placement} of a set of
-vertices $V$ in $X$ is a function
+Let $X$ be a topological space.\footnote{A topological space
+is a pair $(X,\tau)$, where $\tau$ is a collection of subsets
+of $X$ containing $\varnothing$ and $X$, closed under
+arbitrary unions and finite intersections. The members
+of $\tau$ are called open sets.}
+A \emph{placement} of a set of vertices $V$ in $X$ is a
+function
 \[
-    P \colon V \longrightarrow X.
+    P:V\longrightarrow X.
 \]
 \end{definition}
-\index{placement}
 
-Common choices for $X$ include $\mathbb{R}^2$,
-$\mathbb{R}^3$, the circle $S^1$, and the torus $T^2$.
+Common choices for $X$ include $\mathbb R^2$,
+$\mathbb R^3$, the circle $S^1$, and the torus $T^2$,
+each equipped with its usual topology.
+
 When we require distinct vertices to occupy distinct
 points of the space, we require that $P$ be injective.
 

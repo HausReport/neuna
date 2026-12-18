@@ -1,0 +1,50 @@
+\begin{remark}[Which way does the string go?]
+\label{rem:trefoil-strand}
+In \cref{fig:trefoil-edges} we can traverse the entire graph once by taking
+\[
+ 0\xrightarrow{x_1}1\xrightarrow{y_1}2\xrightarrow{z_1}0
+  \xrightarrow{z_2}2\xrightarrow{y_2}1\xrightarrow{x_2}0.
+\]
+This Eulerian circuit turns back towards vertex~2 after arriving along
+$z_1$. Now put a finger on the same edge and follow the string through
+vertex~0. The opposite end is $x_2$. Following opposite ends throughout
+gives a different Eulerian circuit,
+\[
+ 0\xrightarrow{x_1}1\xrightarrow{y_2}2\xrightarrow{z_1}0
+  \xrightarrow{x_2}1\xrightarrow{y_1}2\xrightarrow{z_2}0.
+\]
+The trefoil has one strand. In a link with several strands, following
+one string may leave entire cycles of edges untouched.
+\end{remark}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\foreach \n/\name in {0/Circuit choice,1/Straight through,2/Split vertex}{
+ \begin{scope}[xshift=\n*4.35cm]
+ \node at (0,1.85) {\textbf{\name}};
+ \ifnum\n<2
+  \foreach \ang/\lab in {45/x_1,-45/x_2,-135/z_2,135/z_1}{
+   \draw[thick] (0,0)--(\ang:1.35);
+   \node at (\ang:1.75) {$\lab$};}
+  \ifnum\n=0
+   \draw[MapEdge,very thick,oriented=.55] (0,0)--(-135:1.35);
+  \else
+   \draw[MapStrand,very thick,oriented=.55] (0,0)--(-45:1.35);
+  \fi
+  \draw[very thick,oriented=.5] (135:1.35)--(0,0);
+  \node[vertex] at (0,0) {};
+ \else
+  \foreach \y/\leftend/\rightend/\j in {.72/z_1/x_2/0,-.72/z_2/x_1/1}{
+   \draw[MapStrand,very thick] (-1.03,\y)--(1.03,\y);
+   \node[above] at (-1.03,\y) {$\leftend$};
+   \node[above] at (1.03,\y) {$\rightend$};
+   \node[vertex,label=below:$0_{\j}$] at (0,\y) {};}
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\caption[Splitting a crossing into two vertices]{At vertex~0 the first circuit pairs neighbours.
+The strand pairs opposite ends. Pull these two pairs apart, giving each
+its own degree-two vertex. Repeat at every crossing to obtain one cycle
+per strand.}
+\label{fig:strand-split}
+\end{figure}

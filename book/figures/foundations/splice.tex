@@ -1,0 +1,27 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\foreach \n/\title in {0/Close a trail,1/Leave from $a$,2/Splice at $a$}{
+ \begin{scope}[xshift=\n*4.35cm]
+ \node at (0,1.84) {\textbf{\title}};
+ \foreach \j/\xx/\yy/\pos in {a/0/0/below,b/-1.36/.95/above,c/-1.36/-.95/below,d/1.36/.95/above,e/1.36/-.95/below}
+  \node[vertex,label=\pos:$\j$] (\j) at (\xx,\yy) {};
+ \foreach \u/\v in {b/c,c/a,a/b}\draw[MapEdge,very thick,oriented=.5] (\u)--(\v);
+ \ifnum\n<2 \draw[black!45,thick,dashed] (a)--(d)--(e)--(a);\fi
+ \ifcase\n
+  \node at (0,-1.87) {$b,c,a,b$};
+ \or
+  \draw[MapTurn,very thick,oriented=.5] (a)--(d);
+  \draw[MapTurn] (0,0) circle (.14);
+  \node at (0,-1.87) {$a,d,\ldots$};
+ \or
+  \foreach \u/\v in {a/d,d/e,e/a}\draw[MapTurn,very thick,oriented=.5] (\u)--(\v);
+  \node at (0,-1.87) {$b,c,\textcolor{MapTurn}{a,d,e,a},b$};
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\caption[Splicing two closed trails]{Pause at $a$ before returning to $b$.
+Take the whole orange circuit, then resume the blue one.
+The new circuit uses all six edges.}
+\label{fig:splice-trails}
+\end{figure}

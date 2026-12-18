@@ -58,20 +58,7 @@ denote the set of darts incident to $v$.
 Notice that a loop gives rise to two distinct
 darts incident to the same vertex.
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}
-    \node[vertex,label=below:$u$] (u) at (0,0) {};
-    \node[vertex,label=below:$v$] (v) at (4,0) {};
-    \draw[strand] (u)--(v);
-    \node[boundary point,label=above:{$d=(e,0)$}] at (.8,0) {};
-    \node[boundary point,label=above:{$\alpha(d)=(e,1)$}] at (3.2,0) {};
-\end{tikzpicture}
-\caption{An edge has two distinct endpoint incidences, represented by
-its two darts. The positions of the labels are schematic; a dart is an
-incidence, not a point chosen in the interior of a geometric edge.}
-\label{fig:edge-darts}
-\end{figure}
+\input{figures/foundations/darts}
 
 This distinction remains important for loops. A loop has only one
 underlying vertex, but it still has two endpoint incidences there; the

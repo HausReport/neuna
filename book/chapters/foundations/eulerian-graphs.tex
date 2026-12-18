@@ -4,8 +4,8 @@
 We now consider walks that traverse every edge of
 a graph exactly once.
 
-Such walks are named after Leonhard Euler and his
-study of the bridges of K\"onigsberg.
+Such walks are named after Euler's K\"onigsberg bridge
+problem, introduced in \cref{sec:why-graphs-for-knots}.
 
 \begin{definition}
 \label{def:eulerian-trail}
@@ -99,6 +99,8 @@ finite edge set $E$.
 The final closed trail is an Eulerian circuit.
 \end{proof}
 
+\input{figures/foundations/bridges}
+
 \begin{example}
 In \cref{fig:closed-trail-repeats-vertex}, the route
 \[
@@ -109,14 +111,11 @@ therefore an Eulerian circuit. The repeated visit to $a$ is allowed: an
 Eulerian circuit is a closed trail, not necessarily a graph cycle.
 \end{example}
 
-The constructive procedure appearing in this proof
-is a form of Hierholzer's algorithm.
+This proof gives Hierholzer's algorithm. Start a closed trail at $b$.
+If any edges remain unused, look for a vertex on the trail incident to
+one of them. In \cref{fig:splice-trails} the only such vertex is $a$.
 
-The proof gives an algorithm as well as an existence argument. First build
-a closed trail. If unused edges remain, find a vertex of the current trail
-incident to one of them, build another closed trail there, and splice the
-new trail into the old one. The two triangles in the figure give the
-smallest instructive instance of this splicing step.
+\input{figures/foundations/splice}
 
 \begin{remark}
 Connectivity is stronger than necessary in
@@ -220,6 +219,12 @@ unique. Moreover, edge-disjoint cycles may share
 vertices.
 \end{remark}
 
+The trefoil graph in \cref{fig:trefoil-edges} admits two particularly
+simple cycle decompositions. Pair $x_1$ with $x_2$, $y_1$ with $y_2$
+and $z_1$ with $z_2$ to obtain three cycles of length two.
+Alternatively, take the outer triangle $x_1,y_1,z_1$ and the inner
+triangle $x_2,y_2,z_2$. Both decompositions use every edge once.
+
 \begin{theorem}
 \label{thm:two-regular-cycle}
 Every finite connected $2$-regular multigraph
@@ -264,6 +269,9 @@ In particular, we shall see that a certain local
 operation on a $4$-regular graph produces a
 $2$-regular graph, whose connected components
 are precisely the strands of the universe.
+\Cref{fig:strand-split} shows the operation at one crossing.
+
+\input{figures/foundations/split}
 
 \subsection{Directed Eulerian Graphs}
 
@@ -401,3 +409,5 @@ directed multigraph is balanced.
 \end{proof}
 
 
+
+\input{figures/foundations/balanced}

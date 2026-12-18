@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\foreach \n/\x/\y/\name/\route in {
+ 0/0/0/Walk/{b,a,b,c},1/6/0/Trail/{b,c,a,d,e,a},
+ 2/0/-3.8/Path/{c,b,a,d},3/6/-3.8/Cycle/{a,d,e,a}}{
+ \begin{scope}[shift={(\x,\y)}]
+ \foreach \j/\xx/\yy/\pos in {a/0/0/below,b/-1.45/.95/above,c/-1.45/-.95/below,d/1.45/.95/above,e/1.45/-.95/below}
+  \node[vertex,label=\pos:$\j$] (\j) at (\xx,\yy) {};
+ \draw[black!35,thick] (a)--(b)--(c)--(a)--(d)--(e)--(a);
+ \tikzset{route arrow/.style={MapEdge,very thick,oriented=.54}}
+ \ifcase\n
+  \draw[MapEdge,very thick,{Stealth[length=5pt]}-{Stealth[length=5pt]}] (b)--(a);
+  \draw[route arrow] (b)--(c);
+ \or
+  \foreach \u/\v in {b/c,c/a,a/d,d/e,e/a}\draw[route arrow] (\u)--(\v);
+ \or
+  \foreach \u/\v in {c/b,b/a,a/d}\draw[route arrow] (\u)--(\v);
+ \or
+  \foreach \u/\v in {a/d,d/e,e/a}\draw[route arrow] (\u)--(\v);
+ \fi
+ \node at (0,-1.93) {\textbf{\name}\quad $\route$};
+ \end{scope}}
+\end{tikzpicture}
+\caption[Four routes on one graph]{Read the blue arrows in the order shown below each drawing.
+The walk uses $ab$ twice, once each way. The trail revisits $a$ without
+reusing an edge. The path visits each vertex at most once. The cycle
+repeats only its starting vertex.}
+\label{fig:graph-routes}
+\end{figure}
