@@ -71,133 +71,119 @@ Crossing-free components will be
 introduced separately later in this
 chapter.
 
-\subsection{Elementary Properties}
+\subsection{Some Useful Properties of Knot Universes}
 \label{subsec:universe-elementary-properties}
 
-Many properties of universes are immediate
-consequences of the results established
-in the preceding chapters.
+Let $U$ be a knot universe with $n$ vertices and $\kappa$ connected
+components of its underlying graph. Two strands can meet at a crossing,
+so $\kappa$ need not count strands. Write $f_j$ for the number of
+faces of degree $j$, counting face cycles separately in each graph
+component. We count a coloring and its color swap separately whenever they differ.
 
-\begin{proposition}
-\label{prop:universe-balanced}
-The directed multigraph underlying an
-oriented universe is balanced.
+\Cref{tab:universe-properties} collects the results we can use before
+choosing strand orientations or assigning overpasses. The first group
+follows from four-valence alone. The second uses the rotation system
+and, where needed, genus zero.
 
-More precisely, every vertex has
-indegree two and outdegree two.
-\end{proposition}
-
-\begin{proof}
-Let $d$ be a dart incident to a vertex.
-
-Since the vertex has degree four, its
-incident darts are
-\[
-    d,\quad \sigma(d),\quad
-    \sigma^2(d),\quad \sigma^3(d).
-\]
-
-By \cref{eq:universe-strand-orientation},
-\[
-    \varepsilon(\sigma^2(d))
-        =-\varepsilon(d).
-\]
-
-Similarly,
-\[
-    \varepsilon(\sigma^3(d))
-        =-\varepsilon(\sigma(d)).
-\]
-
-Each of the two opposite pairs therefore
-contains one incoming dart and one
-outgoing dart.
-
-Consequently, the vertex has precisely
-two incoming darts and two outgoing
-darts.
-\end{proof}
-
-\begin{remark}
-\label{rem:balanced-not-strand-compatible}
-The converse of \cref{prop:universe-balanced}
-does not hold.
-
-A balanced orientation of the underlying
-graph need not be compatible with the
-passage of strands through opposite darts.
-
-For example, an orientation in which
-both darts of one opposite pair are
-incoming, while both darts of the other
-pair are outgoing, is balanced but is
-not a strand orientation.
-\end{remark}
+\begin{table}[htbp]
+\centering
+\caption{Properties inherited by a knot universe}
+\label{tab:universe-properties}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Property & Result for $U$ & Source \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Underlying graph}}\\
+Darts & $4n$ & \cref{cor:four-regular-dart-count}\\
+Edges & $2n$ & \cref{cor:four-regular-edge-count}\\
+Edge cuts & Even size & \cref{prop:four-valent-cut-parity}\\
+Bridges & None & \cref{prop:four-valent-no-bridges}\\
+Eulerian circuit & Exists in each component & \cref{cor:four-regular-eulerian}\\
+Balanced orientation & Always exists & \cref{cor:four-valent-balanced-orientation}\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Faces and duality}}\\
+Euler characteristic & $2\kappa$ & \cref{cor:map-planarity-euler-characteristic}\\
+Faces & $n+2\kappa$ & \cref{thm:four-valent-planarity-criterion}\\
+Sum of face degrees & $4n$ & \cref{eq:four-valent-face-degree-sum}\\
+Mean face degree & $\frac{4n}{n+2\kappa}<4$ for $n>0$ & \cref{thm:planar-four-valent-small-face}\\
+Total face deficit & $8\kappa$ & \cref{thm:four-valent-face-deficit}\\
+Faces of degree $<4$ & At least $3\kappa$ & \cref{cor:planar-four-valent-three-small-faces}\\
+Dual graph & Loopless & \cref{cor:planar-four-valent-dual-loopless}\\
+Checkerboard coloring & Exists (dual is bipartite) & \cref{cor:genus-zero-four-valent-colorability}\\
+Face bicolorings & $2^\kappa$ & \cref{cor:genus-zero-four-valent-coloring-count}\\
+\bottomrule
+\end{tabular*}
+\end{table}
 
 \begin{proposition}
 \label{prop:universe-incidence-counts}
-Let $U$ be a universe with $n$ vertices
-and $\kappa$ connected components.
-
-Then
-\begin{align*}
-    |D(U)| &= 4n,\\
-    |E(U)| &= 2n,\\
-    |F(U)| &= n+2\kappa.
-\end{align*}
+A knot universe has $4n$ darts, $2n$ edges and $n+2\kappa$ faces.
 \end{proposition}
-
 \begin{proof}
-Apply \cref{cor:four-regular-dart-count,cor:four-regular-edge-count}
-to the underlying graph for the first two identities.
-
-Since $U$ has genus zero, the third
-identity follows from
-\cref{thm:four-valent-planarity-criterion}.
+The $4n$ darts form $2n$ edge pairs. Substituting in Euler's formula
+gives $n-2n+|F(U)|=2\kappa$.
 \end{proof}
 
 \begin{corollary}
 \label{cor:universe-connected-face-count}
-A connected universe with $n$ vertices
-has precisely $n+2$ faces.
+A connected knot universe has $n+2$ faces.
 \end{corollary}
 
 \begin{corollary}
 \label{cor:universe-no-bridges}
-No edge of a universe is a bridge.
+No edge of a knot universe is a bridge.
 \end{corollary}
-
 \begin{proof}
-Apply \cref{prop:four-valent-no-bridges} to the underlying graph.
+A bridge would give a cut of size one, contradicting
+\cref{prop:four-valent-cut-parity}.
 \end{proof}
 
 \begin{corollary}
 \label{cor:universe-small-face-count}
-Every nonempty connected universe has
-at least three distinct faces of degree
+A knot universe has at least $3\kappa$ distinct faces of degree
 less than four.
 \end{corollary}
-
 \begin{proof}
-Apply
-\cref{cor:planar-four-valent-three-small-faces}.
+Apply \cref{cor:planar-four-valent-three-small-faces} separately to
+each graph component and add the bounds.
 \end{proof}
 
-More precisely, the face deficit formula
-established in
-\cref{thm:four-valent-face-deficit}
-gives
-\[
-    3f_1+2f_2+f_3
-    =
-    8\kappa+
-    \sum_{j\geq 5}(j-4)f_j.
-\]
+The face deficit formula of \cref{thm:four-valent-face-deficit}
+tells us more. Collecting the positive contributions on the left gives
+\begin{equation}
+\label{eq:universe-face-deficit}
+ \boxed{\displaystyle
+  3f_1+2f_2+f_3=8\kappa+\sum_{j\geq5}(j-4)f_j.}
+\end{equation}
+A quadrilateral contributes nothing. Each pentagon adds one unit to
+the deficit that the monogons, bigons and triangles must supply.
 
-These restrictions are independent of
-the orientations of the strands and of
-any subsequent crossing assignments.
+\begin{proposition}
+\label{prop:universe-balanced}
+The directed multigraph underlying an oriented knot universe is
+balanced. Each vertex has indegree two and outdegree two.
+\end{proposition}
+\begin{proof}
+At a vertex incident to $d$, the opposite pairs are
+$\{d,\sigma^2(d)\}$ and $\{\sigma(d),\sigma^3(d)\}$.
+By \cref{eq:universe-strand-orientation}, the signs within each
+pair are opposite. Each pair therefore supplies one incoming dart
+and one outgoing dart.
+\end{proof}
 
+\begin{remark}
+\label{rem:balanced-not-strand-compatible}
+The converse of \cref{prop:universe-balanced} fails. Suppose the two
+darts in one opposite pair both point in and the other two both point
+out. The vertex is balanced, yet a traveller going straight through
+would meet an incoming dart on the way out. The balanced orientation
+in \cref{tab:universe-properties} is a graph orientation.
+We prove the existence of a strand-compatible orientation in
+\cref{thm:strand-orientability}.
+\end{remark}
 
 \subsection{The Trefoil Universe}
 \label{subsec:trefoil-universe}

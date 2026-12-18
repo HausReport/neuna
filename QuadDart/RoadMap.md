@@ -337,3 +337,80 @@ All of these are independent of crossing assignments.
 
 I'd reserve Kauffman's alternating-assignment theorem for Chapter 4, since it introduces over/under information.
 
+2. Matrices might be a more fruitful addition
+I share your intuition about incidence matrices. There is a beautiful unification lurking here.
+
+For a connected four-valent combinatorial map with \(n\) vertices and \(f\) faces, we have:
+Object	Matrix dimensions
+Vertex adjacency matrix	\(n\times n\)
+Edge permutation matrix	\(4n\times4n\)
+Rotation permutation matrix	\(4n\times4n\)
+Strand traversal matrix	\(4n\times4n\)
+Primal boundary matrix \(\partial_1\)	\(n\times2n\)
+Face boundary matrix \(\partial_2\)	\(2n\times f\)
+Dual adjacency matrix	\(f\times f\)
+Over \(\mathbb F_2\), our chain complex becomes
+\[
+\mathbb F_2^f
+\xrightarrow{\partial_2}
+\mathbb F_2^{2n}
+\xrightarrow{\partial_1}
+\mathbb F_2^n.
+\]
+
+Homology becomes computational linear algebra.
+
+In particular,
+\[
+\begin{aligned}
+\beta_1
+&=\dim H_1\\
+&=\dim\ker\partial_1-\dim\operatorname{im}\partial_2\\
+&=2n-\operatorname{rank}\partial_1
+      -\operatorname{rank}\partial_2.
+\end{aligned}
+\]
+
+For a connected, closed, orientable surface,
+\[
+\boxed{\beta_1=2g.}
+\]
+
+So we can express planarity of a connected combinatorial map as a matrix rank condition:
+\[
+\boxed{
+M\text{ is planar}
+\iff
+\operatorname{rank}\partial_1+
+\operatorname{rank}\partial_2=2n.
+}
+\]
+
+That is quite close to the matrix characterization we were searching for yesterday.
+
+There are several other attractive avenues:
+- Graph Laplacians.
+- Kirchhoff's matrix-tree theorem.
+- Smith normal form and integral homology.
+- Permutation matrices and orbit enumeration.
+- Characteristic polynomials and map isomorphism invariants.
+- Primal–dual relationships between boundary matrices.
+A future chapter entitled Algebraic Methods for Combinatorial Maps could accommodate much of this.
+3. When deeper homology would become worthwhile
+I can envision several occasions in Part II or III where we will have a compelling reason to develop more algebraic topology.
+Topic	Machinery worth introducing
+Knot and link complements	Homology, fundamental groups
+Linking numbers	Homological intersection pairings
+Seifert surfaces	Integral homology, intersection forms
+Alexander polynomial	Covering spaces, modules, presentation matrices
+Khovanov homology	Graded chain complexes, homological algebra
+Knots in other surfaces	Surface homology, duality
+Spatial realizations	Singular and simplicial homology
+The knot complement, in particular, would provide excellent motivation for introducing homology as a topological invariant and distinguishing it from its various computational constructions. That would be a natural occasion to discuss Eilenberg–Steenrod.
+4. My recommendation
+I'd put the following on our roadmap, but not undertake it now:
+- [ ] Matrix representations of combinatorial maps
+- [ ] Computational homology and Smith normal form
+- [ ] Homology theories and the Eilenberg–Steenrod axioms
+- [ ] Homology of knot and link complements
+
