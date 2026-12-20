@@ -8,3 +8,4 @@ module
 public import Neuna.GraphTheory.Incidence
 public import Neuna.GraphTheory.IncidenceRank
 public import Neuna.GraphTheory.CycleSpace
+public import Neuna.GraphTheory.Walks

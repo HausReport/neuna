@@ -33,6 +33,46 @@ theorem EndpointGraph.degree_sum_eq_two_mul_card
   simp [Finset.sum_add_distrib, eq_comm]
   omega
 
+/-- A dart records an edge together with one of its two endpoint incidences.
+The second coordinate distinguishes the tail end from the head end, even
+when the edge is a loop. -/
+abbrev EndpointGraph.Dart (E : Type*) := E × Fin 2
+
+/-- Every edge contributes two distinct darts, including a loop. -/
+theorem EndpointGraph.dart_card_eq_two_mul_card_edges
+    [Fintype E] :
+    Fintype.card (EndpointGraph.Dart E) = 2 * Fintype.card E := by
+  simp [EndpointGraph.Dart, Nat.mul_comm]
+
+/-- A four-valent finite endpoint multigraph has twice as many edges as
+vertices. Parallel edges and loops are included in both counts. -/
+theorem EndpointGraph.card_edges_eq_two_mul_card_vertices_of_degree_eq_four
+    [DecidableEq V] [Fintype V] [Fintype E]
+    (G : EndpointGraph V E)
+    (hdegree : ∀ v : V, G.degree v = 4) :
+    Fintype.card E = 2 * Fintype.card V := by
+  have hdegrees :
+      (∑ v : V, G.degree v) = 4 * Fintype.card V := by
+    calc
+      (∑ v : V, G.degree v) = ∑ v : V, (4 : ℕ) := by
+        apply Finset.sum_congr rfl
+        intro v hv
+        exact hdegree v
+      _ = 4 * Fintype.card V := by simp [Nat.mul_comm]
+  have hsum := G.degree_sum_eq_two_mul_card
+  rw [hdegrees] at hsum
+  omega
+
+/-- A four-valent finite endpoint multigraph has four darts per vertex. -/
+theorem EndpointGraph.dart_card_eq_four_mul_card_vertices_of_degree_eq_four
+    [DecidableEq V] [Fintype V] [Fintype E]
+    (G : EndpointGraph V E)
+    (hdegree : ∀ v : V, G.degree v = 4) :
+    Fintype.card (EndpointGraph.Dart E) = 4 * Fintype.card V := by
+  rw [EndpointGraph.dart_card_eq_two_mul_card_edges,
+    G.card_edges_eq_two_mul_card_vertices_of_degree_eq_four hdegree]
+  omega
+
 /-- The edges with exactly one endpoint in `S`. Loops never belong to the
 cut, and parallel edges are counted separately. -/
 def EndpointGraph.edgeCut [DecidableEq V] [Fintype E]

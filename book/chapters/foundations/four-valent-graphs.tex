@@ -23,6 +23,10 @@ Count ends first by vertex and then by edge. By \cref{thm:handshaking},
 $4n=\sum_{v\in V}\deg(v)=2|E|$.
 \end{proof}
 
+The endpoint-indexed multigraph model in Lean proves this same count for
+any finite graph whose vertices all have degree four:
+\leanref{Neuna.GraphTheory.EndpointGraph.card_edges_eq_two_mul_card_vertices_of_degree_eq_four}.
+
 \begin{corollary}
 \label{cor:four-regular-dart-count}
 A four-valent graph has $|D|=4n$ darts.
@@ -30,6 +34,12 @@ A four-valent graph has $|D|=4n$ darts.
 \begin{proof}
 Each of the $2n$ edges gives two darts by \cref{prop:dart-count}.
 \end{proof}
+
+Lean represents a dart by an edge together with one of its two ends. It
+proves that each edge contributes two distinct darts and gives the
+four-valent specialization:
+\leanref{Neuna.GraphTheory.EndpointGraph.dart_card_eq_two_mul_card_edges},
+\leanref{Neuna.GraphTheory.EndpointGraph.dart_card_eq_four_mul_card_vertices_of_degree_eq_four}.
 
 The trefoil in \cref{fig:trefoil-edges} has three vertices, six edges
 and twelve darts. For the empty graph all three counts are zero.
@@ -63,6 +73,10 @@ Subtracting $2|E(S)|$ leaves an even number. The same argument works
 whenever every vertex has even degree.
 \end{proof}
 
+Lean proves the corresponding parity theorem for endpoint multigraphs,
+allowing loops and parallel edges:
+\leanref{Neuna.GraphTheory.EndpointGraph.edgeCut_card_even_of_even_degrees}.
+
 Taking $S=V$ recovers the handshaking count. Taking $S$ to be the
 vertices inside our curve shows that the total number of crossings
 of the curve is even.
@@ -76,6 +90,12 @@ connected components. Deleting an edge leaves all vertices in place.
 \end{definition}
 \index{bridge}
 
+Lean uses the equivalent local criterion: after deleting an edge, its
+endpoints are disconnected. The graph and all its vertices are retained,
+so this definition also identifies bridges in a disconnected graph:
+\leanref{Neuna.GraphTheory.EndpointGraph.deleteEdge},
+\leanref{Neuna.GraphTheory.EndpointGraph.IsBridge}.
+
 \begin{proposition}
 \label{prop:four-valent-no-bridges}
 A four-valent graph has no bridges.
@@ -85,6 +105,12 @@ If deleting $e$ split a component, let $S$ be the vertices of one
 of the resulting pieces. In the original graph the only edge leaving
 $S$ was $e$. This contradicts \cref{prop:four-valent-cut-parity}.
 \end{proof}
+
+Lean proves the stronger result that every finite endpoint multigraph with
+even degree at each vertex has no bridges, then derives the four-valent
+case:
+\leanref{Neuna.GraphTheory.EndpointGraph.no_bridges_of_even_degrees},
+\leanref{Neuna.GraphTheory.EndpointGraph.no_bridges_of_degree_eq_four}.
 
 In a connected graph every nonempty proper vertex set has at least
 one edge to its complement. Four-valence raises this minimum to two.

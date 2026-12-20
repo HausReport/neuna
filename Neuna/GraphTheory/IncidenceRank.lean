@@ -2,7 +2,8 @@ module
 
 public import Neuna.GraphTheory.Incidence
 /-!
-Observations about rank with respect to the incidence matrix.
+Connectivity, edge deletion, bridgehood, and incidence-rank results for
+endpoint-indexed multigraphs.
 -/
 @[expose] public section
 
@@ -18,9 +19,101 @@ def EndpointGraph.Adj (G : EndpointGraph V E)
     (u v : V) : Prop :=
   ∃ e : E, G.tail e = u ∧ G.head e = v
 
-/-- Every vertex is reachable from every other vertex. -/
+/-- Every vertex is connected to every other after ignoring edge directions. -/
 def EndpointGraph.Connected (G : EndpointGraph V E) : Prop :=
   ∀ u v : V, Relation.EqvGen G.Adj u v
+
+/-- The endpoint multigraph after removing `e`, with every vertex retained.
+The subtype edge type keeps all remaining parallel edges distinct. -/
+def EndpointGraph.deleteEdge [DecidableEq E]
+    (G : EndpointGraph V E) (e : E) :
+    EndpointGraph V {f : E // f ≠ e} where
+  tail f := G.tail f.val
+  head f := G.head f.val
+
+/-- An edge is a bridge when its endpoints are no longer connected after
+the edge is removed. This detects bridges inside disconnected graphs too;
+loops and edges with parallel alternatives are not bridges. -/
+def EndpointGraph.IsBridge [DecidableEq E]
+    (G : EndpointGraph V E) (e : E) : Prop :=
+  ¬ Relation.EqvGen (G.deleteEdge e).Adj (G.tail e) (G.head e)
+
+/-- A finite endpoint multigraph with even degree at every vertex has no
+bridges. The vertices reachable from one endpoint after deleting a proposed
+bridge would determine a cut consisting of that edge alone, contradicting
+even-cut parity. No global connectedness assumption is needed. -/
+theorem EndpointGraph.no_bridges_of_even_degrees
+    [DecidableEq V] [DecidableEq E] [Finite V] [Fintype E]
+    (G : EndpointGraph V E)
+    (heven : ∀ v : V, Even (G.degree v)) :
+    ∀ e : E, ¬ G.IsBridge e := by
+  classical
+  let := Fintype.ofFinite V
+  intro e hbridge
+  let G' := G.deleteEdge e
+  let S : Finset V :=
+    Finset.univ.filter fun v =>
+      Relation.EqvGen G'.Adj (G.tail e) v
+  have htail : G.tail e ∈ S := by
+    exact Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, Relation.EqvGen.refl _⟩
+  have hhead : G.head e ∉ S := by
+    simpa [S, G', EndpointGraph.IsBridge] using hbridge
+  have he_cut : e ∈ G.edgeCut S := by
+    simp [EndpointGraph.edgeCut, htail, hhead]
+  have hcut : G.edgeCut S = {e} := by
+    ext f
+    simp only [Finset.mem_singleton]
+    constructor
+    · intro hf
+      by_contra hfe
+      have hfparts :
+          (G.tail f ∈ S ∧ G.head f ∉ S) ∨
+            (G.tail f ∉ S ∧ G.head f ∈ S) := by
+        simpa only [EndpointGraph.edgeCut, Finset.mem_filter,
+          Finset.mem_univ, true_and] using hf
+      rcases hfparts with ⟨htail_f, hhead_f⟩ | ⟨htail_f, hhead_f⟩
+      · have hreach : Relation.EqvGen G'.Adj (G.tail e) (G.tail f) := by
+          simpa [S, G'] using htail_f
+        have hadj : G'.Adj (G.tail f) (G.head f) :=
+          ⟨⟨f, hfe⟩, rfl, rfl⟩
+        have hstep :
+            Relation.EqvGen G'.Adj (G.tail f) (G.head f) :=
+          Relation.EqvGen.rel _ _ hadj
+        have hnotReach :
+            ¬ Relation.EqvGen G'.Adj (G.tail e) (G.head f) := by
+          simpa [S, G'] using hhead_f
+        exact hnotReach (Relation.EqvGen.trans _ _ _ hreach hstep)
+      · have hreach : Relation.EqvGen G'.Adj (G.tail e) (G.head f) := by
+          simpa [S, G'] using hhead_f
+        have hadj : G'.Adj (G.tail f) (G.head f) :=
+          ⟨⟨f, hfe⟩, rfl, rfl⟩
+        have hstep :
+            Relation.EqvGen G'.Adj (G.head f) (G.tail f) :=
+          Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ hadj)
+        have hnotReach :
+            ¬ Relation.EqvGen G'.Adj (G.tail e) (G.tail f) := by
+          simpa [S, G'] using htail_f
+        exact hnotReach (Relation.EqvGen.trans _ _ _ hreach hstep)
+    · intro hf
+      subst f
+      exact he_cut
+  have hcutEven : Even (G.edgeCut S).card :=
+    G.edgeCut_card_even_of_even_degrees S (by
+      intro v hv
+      exact heven v)
+  simp [hcut] at hcutEven
+
+/-- A finite four-valent endpoint multigraph has no bridges. -/
+theorem EndpointGraph.no_bridges_of_degree_eq_four
+    [DecidableEq V] [DecidableEq E] [Finite V] [Fintype E]
+    (G : EndpointGraph V E)
+    (hdegree : ∀ v : V, G.degree v = 4) :
+    ∀ e : E, ¬ G.IsBridge e := by
+  apply G.no_bridges_of_even_degrees
+  intro v
+  rw [hdegree v]
+  exact ⟨2, rfl⟩
 
 /-- The transpose incidence matrix as a linear map
     from vertex functions to edge functions. -/

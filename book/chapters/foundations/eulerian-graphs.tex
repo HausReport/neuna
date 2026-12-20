@@ -16,6 +16,12 @@ A closed Eulerian trail is called an
 \emph{Eulerian circuit}.
 \end{definition}
 
+Lean represents walks as edge-indexed sequences, preserving loops and
+parallel-edge identities; its corresponding route types are
+\leanref{Neuna.GraphTheory.EndpointGraph.Walk},
+\leanref{Neuna.GraphTheory.EndpointGraph.Trail}, and
+\leanref{Neuna.GraphTheory.EndpointGraph.EulerianCircuit}.
+
 A nonempty graph admitting an Eulerian circuit is
 said to be \emph{Eulerian}.
 \index{Eulerian circuit}\index{Eulerian trail}
@@ -46,8 +52,8 @@ trail at every vertex is even.
 
 \begin{theorem}[Euler's Theorem]
 \label{thm:eulerian}
-A finite connected multigraph admits an Eulerian
-circuit if and only if every vertex has even degree.
+A finite nonempty connected multigraph admits an
+Eulerian circuit if and only if every vertex has even degree.
 \end{theorem}
 
 \begin{proof}
@@ -55,6 +61,8 @@ Suppose first that $G$ admits an Eulerian circuit.
 Since this circuit traverses every edge exactly once,
 \cref{lem:closed-trail-even} implies that every
 vertex of $G$ has even degree.
+The necessary direction is formalized by
+\leanref{Neuna.GraphTheory.EndpointGraph.EulerianCircuit.degree_even}.
 
 Conversely, suppose that every vertex of $G$ has
 even degree.
@@ -174,6 +182,12 @@ original trail.
 
 Apply the induction hypothesis to each of them.
 \end{proof}
+
+\begin{remark}
+The corresponding Lean cycle structure requires a positive-length closed
+trail whose vertices are distinct except for the repeated endpoint:
+\leanref{Neuna.GraphTheory.EndpointGraph.Cycle}.
+\end{remark}
 
 \begin{theorem}
 \label{thm:even-degree-cycle-decomposition}
