@@ -177,16 +177,16 @@ where \(1\) is the identity 2-tangle, \(e\) is the cup-cap tangle, and
 \begin{aligned}
 F(\mathcal T_{\mathrm{R2}})
 &=a_+a_-\,1+(a_+b_-+b_+a_-)e+b_+b_-\,e^2\\
-&=\bigl[a_+a_-+(a_+b_-+b_+a_-)\delta+b_+b_-\,\delta^2\bigr]\,1.
+&=a_+a_-\,1+
+  \bigl[a_+b_-+b_+a_-+\delta b_+b_-\bigr]e.
 \end{aligned}
 \]
-Thus R2 invariance is the coefficient identity
+Thus R2 invariance in the two-tangle skein is equivalent to the two
+coefficient identities
 \begin{equation}
 \label{eq:r2-state-sum}
-\begin{split}
-&a_+a_-+(a_+b_-+b_+a_-)\delta\\
-&\qquad +b_+b_-\,\delta^2=1.
-\end{split}
+a_+a_-=1,\qquad
+a_+b_-+b_+a_-+\delta b_+b_-=0.
 \end{equation}
 This is a skein identity, not yet a statement about the closed diagram
 \(D\).
@@ -212,8 +212,8 @@ For the ordinary Kauffman bracket, \(a_+=A\), \(b_+=A^{-1}\),
     a_+b_-+b_+a_-=A^2+A^{-2}=-\delta,\qquad
     b_+b_-=1,
 \]
-so the left-hand side of \cref{eq:r2-state-sum} is
-\(1-\delta^2+\delta^2=1\).  At the diagram level,
+so the identity coefficient is \(1\), and the \(e\)-coefficient is
+\(-\delta+\delta=0\).  At the diagram level,
 \cref{eq:r2-D_e-sum} becomes
 \[
 F(D')=F(D)+(A^2+A^{-2})F(D_e)+F(D_e\cup\bigcirc),
