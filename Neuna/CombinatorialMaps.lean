@@ -5,6 +5,8 @@ Authors: T.J. Willis
 -/
 module
 
+public import Neuna.CombinatorialMaps.RotationMap
+public import Neuna.CombinatorialMaps.Map4Adapter
 public import Neuna.CombinatorialMaps.Basic
 public import Neuna.CombinatorialMaps.Edge
 public import Neuna.CombinatorialMaps.Path
@@ -26,3 +28,6 @@ public import Neuna.CombinatorialMaps.GroupTheory.Rebasing
 public import Neuna.CombinatorialMaps.Homology.Boundary
 public import Neuna.CombinatorialMaps.Homology.Components
 public import Neuna.CombinatorialMaps.Homology.EulerExactness
+
+public import Neuna.CombinatorialMaps.OrderedBoundary
+public import Neuna.CombinatorialMaps.Tait

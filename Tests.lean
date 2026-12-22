@@ -17,3 +17,8 @@ public import Tests.Verifier
 public import Tests.BracketSolution
 public import Tests.BicycleUniverse
 public import Tests.Universes
+public import Tests.FiniteFixtures
+
+public import Tests.RotationMap
+
+public import Tests.Tait

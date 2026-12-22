@@ -20,6 +20,10 @@
 /docs/*.fdb_latexmk
 /docs/*.bbl
 /docs/*.blg
+/book/the-link-as-a-tree-preview.bcf
+/book/the-link-as-a-tree-preview.pdf
+/book/the-link-as-a-tree-preview.run.xml
+/book/the-link-as-a-tree-preview.tex
 
 # Generated documentation
 docbuild/.lake/
