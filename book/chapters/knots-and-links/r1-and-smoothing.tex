@@ -1,0 +1,274 @@
+% !TeX root = ../../main.tex
+\section{R1 and Smoothing}
+\label{sec:r1-and-smoothing}
+
+The smoothing tree records what happens when we erase crossings one at a
+time.  At most crossings the two children are genuinely different diagrams,
+and no information is lost.  At a Reidemeister-one curl something subtler
+happens: one child is the diagram we started with, and the other is that
+diagram with an extra circle.  The local question is whether we can tell
+which is which after the curl has been introduced.  The answer is yes, and
+the marker is an orientation collision.  An \emph{orientation collision}
+is a joint at which the two strand ends arrive with the same inherited
+orientation; an orientation-preserving smoothing cannot pass through such
+a joint.
+
+This section is a case study in the language of
+\cref{chap:the-link-as-a-tree}.  The conclusion is stated in a form that is
+useful for invariants: it explains why the familiar Reidemeister-one factor
+in the Kauffman bracket is not an accident of a particular state sum.  The
+two smoothing children are the pre-image and the pre-image with a new
+circle, and the collision count identifies them without choosing a
+state-sum convention.
+
+Concretely, imagine a small loop of rope with a crossing at its base.  The
+loop has two ends at the crossing, and the rest of the rope enters and
+leaves through the other two ends.  One smoothing cuts the loop open and
+lets the rest of the rope continue straight; the other ties the loop shut
+and leaves the rest of the rope untouched.  The first is the pre-image;
+the second is the pre-image with an extra circle.  The rest of this section
+makes that picture precise.
+
+\input{figures/r1-and-smoothing}
+
+\subsection{The local picture}
+
+Let $D'$ be an oriented diagram with a crossing $v$ that is the base of a
+Reidemeister-one curl.  In the underlying universe, $v$ carries a
+self-loop edge $e$.  Its two ends are two of the four ports at $v$; call
+them the \emph{loop ports} $L_0$ and $L_1$.  The other two ports $O_0$ and
+$O_1$ are the \emph{outward ports}; the edges incident with them continue
+into the rest of $D'$.  See \cref{fig:r1-smoothing}(a).
+
+Number the four ports cyclically so that the loop ports are adjacent and
+the opposite-port pairing at $v$ is
+\[
+    \tau = (0\;2)(1\;3).
+\]
+After relabelling, take $L_0=0$, $O_0=1$, $O_1=2$, $L_1=3$.  The two
+passages through $v$ are therefore $L_0\leftrightarrow O_1$ and $O_0\leftrightarrow L_1$: each
+passage contains one loop port and one outward port.  This is the only
+local fact we need.
+
+Let $\varepsilon$ be the inherited orientation assignment.  Along an edge,
+$\varepsilon$ changes sign; through a crossing, opposite ports have
+opposite $\varepsilon$.  Since $L_0$ and $L_1$ are the two ends of the
+self-loop edge, and $O_0$ and $O_1$ are opposite to $L_0$ and $L_1$
+respectively,
+\begin{equation}
+\label{eq:r1-epsilon}
+    \varepsilon(L_1) = -\varepsilon(L_0),
+    \qquad
+    \varepsilon(O_0) = \varepsilon(L_0),
+    \qquad
+    \varepsilon(O_1) = -\varepsilon(L_0).
+\end{equation}
+Thus the two loop ports have opposite $\varepsilon$, and the two outward
+ports have opposite $\varepsilon$.  This is the entire content of the
+single-strand argument.
+
+The two local smoothings are the parity-reversing involutions
+\[
+    s_C = (L_0\;L_1)(O_0\;O_1),
+    \qquad
+    s_D = (L_0\;O_0)(L_1\;O_1).
+\]
+The labels are mnemonic: $s_C$ \emph{closes} the loop, while $s_D$
+\emph{traverses} it.  The names $s_L$ and $s_U$ from
+\cref{sec:local-smoothings} depend on the port numbering; the collision
+count below does not.
+
+\begin{theorem}[R1 inversion]
+\label{thm:r1-inversion}
+Let $D'$ be an oriented diagram obtained from $D$ by inserting a
+Reidemeister-one curl at a crossing $v$, and let the loop and outward ports
+be as above.  In the smoothing tree of $D'$ at $v$:
+\begin{enumerate}
+    \item the smoothing $s_C$ closes the loop into a new circle and
+          produces $D+\bigcirc$; its two new joints are
+          orientation-compatible, and the new circle carries no collision;
+    \item the smoothing $s_D$ pairs each loop port with an outward port,
+          traverses the loop, and produces the pre-image $D$ up to the
+          local planar isotopy that pulls the loop-shaped detour straight;
+          its two new joints are orientation collisions.
+\end{enumerate}
+Consequently the pre-image child is the collisional child: it carries two
+more collisions than $D$, while the other child carries the same
+collisions as $D$ and one additional collision-free circle.
+\end{theorem}
+
+\begin{proof}
+The pairings are forced by the partition of the ports.  In $s_C$ the pairs
+are $L_0L_1$ and $O_0O_1$.  By \cref{eq:r1-epsilon}, each pair joins ports
+of opposite orientation, so neither joint is a collision.  The loop edge
+is closed by the $L_0L_1$ joint, and the outward edges are reconnected by
+the $O_0O_1$ joint; this is exactly $D$ with one new circle.
+
+In $s_D$ the pairs are $L_0O_0$ and $L_1O_1$.  Here
+$\varepsilon(L_0)=\varepsilon(O_0)$ and
+$\varepsilon(L_1)=\varepsilon(O_1)$, so both joints are collisions.
+Following the strand from an outward port, we enter the smoothing joint at
+a loop port, traverse the self-loop edge, leave through the other loop
+port, and exit through the other outward port.  The result is $D$ with a
+loop-shaped detour.  Pulling the detour across the former crossing is a
+local planar isotopy, so the underlying diagram is $D$.  The two
+collisions are exactly the two new joints; collisions already present in
+$D$ persist.
+\end{proof}
+
+\begin{remark}[What the theorem does not depend on]
+\label{rem:r1-independence}
+The argument uses only the partition of the four ports into loop and
+outward pairs and the sign changes of $\varepsilon$.  It does not use which
+passage is the overpass, the oriented crossing sign, or the mirror image of
+the diagram.  All four placements of the loop and both choices of
+overpass give the same conclusion.  This is why
+\cref{fig:r1-smoothing} can draw one representative without losing
+information.
+\end{remark}
+
+\subsection{Recovering the pre-image}
+
+The theorem identifies the pre-image child, but it also gives an exact
+inverse.  Suppose we are given $D'$ and the crossing $v$, and suppose we
+know that $v$ is the base of an R1 curl.  The configuration is the pair of
+loop ports, equivalently the self-loop edge $e$.  Then $D$ is obtained as
+follows.
+\begin{quote}
+\ttfamily
+\noindent removeR1($D'$, $v$):\\
+\quad let $L=\{p,\alpha(p)\}$ be the two loop ports at $v$;\\
+\quad let $O$ be the other two ports at $v$;\\
+\quad let $u=\alpha(O_0)$ and $w=\alpha(O_1)$;\\
+\quad delete $v$ and its four darts;\\
+\quad add an edge $u\leftrightarrow w$;\\
+\quad return the resulting diagram $D$.
+\end{quote}
+
+\begin{proposition}
+\label{prop:r1-inverse}
+The procedure \texttt{removeR1} returns the pre-image $D$ exactly,
+including the edge involution $\alpha$, the inherited orientation
+$\varepsilon$, and the crossing data away from $v$.
+\end{proposition}
+\begin{proof}
+Away from $v$ nothing is changed.  At $v$ the four darts are removed, and
+the self-loop edge $e$ disappears.  The two outward edges end at $u$ and
+$w$; adding the edge $u\leftrightarrow w$ reconnects them exactly as they were before
+the curl was inserted.  The inherited orientations away from $v$ are
+unchanged, and the new edge receives the orientation induced by its two
+ends.  Thus every piece of $D$ is recovered.
+\end{proof}
+
+\subsection{What must be recorded}
+
+The natural hypothesis is that crossing sign, configuration, and collision
+information together suffice.  The local analysis sharpens this in three
+ways.
+\begin{enumerate}
+    \item \emph{Configuration is load-bearing for the inverse.}  To rebuild
+          $D$ we must know which pair of ports at $v$ is the self-loop
+          edge.  In a decorated trace this is free: the edge involution
+          $\alpha$ is retained, as explained in
+          \cref{sec:traces-and-smoothings}.  If $\alpha$ has been
+          forgotten, as in the reduced graph, then the configuration must
+          be passed down explicitly.
+    \item \emph{Collision information selects the child.}  The pre-image
+          child is the one with two additional collisions.  This is a
+          local, convention-free marker.  It is derivable from
+          $\varepsilon$ at $v$, so it need not be stored separately when
+          $\varepsilon$ is retained.
+    \item \emph{The crossing sign is not needed for the inversion.}  It is
+          needed for the framing factor in the Kauffman bracket and for
+          writhe normalization, but it does not decide which child is the
+          pre-image.
+\end{enumerate}
+Thus configuration plus collision information is sufficient, and sign is
+optional for the inversion.  In a full dart trace, configuration is
+already present, so collision information alone selects the pre-image.
+
+\begin{remark}[Caveats]
+\label{rem:r1-caveats}
+The self-loop edge in an R1 curl bounds a monogon (a disk
+whose boundary is the loop edge) on the diagram side.  A
+nugatory crossing (one whose loop encloses no other part of the diagram)
+also has a self-loop edge, and the inversion formula
+still applies, but one must track which side of the edge is the monogon if
+one works with the reduced graph.  Nested independent curls behave as
+iterated copies: an incompatible choice leaves the two collisions on the
+main component, while a compatible choice detaches a collision-free
+circle.  The annotation of \cref{sec:joint-state-distributions} records
+exactly this distribution.  The theorem is local; it does not assert that
+an arbitrary diagram with two collisions is an R1 curl.
+\end{remark}
+
+\subsection{The bracket factor as a smoothing identity}
+
+The Kauffman bracket gives a compact illustration.  Let
+$\delta=-A^2-A^{-2}$.  In the state sum, a state with $a$ choices of the
+$A$-smoothing and $b$ choices of the $B$-smoothing contributes
+$A^{a-b}\delta^{c-1}$, where $c$ is the number of circles.  At the curl,
+the two children of the smoothing tree are exactly the two local states.
+If the pre-image child carries the $A$-weight $A^{\pm1}$, then the
+extra-circle child carries the complementary weight $A^{\mp1}\delta$, and
+the parent bracket is obtained from each state of $D$ by replacing its
+choice at $v$ with
+\[
+    A^{\pm1} + A^{\mp1}\delta = -A^{\mp3}.
+\]
+The two signs are the two possible Reidemeister-one framing factors.  The
+book's convention assigns $\Kbracket{D'}=-A^3\Kbracket{D}$ to the
+documented positive curl.  The important point is not the sign of the
+exponent but the structure: the collisional child contributes the
+pre-image term, and the collision-free child contributes the extra circle.
+The factor is their sum.  The collision count tells us which term is which
+without choosing a state-sum convention.
+
+This is also the sense in which the original hypothesis is correct and
+slightly stronger than needed.  The crossing sign is part of the framing
+bookkeeping; the collision is the invariant marker.  The full dart trace
+retains both.
+
+\begin{example}[One curl on the unknot]
+\label{ex:r1-unknot}
+Let $D$ be the crossing-free unknot.  Insert one positive curl to obtain
+$D'$.  The smoothing tree at the new crossing has children $O[2]$ (the
+pre-image $D$, carrying the two new collisions) and $O[0]O[0]$ ($D$ plus
+the new circle).  The bracket is
+$\Kbracket{D'}=-A^3\Kbracket{D}=-A^3$.  After writhe normalization by
+$(-A^3)^{-1}$, the Jones polynomial is $1$, as it must be.  The
+annotation $O[2]$ is not the decorated unknot; it is the pre-image branch
+before the local isotopy that pulls the curl straight.  This is the same
+state distribution computed in \cref{sec:joint-state-distributions}.
+\end{example}
+
+\paragraph{Check.}
+The script \texttt{book/code/r1\_smoothing\_check.py} enumerates the
+four loop placements and both choices of $\varepsilon(L_0)$.  In all eight
+cases the traversing smoothing is the one with two collisions, and the
+closing smoothing is collision-free.
+
+\paragraph{Lean.}
+The code-level R1 operation is \leanref{Neuna.Representations.removeR1?}.
+It deletes the two cyclically adjacent visits to a label, which is the
+Gauss-code shadow of deleting $v$ and reconnecting the outward stubs.  Its
+specification is \leanref{Neuna.Representations.R1Applicable}; the
+executable test \leanref{Neuna.Representations.r1Check} is proved
+equivalent to it by \leanref{Neuna.Representations.r1Check_iff}, and
+\leanref{Neuna.Representations.removeR1_crossing_count} records the
+one-crossing decrease.  The four over/under cases are kernel-checked in
+\cref{lst:r1-four-cases}: each returns the unknot, so the deletion does not
+depend on which passage is above.
+
+\begin{leaninput}[caption={The four over/under cases of a one-crossing curl},
+  label={lst:r1-four-cases}, firstline=19, lastline=33,
+  source={Examples/ReidemeisterOneExamples.lean}]{../Examples/ReidemeisterOneExamples.lean}
+\end{leaninput}
+
+The local collision theorem of this section is a finite case analysis on
+four ports.  It is the kind of statement that a short \lean{decide} proof
+can check, but the current library does not yet contain a dart-level
+formalization of the collision counts of the two smoothings.  The
+code-level theorems establish structural preservation and exact visit
+counts, not geometric R1 equivalence; the distinction is the same one
+emphasized in \cref{sec:traces-and-smoothings}.

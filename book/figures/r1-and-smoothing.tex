@@ -1,0 +1,151 @@
+% !TeX root = ../main.tex
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,scale=1.12,transform shape]
+\tikzset{
+  collision/.style={circle,draw=black,fill=white,inner sep=1.05pt,line width=.8pt},
+  port label/.style={font=\footnotesize,inner sep=1.5pt},
+  panel label/.style={font=\footnotesize,align=center}
+}
+
+% ---------------------------------------------------------------- (a) curl
+\begin{scope}
+  \coordinate (L0) at (-0.28,0.28);
+  \coordinate (O0) at ( 0.28,0.28);
+  \coordinate (O1) at ( 0.28,-0.28);
+  \coordinate (L1) at (-0.28,-0.28);
+
+  \fill[face]
+    (L0) .. controls (-0.78,0.78) and (-1.56,0.60) .. (-1.56,0)
+    .. controls (-1.56,-0.60) and (-0.78,-0.78) .. (L1)
+    -- cycle;
+
+  \draw[strand]
+    (L0) .. controls (-0.78,0.78) and (-1.56,0.60) .. (-1.56,0)
+    .. controls (-1.56,-0.60) and (-0.78,-0.78) .. (L1);
+  \draw[strand] (O0) .. controls (0.72,0.58) and (1.10,0.58) .. (1.58,0.46);
+  \draw[strand] (O1) .. controls (0.72,-0.58) and (1.10,-0.58) .. (1.58,-0.46);
+
+  % underpass, then a short overpass segment with the usual white gap
+  \draw[strand] (O0) -- (L1);
+  \draw[strand] (L0) -- (-0.105,0.105);
+  \draw[crossing] (-0.105,0.105) -- (0.105,-0.105);
+  \draw[strand] (0.105,-0.105) -- (O1);
+
+  \node[vertex] at (0,0) {};
+  \node[vertex] at (L0) {};
+  \node[boundary point] at (L1) {};
+  \node[vertex] at (O0) {};
+  \node[boundary point] at (O1) {};
+  \node[boundary point] at (1.58,0.46) {};
+  \node[boundary point] at (1.58,-0.46) {};
+
+  \node[port label] at (-0.55,0.30) {$L_0$};
+  \node[port label] at (-0.55,-0.30) {$L_1$};
+  \node[port label] at (0.50,0.30) {$O_0$};
+  \node[port label] at (0.50,-0.30) {$O_1$};
+  \node[port label,right,text=black!65] at (1.58,0.46) {rest};
+  \node[port label,right,text=black!65] at (1.58,-0.46) {rest};
+  \node[font=\footnotesize,fill=white,inner sep=0.5pt] at (0.0,0.18) {$v$};
+
+  \node[panel label,below] at (0,-1.02) {(a) the curl $D'$};
+\end{scope}
+
+% ------------------------------------------------------------ (b) s_D child
+\begin{scope}[xshift=4.00cm]
+  \coordinate (L0) at (-0.28,0.28);
+  \coordinate (O0) at ( 0.28,0.28);
+  \coordinate (O1) at ( 0.28,-0.28);
+  \coordinate (L1) at (-0.28,-0.28);
+
+  \fill[face]
+    (L0) .. controls (-0.78,0.78) and (-1.56,0.60) .. (-1.56,0)
+    .. controls (-1.56,-0.60) and (-0.78,-0.78) .. (L1)
+    -- cycle;
+
+  \draw[strand]
+    (L0) .. controls (-0.78,0.78) and (-1.56,0.60) .. (-1.56,0)
+    .. controls (-1.56,-0.60) and (-0.78,-0.78) .. (L1);
+  \draw[strand] (O0) .. controls (0.72,0.58) and (1.10,0.58) .. (1.58,0.46);
+  \draw[strand] (O1) .. controls (0.72,-0.58) and (1.10,-0.58) .. (1.58,-0.46);
+
+  % s_D pairs L0 with O0 and L1 with O1
+  \draw[strand] (L0) arc[start angle=135,end angle=45,radius=0.396];
+  \draw[strand] (L1) arc[start angle=225,end angle=315,radius=0.396];
+  \node[collision] at (0,0.396) {};
+  \node[collision] at (0,-0.396) {};
+
+  \node[vertex] at (L0) {};
+  \node[boundary point] at (L1) {};
+  \node[vertex] at (O0) {};
+  \node[boundary point] at (O1) {};
+  \node[boundary point] at (1.58,0.46) {};
+  \node[boundary point] at (1.58,-0.46) {};
+
+  \node[port label] at (-0.55,0.30) {$L_0$};
+  \node[port label] at (-0.55,-0.30) {$L_1$};
+  \node[port label] at (0.50,0.30) {$O_0$};
+  \node[port label] at (0.50,-0.30) {$O_1$};
+  \node[port label,right,text=black!65] at (1.58,0.46) {rest};
+  \node[port label,right,text=black!65] at (1.58,-0.46) {rest};
+
+  % dashed direct strand: D after pulling the detour straight
+  \draw[auxiliary] (O0) .. controls (0.24,0.08) and (0.24,-0.08) .. (O1);
+  \node[font=\footnotesize,below] at (0.28,-0.54) {$\cong D$};
+
+  \node[panel label,below] at (0,-1.02)
+    {(b) $s_D$: pre-image\\[1pt] $+2$ collisions};
+\end{scope}
+
+% ------------------------------------------------------------ (c) s_C child
+\begin{scope}[xshift=8.00cm]
+  \coordinate (L0) at (-0.28,0.28);
+  \coordinate (O0) at ( 0.28,0.28);
+  \coordinate (O1) at ( 0.28,-0.28);
+  \coordinate (L1) at (-0.28,-0.28);
+
+  \fill[face]
+    (L0) .. controls (-0.78,0.78) and (-1.56,0.60) .. (-1.56,0)
+    .. controls (-1.56,-0.60) and (-0.78,-0.78) .. (L1)
+    .. controls (-0.48,-0.12) and (-0.48,0.12) .. (L0)
+    -- cycle;
+
+  \draw[strand]
+    (L0) .. controls (-0.78,0.78) and (-1.56,0.60) .. (-1.56,0)
+    .. controls (-1.56,-0.60) and (-0.78,-0.78) .. (L1);
+  \draw[strand] (O0) .. controls (0.72,0.58) and (1.10,0.58) .. (1.58,0.46);
+  \draw[strand] (O1) .. controls (0.72,-0.58) and (1.10,-0.58) .. (1.58,-0.46);
+
+  % s_C closes the loop on the left and reconnects the outward strand on the right
+  \draw[strand] (L0) .. controls (-0.48,0.12) and (-0.48,-0.12) .. (L1);
+  \draw[strand] (O0) .. controls (0.48,0.12) and (0.48,-0.12) .. (O1);
+
+  \node[vertex] at (L0) {};
+  \node[boundary point] at (L1) {};
+  \node[vertex] at (O0) {};
+  \node[boundary point] at (O1) {};
+  \node[boundary point] at (1.58,0.46) {};
+  \node[boundary point] at (1.58,-0.46) {};
+
+  \node[port label] at (-0.55,0.30) {$L_0$};
+  \node[port label] at (-0.55,-0.30) {$L_1$};
+  \node[port label] at (0.50,0.30) {$O_0$};
+  \node[port label] at (0.50,-0.30) {$O_1$};
+  \node[port label,right,text=black!65] at (1.58,0.46) {rest};
+  \node[port label,right,text=black!65] at (1.58,-0.46) {rest};
+
+  \node[font=\footnotesize] at (-0.95,0) {$O[0]$};
+  \node[font=\footnotesize] at (0.78,0) {$D$};
+
+  \node[panel label,below] at (0,-1.02)
+    {(c) $s_C$: $D+\bigcirc$\\[1pt] $0$ collisions};
+\end{scope}
+\end{tikzpicture}
+\caption{The local data at an R1 curl.  Filled ports have
+$\varepsilon=+1$, open ports $\varepsilon=-1$, and rings mark
+orientation collisions.  \emph{(a)} The curl $D'$.  \emph{(b)} The
+collisional child: it traverses the loop and is the pre-image $D$.
+\emph{(c)} The collision-free child: it closes the loop and is
+$D+\bigcirc$.}
+\label{fig:r1-smoothing}
+\end{figure}
