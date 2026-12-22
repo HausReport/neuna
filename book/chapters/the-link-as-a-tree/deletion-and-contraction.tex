@@ -1,0 +1,189 @@
+\subsection{Deletion and Contraction}
+\label{subsec:tait-deletion-and-contraction}
+
+\begin{definition}
+Let $G$ be a multigraph and let $e$ be an edge
+of $G$.
+
+The deletion of $e$, denoted by
+\[
+    G-e,
+\]
+is the graph obtained by removing $e$ while
+retaining all vertices and all other edges.
+\end{definition}
+
+\begin{definition}
+Let $e$ be a non-loop edge of a multigraph $G$,
+with distinct endpoints $u$ and $v$.
+
+The contraction of $e$, denoted by
+\[
+    G/e,
+\]
+is the graph obtained by identifying $u$ and $v$
+as a single vertex and removing $e$.
+
+All other edges are retained, with their endpoints
+modified according to the identification of
+$u$ and $v$.
+
+Any loops or parallel edges created by the
+contraction are retained.
+\end{definition}
+
+For the present discussion, contraction is
+defined only for non-loop edges. The effect of
+smoothing at a crossing corresponding to a loop
+will be considered separately.
+
+Let
+\[
+    S_v^B(T)
+    \qquad\text{and}\qquad
+    S_v^W(T)
+\]
+denote the traces obtained by performing a black
+smoothing and a white smoothing, respectively,
+at an unsmoothed vertex $v$ of $T$.
+
+\begin{theorem}
+\label{thm:black-smoothing-black-tait-graph}
+Let $v$ be an unsmoothed vertex of a
+checkerboard-colored plane trace $T$, and let
+$e_v$ be its corresponding edge in $G_B(T)$.
+
+If $e_v$ is not a loop, then
+\[
+    G_B(S_v^B(T))
+    \cong G_B(T)/e_v.
+\]
+
+If $e_v$ is a loop, then
+\[
+    G_B(S_v^B(T))
+    \cong G_B(T)-e_v.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose first that $e_v$ is not a loop.
+
+Its endpoints correspond to two distinct black
+faces of $T$. A black smoothing at $v$ merges
+these faces into a single black face.
+
+The two corresponding vertices of $G_B(T)$
+are therefore identified.
+
+Since $v$ ceases to be an unsmoothed vertex,
+its corresponding edge $e_v$ is removed.
+
+Every other unsmoothed vertex is retained, as
+is its corresponding Tait edge. If such an edge
+was incident to either of the merged faces, its
+endpoint is now incident to the resulting face.
+
+This is precisely the contraction of $e_v$.
+
+Now suppose that $e_v$ is a loop.
+
+Both opposite black sectors at $v$ belong to
+the same black face. A black smoothing therefore
+connects that face to itself, without merging
+two distinct black faces.
+
+The vertex set of the black Tait graph remains
+unchanged, while $e_v$ is removed because the
+crossing has been smoothed.
+
+All other Tait edges retain their endpoints.
+
+The resulting operation is therefore the
+deletion of $e_v$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:white-smoothing-black-tait-graph}
+Let $v$ be an unsmoothed vertex of a
+checkerboard-colored plane trace $T$, and let
+$e_v$ be its corresponding edge in $G_B(T)$.
+
+Then
+\[
+    G_B(S_v^W(T))
+    \cong G_B(T)-e_v.
+\]
+\end{theorem}
+
+\begin{proof}
+A white smoothing connects opposite white
+sectors and leaves the black faces in bijective
+correspondence with their original faces.
+
+Consequently, no vertices of the black Tait
+graph are identified or removed.
+
+The crossing at $v$ is removed, and so its
+corresponding edge $e_v$ is removed.
+
+All other unsmoothed crossings and their
+corresponding black face incidences are retained.
+
+Hence the resulting black Tait graph is obtained
+by deleting $e_v$.
+\end{proof}
+
+\begin{corollary}
+The corresponding results hold for the white
+Tait graph, with the roles of black and white
+interchanged.
+\end{corollary}
+
+\begin{proof}
+Reverse the checkerboard coloring and apply
+Theorems~\ref{thm:black-smoothing-black-tait-graph}
+and~\ref{thm:white-smoothing-black-tait-graph}.
+\end{proof}
+
+The effects of the two local smoothings on the
+black Tait graph may therefore be summarized
+as follows:
+
+\[
+\begin{array}{c|c|c}
+    \text{Smoothing} & \text{Edge type}
+                     & \text{Operation on }G_B\\
+    \hline
+    \text{Black} & \text{Non-loop} & \text{Contraction}\\
+    \text{Black} & \text{Loop}     & \text{Deletion}\\
+    \text{White} & \text{Non-loop} & \text{Deletion}\\
+    \text{White} & \text{Loop}     & \text{Deletion}
+\end{array}
+\]
+
+\begin{remark}
+The table for the white Tait graph is obtained
+by interchanging black and white.
+\end{remark}
+
+\begin{corollary}
+Every local smoothing removes precisely one edge
+from each Tait graph.
+
+The number of vertices of either Tait graph
+is either preserved or decreased by one.
+\end{corollary}
+
+\begin{remark}
+Smoothings preserve isolated vertices of the
+Tait graphs.
+
+In particular, an isolated vertex of a Tait
+graph represents a face that is incident to
+no remaining unsmoothed crossings.
+
+Such vertices must not be discarded.
+\end{remark}
+
+

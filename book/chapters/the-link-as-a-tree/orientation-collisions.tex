@@ -1,0 +1,105 @@
+\section{Orientation Collisions}
+
+Let
+\[
+    \varepsilon_v : \mathbb{Z}_4 \longrightarrow
+    \{-1,+1\}
+\]
+denote the orientation assignment at an unsmoothed
+vertex $v$, where $-1$ denotes an incoming dart and
+$+1$ denotes an outgoing dart.
+
+Since opposite ports belong to the same strand,
+\[
+    \varepsilon_v(i+2) = -\varepsilon_v(i).
+\]
+
+\begin{definition}
+A local smoothing $s$ is orientation-compatible
+at $v$ if
+\[
+    \varepsilon_v(s(i)) = -\varepsilon_v(i)
+\]
+for every $i \in \mathbb{Z}_4$.
+
+Otherwise, the smoothing is orientation-incompatible.
+\end{definition}
+
+\begin{theorem}
+\label{thm:local-smoothing-orientation-collisions}
+At every unsmoothed vertex of a trace of an oriented
+universe, precisely one of the two local smoothings
+is orientation-compatible.
+
+The other local smoothing introduces precisely
+two orientation collisions.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+    a = \varepsilon_v(0),
+    \qquad
+    b = \varepsilon_v(1).
+\]
+The opposite-port orientation condition implies
+\[
+    \varepsilon_v(2)=-a,
+    \qquad
+    \varepsilon_v(3)=-b.
+\]
+
+There are two cases.
+
+If $a=b$, then the lower smoothing pairs darts
+having identical orientations:
+\[
+    (a,b), \qquad (-a,-b).
+\]
+It therefore introduces two orientation collisions.
+
+The upper smoothing pairs darts having opposite
+orientations:
+\[
+    (a,-b), \qquad (b,-a).
+\]
+It therefore introduces no orientation collisions.
+
+If $a=-b$, the situation is reversed: the lower
+smoothing introduces no orientation collisions,
+while the upper smoothing introduces exactly two.
+
+These two cases exhaust the possible orientation
+assignments.
+\end{proof}
+
+\begin{corollary}
+The number of orientation collisions in any trace
+of an oriented universe is even.
+\end{corollary}
+
+\begin{proof}
+The original oriented universe contains no
+orientation collisions. Each smoothing introduces
+either zero or two orientation collisions and
+preserves all existing collisions.
+
+The result follows by induction on the number
+of smoothings performed.
+\end{proof}
+
+
+
+\begin{definition}[Collision annotations]
+Write $T[n]$ to indicate that the decorated trace $T$ has exactly
+$n$ orientation collisions. For complete components, $O[n]$ denotes
+a circle carrying $n$ collisions; juxtaposition lists components.
+Thus $O[2]O[2]$ and $O[4]O[0]$ both have four total collisions,
+but different component collision multisets. These annotations
+omit the positions, dart labels, and arrow assignments and do not
+specify a decorated trace uniquely.
+\end{definition}
+Every complete component is a topologically orientable circle.
+Its inherited arrows consistently orient it exactly when it has
+no collisions. A collision-bearing circle is not a nonorientable
+space: its retained arrow assignment is incompatible at marked joints.

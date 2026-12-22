@@ -1,0 +1,368 @@
+\section{Planarity and Euler Characteristic}
+
+
+We distinguish graph connectivity from strand connectivity.
+For the underlying graph of a trace, an unsmoothed crossing
+is a single four-valent vertex: all four incident branches
+are connected there. Suppress every smoothing joint, which
+is only a degree-two point. A \emph{reduced edge} is a
+maximal arc between remaining unsmoothed vertices after
+this suppression; loops and parallel edges are retained.
+A component with no unsmoothed vertex is instead recorded
+as a crossing-free circle, not as a reduced edge.
+
+A \emph{graph component} is a connected component of this
+underlying space, including each crossing-free circle.
+A \emph{strand component} follows only the prescribed
+pairing at each crossing or smoothing joint. Distinct
+strand components may therefore meet at an unsmoothed
+crossing and belong to the same graph component. In a
+complete trace there are no such crossings, so the two
+notions coincide. Orientation collisions do not affect
+either connectivity convention.
+
+In the counts below, $v$ counts only unsmoothed vertices,
+$e$ counts reduced edges, and $c$ counts graph components,
+including crossing-free circles. Thus $e=2v$, even when
+crossing-free circles are present. Faces are regions of
+the inherited plane embedding, with one common exterior
+face, not separate exterior dart orbits for each component.
+
+\begin{center}
+\begin{tabular}{ll}
+Notation & Meaning\\\hline
+$V(T)$, $v$ & Remaining unsmoothed vertices and their count\\
+$D$, $\alpha$ & Original darts and original edge involution\\
+$E_0$ & Original edges, the two-element $\alpha$-orbits\\
+$e$ & Reduced edges; not $|E_0|$\\
+$c_{\mathrm{red}}$ & Components of the reduced graph without free circles\\
+$q_0$, $q$ & Original free circles; all currently crossing-free circles\\
+$c_{\mathrm{graph}}=c_{\mathrm{red}}+q$ & Underlying graph components\\
+$c_{\mathrm{strand}}$ & Components following the local strand pairings\\
+$f$ & Geometric plane faces, including the common exterior\\
+$o(T)$ & Retained orientation collisions\\
+\end{tabular}
+\end{center}
+Here $q-q_0$ counts smoothing-created circles. The original darts
+and $E_0$ never change. We abbreviate $c_{\mathrm{graph}}$ to $c$
+in Euler formulas and partial-trace tables. For complete states
+$c(\sigma)=c_{\mathrm{graph}}=c_{\mathrm{strand}}=q$, while
+$c_{\mathrm{red}}=0$. Original circles and nesting cannot in general
+be recovered from the dart permutations alone.
+
+\begin{theorem}
+\label{thm:smoothing-preserves-planarity}
+Every trace of a plane universe admits an inherited
+plane embedding.
+\end{theorem}
+
+\begin{proof}
+Each local smoothing replaces a crossing by two
+nonintersecting arcs within a sufficiently small
+neighborhood of that crossing.
+
+The embedding outside this neighborhood is unchanged.
+Thus neither local smoothing introduces a new
+intersection.
+
+The result follows by induction on the number of
+smoothings performed.
+\end{proof}
+
+\begin{theorem}
+\label{thm:trace-euler-characteristic}
+Let $T$ be a trace of a plane universe with $v$
+unsmoothed vertices, $c$ connected components,
+and $f$ faces, including the exterior face.
+
+Then
+\[
+    f = 1+v+c.
+\]
+\end{theorem}
+\begin{proof}
+Place one auxiliary vertex on each of the $q$ crossing-free
+circles, turning each into a loop edge. Together with the
+remaining unsmoothed vertices and reduced edges, this gives
+a plane multigraph with $v+q$ vertices, $e+q$ edges, $c$
+components, and the same $f$ faces. Euler's formula gives
+\[
+    (v+q)-(e+q)+f=1+c.
+\]
+The auxiliary counts cancel. Since $e=2v$, this yields
+$f=1+v+c$, including the empty trace.
+\end{proof}
+
+
+\begin{theorem}
+\label{thm:smoothing-component-count}
+A local smoothing either preserves the number of
+connected components of a trace or increases it
+by exactly one.
+\end{theorem}
+
+\begin{proof}
+A local smoothing modifies precisely one connected
+component of the underlying graph.
+
+Since all four incident darts belong to that
+component, the smoothing cannot join two previously
+distinct connected components.
+
+The smoothing replaces the selected vertex by two
+disjoint smoothing joints. Every part of the
+original connected component remains connected
+to at least one of these joints.
+
+Consequently, the original component either remains
+connected or separates into exactly two connected
+components.
+\end{proof}
+
+\begin{theorem}
+\label{thm:smoothing-face-count}
+A local smoothing either decreases the number of
+faces by exactly one or preserves the number of faces.
+More precisely,
+\[
+    \Delta f = \Delta c-1.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:trace-euler-characteristic},
+\[
+    f=1+v+c.
+\]
+
+Therefore,
+\[
+    \Delta f=\Delta v+\Delta c.
+\]
+
+Since every smoothing decreases the number of
+unsmoothed vertices by exactly one,
+\[
+    \Delta f=\Delta c-1.
+\]
+
+By Theorem~\ref{thm:smoothing-component-count},
+$\Delta c \in \{0,1\}$.
+
+Hence either
+\[
+    \Delta c=0,\qquad \Delta f=-1,
+\]
+or
+\[
+    \Delta c=1,\qquad \Delta f=0.
+\]
+\end{proof}
+
+\begin{corollary}
+Along any path from the root to a leaf of a smoothing
+tree, the number of connected components is
+nondecreasing and the number of faces is nonincreasing.
+\end{corollary}
+
+\begin{theorem}
+\label{thm:cumulative-changes-under-smoothing}
+Let $U$ be a plane universe with $n$ vertices, and
+let $T$ be a trace represented by a node at depth
+$k$ in its smoothing tree.
+
+Let $\Delta v$, $\Delta e$, $\Delta c$, and $\Delta f$
+denote the changes in vertex, reduced edge, graph
+component, and face counts, respectively, from
+$U$ to $T$.
+
+Then
+\[
+\begin{aligned}
+    \Delta v &= -k,\\
+    \Delta e &= -2k,\\
+    \Delta f &= \Delta c-k.
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Since $T$ is obtained from $U$ by performing exactly
+$k$ smoothings, and each smoothing removes one
+unsmoothed vertex and two reduced edges, we have
+\[
+    \Delta v=-k,
+    \qquad
+    \Delta e=-2k.
+\]
+
+By Theorem~\ref{thm:trace-euler-characteristic},
+both $U$ and $T$ satisfy
+\[
+    v-e+f=1+c.
+\]
+
+Subtracting the identity for $U$ from that for $T$
+gives
+\[
+    \Delta v-\Delta e+\Delta f=\Delta c.
+\]
+
+Substituting the changes in vertex and reduced
+edge counts yields
+\[
+    -k+2k+\Delta f=\Delta c.
+\]
+
+Hence
+\[
+    \Delta f=\Delta c-k.
+\]
+\end{proof}
+
+\begin{corollary}
+\label{cor:cumulative-smoothing-bounds}
+For any trace represented by a node at depth $k$
+in the smoothing tree of a plane universe,
+\[
+    0\leq\Delta c\leq k
+\]
+and
+\[
+    -k\leq\Delta f\leq 0.
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:smoothing-component-count},
+each smoothing increases the number of graph
+components by either zero or one.
+
+Consequently, after $k$ smoothings,
+\[
+    0\leq\Delta c\leq k.
+\]
+
+Since $\Delta f=\Delta c-k$, the corresponding
+bounds on $\Delta f$ follow immediately.
+\end{proof}
+
+\begin{corollary}
+\label{cor:conservation-of-smoothing-changes}
+The number of faces lost plus the number of graph
+components gained in obtaining a trace from its
+original plane universe is exactly the number of
+smoothings performed.
+
+Equivalently, for a trace at depth $k$,
+\[
+    \boxed{\Delta c-\Delta f=k}.
+\]
+\end{corollary}
+
+\begin{corollary}
+\label{cor:complete-trace-component-bounds}
+Let $U$ be a plane universe with $n$ vertices and
+$c_0$ graph components.
+
+Every complete smoothing state $\sigma$ satisfies
+\[
+    c_0\leq c(\sigma)\leq c_0+n.
+\]
+\end{corollary}
+
+\begin{proof}
+Every complete trace is represented by a leaf
+at depth $n$. Hence
+\[
+    0\leq\Delta c\leq n.
+\]
+
+Since $c(\sigma)=c_0+\Delta c$, the result follows.
+\end{proof}
+
+\begin{remark}
+The identity
+\[
+    \Delta c-\Delta f=k
+\]
+provides a means of recovering the depth of a
+trace from its component and face counts relative
+to those of the original universe, without reference
+to its remaining vertex or reduced edge counts.
+\end{remark}
+
+\begin{theorem}
+\label{thm:classification-of-local-smoothing-changes}
+With respect to vertex, reduced edge, face, graph
+component, and crossing-free circle counts, there
+are precisely five possible types of change
+resulting from a local smoothing of a plane trace.
+
+These changes are classified in
+Table~\ref{tab:primal-smoothing-changes}.
+\end{theorem}
+
+\begin{proof}
+Every local smoothing satisfies
+\[
+    \Delta v=-1,
+    \qquad
+    \Delta e=-2,
+    \qquad
+    \Delta f=\Delta c-1.
+\]
+
+Moreover,
+\[
+    \Delta c\in\{0,1\}.
+\]
+
+The graph component containing the selected
+crossing is replaced by $1+\Delta c$ components.
+
+Since the original component contains at least
+one unsmoothed vertex, it is not a crossing-free
+circle. Each resulting component, however, may
+or may not be a crossing-free circle.
+
+All previously existing crossing-free circles
+are retained.
+
+Consequently,
+\[
+    0\leq\Delta q\leq 1+\Delta c.
+\]
+
+If $\Delta c=0$, then $\Delta q\in\{0,1\}$.
+If $\Delta c=1$, then $\Delta q\in\{0,1,2\}$.
+
+All five possibilities are realizable by taking
+a one-crossing figure-eight universe and, where
+necessary, introducing additional twists into
+one or both of its lobes before smoothing the
+original crossing.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccccc}
+    \hline
+    & \multicolumn{2}{c}{Component preserved}
+    & \multicolumn{3}{c}{Component split}\\
+    \cline{2-3}\cline{4-6}
+    Primal change & I & II & III & IV & V\\
+    \hline
+    $\Delta v$ & $-1$ & $-1$ & $-1$ & $-1$ & $-1$\\
+    $\Delta e$ & $-2$ & $-2$ & $-2$ & $-2$ & $-2$\\
+    $\Delta f$ & $-1$ & $-1$ & $0$  & $0$  & $0$\\
+    $\Delta c$ & $0$  & $0$  & $+1$ & $+1$ & $+1$\\
+    $\Delta q$ & $0$  & $+1$ & $0$  & $+1$ & $+2$\\
+    \hline
+\end{tabular}
+\caption{The five possible types of change in the
+primal trace under a local smoothing.}
+\label{tab:primal-smoothing-changes}
+\end{table}
+
+

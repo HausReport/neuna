@@ -1,0 +1,155 @@
+\section{Traces and Smoothings}
+
+\begin{definition}
+A trace of an oriented universe $U$ is a structure
+obtained by applying local smoothings to some subset
+of its vertices, while retaining the orientations
+inherited from $U$.
+
+The original universe is regarded as the trace
+obtained by smoothing the empty subset of vertices.
+
+
+More precisely, relative to the fixed original universe,
+a trace retains $V$, $D$, the incidence of each dart
+with its original vertex and port, the cyclic port
+orders, $\alpha$, and $\varepsilon$. Its additional data
+are a subset $A\subseteq V$ of smoothed vertices and
+one choice $s_v\in\{s_L,s_U\}$ for each $v\in A$.
+The local strand pairing is $s_v$ at vertices in $A$
+and the opposite-port pairing at vertices outside $A$.
+Thus the remaining crossing set is $V\setminus A$;
+removing a crossing does not delete its original darts
+or edge-pairing data. Original crossing-free circles
+are retained separately, and circles created by smoothing
+remain encoded by these pairings. For a plane universe,
+the trace also carries the embedding inherited by local
+replacement, rather than a new choice of geometric nesting.
+\end{definition}
+
+\subsection{Representations and equality}
+Unless a representation is named otherwise, a \emph{trace} means
+this decorated trace. Each smoothing joint retains its two dart
+labels, their inherited arrows, and their common original vertex.
+Original crossing-free circles retain their individual identities,
+orientations, and, in the plane case, their placement and nesting.
+Collisions persist as marked joints; no cancellation is implicit.
+
+The \emph{geometric trace} forgets the original dart and vertex
+labels and records the plane curves and remaining crossings.
+When arrows or collision marks are retained on this realization,
+we say so explicitly. The \emph{reduced graph} suppresses all
+smoothing joints and forgets their arrows and collision marks;
+its crossing-free circles are recorded separately. Suppression
+alone must not be interpreted as erasing data from a decorated trace.
+
+Literal equality of decorated traces is equality of the retained
+data relative to the same original universe. Commutation of local
+smoothings below is literal equality in this combinatorial sense;
+choices of realizing small arcs agree only up to planar isotopy.
+Graph isomorphism, plane graph isomorphism, strand connectivity,
+planar isotopy, and ambient isotopy of links are separate relations.
+None is inferred merely from equal component or collision counts.
+
+\begin{theorem}[Conditional reconstruction]
+A decorated trace retaining the original dart incidence, cyclic
+port orders, edge involution $\alpha$, inherited orientation
+assignment $\varepsilon$, and original-circle data determines
+its original oriented combinatorial universe.
+\end{theorem}
+\begin{proof}
+Restore opposite-port pairing at every original vertex, retaining
+$\alpha$ and all original incidences. The retained $\varepsilon$
+restores the original strand orientations. Restore the separately
+recorded original circles. These are precisely the original data.
+\end{proof}
+The claim recovers neither discarded crossing assignments nor a
+spatial link. Recovery of a specified plane realization additionally
+requires the retained original embedding and nesting data.
+
+Unlike an oriented universe, a trace need not possess
+compatible orientations along its strands. A local
+smoothing may pair two incoming darts or two outgoing
+darts.
+
+\begin{definition}
+An orientation collision occurs at a smoothing joint
+when the two paired darts are both incoming or both
+outgoing.
+\end{definition}
+
+\begin{definition}
+Let $T$ be a trace, let $v$ be an unsmoothed vertex
+of $T$, and let $s$ be a local smoothing.
+
+The trace obtained by smoothing $T$ at $v$ using
+$s$ is denoted by
+\[
+    S_v^s(T).
+\]
+
+At $v$, replace the original opposite-port
+strand pairings by the pairings determined by $s$:
+\[
+    (v,i) \longleftrightarrow (v,s(i)).
+\]
+
+The vertex $v$ ceases to be a crossing. Its two
+smoothing joints retain the orientations of their
+incident darts, including any resulting orientation
+collisions.
+
+All other vertices, edges, smoothing joints, and
+orientations are retained unchanged. Any crossing-free
+components are also retained.
+\end{definition}
+
+Whenever we refer to the vertex set of a trace, we
+mean the set of its remaining unsmoothed vertices.
+
+\begin{theorem}
+\label{thm:smoothing-vertex-count}
+Smoothing a trace at any unsmoothed vertex decreases
+its vertex count by exactly one.
+\end{theorem}
+
+\begin{proof}
+The smoothing removes precisely the vertex at which
+it is performed from the set of unsmoothed vertices.
+All other unsmoothed vertices are retained.
+
+Consequently,
+\[
+    |V(S_v^s(T))| = |V(T)|-1.
+\]
+\end{proof}
+
+\begin{theorem}
+\label{thm:commutativity-of-smoothings}
+Smoothings at distinct vertices commute.
+
+That is, for distinct unsmoothed vertices $v,w$
+of a trace $T$, and local smoothings $s,t$,
+\[
+    S_v^s(S_w^t(T))
+    =
+    S_w^t(S_v^s(T)).
+\]
+\end{theorem}
+
+\begin{proof}
+The local pairings at $v$ and $w$ act on disjoint
+sets of darts. Neither smoothing alters the local
+port numbering or inherited orientations at the
+other vertex.
+
+In either order, the original strand pairing at $v$
+is replaced by $s$, and the original strand pairing
+at $w$ is replaced by $t$.
+
+Thus the resulting strand connections, inherited
+orientations, and orientation collisions are
+identical in either order.
+\end{proof}
+
+

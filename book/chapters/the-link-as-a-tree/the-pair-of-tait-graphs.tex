@@ -1,0 +1,75 @@
+\subsection{The Pair of Tait Graphs}
+\label{subsec:pair-of-tait-graphs}
+
+The preceding non-injectivity result suggests
+retaining both Tait graphs simultaneously.
+
+\begin{definition}
+The Tait graph pair associated with a
+checkerboard-colored trace $T$ is the ordered
+pair
+\[
+    \mathcal{G}(T)
+    =
+    \bigl(G_B(T),G_W(T)\bigr).
+\]
+\end{definition}
+
+\begin{theorem}
+\label{thm:tait-pair-distinguishes-local-smoothings}
+Let $T$ be a checkerboard-colored plane trace
+and let $v$ be an unsmoothed vertex of $T$.
+
+The Tait graph pairs obtained from the black
+and white smoothings at $v$ are distinct up to
+color-preserving graph isomorphism.
+
+That is,
+\[
+    \mathcal{G}(S_v^B(T))
+    \not\cong
+    \mathcal{G}(S_v^W(T)).
+\]
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:no-corresponding-tait-loops},
+at least one of the two Tait edges corresponding
+to $v$ is not a loop.
+
+If the black edge is not a loop, then a black
+smoothing decreases the vertex count of the
+black Tait graph by one, whereas a white
+smoothing preserves it.
+
+The resulting black Tait graphs are therefore
+not isomorphic.
+
+Similarly, if the white edge is not a loop,
+the two resulting white Tait graphs have
+different vertex counts.
+
+Consequently, in every case, at least one of
+the two graphs in the ordered pair distinguishes
+the smoothing choices.
+
+Hence the resulting Tait graph pairs are
+distinct up to color-preserving graph
+isomorphism.
+\end{proof}
+
+\begin{remark}
+This result establishes that retaining both
+abstract Tait graphs is sufficient to distinguish
+the two local smoothing choices at a specified
+crossing of a known original trace.
+
+It does not establish that the original trace
+can be reconstructed from the resulting Tait
+graph pair, nor that the pair determines the
+plane embedding, strand orientations, or
+orientation collisions of a trace.
+
+Those are separate questions concerning the
+information retained by this representation.
+\end{remark}

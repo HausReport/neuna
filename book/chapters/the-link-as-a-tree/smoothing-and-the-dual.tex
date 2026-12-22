@@ -1,0 +1,703 @@
+\section{Smoothing and the Dual}
+\label{sec:smoothing-and-the-dual}
+
+We have thus far considered the effects of smoothing
+on a plane trace and on its black and white Tait
+graphs.
+
+We now consider the corresponding transformations
+of the ordinary plane dual.
+
+
+\subsection{The Dual of a Trace}
+\label{subsec:dual-of-a-trace}
+
+Let $T$ be a plane trace with
+\[
+\begin{aligned}
+    v &= \text{number of unsmoothed vertices},\\
+    e &= \text{number of reduced edges},\\
+    f &= \text{number of faces},\\
+    c &= \text{number of graph components},\\
+    q &= \text{number of crossing-free circles}.
+\end{aligned}
+\]
+
+The exterior face is included in the face count.
+Crossing-free circles contribute to the component
+and face counts, but contribute neither vertices
+nor reduced edges.
+
+\begin{definition}
+The plane dual of a trace $T$, denoted by $T^*$,
+is the plane multigraph constructed as follows:
+
+\begin{enumerate}
+    \item Each face of $T$ determines precisely
+          one vertex of $T^*$.
+
+    \item Each reduced edge of $T$ determines
+          one edge of $T^*$ joining the vertices
+          corresponding to the faces incident
+          to that reduced edge.
+
+    \item Each crossing-free circle of $T$
+          determines one edge of $T^*$ joining
+          the vertices corresponding to the
+          faces separated by that circle.
+\end{enumerate}
+
+Parallel edges and loops are retained. This construction forgets
+inherited orientations, collision joints, original dart associations,
+and crossing assignments. Its input includes geometric faces and
+nesting, not merely separate dart face orbits. To discuss dual faces
+or cyclic incidence, choose the ordinary plane dual embedding of the
+auxiliary graph; the abstract dual alone does not specify that data.
+For a disconnected primal, this construction need not be involutive.
+The empty trace has one face and its dual is one isolated vertex.
+\end{definition}
+
+\begin{remark}
+Equivalently, one may temporarily introduce a
+degree-two vertex on each crossing-free circle
+and take the ordinary plane dual of the resulting
+graph.
+
+The auxiliary vertices are not part of the
+trace itself.
+\end{remark}
+
+\begin{theorem}
+\label{thm:dual-connectedness}
+The plane dual of a plane trace is connected,
+regardless of the number of connected components
+of the trace.
+\end{theorem}
+
+\begin{proof}
+Choose any two faces of the trace and points
+lying in their respective interiors.
+
+There exists a path in the plane joining the
+two points that avoids all crossing vertices
+and intersects the reduced edges and crossing-free
+circles transversely.
+
+As the path passes from one face into another,
+it crosses a reduced edge or a crossing-free
+circle of the trace.
+
+Each such passage corresponds to traversing an
+edge of the dual.
+
+Consequently, the path determines a walk between
+the two corresponding dual vertices.
+
+Since the two faces were arbitrary, the dual
+is connected.
+\end{proof}
+
+\begin{theorem}
+\label{thm:dual-graph-counts}
+The vertex, edge, face, and component counts of
+the plane dual $T^*$ satisfy
+\[
+\begin{aligned}
+    v^* &= f,\\
+    e^* &= e+q,\\
+    f^* &= v+q+1-c,\\
+    c^* &= 1.
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Each face of $T$ determines one vertex of $T^*$,
+and each reduced edge or crossing-free circle
+determines one edge of $T^*$.
+
+Consequently,
+\[
+    v^*=f,
+    \qquad
+    e^*=e+q.
+\]
+
+By Theorem~\ref{thm:dual-connectedness},
+the dual is connected, so $c^*=1$.
+
+Applying Euler's formula to the dual gives
+\[
+    v^*-e^*+f^*=2.
+\]
+
+Substituting the vertex and edge counts yields
+\[
+    f^*=2-f+e+q.
+\]
+
+By Euler's formula for the primal trace,
+\[
+    v-e+f=1+c.
+\]
+
+Hence
+\[
+    f^*=v+q+1-c.
+\]
+\end{proof}
+
+\begin{remark}
+If the primal trace is connected and contains
+no crossing-free circles, these identities
+reduce to the familiar relations
+\[
+    v^*=f,
+    \qquad
+    e^*=e,
+    \qquad
+    f^*=v.
+\]
+
+For disconnected traces and traces containing
+crossing-free circles, the correspondence between
+primal and dual counts requires the additional
+terms involving $c$ and $q$.
+\end{remark}
+
+
+\subsection{Tree Duals and Circle Nesting}
+\label{subsec:tree-duals-and-circle-nesting}
+
+Since $c=c_{\mathrm{red}}+q$, Theorem~\ref{thm:dual-graph-counts}
+simplifies to
+\[
+    \boxed{f^*=v-c_{\mathrm{red}}+1.}
+\]
+Thus crossing-free circles do not enter the dual face count,
+although they still contribute dual vertices and edges.
+
+\begin{theorem}
+\label{thm:ordinary-dual-tree-characterization}
+The ordinary dual of a plane trace is a tree if and only if
+every graph component containing an unsmoothed vertex contains
+exactly one such vertex.
+\end{theorem}
+\begin{proof}
+The dual is connected. By Euler's formula, a finite connected
+plane multigraph is a tree exactly when it has one face:
+$f^*=1$ is equivalent to $e^*=v^*-1$, hence to having no cycle.
+Consequently,
+\[
+ T^*\text{ is a tree}\iff f^*=1
+ \iff v=c_{\mathrm{red}}.
+\]
+Every component counted by $c_{\mathrm{red}}$ contains at least
+one unsmoothed vertex. Their vertex counts sum to $v$, so equality
+holds exactly when each contains one. If there are none, the
+condition is vacuous and the same argument applies.
+\end{proof}
+
+\begin{corollary}
+\label{cor:complete-trace-dual-tree}
+The ordinary dual of every complete plane trace is a tree.
+For a trace consisting of $q$ circles its counts are
+\[
+    v^*=q+1,\qquad e^*=q,\qquad f^*=1.
+\]
+\end{corollary}
+\begin{proof}
+A complete trace has $v=c_{\mathrm{red}}=0$ and $c=q$.
+Apply the theorem and the dual count formulas. For $q=0$, the
+dual is the one-vertex tree.
+\end{proof}
+
+Distinguish the dual vertex corresponding to the exterior face
+as the root. Each circle corresponds to one edge. Deleting that
+edge separates the faces inside that circle from those outside
+it; orient the edge away from the root to identify its interior
+side. The unique root-to-edge path lists the enclosing circles
+in order. This gives an algorithmic representation of circle
+containment from geometric face incidences and the exterior root.
+For labeled circles retain the circle-to-edge correspondence.
+
+Two unnested circles give a root with two children. Two nested
+circles give a root, child, and grandchild. Three concentric
+circles give a rooted path of length three. Forgetting the root
+already makes the first two examples isomorphic as abstract
+unrooted trees. The rooted tree records containment, not geometric
+coordinates, inherited orientations, or collision positions and
+labels. In particular, complete circles with different collision
+decorations may have identical rooted ordinary duals.
+
+\subsection{Changes in the Dual Under Smoothing}
+\label{subsec:changes-in-the-dual-under-smoothing}
+
+\begin{theorem}
+\label{thm:classification-of-dual-smoothing-changes}
+Under a local smoothing of a plane trace, the
+changes in the graph counts of its dual satisfy
+\[
+\begin{aligned}
+    \Delta v^* &= \Delta f,\\
+    \Delta e^* &= \Delta e+\Delta q,\\
+    \Delta f^* &= \Delta v+\Delta q-\Delta c,\\
+    \Delta c^* &= 0.
+\end{aligned}
+\]
+
+The five possible types of change are classified
+in Table~\ref{tab:dual-smoothing-changes}.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:dual-graph-counts},
+\[
+\begin{aligned}
+    v^* &= f,\\
+    e^* &= e+q,\\
+    f^* &= v+q+1-c,\\
+    c^* &= 1.
+\end{aligned}
+\]
+
+Taking the change in each quantity gives the
+stated identities.
+
+Applying these identities to the five cases in
+Table~\ref{tab:primal-smoothing-changes} produces
+the corresponding classification of changes
+in the dual.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccccc}
+    \hline
+    & \multicolumn{2}{c}{Component preserved}
+    & \multicolumn{3}{c}{Component split}\\
+    \cline{2-3}\cline{4-6}
+    Dual change & I & II & III & IV & V\\
+    \hline
+    $\Delta v^*$ & $-1$ & $-1$ & $0$  & $0$  & $0$\\
+    $\Delta e^*$ & $-2$ & $-1$ & $-2$ & $-1$ & $0$\\
+    $\Delta f^*$ & $-1$ & $0$  & $-2$ & $-1$ & $0$\\
+    $\Delta c^*$ & $0$  & $0$  & $0$  & $0$  & $0$\\
+    \hline
+\end{tabular}
+\caption{Changes in the plane dual under the five
+types of local smoothing of the primal trace.
+The classification refers to the graph component
+count of the primal trace.}
+\label{tab:dual-smoothing-changes}
+\end{table}
+
+\begin{corollary}
+\label{cor:dual-count-monotonicity}
+Along any path from the root to a leaf of the
+smoothing tree of a plane universe, the vertex,
+edge, and face counts of the corresponding duals
+are nonincreasing.
+
+The component count of the dual remains constant.
+\end{corollary}
+
+\begin{proof}
+In each of the five cases, we have
+\[
+    \Delta v^*\leq 0,\qquad
+    \Delta e^*\leq 0,\qquad
+    \Delta f^*\leq 0,
+\]
+while $\Delta c^*=0$.
+
+The result follows by induction on the number
+of smoothings performed.
+\end{proof}
+
+
+\subsection{Local Smoothing Operations on the Dual}
+\label{subsec:local-dual-smoothing}
+
+Consider an unsmoothed vertex $v$ of a plane
+trace $T$.
+
+Its four incident sectors determine four local
+vertex incidences of the dual, and its four
+incident ports determine four local edge
+incidences of the dual.
+
+These incidences are cyclically ordered.
+
+In the nondegenerate case, they describe a
+quadrilateral surrounding $v$ in the dual.
+
+In general, however, some of the vertex or edge
+incidences may refer to the same dual vertex
+or edge.
+
+Moreover, when the primal trace is disconnected,
+the four local edge incidences associated with
+a crossing need not constitute the entire
+boundary of a dual face.
+
+\begin{definition}
+The crossing-incidence data of the dual of a
+trace consists, for each unsmoothed vertex of
+the trace, of:
+
+\begin{enumerate}
+    \item The four cyclically ordered face
+          incidences at the crossing, expressed
+          as vertex incidences in the dual.
+
+    \item The four cyclically ordered reduced
+          edge incidences at the crossing,
+          expressed as edge incidences in the
+          dual.
+\end{enumerate}
+
+Repeated incidences are retained.
+\end{definition}
+
+For the purposes of local smoothing, the dual
+is equipped with this additional crossing-incidence
+data.
+
+\begin{definition}
+Let $v$ be an unsmoothed vertex of a plane trace
+$T$, and let $s$ be a local smoothing at $v$.
+
+The corresponding dual smoothing, denoted by
+\[
+    \widetilde{S}_v^s,
+\]
+is the following operation on the dual equipped
+with its crossing-incidence data:
+
+\begin{enumerate}
+    \item Identify the two dual vertex incidences
+          corresponding to the opposite sectors
+          connected by $s$.
+
+          If these incidences already refer to
+          the same vertex, no vertex identification
+          is necessary.
+
+    \item For each pair of ports joined by $s$,
+          identify their corresponding dual edges
+          as belonging to the same resulting edge
+          class.
+
+    \item Replace each resulting edge class by
+          one dual edge. Its endpoints are the
+          face classes determined by the vertex
+          identification in the first step.
+
+    \item Retain all other dual vertices and
+          edges, including those corresponding
+          to previously existing crossing-free
+          circles.
+
+    \item Remove the crossing-incidence data
+          associated with $v$, and update the
+          remaining incidences according to the
+          vertex and edge identifications.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}
+The edge identifications in the preceding
+definition are understood transitively.
+
+This is necessary because a reduced edge of the
+primal trace may be incident to two ports of
+the selected vertex.
+
+In particular, the two pairs of ports determined
+by a smoothing need not correspond to four
+distinct dual edges.
+\end{remark}
+
+\begin{remark}
+In the nondegenerate case, the dual smoothing
+identifies two opposite vertices of a quadrilateral
+and coalesces the corresponding two pairs of
+boundary edges.
+
+This is distinct from ordinary edge contraction,
+since the two identified vertices have the same
+checkerboard color and need not be joined by
+an edge of the ordinary dual.
+\end{remark}
+
+\begin{theorem}[Compatibility of smoothing and duality]
+\label{thm:smoothing-and-duality}
+Let $T$ be a plane trace, let $v$ be an
+unsmoothed vertex of $T$, and let $s$ be a
+local smoothing.
+
+Then, as abstract multigraphs equipped with
+their remaining crossing-incidence data,
+\[
+    \boxed{
+        (S_v^s(T))^*
+        \cong
+        \widetilde{S}_v^s(T^*)
+    }.
+\]
+\end{theorem}
+
+\begin{proof}
+A local smoothing connects precisely two
+opposite sectors of the primal trace.
+
+If these sectors belong to distinct faces,
+the two faces are merged. If they belong to
+the same face, no distinct faces are merged.
+
+Since the vertices of the dual correspond to
+faces of the primal trace, this is precisely
+the dual vertex identification in the definition
+of $\widetilde{S}_v^s$.
+
+Furthermore, each local strand pairing of the
+smoothing joins the two reduced edge incidences
+associated with its paired ports.
+
+The reduced edges of the resulting trace,
+together with any newly created crossing-free
+circles, therefore correspond to the edge
+classes generated by these local pairings.
+
+To check that endpoints of each edge class are well-defined,
+work first at one joined pair of ports. The two old edges on
+these ports each have the connected sector's face on one side;
+these become the same face class. On the other side, their faces
+are connected around the outside of this local smoothing arc,
+so are already the same face. Hence the two old dual edges have
+the same unordered pair of endpoints after face identification.
+The same argument applies to the other joined pair. Transitivity
+then gives a single unordered endpoint pair for every edge class,
+even if an original edge occurs at several ports or is a loop.
+An edge class is a maximal concatenated arc, or a closed circle
+if it has no endpoint at a remaining crossing. Both contribute
+exactly one dual edge under the definition above. Thus each such
+edge or circle separates precisely these resulting face classes.
+
+Consequently, the dual edges of $S_v^s(T)$
+correspond exactly to the edges obtained by
+coalescing the associated edges of $T^*$.
+
+All other faces, reduced edges, crossing-free
+circles, and unsmoothed crossings are retained,
+with their incidences modified only by these
+identifications.
+
+The two constructions therefore yield
+isomorphic abstract multigraphs with matching remaining
+crossing-incidence data under the induced correspondence.
+This does not identify decorated primal traces or their retained
+collision data, which the ordinary dual has forgotten.
+\end{proof}
+
+\begin{corollary}
+Dual smoothings at distinct marked crossings
+commute, up to isomorphism preserving the
+remaining crossing-incidence data.
+\end{corollary}
+
+\begin{proof}
+The corresponding primal smoothings commute
+by Theorem~\ref{thm:commutativity-of-smoothings}.
+
+Applying Theorem~\ref{thm:smoothing-and-duality}
+to the two orders of smoothing gives the
+desired isomorphism.
+\end{proof}
+
+\begin{remark}
+The compatibility of smoothing and duality
+may be expressed by the commutative diagram
+\[
+\begin{array}{ccc}
+    T
+    & \xrightarrow{\ S_v^s\ }
+    & S_v^s(T)\\[6pt]
+    \Big\downarrow {*}
+    && \Big\downarrow {*}\\[6pt]
+    T^*
+    & \xrightarrow{\ \widetilde{S}_v^s\ }
+    & \widetilde{S}_v^s(T^*)
+\end{array}
+\]
+
+The commutativity established here concerns
+the underlying dual multigraphs with their
+remaining crossing-incidence data.
+
+A corresponding statement concerning their
+full plane embeddings requires the retention
+of the relevant embedding data.
+\end{remark}
+
+
+\subsection{The Tree of Duals}
+\label{subsec:tree-of-duals}
+
+\begin{definition}
+The tree of duals associated with a smoothing
+tree is obtained by replacing the trace
+represented at each node of the smoothing
+tree by its dual, equipped with the corresponding
+crossing-incidence data.
+\end{definition}
+
+\begin{remark}
+The tree of duals is not the graph-theoretic
+dual of the smoothing tree itself.
+
+Rather, it is the tree obtained by applying
+duality separately to the trace at each node.
+\end{remark}
+
+\begin{theorem}
+The tree of duals of an $n$-vertex plane universe
+is a perfect binary tree of height $n$.
+\end{theorem}
+
+\begin{proof}
+Replacing the trace represented by each node
+with its dual does not alter the underlying
+tree or its parent-child relationships.
+
+The result therefore follows from
+Theorem~\ref{thm:smoothing-tree-perfect}.
+\end{proof}
+
+\begin{corollary}
+The tree of duals may equivalently be constructed
+by starting with the dual of the original
+universe and successively applying the
+corresponding dual smoothings, with the same
+vertex-selection rule as the primal smoothing
+tree.
+\end{corollary}
+
+\begin{proof}
+This follows by induction on the depth of the
+tree, using
+Theorem~\ref{thm:smoothing-and-duality}.
+\end{proof}
+
+
+\subsection{Information Loss in the Ordinary Dual}
+\label{subsec:information-loss-ordinary-dual}
+
+\begin{theorem}
+\label{thm:dual-invisible-smoothing}
+A local smoothing preserves all four graph
+counts of the plane dual if and only if it
+splits a component of the primal trace into
+two crossing-free circles.
+\end{theorem}
+
+\begin{proof}
+Case V is the unique case in
+Table~\ref{tab:dual-smoothing-changes}
+for which
+\[
+    \Delta v^*=
+    \Delta e^*=
+    \Delta f^*=
+    \Delta c^*=0.
+\]
+
+By Table~\ref{tab:primal-smoothing-changes},
+this case corresponds precisely to
+\[
+    \Delta c=1,
+    \qquad
+    \Delta q=2.
+\]
+
+Thus the result follows.
+\end{proof}
+
+\begin{theorem}
+\label{thm:ordinary-dual-noninjective}
+The ordinary abstract dual of a plane trace does
+not, in general, determine the number of
+unsmoothed crossings of the trace.
+\end{theorem}
+
+\begin{proof}
+Consider a plane universe $U$ having one crossing
+and two lobes.
+
+Its graph counts are
+\[
+    v=1,\qquad e=2,\qquad f=3,\qquad c=1,
+    \qquad q=0.
+\]
+
+By Theorem~\ref{thm:dual-graph-counts}, its dual
+has
+\[
+    v^*=3,\qquad e^*=2,\qquad f^*=1,\qquad c^*=1.
+\]
+
+The two bounded lobe faces each share one primal edge with the
+exterior face. Thus the dual has exactly the two edges joining
+these bounded faces to the exterior, and is a three-vertex path.
+
+Perform the smoothing that separates the two
+lobes into two crossing-free circles. Denote
+the resulting trace by $T$.
+
+The graph counts of $T$ are
+\[
+    v=0,\qquad e=0,\qquad f=3,\qquad c=2,
+    \qquad q=2.
+\]
+
+Its dual likewise has
+\[
+    v^*=3,\qquad e^*=2,\qquad f^*=1,\qquad c^*=1.
+\]
+
+Each of the two unnested circles separates its own bounded face
+from the common exterior. Its dual therefore has the same two
+incidences and is also a three-vertex path. The claim uses these
+incidences, rather than connectedness and counts alone.
+
+Thus
+\[
+    U^*\cong T^*,
+\]
+although
+\[
+    |V(U)|=1
+    \qquad\text{and}\qquad
+    |V(T)|=0.
+\]
+
+The number of unsmoothed crossings cannot
+therefore be recovered from the ordinary
+abstract dual alone.
+\end{proof}
+
+\begin{corollary}
+The ordinary abstract dual of a trace does
+not determine whether the trace is complete.
+\end{corollary}
+
+\begin{remark}
+This loss of information explains the need to
+retain crossing-incidence data when defining
+smoothing operations directly on the dual.
+
+Without such data, the dual graph alone need
+not determine which crossings remain available
+for smoothing, or even whether any remain.
+\end{remark}

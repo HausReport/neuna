@@ -1,0 +1,104 @@
+\section{Tait Graphs and Smoothing}
+\label{sec:tait-graphs-and-smoothing}
+
+Let $T$ be a trace of a plane universe equipped
+with an inherited checkerboard coloring.
+
+Recall that the four sectors incident to any
+unsmoothed vertex alternate in color. Consequently,
+each unsmoothed vertex is incident to two opposite
+black sectors and two opposite white sectors.
+
+These sectors need not belong to distinct faces.
+
+
+\input{chapters/the-link-as-a-tree/black-and-white-tait-graphs}%
+\input{chapters/the-link-as-a-tree/deletion-and-contraction}%
+\input{chapters/the-link-as-a-tree/loop-edges-and-component-splitting}%
+\input{chapters/the-link-as-a-tree/information-loss-in-a-single-tait-graph}%
+\input{chapters/the-link-as-a-tree/the-pair-of-tait-graphs}%
+\subsection{Embedded Duality and Spanning-Tree States}
+\label{subsec:tait-embedded-duality}
+
+For the following results assume that the plane universe is
+nonempty and connected, has at least one crossing, and has no
+separately recorded crossing-free components. Equip its Tait
+graphs with their natural plane embeddings: place a vertex in
+each face of the chosen color and draw each edge through its
+corresponding crossing. This is additional structure beyond
+the abstract multigraphs used above.
+
+\begin{theorem}
+The naturally embedded black and white Tait graphs are plane
+duals, with corresponding edges indexed by the same crossings.
+\end{theorem}
+\begin{proof}
+The black regions give the black vertices, and the white regions
+give the complementary faces of this embedded black graph.
+At each crossing the corresponding white edge crosses exactly
+the black edge indexed by that crossing. The cyclic orders are
+inherited from the boundaries of the original regions. These
+are precisely the vertex, face, and edge incidences of plane
+duality. Connectedness excludes additional complementary
+boundary components arising from separate universe components.
+\end{proof}
+
+In particular, a loop in either Tait graph corresponds to a
+bridge in the other. This is consistent with the earlier
+exclusion of corresponding loops: an edge cannot be both a
+loop and a bridge. The claim concerns these plane embeddings,
+not a canonical dual of an abstract multigraph without rotation data.
+
+\begin{theorem}
+\label{thm:tait-spanning-subgraph-state-count}
+Let $G=G_B(U)$ and let $A\subseteq E(G)$ consist of the crossings
+assigned the black-channel smoothing in a complete state.
+Write $k(A)$ for the number of components of the spanning
+subgraph $(V(G),A)$, including isolated vertices, and write
+$\nu(A)=|A|-|V(G)|+k(A)$ for its cycle nullity. Then
+\[
+ c(A)=k(A)+\nu(A)=2k(A)-|V(G)|+|A|.
+\]
+\end{theorem}
+\begin{proof}
+Thicken all black vertices to disjoint disks and the edges in
+$A$ to narrow bands in the plane. The boundary of this regular
+neighborhood is the complete smoothing: an included band opens
+a black channel, and an excluded band gives the white-channel
+choice. This description includes loops and isolated vertices.
+The neighborhood retracts to the spanning subgraph, so its Euler
+characteristic is $|V(G)|-|A|$. Each of its $k(A)$ connected
+components is a genus-zero surface with boundary. If their
+total boundary count is $c(A)$, their Euler characteristic is
+$2k(A)-c(A)$. Equating the two expressions proves the result.
+\end{proof}
+
+\begin{corollary}
+The one-circle states correspond exactly to spanning trees of
+$G$. The two Tait graphs therefore have the same number of
+spanning trees, equal to the number of one-circle states.
+\end{corollary}
+\begin{proof}
+Both $k(A)\geq1$ and $\nu(A)\geq0$. Their sum is one exactly
+when the spanning subgraph is connected and acyclic. Swapping
+the colors applies the same argument to the white graph.
+\end{proof}
+
+For the trefoil, the triangle and the three-parallel-edge graph
+each have three spanning trees, agreeing with the coefficient
+of $x$ in $P_U(x,1)$.
+
+Define the Tutte polynomial of the connected graph $G$ by
+\[
+ T_G(X,Y)=\sum_{A\subseteq E(G)}
+ (X-1)^{k(A)-1}(Y-1)^{\nu(A)}.
+\]
+The state-count formula gives the specialization
+\[
+ P_U(x,1)=x\,T_G(x+1,x+1).
+\]
+This identifies the unsigned component-count specialization;
+it does not identify the full orientation-sensitive polynomial
+with an ordinary Tutte polynomial. It also does not make the
+abstract trace-level smoothing rules a replacement for embedded
+ribbon-graph operations at loops.

@@ -1,0 +1,278 @@
+\section{Joint Distributions of Smoothing States}
+\label{sec:joint-state-distributions}
+
+The preceding investigation establishes several
+universal constraints on the component counts
+and orientation collision counts of complete
+smoothing states.
+
+We now consider the extent to which the actual
+distribution of these quantities depends on the
+structure of the original universe.
+
+\begin{definition}
+Let $U$ be an oriented universe.
+
+Define
+\[
+    N_U(k,j)
+    =
+    \left|
+        \left\{
+            \sigma:
+            o(\sigma)=2k,\;
+            c(\sigma)=j
+        \right\}
+    \right|,
+\]
+where $\sigma$ ranges over all complete smoothing
+states of $U$.
+\end{definition}
+
+Thus $N_U(k,j)$ counts complete smoothing states whose
+traces contain exactly $2k$ orientation collisions and
+$j$ components. Each function $\sigma:V\to\{s_L,s_U\}$
+is counted separately. We take no quotient by isotopy,
+graph isomorphism, or any other equivalence of resulting
+traces; equivalent traces arising from different states
+contribute with their state multiplicities.
+
+\begin{theorem}[Checkerboard independence]
+\label{thm:joint-polynomial-checkerboard-independent}
+For a fixed oriented universe $U$, the joint counts $N_U(k,j)$
+and polynomial $P_U(x,y)$ are independent of checkerboard coloring.
+\end{theorem}
+\begin{proof}
+Complete states choose one of the two local pairings at each
+original vertex. Neither these pairings nor their inherited
+orientations depend on face colors. Changing the coloring can
+exchange the names black and white for the same pairings, but
+the identity correspondence on actual pairing assignments
+preserves both component counts and collision counts. It
+therefore preserves every $N_U(k,j)$ and the polynomial.
+The same argument applies to any choices of checkerboard colors
+available for a disconnected realization.
+\end{proof}
+
+\begin{theorem}[No gaps at fixed collision count]
+\label{thm:fixed-collision-component-no-gaps}
+Let $U$ be an oriented plane universe with $n$ vertices. For
+$0\leq k\leq n$, put
+\[
+ C_k=\{c(\sigma):o(\sigma)=2k\}.
+\]
+There are integers $a_k\leq b_k$ of the same parity such that
+\[
+    \boxed{C_k=\{a_k,a_k+2,\ldots,b_k\}.}
+\]
+\end{theorem}
+\begin{proof}
+Each such state is specified uniquely by the $k$ vertices assigned
+the incompatible local smoothing. The graph of $k$-element subsets
+of $V$, with an edge for exchanging one selected vertex for one
+unselected vertex, is connected: repeatedly replace an element
+outside the target subset with one missing from it.
+For $k=0$ or $k=n$ there is only one subset and the conclusion
+is immediate.
+
+An exchange changes two assignments, so
+Theorem~\ref{thm:component-count-hamming-bound} bounds the absolute
+component-count change by two. All states in this layer have
+parity $c(\sigma_S)+k$ by
+Corollary~\ref{cor:component-count-collision-parity}. Each exchange
+therefore changes the count by $-2$, $0$, or $2$.
+
+The finite nonempty layer has minimum and maximum counts $a_k$
+and $b_k$. Along an exchange path connecting states attaining
+these extrema, steps of size at most two cannot skip an integer
+of their common parity. Thus every count between the extrema
+of that parity occurs, and no count outside them occurs.
+\end{proof}
+
+\begin{corollary}
+\label{cor:joint-distribution-no-parity-gaps}
+For $0\leq k\leq n$, if $N_U(k,j)>0$ and $N_U(k,j+4)>0$,
+then $N_U(k,j+2)>0$. More generally the support of
+$[y^k]P_U(x,y)$ is an interval in the parity class
+$c(\sigma_S)+k$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:fixed-collision-component-no-gaps} to the
+two realized counts.
+\end{proof}
+The theorem constrains what each individual universe realizes.
+It does not determine the extrema $a_k,b_k$, nor assert that every
+count permitted by universal bounds is attained.
+
+The distribution of total orientation collisions
+gives
+\[
+    \sum_j N_U(k,j)=\binom{n}{k}.
+\]
+
+Although this sum is independent of the topology
+of the original universe, the individual values
+of $N_U(k,j)$ need not be.
+
+\begin{definition}
+The joint generating polynomial of component
+counts and orientation collision counts is
+\[
+    P_U(x,y)
+    =
+    \sum_{k,j}N_U(k,j)x^jy^k.
+\]
+
+Equivalently,
+\[
+    P_U(x,y)
+    =
+    \sum_{\sigma}
+    x^{c(\sigma)}y^{o(\sigma)/2}.
+\]
+\end{definition}
+
+Immediately, we obtain
+\[
+    P_U(1,y)=(1+y)^n
+\]
+and
+\[
+    P_U(1,1)=2^n.
+\]
+
+\begin{corollary}[The coefficient of one incompatible crossing]
+\label{cor:joint-polynomial-linear-collision-coefficient}
+For an oriented plane universe with $n>0$ unsmoothed vertices,
+\[
+    \boxed{[y]P_U(x,y)=n x^{c(\sigma_S)-1}.}
+\]
+\end{corollary}
+\begin{proof}
+The exponent of $y$ counts incompatible assignments. There are
+exactly $n$ states with one such assignment, one for each vertex.
+By Theorem~\ref{thm:seifert-neighbor-merges}, all have
+$c(\sigma_S)-1$ components. Summing their monomials proves the
+formula. In particular $c(\sigma_S)\geq2$ when $n>0$.
+\end{proof}
+For $n=0$ there is no $y$ term; its coefficient is zero, without
+needing an expression involving a possibly negative exponent.
+
+\begin{example}[The oriented trefoil shadow]
+For the standard oriented three-crossing trefoil shadow, the
+Seifert state has two circles. Enumerating subsets of incompatible
+crossings gives
+\[
+\begin{array}{c|rrrr}
+ m&0&1&2&3\\\hline
+ \text{number of states}&1&3&3&1\\
+ \text{circles per state}&2&1&2&3
+\end{array}
+\]
+Hence
+\[
+ P_U(x,y)=x^2+3xy+3x^2y^2+x^3y^3.
+\]
+In particular $P_U(1,y)=(1+y)^3$. The component counts differ
+from the Seifert count by at most $m$ and have parity $2+m$,
+as required by the Hamming-distance bounds and parity theorem.
+\end{example}
+
+\begin{remark}
+Let $U'$ be obtained from $U$ by introducing a
+Reidemeister I twist.
+
+The orientation-compatible smoothing at the new
+crossing introduces one additional component and
+no additional orientation collisions.
+
+The orientation-incompatible smoothing introduces
+no additional component and precisely two
+orientation collisions.
+
+Consequently,
+\[
+    P_{U'}(x,y)=(x+y)P_U(x,y).
+\]
+\end{remark}
+
+This suggests the normalized expression
+\[
+    \widehat{P}_U(x,y)
+    =
+    \frac{P_U(x,y)}{(x+y)^n},
+\]
+which is unchanged by the introduction or removal
+of a Reidemeister I twist.
+
+The behavior of this expression under other
+transformations remains to be investigated.
+
+\medskip
+
+\noindent
+\textit{Topics for further investigation:}
+\begin{itemize}
+    \item Determine the realized extrema $a_k,b_k$ at fixed $k$,
+          subject to the no-gaps theorem.
+    \item Multiplicities of realized pairs.
+    \item Relationships with the component collision
+          multisets.
+    \item Dependence on strand orientation.
+    \item Behavior under Reidemeister II and III.
+    \item Information lost by the generating
+          polynomial.
+    \item Extension to oriented knot and link diagrams.
+\end{itemize}
+
+
+\begin{remark}[Toward diagram invariants]
+The state polynomial above uses an oriented shadow, without
+crossing signs or over/under information. To compare it with
+the Kauffman bracket, one should first refine the incompatible
+crossing weight into separate positive- and negative-crossing
+variables, explicitly fix which local smoothing carries the
+$A$ weight, and specify the normalization of a crossing-free
+circle. No bracket specialization or Reidemeister II/III
+invariance is asserted here. In particular, the Reidemeister I
+normalization alone does not establish a link invariant.
+\end{remark}
+
+\subsection{Regression examples with retained collisions}
+For an oriented crossing-free unknot, the unique state is $O[0]$
+and $P=x$. Two disjoint or two nested original circles both give
+$P=x^2$ and $O[0]O[0]$. Their plane nesting is different even
+though these statistics agree. Their trees each have one node.
+
+A single isolated R1 curl on an oriented unknot gives the states
+$O[0]O[0]$ and $O[2]$, hence $P=x^2+xy$. The incompatible branch
+has one strand component with two retained collisions; it is not
+equal to the undecorated unknot. The R1 factorization above is an
+identity of state statistics, not equality of decorated traces.
+
+For $n$ independent R1 curls inserted in disjoint small arcs of
+one oriented unknot, each compatible choice detaches one
+collision-free circle. Each incompatible choice leaves two
+collisions on the remaining main component. If $m$ choices are
+incompatible, the annotation is $O[2m]O[0]^{n-m}$, so
+\[
+ c=n+1-m,\qquad o=2m,\qquad
+ P_{U_n}(x,y)=x(x+y)^n,\qquad c+o/2=n+1.
+\]
+This includes $n=0$. For two independent curls the four states
+have annotations $O[0]^3$, $O[2]O[0]$ (twice), and $O[4]$.
+These identities require the specified independent-curl family;
+they do not describe arbitrary $n$-crossing unknot diagrams.
+
+For the coherently oriented standard two-crossing Hopf diagram,
+the compatible state has two circles, either single incompatible
+choice gives one circle with two collisions, and both incompatible
+choices give two circles with two collisions each. Thus
+\[
+ P_{\mathrm{Hopf}}=x^2+2xy+x^2y^2.
+\]
+For the standard trefoil orientation used earlier, the collision
+multisets by incompatible count $m=0,1,2,3$ are respectively
+$\{0,0\}$, $\{2\}$, $\{2,2\}$, and $\{2,2,2\}$, with state
+multiplicities $1,3,3,1$. These are explicit diagram examples,
+not claims that the polynomial is invariant under Reidemeister moves.

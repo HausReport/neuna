@@ -1,0 +1,117 @@
+\subsection{Black and White Tait Graphs}
+\label{subsec:black-and-white-tait-graphs}
+
+\begin{definition}
+The black Tait graph of a checkerboard-colored
+trace $T$, denoted by
+\[
+    G_B(T),
+\]
+is the multigraph constructed as follows:
+
+\begin{enumerate}
+    \item Each black face of $T$ determines
+          precisely one vertex of $G_B(T)$.
+
+    \item Each unsmoothed vertex $v$ of $T$
+          determines precisely one edge $e_v$
+          of $G_B(T)$, joining the vertices
+          corresponding to the two black faces
+          incident to the opposite black sectors
+          at $v$.
+\end{enumerate}
+
+If both black sectors at $v$ belong to the same
+face, then $e_v$ is a loop.
+
+Multiple edges between the same pair of vertices
+are retained.
+\end{definition}
+
+\begin{definition}
+The white Tait graph of a checkerboard-colored
+trace $T$, denoted by
+\[
+    G_W(T),
+\]
+is constructed in the same manner, using the
+white faces and opposite white sectors of $T$.
+\end{definition}
+
+The black and white Tait graphs are regarded
+initially as abstract multigraphs, without
+additional embedding or orientation data.
+
+\begin{remark}
+The edges of a Tait graph correspond to unsmoothed
+vertices of the trace, rather than to edges of
+the underlying graph of the trace.
+
+Two faces of the same color need not share an
+edge of the trace to determine an edge of a
+Tait graph. It is sufficient that they occupy
+opposite sectors at an unsmoothed vertex.
+\end{remark}
+
+\begin{theorem}
+\label{thm:tait-graph-vertex-edge-counts}
+Let $T$ be a checkerboard-colored trace with
+$v$ unsmoothed vertices, $b$ black faces, and
+$w$ white faces.
+
+Then
+\[
+\begin{aligned}
+    |V(G_B(T))| &= b,\\
+    |V(G_W(T))| &= w,\\
+    |E(G_B(T))| &= v,\\
+    |E(G_W(T))| &= v.
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+By definition, the vertices of the black Tait
+graph are in bijective correspondence with the
+black faces of $T$, and the vertices of the
+white Tait graph are in bijective correspondence
+with the white faces of $T$.
+
+Every unsmoothed vertex of $T$ determines exactly
+one edge in each Tait graph.
+
+The stated identities follow immediately.
+\end{proof}
+
+\begin{corollary}
+There is a natural bijection between the edge
+sets of the black and white Tait graphs, given
+by their correspondence with the unsmoothed
+vertices of the trace.
+\end{corollary}
+
+\begin{remark}
+Reversing the checkerboard coloring exchanges
+the black and white Tait graphs.
+\end{remark}
+
+\begin{example}
+Consider the standard three-crossing universe
+of the trefoil, with its three two-sided faces
+colored black and its remaining two faces
+colored white.
+
+The black Tait graph has three vertices and
+three edges, forming a triangle:
+\[
+    G_B(U)\cong K_3.
+\]
+
+The white Tait graph has two vertices joined
+by three parallel edges.
+
+Each edge of either graph corresponds to one
+of the three crossings of the original universe.
+\end{example}
+
+

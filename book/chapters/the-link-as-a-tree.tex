@@ -10,13 +10,14 @@ white holes, and stars.
 
 It's quite perplexing, as your eyes follow the tree down, to try to imagine what sort of madman could have
 conjured the dweomercraft to fashion such a device.  One gets the feeling that information about the link in
-question is being preserved, while reducing the its complexity by one step at each tier.  Regardless of one's own 
+question is being preserved, while reducing its complexity by one step at each tier.  Regardless of one's own 
 understanding, it clearly works - we attach algebraic objects to the objects on the nodes and get invariants
 like the polynomials of Alexander, Conway, and Kauffman.
 
 The procedure for traveling down the tree is mechanical and has some pretty interpretations and diagrams.  "Ah!"
-you migh exclaim, we're just combining faces.  Each smoothing reduces the thing (it's not quite a link anymore) 
-by two faces, a vertex and two edges.  Curious, and yet obvious, that it does the same to the thing's dual.
+you might exclaim, we're just combining faces.  Each smoothing removes one unsmoothed vertex and two reduced edges. It either merges two faces
+into one or splits a graph component while preserving the face count. The corresponding
+Tait-graph operations give another way to follow this change.
 
 Here, a change in perspective helps immensely - turn the tree upside down.
 
@@ -29,4 +30,17 @@ be lost?  Why?  How much?  And in what cases?  Let us investigate, and...
 
 The game is afoot!
 
-\input{chapters/the-link-as-a-tree/something}%
+\input{chapters/the-link-as-a-tree/local-smoothings}%
+\input{chapters/the-link-as-a-tree/traces-and-smoothings}%
+\input{chapters/the-link-as-a-tree/orientation-collisions}%
+\input{chapters/the-link-as-a-tree/the-smoothing-tree}%
+\input{chapters/the-link-as-a-tree/complete-smoothing-states}%
+\input{chapters/the-link-as-a-tree/planarity-and-euler-characteristic}%
+\input{chapters/the-link-as-a-tree/components-of-complete-traces}%
+\input{chapters/the-link-as-a-tree/adjacent-states-and-component-count-parity}%
+\input{chapters/the-link-as-a-tree/orientation-collisions-on-individual-components}%
+\input{chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state}%
+\input{chapters/the-link-as-a-tree/joint-state-distributions}%
+\input{chapters/the-link-as-a-tree/checkerboard-smoothings}%
+\input{chapters/the-link-as-a-tree/tait-graphs-and-smoothing}%
+\input{chapters/the-link-as-a-tree/smoothing-and-the-dual}%

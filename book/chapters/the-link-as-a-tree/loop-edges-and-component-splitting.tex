@@ -1,0 +1,74 @@
+\subsection{Loop Edges and Component Splitting}
+\label{subsec:tait-loops-and-component-splitting}
+
+\begin{theorem}
+\label{thm:tait-loop-component-splitting}
+A black smoothing at an unsmoothed vertex $v$
+splits a graph component of the trace if and
+only if the edge corresponding to $v$ in the
+black Tait graph is a loop.
+
+Similarly, a white smoothing splits a graph
+component if and only if the corresponding
+edge in the white Tait graph is a loop.
+\end{theorem}
+
+\begin{proof}
+By definition, an edge of the black Tait graph
+is a loop precisely when the two opposite black
+sectors at the corresponding crossing belong
+to the same face.
+
+A black smoothing at that crossing therefore
+connects a face to itself.
+
+By
+Theorem~\ref{thm:self-connection-component-splitting},
+such a smoothing splits a graph component if
+and only if it connects a face to itself.
+
+The result for the white Tait graph follows
+by interchanging the two colors.
+\end{proof}
+
+\begin{corollary}
+\label{cor:no-corresponding-tait-loops}
+The edges corresponding to a given unsmoothed
+vertex cannot both be loops in the black and
+white Tait graphs.
+\end{corollary}
+
+\begin{proof}
+If both corresponding edges were loops, then
+both possible local smoothings would split a
+graph component, by
+Theorem~\ref{thm:tait-loop-component-splitting}.
+
+This contradicts
+Theorem~\ref{thm:existence-of-component-preserving-smoothing},
+which establishes that at least one local
+smoothing at every unsmoothed vertex preserves
+the graph component count.
+\end{proof}
+
+\begin{remark}
+The possible loop configurations at a crossing
+are therefore limited to three cases:
+\[
+\begin{array}{cc|cc}
+    \text{Black edge} & \text{White edge}
+    & \Delta c_B & \Delta c_W\\
+    \hline
+    \text{Non-loop} & \text{Non-loop} & 0 & 0\\
+    \text{Loop} & \text{Non-loop} & 1 & 0\\
+    \text{Non-loop} & \text{Loop} & 0 & 1
+\end{array}
+\]
+
+Here $\Delta c_B$ and $\Delta c_W$ denote the
+changes in graph component count resulting from
+a black smoothing and a white smoothing,
+respectively.
+\end{remark}
+
+

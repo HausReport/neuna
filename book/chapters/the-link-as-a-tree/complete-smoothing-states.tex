@@ -1,0 +1,121 @@
+\section{Complete Smoothing States}
+
+\begin{definition}
+A complete smoothing state of a universe $U$ is
+a function
+\[
+    \sigma : V \longrightarrow \{s_L,s_U\}.
+\]
+\end{definition}
+
+\begin{theorem}
+Every complete smoothing state determines a trace
+independently of the order in which its prescribed
+smoothings are performed.
+\end{theorem}
+
+\begin{proof}
+Any two orderings of the vertices differ by a
+sequence of adjacent transpositions.
+
+By Theorem~\ref{thm:commutativity-of-smoothings},
+each such transposition leaves the resulting
+trace unchanged.
+\end{proof}
+
+\begin{corollary}
+The leaves of a smoothing tree are in bijective
+correspondence with the complete smoothing states
+\[
+    \{s_L,s_U\}^{V}.
+\]
+\end{corollary}
+
+\begin{remark}
+For an $n$-vertex universe, the space of complete
+smoothing states may therefore be identified with
+the vertices of the $n$-dimensional hypercube.
+
+Two states are adjacent when their smoothing
+assignments differ at precisely one vertex.
+\end{remark}
+
+\begin{theorem}[Distribution of orientation collisions]
+\label{thm:collision-distribution}
+Let $U$ be an oriented universe with $n$ vertices.
+For each $0 \leq k \leq n$, the number of complete
+smoothing states whose traces contain exactly $2k$
+orientation collisions is
+\[
+    \binom{n}{k}.
+\]
+\end{theorem}
+
+\begin{proof}
+This is the case $k=n$ of Theorem~\ref{thm:depth-collision-distribution}.
+Equivalently, by Theorem~\ref{thm:local-smoothing-orientation-collisions},
+at each vertex exactly one local smoothing introduces
+no orientation collisions, while the other introduces
+precisely two.
+
+Since smoothings at distinct vertices act independently
+and preserve existing orientation collisions, a complete
+smoothing state contains exactly $2k$ collisions if and
+only if precisely $k$ vertices are assigned
+orientation-incompatible smoothings.
+
+There are $\binom{n}{k}$ ways to select these vertices.
+Each such selection uniquely determines a complete
+smoothing state.
+\end{proof}
+
+\begin{corollary}
+\label{cor:collision-distribution-topology}
+The distribution of total orientation collisions over
+the leaves of a smoothing tree depends only on the
+number of vertices of the original oriented universe,
+and is independent of its topology and choice of
+strand orientations.
+\end{corollary}
+
+\begin{proof}
+The distribution given by
+Theorem~\ref{thm:collision-distribution}
+depends solely on $n$.
+\end{proof}
+
+\begin{definition}
+The Seifert state of an oriented universe is the
+complete smoothing state whose trace contains no
+orientation collisions. Its components are called
+Seifert circles.
+\end{definition}
+
+\begin{theorem}
+\label{thm:unique-seifert-path}
+The smoothing tree of an oriented universe contains
+exactly one collision-free node at each depth.
+
+These nodes form a unique path from the root to
+the Seifert state.
+\end{theorem}
+
+\begin{proof}
+The root contains no orientation collisions.
+
+By Theorem~\ref{thm:local-smoothing-orientation-collisions},
+every collision-free internal node has precisely one
+collision-free child.
+
+Moreover, since smoothings preserve existing orientation
+collisions, no descendant of a node containing an
+orientation collision can be collision-free.
+
+The result follows by induction on the depth.
+\end{proof}
+
+\begin{definition}
+The unique root-to-leaf path consisting entirely of
+collision-free traces is called the Seifert path.
+\end{definition}
+

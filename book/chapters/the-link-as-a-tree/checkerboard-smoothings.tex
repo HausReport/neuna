@@ -1,0 +1,343 @@
+\section{Checkerboard Smoothings}
+\label{sec:checkerboard-smoothings}
+
+Every plane universe admits a checkerboard coloring by
+\cref{thm:plane-even-degree-checkerboard}, since its vertices
+have degree four. Crossing-free circles may be marked with
+auxiliary degree-two vertices for the same argument. Fix one
+such coloring for $U$; the choice of which color is black
+remains part of our convention.
+
+At every vertex, the four incident sectors alternate
+in color. Consequently, opposite sectors have the
+same color, while adjacent sectors have different
+colors.
+
+\begin{theorem}
+\label{thm:smoothing-joins-like-colored-faces}
+Every local smoothing of a checkerboard-colored
+plane universe opens a channel between two opposite
+sectors of the same color.
+
+Precisely one of the two local smoothings opens a
+black channel, and the other opens a white channel.
+\end{theorem}
+
+\begin{proof}
+The four sectors incident to a crossing alternate
+in color.
+
+Each local smoothing connects one pair of opposite
+sectors through the neighborhood previously
+occupied by the crossing, while keeping the other
+pair locally separated.
+
+Since the two pairs of opposite sectors have
+different colors, one local smoothing connects
+the black sectors and the other connects the
+white sectors.
+\end{proof}
+
+\begin{definition}
+A black smoothing is the local smoothing that
+opens a channel connecting the two opposite black
+sectors at a vertex.
+
+A white smoothing is the local smoothing that
+opens a channel connecting the two opposite white
+sectors at a vertex.
+\end{definition}
+
+\begin{remark}
+The opposite sectors connected by a smoothing need
+not belong to distinct faces.
+
+A smoothing may open a channel connecting a face
+to itself.
+\end{remark}
+
+\begin{theorem}
+\label{thm:checkerboard-coloring-inherited}
+Every trace of a checkerboard-colored plane universe
+inherits a checkerboard coloring of its faces.
+\end{theorem}
+
+\begin{proof}
+The original universe possesses a checkerboard
+coloring by the even-degree plane-graph theorem.
+
+By Theorem~\ref{thm:smoothing-joins-like-colored-faces},
+a local smoothing connects sectors having the same
+color.
+
+If these sectors belong to distinct faces, the
+resulting face inherits their common color.
+If they belong to the same face, its color remains
+unchanged.
+
+All other faces retain their original colors.
+
+The arcs introduced by the smoothing separate
+regions of opposite colors, and all original
+edges continue to separate regions of opposite
+colors.
+
+Consequently, the resulting trace possesses an
+inherited checkerboard coloring.
+
+The result follows by induction on the number
+of smoothings performed.
+\end{proof}
+
+\begin{corollary}
+Every node of the smoothing tree of a plane universe
+inherits a checkerboard coloring from the coloring
+of the root.
+\end{corollary}
+
+\begin{remark}
+At a given vertex, black and white smoothing correspond
+to lower and upper smoothing in some order.
+
+This correspondence depends on the local port
+numbering and the checkerboard coloring. If desired, choose
+port $0$ so that the clockwise sector $(0,1)$ is black.
+This fixes the numbering up to a shift by two at each vertex.
+Then $s_L=(0\;1)(2\;3)$ traces and separates the black sectors,
+so it is the \emph{white-channel} smoothing in this chapter;
+$s_U$ is uniformly the black-channel smoothing. Boundary-color
+naming reverses these names. We retain channel-color naming
+throughout the Tait deletion--contraction discussion.
+
+Reversing the checkerboard coloring exchanges the
+names black and white, but does not alter the
+underlying local smoothings.
+\end{remark}
+
+
+\subsection{Face Mergers and Component Splittings}
+\label{subsec:face-mergers-and-component-splittings}
+
+\begin{theorem}
+\label{thm:face-merger-or-self-connection}
+A local smoothing of a checkerboard-colored plane
+trace has precisely one of the following effects
+on its faces:
+
+\begin{enumerate}
+    \item Two distinct faces of the same color are
+          merged into a single face.
+
+    \item A face is connected to itself, and the
+          set of faces remains in bijective
+          correspondence with the original set
+          of faces.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Choose a sufficiently small disk surrounding the
+crossing at which the smoothing is performed.
+
+Before smoothing, the crossing divides this disk
+into four sectors. After smoothing, the disk contains
+three regions, one of which connects a pair of
+opposite sectors.
+
+The other two sectors remain locally separated.
+
+The smoothing therefore introduces precisely one
+new connection between sectors, without removing
+any existing connection outside the disk.
+
+If the connected sectors belong to distinct faces,
+those faces merge.
+
+If the sectors already belong to the same face,
+no distinct faces are merged and no new face is
+created.
+
+The two cases exhaust the possibilities.
+\end{proof}
+
+\begin{theorem}
+\label{thm:self-connection-component-splitting}
+A local smoothing splits a graph component if and
+only if it opens a channel connecting a face to
+itself.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:face-merger-or-self-connection},
+a smoothing either merges two distinct faces or
+connects a face to itself.
+
+In the former case,
+\[
+    \Delta f=-1,
+\]
+while in the latter case,
+\[
+    \Delta f=0.
+\]
+
+By Theorem~\ref{thm:smoothing-face-count},
+\[
+    \Delta f=\Delta c-1.
+\]
+
+Consequently,
+\[
+    \Delta f=-1
+    \quad\Longleftrightarrow\quad
+    \Delta c=0,
+\]
+and
+\[
+    \Delta f=0
+    \quad\Longleftrightarrow\quad
+    \Delta c=1.
+\]
+
+Thus a graph component is split precisely when
+the smoothing connects a face to itself.
+\end{proof}
+
+Let $b$ and $w$ denote the numbers of black and
+white faces, respectively. Then
+\[
+    f=b+w.
+\]
+
+\begin{corollary}
+\label{cor:colored-face-count-changes}
+The changes in the black face count, white face
+count, and graph component count under a local
+smoothing are given by
+\[
+\begin{array}{c|rrr}
+    \text{Operation}
+        & \Delta b & \Delta w & \Delta c\\
+    \hline
+    \text{Merge distinct black faces}
+        & -1 & 0 & 0\\
+    \text{Connect a black face to itself}
+        & 0 & 0 & 1\\
+    \text{Merge distinct white faces}
+        & 0 & -1 & 0\\
+    \text{Connect a white face to itself}
+        & 0 & 0 & 1
+\end{array}
+\]
+\end{corollary}
+
+\begin{corollary}
+For a trace represented by a node at depth $k$
+in the smoothing tree,
+\[
+    \boxed{\Delta c-\Delta b-\Delta w=k}.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $f=b+w$,
+\[
+    \Delta f=\Delta b+\Delta w.
+\]
+
+By Corollary~\ref{cor:conservation-of-smoothing-changes},
+\[
+    \Delta c-\Delta f=k.
+\]
+
+Substitution yields the desired identity.
+\end{proof}
+
+
+\subsection{Component-Preserving Smoothings}
+\label{subsec:component-preserving-smoothings}
+
+\begin{theorem}
+\label{thm:existence-of-component-preserving-smoothing}
+At every unsmoothed vertex of a checkerboard-colored
+plane trace, at least one of the two local
+smoothings preserves the number of graph
+components.
+\end{theorem}
+
+\begin{proof}
+Suppose, to the contrary, that both local smoothings
+split a graph component.
+
+By Theorem~\ref{thm:self-connection-component-splitting},
+both pairs of opposite sectors must belong to the
+same respective faces.
+
+Thus the two black sectors belong to a single
+black face, and the two white sectors belong to
+a single white face.
+
+Choose a sufficiently small disk surrounding the
+crossing.
+
+Outside this disk, there exists an arc in the black
+face connecting its two incident sectors, and an
+arc in the white face connecting its two incident
+sectors.
+
+The endpoints of these arcs alternate along
+the boundary of the disk.
+
+By planarity and the Jordan curve theorem, the
+two arcs must intersect.
+
+But the black and white faces are disjoint,
+which is a contradiction.
+
+Therefore, at least one pair of opposite sectors
+belongs to distinct faces, and the corresponding
+smoothing preserves the graph component count.
+\end{proof}
+
+\begin{corollary}
+Every non-leaf node of the smoothing tree of a
+plane universe has at least one child with the
+same graph component count as the parent.
+\end{corollary}
+
+\begin{theorem}
+\label{thm:minimum-leaf-component-count}
+Let $U$ be a plane universe with $c_0$ graph
+components.
+
+Then the minimum component count among its
+complete smoothing states is precisely $c_0$:
+\[
+    \boxed{\min_\sigma c(\sigma)=c_0}.
+\]
+\end{theorem}
+
+\begin{proof}
+Graph component counts cannot decrease under
+smoothing. Consequently,
+\[
+    c(\sigma)\geq c_0
+\]
+for every complete smoothing state $\sigma$.
+
+By
+Theorem~\ref{thm:existence-of-component-preserving-smoothing},
+at every non-leaf node we may choose a child that
+preserves the graph component count.
+
+Following such choices from the root to a leaf
+produces a complete smoothing state with exactly
+$c_0$ components.
+
+Hence the lower bound is attained.
+\end{proof}
+
+\begin{corollary}
+Every connected plane universe admits a complete
+smoothing state consisting of a single circle.
+\end{corollary}

@@ -1,0 +1,112 @@
+\section{Local Smoothings}
+\label{sec:local-smoothings}
+\label{sec:definitions-and-initial-observations}
+
+Let $U$ be an oriented universe with vertex set $V$.
+At each vertex, number the four ports clockwise from
+$0$ to $3$. The set of ports is thus identified with
+$\mathbb{Z}_4$, and the set of darts of $U$ is
+\[
+    D = V \times \mathbb{Z}_4.
+\]
+
+Strands pass through each vertex by entering and leaving
+through opposite ports. This correspondence is given by
+the involution
+\[
+    \tau(i) = i+2.
+\]
+All arithmetic on port indices is understood to be
+modulo $4$.
+
+
+The original edges are encoded by a fixed-point-free
+involution $\alpha:D\to D$: the darts $d$ and
+$\alpha(d)$ are the two ends of one edge. Write
+$\varepsilon:D\to\{-1,+1\}$ for the inherited
+orientation assignment, with $-1$ incoming and $+1$
+outgoing at the incident vertex. Compatibility along
+edges and through the original strands means
+\[
+    \varepsilon(\alpha(d))=-\varepsilon(d),
+    \qquad
+    \varepsilon(v,i+2)=-\varepsilon(v,i).
+\]
+Here $\varepsilon_v(i)=\varepsilon(v,i)$. Any original
+crossing-free circles are recorded separately from $D$,
+together with their orientations; they have no darts.
+
+
+\begin{definition}
+A local smoothing is an involution
+\[
+    s : \mathbb{Z}_4 \longrightarrow \mathbb{Z}_4
+\]
+that reverses port parity. That is,
+\[
+    s(i) \equiv i+1 \pmod{2}
+\]
+for every $i \in \mathbb{Z}_4$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:exhaustion-of-local-smoothings}
+There exist precisely two local smoothings.
+\end{theorem}
+
+\begin{proof}
+Since $s$ reverses parity, either $s(0)=1$ or $s(0)=3$.
+
+If $s(0)=1$, involutivity implies $s(1)=0$.
+Since $s$ is bijective and reverses parity, the remaining
+values must be $s(2)=3$ and $s(3)=2$.
+
+Similarly, if $s(0)=3$, we obtain $s(3)=0$,
+$s(2)=1$, and $s(1)=2$.
+
+Both resulting functions are parity-reversing
+involutions, and no other possibilities exist.
+\end{proof}
+
+\begin{definition}
+The two local smoothings are called the lower smoothing
+and the upper smoothing, denoted by $s_L$ and $s_U$,
+respectively.
+
+The lower smoothing pairs each odd port with its
+preceding even port, while the upper smoothing pairs
+each odd port with its succeeding even port, with
+respect to the cyclic ordering.
+
+Explicitly,
+\[
+    s_L(i) = 1-i,
+    \qquad
+    s_U(i) = 3-i.
+\]
+In cycle notation,
+\[
+    s_L = (0\;1)(2\;3),
+    \qquad
+    s_U = (0\;3)(1\;2).
+\]
+\end{definition}
+
+\begin{remark}
+The opposite-port involution $\tau$, together with
+$s_L$ and $s_U$, exhausts the fixed-point-free
+involutions on $\mathbb{Z}_4$.
+\end{remark}
+
+
+
+\begin{remark}
+The names lower and upper refer to the chosen port numbering,
+not to intrinsic features of a crossing. A cyclic shift by
+one interchanges them, while a shift by two preserves them.
+Orientation-compatible and orientation-incompatible name the
+two choices intrinsically once the strand orientations are fixed.
+We use $\sigma$ for a smoothing state in this chapter; when
+comparing with the Lean \texttt{Map4} convention, its rotation
+permutation (also named $\sigma$ there) will be written $r$ here.
+\end{remark}

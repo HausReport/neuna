@@ -1,0 +1,201 @@
+\section{The State Hypercube and the Seifert State}
+\label{sec:state-hypercube-and-seifert-state}
+
+We pause to summarize the notation and several
+consequences of the preceding results.
+
+\begin{center}
+\begin{tabular}{cl}
+    \hline
+    Symbol & Meaning\\
+    \hline
+    $U$ & Original oriented universe\\
+    $T$ & Trace of $U$\\
+    $n$ & Number of vertices of $U$\\
+    $\sigma$ & Complete smoothing state\\
+    $\sigma_S$ & Seifert state\\
+    $c(\sigma)$ & Component count of $\sigma$\\
+    $o(\sigma)$ & Orientation collision count of $\sigma$\\
+    $d_H(\sigma,\rho)$ & Hamming distance between states\\
+    \hline
+\end{tabular}
+\end{center}
+
+The leaves of the smoothing tree are in bijective
+correspondence with the vertices of the hypercube
+\[
+    Q_n=\{0,1\}^{n}.
+\]
+
+Rather than assigning $0$ and $1$ to the lower and
+upper smoothings, respectively, we may assign them
+according to orientation compatibility:
+
+\[
+\begin{aligned}
+    0 &\longleftrightarrow
+    \text{orientation-compatible smoothing},\\
+    1 &\longleftrightarrow
+    \text{orientation-incompatible smoothing}.
+\end{aligned}
+\]
+
+Under this correspondence, the Seifert state becomes
+the distinguished origin of the state hypercube:
+\[
+    \sigma_S \longleftrightarrow (0,0,\ldots,0).
+\]
+
+Two vertices of the hypercube are joined by an edge
+precisely when their corresponding smoothing states
+differ at one vertex of the original universe.
+
+The Hamming distance between two states is therefore
+their distance in the graph of the hypercube.
+
+In particular,
+\[
+    d_H(\sigma,\sigma_S)=\frac{o(\sigma)}{2}.
+\]
+
+Thus the orientation collision count of a complete
+trace is twice its distance from the origin of the
+state hypercube.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.3]
+
+    % Front vertices
+    \coordinate (000) at (0,0);
+    \coordinate (100) at (2,0);
+    \coordinate (010) at (0,2);
+    \coordinate (110) at (2,2);
+
+    % Rear vertices
+    \coordinate (001) at (0.8,0.8);
+    \coordinate (101) at (2.8,0.8);
+    \coordinate (011) at (0.8,2.8);
+    \coordinate (111) at (2.8,2.8);
+
+    % Front and rear faces
+    \draw (000)--(100)--(110)--(010)--cycle;
+    \draw (001)--(101)--(111)--(011)--cycle;
+
+    % Connecting edges
+    \draw (000)--(001);
+    \draw (100)--(101);
+    \draw (010)--(011);
+    \draw (110)--(111);
+
+    % Vertices
+    \foreach \v in {000,100,010,110,001,101,011,111}
+        \fill (\v) circle (2pt);
+
+    % Distinguished origin
+    \draw[thick] (000) circle (5pt);
+
+    % Labels
+    \node[below left]  at (000) {$000$};
+    \node[below right] at (100) {$100$};
+    \node[left]        at (010) {$010$};
+    \node[right]       at (110) {$110$};
+
+    \node[above left]  at (001) {$001$};
+    \node[right]       at (101) {$101$};
+    \node[above left]  at (011) {$011$};
+    \node[above right] at (111) {$111$};
+
+    \node[below=12pt] at (000) {$\sigma_S$};
+
+\end{tikzpicture}
+\caption{The state hypercube of a three-crossing universe,
+with the Seifert state as its distinguished origin.}
+\label{fig:seifert-state-hypercube}
+\end{figure}
+
+\begin{remark}
+The component count and the orientation collision
+count of a complete trace are not independent.
+
+By Corollaries~\ref{cor:component-count-seifert-bound}
+and~\ref{cor:component-count-collision-parity},
+\[
+    |c(\sigma)-c(\sigma_S)|
+    \leq \frac{o(\sigma)}{2}
+\]
+and
+\[
+    c(\sigma)
+    \equiv
+    c(\sigma_S)+\frac{o(\sigma)}{2}
+    \pmod{2}.
+\]
+
+Thus knowledge of the component count of the Seifert
+state, together with the collision count of another
+state, imposes both bounds and parity restrictions
+on the component count of that state.
+\end{remark}
+
+\begin{example}
+Suppose an oriented plane universe with $n$ crossings has a
+Seifert state containing three components. The rows below apply
+only when their distance $k$ satisfies $k\leq n$.
+
+Corollary~\ref{cor:sharpened-seifert-bound}, together with
+positivity and the component-count parity theorem, gives the following necessary
+conditions on the component count of any complete
+trace:
+\begin{center}
+\begin{tabular}{ccc}
+    \hline
+    Collisions &
+    Distance from $\sigma_S$ &
+    Permitted component counts\\
+    \hline
+    $0$ & $0$ & $3$\\
+    $2$ & $1$ & $2$\\
+    $4$ & $2$ & $1,3$\\
+    $6$ & $3$ & $2,4$\\
+    $8$ & $4$ & $1,3,5$\\
+    $10$ & $5$ & $2,4,6$\\
+    $12$ & $6$ & $1,3,5,7$\\
+    $14$ & $7$ & $2,4,6,8$\\
+    $16$ & $8$ & $1,3,5,7,9$\\
+    $18$ & $9$ & $2,4,6,8,10$\\
+    $20$ & $10$ & $1,3,5,7,9,11$\\
+    \hline
+\end{tabular}
+\end{center}
+
+For $k>0$, the sharpened bounds read
+\[
+    3-k\leq c(\sigma)\leq k+1,
+    \qquad c(\sigma)\equiv3+k\pmod2.
+\]
+The first change merges two Seifert circles, reducing the count
+from three to two. Each later change alters the count by one,
+so the permitted upper bound then increases by one at each step.
+Once the lower bound reaches positivity, parity makes the least
+permitted count alternate between one and two. The pattern
+continues subject to $k\leq n$.
+
+These are universal restrictions rather than a
+description of the actual distribution for a
+particular universe.
+
+Additional restrictions may arise from the
+structure of the original universe.
+\end{example}
+
+The distinction between permitted combinations
+of component counts and orientation collision
+counts, and those combinations actually realized
+by a particular universe, suggests a further line
+of investigation.
+
+We return to this question in
+Section~\ref{sec:joint-state-distributions}.
+
+

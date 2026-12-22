@@ -1,0 +1,254 @@
+\section{Adjacent States and Component-Count Parity}
+\label{sec:adjacent-states-and-component-parity}
+
+\begin{definition}
+The Hamming distance between two complete smoothing
+states $\sigma$ and $\rho$ of a universe $U$ is
+\[
+    d_H(\sigma,\rho)
+    =
+    |\{v\in V : \sigma(v)\neq\rho(v)\}|.
+\]
+
+Two complete smoothing states are adjacent if
+\[
+    d_H(\sigma,\rho)=1.
+\]
+\end{definition}
+
+\begin{theorem}
+\label{thm:adjacent-state-component-count}
+Let $\sigma$ and $\rho$ be adjacent complete
+smoothing states of a plane universe.
+
+Then their component counts differ by exactly one:
+\[
+    \boxed{|c(\sigma)-c(\rho)|=1}.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $\sigma$ and $\rho$ are adjacent, there exists
+precisely one vertex $v$ at which their local
+smoothing assignments differ.
+
+Perform all smoothings prescribed by the two states
+except the smoothing at $v$. The resulting trace
+has precisely one unsmoothed vertex.
+
+Choose a sufficiently small disk surrounding $v$,
+whose boundary intersects the trace in four points
+corresponding to the four ports of $v$.
+
+Outside the disk, the four ports are connected in
+pairs by two disjoint arcs. Any additional components
+are disjoint from these arcs.
+
+By planarity and the Jordan curve theorem, the
+pairing of the four ports determined by these arcs
+cannot be the opposite-port pairing. Indeed, after
+compactifying the plane, the complement of the
+interior of the disk is itself a disk, in which
+disjoint arcs cannot join alternating boundary
+points.
+
+Consequently, the exterior pairing must be one of
+the two local smoothings, $s_L$ or $s_U$.
+
+If the smoothing at $v$ agrees with the exterior
+pairing, each of the two exterior arcs is closed
+independently, producing two components.
+
+If the smoothing at $v$ differs from the exterior
+pairing, the two exterior arcs are joined into
+a single component.
+
+All other components are identical for the two
+states.
+
+It follows that
+\[
+    |c(\sigma)-c(\rho)|=1.
+\]
+\end{proof}
+
+\begin{remark}
+The planar input for the subsequent Hamming-distance parity
+arguments is precisely the exclusion of the opposite exterior
+pairing in this proof. Once adjacent states change the component
+count by one, those arguments take place on the state hypercube.
+On a surface of positive genus the opposite exterior pairing can
+occur; then both local smoothings can give the same component
+count. Such a failure obstructs a plane realization of the given
+rotation data, but is not a numerical measure of genus and need
+not occur at every crossing of a positive-genus map.
+\end{remark}
+
+\begin{corollary}
+Adjacent complete smoothing states of a plane
+universe have component counts of opposite parity.
+\end{corollary}
+
+\begin{theorem}
+\label{thm:component-count-hamming-bound}
+For any two complete smoothing states $\sigma$
+and $\rho$ of a plane universe,
+\[
+    |c(\sigma)-c(\rho)|
+    \leq d_H(\sigma,\rho).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $k=d_H(\sigma,\rho)$.
+
+There exists a sequence of complete smoothing
+states
+\[
+    \sigma=\sigma_0,\sigma_1,\ldots,\sigma_k=\rho
+\]
+such that consecutive states are adjacent.
+
+By Theorem~\ref{thm:adjacent-state-component-count},
+\[
+    |c(\sigma_{j+1})-c(\sigma_j)|=1
+\]
+for every $0\leq j<k$.
+
+By the triangle inequality,
+\[
+\begin{aligned}
+    |c(\sigma)-c(\rho)|
+    &\leq
+    \sum_{j=0}^{k-1}
+    |c(\sigma_{j+1})-c(\sigma_j)|\\
+    &=k\\
+    &=d_H(\sigma,\rho).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{remark}
+The component-count function
+\[
+    c:\{s_L,s_U\}^{V}\longrightarrow\mathbb{N}
+\]
+is therefore $1$-Lipschitz with respect to the
+Hamming metric on the space of complete smoothing
+states.
+\end{remark}
+
+\begin{theorem}
+\label{thm:component-count-hamming-parity}
+For any two complete smoothing states $\sigma$
+and $\rho$ of a plane universe,
+\[
+    c(\sigma)-c(\rho)
+    \equiv d_H(\sigma,\rho)\pmod{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $k=d_H(\sigma,\rho)$, and choose a sequence
+of adjacent states
+\[
+    \sigma=\sigma_0,\sigma_1,\ldots,\sigma_k=\rho.
+\]
+
+By Theorem~\ref{thm:adjacent-state-component-count},
+each transition changes the component count by
+either $+1$ or $-1$.
+
+Both changes are congruent to $1$ modulo $2$.
+
+Since there are precisely $k$ transitions, we obtain
+\[
+    c(\sigma)-c(\rho)\equiv k\pmod{2}.
+\]
+
+Substituting $k=d_H(\sigma,\rho)$ gives the
+desired result.
+\end{proof}
+
+\begin{theorem}
+\label{thm:component-count-parity-distribution}
+Let $U$ be a plane universe with $n>0$ vertices.
+
+Exactly $2^{n-1}$ complete smoothing states have
+even component counts, and exactly $2^{n-1}$ have
+odd component counts.
+\end{theorem}
+
+\begin{proof}
+Fix any vertex $v$ of $U$.
+
+Pair each complete smoothing state $\sigma$ with
+the state obtained by changing only its smoothing
+assignment at $v$.
+
+This correspondence is a fixed-point-free
+involution on the set of complete smoothing states,
+partitioning the $2^n$ states into $2^{n-1}$ pairs.
+
+By Theorem~\ref{thm:adjacent-state-component-count},
+the two states in each pair have component counts
+of opposite parity.
+
+Hence exactly one state in each pair has an even
+component count, and the other has an odd component
+count.
+\end{proof}
+
+\begin{theorem}
+\label{thm:component-count-intermediate-values}
+Let
+\[
+    c_{\min}=\min_\sigma c(\sigma),
+    \qquad
+    c_{\max}=\max_\sigma c(\sigma),
+\]
+where the extrema are taken over all complete
+smoothing states of a plane universe.
+
+For every integer $m$ satisfying
+\[
+    c_{\min}\leq m\leq c_{\max},
+\]
+there exists a complete smoothing state $\sigma$
+such that
+\[
+    c(\sigma)=m.
+\]
+\end{theorem}
+
+\begin{proof}
+Choose complete smoothing states $\sigma_{\min}$
+and $\sigma_{\max}$ attaining the minimum and
+maximum component counts, respectively.
+
+Since the state hypercube is connected, there
+exists a sequence of adjacent states joining
+$\sigma_{\min}$ to $\sigma_{\max}$.
+
+By Theorem~\ref{thm:adjacent-state-component-count},
+the component count changes by exactly one at
+each step along this sequence.
+
+Consequently, the sequence must attain every
+integer between $c_{\min}$ and $c_{\max}$.
+\end{proof}
+
+\begin{remark}
+The set of attainable component counts of complete
+traces is therefore an interval of integers:
+\[
+    \{c(\sigma):\sigma\in\{s_L,s_U\}^{V}\}
+    =
+    \{c_{\min},c_{\min}+1,\ldots,c_{\max}\}.
+\]
+
+In particular, the component-count distribution
+cannot contain gaps between its minimum and maximum
+attained values.
+\end{remark}
+

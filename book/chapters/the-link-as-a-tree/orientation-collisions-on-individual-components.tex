@@ -1,0 +1,290 @@
+\section{Orientation Collisions on Individual Components}
+\label{sec:collisions-on-individual-components}
+
+Although a trace inherits the dart orientations of
+its original universe, these orientations need not
+determine a consistent orientation along each
+strand component.
+
+Nevertheless, the orientation collisions occurring
+along individual components satisfy certain
+constraints.
+
+\begin{definition}
+An incoming collision is an orientation collision
+at which two incoming darts are paired.
+
+An outgoing collision is an orientation collision
+at which two outgoing darts are paired.
+\end{definition}
+
+\begin{definition}
+Let $C$ be a strand component of a trace.
+
+Denote the number of incoming collisions on $C$ by
+$o_-(C)$ and the number of outgoing collisions by
+$o_+(C)$.
+
+The total number of orientation collisions on $C$
+is denoted by
+\[
+    o(C)=o_-(C)+o_+(C).
+\]
+\end{definition}
+
+\begin{theorem}
+\label{thm:alternation-of-component-collisions}
+If a strand component of a trace contains orientation
+collisions, then incoming and outgoing collisions
+alternate in cyclic order along that component.
+\end{theorem}
+
+\begin{proof}
+Choose an arbitrary direction of traversal around
+the strand component.
+
+At any point away from an orientation collision,
+the direction of traversal either agrees with or
+opposes the inherited strand orientation.
+
+Passing through an unsmoothed crossing or an
+orientation-compatible smoothing joint preserves
+this agreement or disagreement.
+
+At an incoming collision, traversal approaches
+the smoothing joint in agreement with the inherited
+orientation and departs from it in opposition to
+the inherited orientation.
+
+Conversely, at an outgoing collision, traversal
+approaches the smoothing joint in opposition to
+the inherited orientation and departs from it in
+agreement with the inherited orientation.
+
+Consequently, after encountering an incoming
+collision, the next possible orientation collision
+must be an outgoing collision.
+
+Similarly, after encountering an outgoing collision,
+the next possible orientation collision must be an
+incoming collision.
+
+Since the strand component is closed, this
+alternation holds cyclically around the entire
+component.
+\end{proof}
+
+\begin{corollary}
+\label{cor:equal-collision-types}
+Every strand component $C$ of a trace satisfies
+\[
+    \boxed{o_-(C)=o_+(C)}.
+\]
+\end{corollary}
+
+\begin{proof}
+If $C$ contains no orientation collisions, both
+quantities are zero.
+
+Otherwise, by
+Theorem~\ref{thm:alternation-of-component-collisions},
+incoming and outgoing collisions alternate in
+cyclic order around $C$.
+
+Hence their numbers are equal.
+\end{proof}
+
+\begin{corollary}
+\label{cor:component-collision-parity}
+The number of orientation collisions on every
+individual strand component of a trace is even.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:equal-collision-types},
+\[
+\begin{aligned}
+    o(C)
+    &=o_-(C)+o_+(C)\\
+    &=2o_-(C).
+\end{aligned}
+\]
+
+Consequently, $o(C)$ is even.
+\end{proof}
+
+\begin{remark}
+Component-wise evenness is a stronger condition
+than evenness of the total orientation collision
+count of a trace.
+
+Moreover, neither the alternation nor the parity
+of orientation collisions on an individual strand
+component depends on planarity.
+\end{remark}
+
+\begin{definition}
+Let $C_1,\ldots,C_m$ be the strand components of a trace $T$.
+
+The component collision multiset of $T$ is
+\[
+    \mathcal{O}(T)
+    =
+    \{\!\{o(C_1),o(C_2),\ldots,o(C_m)\}\!\}.
+\]
+\end{definition}
+
+The component collision multiset records the
+distribution of orientation collisions among the
+strand components, without imposing an ordering
+on those components.
+
+Its cardinality, counting multiplicities, is the
+strand component count of $T$.
+
+For a complete smoothing state $\sigma$, let
+$o(\sigma)$ denote the total number of orientation
+collisions in its associated complete trace.
+
+Let $\sigma_S$ denote the Seifert state of the
+original oriented universe.
+
+\begin{theorem}
+\label{thm:collisions-and-seifert-distance}
+For any complete smoothing state $\sigma$ of an
+oriented universe,
+\[
+    \boxed{
+        d_H(\sigma,\sigma_S)=\frac{o(\sigma)}{2}
+    }.
+\]
+\end{theorem}
+
+\begin{proof}
+The Seifert state assigns the unique
+orientation-compatible smoothing to every vertex.
+
+At any vertex where $\sigma$ agrees with $\sigma_S$,
+no orientation collisions are introduced.
+
+At any vertex where $\sigma$ differs from
+$\sigma_S$, precisely two orientation collisions
+are introduced, by
+Theorem~\ref{thm:local-smoothing-orientation-collisions}.
+
+Since existing orientation collisions are preserved
+by subsequent smoothings,
+\[
+    o(\sigma)=2d_H(\sigma,\sigma_S).
+\]
+
+The desired identity follows.
+\end{proof}
+
+\begin{corollary}
+\label{cor:component-count-seifert-bound}
+For any complete smoothing state $\sigma$ of an
+oriented plane universe,
+\[
+    \boxed{
+        |c(\sigma)-c(\sigma_S)|
+        \leq \frac{o(\sigma)}{2}
+    }.
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:component-count-hamming-bound},
+\[
+    |c(\sigma)-c(\sigma_S)|
+    \leq d_H(\sigma,\sigma_S).
+\]
+
+Applying
+Theorem~\ref{thm:collisions-and-seifert-distance}
+gives the desired bound.
+\end{proof}
+
+\begin{corollary}
+\label{cor:component-count-collision-parity}
+For any complete smoothing state $\sigma$ of an
+oriented plane universe,
+\[
+    \boxed{
+        c(\sigma)
+        \equiv
+        c(\sigma_S)+\frac{o(\sigma)}{2}
+        \pmod{2}
+    }.
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:component-count-hamming-parity},
+\[
+    c(\sigma)-c(\sigma_S)
+    \equiv d_H(\sigma,\sigma_S)\pmod{2}.
+\]
+
+By Theorem~\ref{thm:collisions-and-seifert-distance},
+\[
+    d_H(\sigma,\sigma_S)=\frac{o(\sigma)}{2}.
+\]
+
+Substitution gives
+\[
+    c(\sigma)-c(\sigma_S)
+    \equiv\frac{o(\sigma)}{2}\pmod{2},
+\]
+as required.
+\end{proof}
+
+
+\subsection{The First Step Away from the Seifert State}
+\label{subsec:first-step-from-seifert}
+
+\begin{theorem}
+\label{thm:seifert-neighbor-merges}
+Let $\sigma_S$ be the Seifert state of an oriented plane universe.
+If $d_H(\sigma,\sigma_S)=1$, then
+\[
+    c(\sigma)=c(\sigma_S)-1.
+\]
+\end{theorem}
+\begin{proof}
+The states differ at one crossing. Replacing its compatible
+pairing by the incompatible pairing creates exactly two collision
+joints; all other joints are collision-free. By
+Theorem~\ref{thm:adjacent-state-component-count}, the change either
+merges two circles or splits one circle into two.
+
+Suppose it splits one circle. Cut out the two compatible joints
+at the selected crossing. The affected circle becomes two exterior
+arcs. In the splitting reconnection, each exterior arc is closed
+by one of the two new joints, so each resulting circle contains
+exactly one collision. This contradicts
+Corollary~\ref{cor:component-collision-parity}. Therefore the change
+merges two Seifert circles, and decreases the count by one.
+\end{proof}
+
+\begin{corollary}
+\label{cor:sharpened-seifert-bound}
+For a complete state at distance $k>0$ from the Seifert state,
+\[
+    \boxed{c(\sigma_S)-k\leq c(\sigma)
+           \leq c(\sigma_S)+k-2.}
+\]
+Equivalently, substitute $k=o(\sigma)/2$. For $k=0$ the state
+is $\sigma_S$ itself and the component counts are equal.
+\end{corollary}
+\begin{proof}
+Change precisely the $k$ differing assignments, once each. The
+first step decreases the count by one by
+Theorem~\ref{thm:seifert-neighbor-merges}; each remaining step
+changes it by plus or minus one by
+Theorem~\ref{thm:adjacent-state-component-count}. Thus the final
+count lies between $c(\sigma_S)-1-(k-1)$ and
+$c(\sigma_S)-1+(k-1)$.
+\end{proof}
+Original crossing-free circles are untouched by these local
+changes and contribute equally to all component counts.

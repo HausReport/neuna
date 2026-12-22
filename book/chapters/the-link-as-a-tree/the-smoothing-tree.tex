@@ -1,0 +1,91 @@
+\section{The Smoothing Tree}
+
+\begin{definition}
+For each particular smoothing tree, fix a vertex-selection
+rule that assigns an unsmoothed vertex to every nonterminal
+partial smoothing state. For example, fix a total order on
+$V$ and always choose the least remaining vertex. The rule
+is fixed throughout the construction, though it may depend
+on the partial state.
+
+The smoothing tree of an oriented universe $U$, relative
+to this rule, is constructed recursively as follows:
+\begin{enumerate}
+    \item The root represents the original universe
+          $U$, regarded as a trace.
+
+    \item At each node representing a trace $T$ with
+          at least one unsmoothed vertex, select
+          the vertex $v$ prescribed by the rule and construct two
+          children representing
+          \[
+              S_v^{s_L}(T)
+              \quad\text{and}\quad
+              S_v^{s_U}(T).
+          \]
+
+    \item A node representing a trace with no
+          unsmoothed vertices is a leaf.
+\end{enumerate}
+
+Nodes are retained separately even when they
+represent identical traces.
+\end{definition}
+
+\begin{theorem}
+\label{thm:smoothing-tree-perfect}
+The smoothing tree of an oriented universe with
+$n$ vertices is a perfect binary tree of height $n$.
+\end{theorem}
+
+\begin{proof}
+Every non-leaf node has exactly two children by
+construction.
+
+By Theorem~\ref{thm:smoothing-vertex-count}, the
+trace represented by any node at depth $k$ has
+exactly $n-k$ unsmoothed vertices.
+
+Consequently, every node at depth $k<n$ has two
+children, and every node at depth $n$ is a leaf.
+
+Hence the tree is a perfect binary tree of height $n$.
+\end{proof}
+
+\begin{corollary}
+The smoothing tree of an $n$-vertex universe has
+$n+1$ tiers, with exactly $2^k$ nodes at depth $k$.
+In particular, it has $2^n$ leaves.
+\end{corollary}
+
+\begin{corollary}
+The total number of nodes in the smoothing tree is
+the Mersenne number
+\[
+    \sum_{k=0}^{n} 2^k = 2^{n+1}-1.
+\]
+\end{corollary}
+
+
+
+\begin{theorem}[Collision distribution at every depth]
+\label{thm:depth-collision-distribution}
+At depth $k$ in a smoothing tree of an oriented $n$-vertex universe,
+there are exactly $\binom{k}{j}$ nodes with $2j$ collisions,
+for $0\leq j\leq k\leq n$, even for adaptive vertex selection.
+\end{theorem}
+\begin{proof}
+Let $a_{k,j}$ count these nodes, taking it to be zero outside
+$0\leq j\leq k$. The root gives $a_{0,0}=1$. Every parent has
+one child preserving its collisions and one adding exactly two;
+previous collisions persist. Thus
+$a_{k+1,j}=a_{k,j}+a_{k,j-1}$, independently of the selected vertex.
+Pascal's identity proves the claim by induction.
+\end{proof}
+The leaf distribution is the case $k=n$. For $n=0$, the root is
+also the unique leaf, regardless of the number or nesting of
+original circles. Different selection rules need not give the
+same decorated intermediate tree; order independence of a fixed
+complete state's result makes no such assertion. Distinct nodes
+are counted separately even if their images under a forgetful
+representation are equivalent.

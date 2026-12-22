@@ -1,0 +1,143 @@
+\subsection{Information Loss in a Single Tait Graph}
+\label{subsec:information-loss-single-tait-graph}
+
+We now encounter a limitation of representing
+a trace by a single abstract Tait graph.
+
+\begin{theorem}[Non-injectivity of smoothing on a Tait graph]
+\label{thm:tait-smoothing-noninjective}
+Let $T$ be a checkerboard-colored plane trace,
+let $v$ be an unsmoothed vertex, and let $e_v$
+be its corresponding edge in the black Tait
+graph.
+
+The two local smoothings at $v$ produce
+isomorphic black Tait graphs if and only if
+$e_v$ is a loop.
+
+When $e_v$ is a loop, the resulting traces
+are nevertheless distinct, having different
+graph component counts.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $e_v$ is a loop.
+
+By
+Theorem~\ref{thm:black-smoothing-black-tait-graph},
+a black smoothing at $v$ deletes $e_v$.
+
+By
+Theorem~\ref{thm:white-smoothing-black-tait-graph},
+a white smoothing at $v$ also deletes $e_v$.
+
+Consequently,
+\[
+\begin{aligned}
+    G_B(S_v^B(T))
+    &\cong G_B(T)-e_v\\
+    &\cong G_B(S_v^W(T)).
+\end{aligned}
+\]
+
+However, by
+Theorem~\ref{thm:tait-loop-component-splitting},
+the black smoothing splits a graph component.
+
+By Corollary~\ref{cor:no-corresponding-tait-loops},
+the corresponding white edge cannot be a loop.
+Hence the white smoothing preserves the number
+of graph components.
+
+It follows that
+\[
+    c_G(S_v^B(T))=c_G(T)+1
+\]
+and
+\[
+    c_G(S_v^W(T))=c_G(T).
+\]
+
+Thus the resulting traces have different
+graph component counts, despite possessing
+isomorphic black Tait graphs.
+
+Conversely, suppose that $e_v$ is not a loop.
+
+A black smoothing contracts $e_v$, decreasing
+the vertex count of the black Tait graph by one.
+
+A white smoothing deletes $e_v$, preserving
+the vertex count.
+
+Therefore,
+\[
+    |V(G_B(S_v^B(T)))|
+    =
+    |V(G_B(S_v^W(T)))|-1.
+\]
+
+The resulting black Tait graphs have different
+vertex counts and cannot be isomorphic.
+\end{proof}
+
+\begin{corollary}
+The corresponding non-injectivity result holds
+for the white Tait graph.
+\end{corollary}
+
+\begin{corollary}
+\label{cor:single-tait-information-loss}
+A single abstract Tait graph is insufficient,
+in general, to recover the local smoothing
+performed at a crossing, even when the original
+Tait graph and the edge corresponding to that
+crossing are known.
+\end{corollary}
+
+\begin{proof}
+If the selected edge is a loop, both possible
+smoothings produce the same result in the
+abstract Tait graph.
+
+The smoothing choice is therefore not uniquely
+determined by the original and resulting Tait
+graphs.
+\end{proof}
+
+\begin{example}
+Consider a one-crossing universe representing
+a circle with a Reidemeister I twist, colored
+so that its black Tait graph consists of one
+vertex with one loop.
+
+Its white Tait graph consists of two vertices
+joined by one edge.
+
+A black smoothing deletes the black loop and
+splits the original graph component into two
+circles.
+
+A white smoothing also deletes the black loop,
+but produces a single circle.
+
+In both cases, the resulting black Tait graph
+consists of precisely one isolated vertex.
+
+The resulting white Tait graphs, however, are
+different: the former contains two isolated
+vertices, while the latter contains only one.
+\end{example}
+
+\begin{remark}
+The loss of information established by
+Theorem~\ref{thm:tait-smoothing-noninjective}
+does not require any algebraic invariant or
+summation over smoothing states.
+
+It occurs already at the level of representing
+a single smoothing by its effect on one
+abstract Tait graph.
+\end{remark}
+
+

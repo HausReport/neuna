@@ -1,0 +1,157 @@
+\section{Components of Complete Traces}
+\label{sec:components-of-complete-traces}
+
+Let $U$ be an oriented universe with vertex set $V$,
+dart set
+\[
+    D = V \times \mathbb{Z}_4,
+\]
+and edge involution
+\[
+    \alpha : D \longrightarrow D.
+\]
+
+Let $\sigma$ be a complete smoothing state of $U$.
+
+
+All traversal permutations in this section act on the
+\emph{original} dart set $D$, with the unchanged original
+edge involution $\alpha$. Although the complete trace has
+no unsmoothed crossings, these darts are retained as
+combinatorial markers for its arcs and smoothing joints.
+Original crossing-free circles have no darts and must be
+counted separately from permutation cycles.
+
+\begin{definition}
+The smoothing involution associated with $\sigma$
+is the map
+\[
+    s_\sigma : D \longrightarrow D
+\]
+defined by
+\[
+    s_\sigma(v,i) = (v,\sigma(v)(i)).
+\]
+\end{definition}
+
+Since each local smoothing is a fixed-point-free
+involution, so is $s_\sigma$.
+
+\begin{definition}
+The traversal permutation of a complete trace
+associated with the smoothing state $\sigma$ is
+\[
+    \pi_\sigma = s_\sigma \circ \alpha.
+\]
+
+A single application of $\pi_\sigma$ consists of
+following an edge to its opposite dart and then
+following the local smoothing pairing.
+\end{definition}
+
+\begin{definition}
+Two darts $d,e \in D$ belong to the same component
+of a complete trace if there exists a finite sequence
+of darts
+\[
+    d=d_0,d_1,\ldots,d_m=e
+\]
+such that, for every $0 \leq j < m$, either
+\[
+    d_{j+1}=\alpha(d_j)
+\]
+or
+\[
+    d_{j+1}=s_\sigma(d_j).
+\]
+
+The components containing darts are the equivalence
+classes of this relation. Any originally crossing-free
+circles are retained as additional components.
+\end{definition}
+
+\begin{remark}
+This definition depends only on the edge involution
+and the smoothing involution. In particular, component
+membership is independent of the orientation
+assignments on the darts, once the smoothing state
+has been fixed.
+\end{remark}
+
+\begin{theorem}
+\label{thm:trace-component-traversal}
+Every component of a complete trace that contains
+darts corresponds to precisely two cycles of the
+traversal permutation $\pi_\sigma$.
+\end{theorem}
+
+\begin{proof}
+Construct an auxiliary multigraph on the dart set $D$
+by introducing one edge for each pair determined by
+$\alpha$ and one edge for each pair determined by
+$s_\sigma$.
+
+Since $\alpha$ and $s_\sigma$ are fixed-point-free
+involutions, every dart is incident to precisely one
+edge of each type.
+
+Consequently, every connected component of this
+multigraph is an even cycle whose edges alternate
+between the two types. Parallel edges are retained,
+so a cycle may consist of only two darts.
+
+By definition, these connected components are
+precisely the components of the complete trace
+that contain darts.
+
+The traversal permutation
+\[
+    \pi_\sigma=s_\sigma\circ\alpha
+\]
+advances two edges at a time around such a cycle.
+
+The darts in alternating positions therefore form
+two distinct permutation cycles, corresponding to
+the two possible directions of traversal around
+the trace component.
+
+Thus every component containing darts corresponds
+to precisely two cycles of $\pi_\sigma$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:trace-component-count}
+Let $q_0$ be the number of originally crossing-free
+circles of $U$, and let $c(\sigma)$ denote the number
+of components of the complete trace associated
+with $\sigma$.
+
+Then
+\[
+    \boxed{
+        c(\sigma)
+        =
+        q_0+
+        \frac{1}{2}
+        \left|\operatorname{Cycles}(\pi_\sigma)\right|
+    }.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:trace-component-traversal},
+every component containing darts contributes
+precisely two cycles to $\pi_\sigma$.
+
+The $q_0$ originally crossing-free circles contain
+no darts and therefore contribute no permutation
+cycles. Adding their contribution gives the
+desired formula.
+\end{proof}
+
+\begin{corollary}
+The number of cycles of the traversal permutation
+associated with any complete smoothing state is
+even.
+\end{corollary}
+
