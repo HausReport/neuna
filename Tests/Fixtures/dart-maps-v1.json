@@ -1,0 +1,1241 @@
+[
+  {
+    "expected": {
+      "dualFaceNext": [],
+      "dualRotation": [],
+      "faceCycles": [],
+      "faceNext": [],
+      "sectorFaces": [],
+      "vertexCycles": []
+    },
+    "name": "empty",
+    "source": {
+      "dartPorts": [],
+      "edge": [],
+      "kind": "map4",
+      "originalCircles": [],
+      "over": [],
+      "portCounts": [],
+      "rotation": [],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [],
+      "dualRotation": [],
+      "faceCycles": [],
+      "faceNext": [],
+      "sectorFaces": [],
+      "vertexCycles": []
+    },
+    "name": "unknot",
+    "source": {
+      "dartPorts": [],
+      "edge": [],
+      "kind": "map4",
+      "originalCircles": [
+        "circle-0"
+      ],
+      "over": [],
+      "portCounts": [],
+      "rotation": [],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [],
+      "dualRotation": [],
+      "faceCycles": [],
+      "faceNext": [],
+      "sectorFaces": [],
+      "vertexCycles": []
+    },
+    "name": "twoCircles",
+    "source": {
+      "dartPorts": [],
+      "edge": [],
+      "kind": "map4",
+      "originalCircles": [
+        "circle-0",
+        "circle-1"
+      ],
+      "over": [],
+      "portCounts": [],
+      "rotation": [],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [
+        1,
+        0,
+        3,
+        2,
+        5,
+        4
+      ],
+      "dualRotation": [
+        2,
+        5,
+        4,
+        1,
+        0,
+        3
+      ],
+      "faceCycles": [
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          1,
+          5,
+          3
+        ]
+      ],
+      "faceNext": [
+        2,
+        5,
+        4,
+        1,
+        0,
+        3
+      ],
+      "vertexCycles": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    "name": "triangle",
+    "source": {
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "edge": [
+        3,
+        4,
+        5,
+        0,
+        1,
+        2
+      ],
+      "kind": "rotation-map",
+      "originalCircles": [],
+      "portCounts": [
+        2,
+        2,
+        2
+      ],
+      "rotation": [
+        1,
+        0,
+        3,
+        2,
+        5,
+        4
+      ],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4,
+        9,
+        10,
+        11,
+        8
+      ],
+      "dualRotation": [
+        4,
+        7,
+        10,
+        9,
+        8,
+        11,
+        2,
+        1,
+        0,
+        3,
+        6,
+        5
+      ],
+      "faceCycles": [
+        [
+          0,
+          4,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          10,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "faceNext": [
+        4,
+        7,
+        10,
+        9,
+        8,
+        11,
+        2,
+        1,
+        0,
+        3,
+        6,
+        5
+      ],
+      "sectorFaces": [
+        [
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            6,
+            10
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            0,
+            4,
+            8
+          ]
+        ],
+        [
+          [
+            5,
+            11
+          ],
+          [
+            2,
+            6,
+            10
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            0,
+            4,
+            8
+          ]
+        ],
+        [
+          [
+            3,
+            9
+          ],
+          [
+            2,
+            6,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            0,
+            4,
+            8
+          ]
+        ]
+      ],
+      "vertexCycles": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          8,
+          9,
+          10,
+          11
+        ]
+      ]
+    },
+    "name": "trefoil",
+    "source": {
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "edge": [
+        7,
+        6,
+        9,
+        8,
+        11,
+        10,
+        1,
+        0,
+        3,
+        2,
+        5,
+        4
+      ],
+      "incoming": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "kind": "map4",
+      "originalCircles": [],
+      "portCounts": [
+        4,
+        4,
+        4
+      ],
+      "rotation": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4,
+        9,
+        10,
+        11,
+        8
+      ],
+      "state": [
+        "unchanged",
+        "unchanged",
+        "unchanged"
+      ],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [
+        0,
+        1
+      ],
+      "dualRotation": [
+        1,
+        0
+      ],
+      "faceCycles": [
+        [
+          0,
+          1
+        ]
+      ],
+      "faceNext": [
+        1,
+        0
+      ],
+      "vertexCycles": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "name": "singleEdge",
+    "source": {
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "edge": [
+        1,
+        0
+      ],
+      "kind": "rotation-map",
+      "originalCircles": [],
+      "portCounts": [
+        1,
+        1
+      ],
+      "rotation": [
+        0,
+        1
+      ],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [
+        1,
+        2,
+        0,
+        4,
+        5,
+        3
+      ],
+      "dualRotation": [
+        3,
+        5,
+        4,
+        0,
+        2,
+        1
+      ],
+      "faceCycles": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "faceNext": [
+        3,
+        5,
+        4,
+        0,
+        2,
+        1
+      ],
+      "vertexCycles": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ]
+    },
+    "name": "theta",
+    "source": {
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "edge": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "kind": "rotation-map",
+      "originalCircles": [],
+      "portCounts": [
+        3,
+        3
+      ],
+      "rotation": [
+        1,
+        2,
+        0,
+        4,
+        5,
+        3
+      ],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "dualRotation": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "faceCycles": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "faceNext": [
+        2,
+        1,
+        0,
+        3
+      ],
+      "sectorFaces": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "vertexCycles": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "name": "r1",
+    "source": {
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "edge": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "incoming": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "kind": "map4",
+      "originalCircles": [],
+      "over": [
+        true
+      ],
+      "portCounts": [
+        4
+      ],
+      "rotation": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "state": [
+        "unchanged"
+      ],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "dualRotation": [
+        4,
+        7,
+        6,
+        5,
+        0,
+        3,
+        2,
+        1
+      ],
+      "faceCycles": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "faceNext": [
+        4,
+        7,
+        6,
+        5,
+        0,
+        3,
+        2,
+        1
+      ],
+      "sectorFaces": [
+        [
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            0,
+            4
+          ]
+        ]
+      ],
+      "vertexCycles": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6,
+          7
+        ]
+      ]
+    },
+    "name": "hopf",
+    "source": {
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "edge": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "incoming": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "kind": "map4",
+      "originalCircles": [],
+      "over": [
+        true,
+        true
+      ],
+      "portCounts": [
+        4,
+        4
+      ],
+      "rotation": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "state": [
+        "unchanged",
+        "unchanged"
+      ],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "dualRotation": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "faceCycles": [
+        [
+          0,
+          3,
+          2,
+          1
+        ]
+      ],
+      "faceNext": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "sectorFaces": [
+        [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "vertexCycles": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "name": "interlaced",
+    "source": {
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "edge": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "kind": "map4",
+      "originalCircles": [],
+      "portCounts": [
+        4
+      ],
+      "rotation": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        7,
+        8,
+        9,
+        10,
+        11,
+        6
+      ],
+      "dualRotation": [
+        6,
+        11,
+        10,
+        9,
+        8,
+        7,
+        0,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "faceCycles": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "faceNext": [
+        6,
+        11,
+        10,
+        9,
+        8,
+        7,
+        0,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "vertexCycles": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ]
+    },
+    "name": "higherValenceVacancy",
+    "source": {
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ]
+      ],
+      "edge": [
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "kind": "rotation-map",
+      "originalCircles": [],
+      "portCounts": [
+        6,
+        7
+      ],
+      "rotation": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        7,
+        8,
+        9,
+        10,
+        11,
+        6
+      ],
+      "version": "neuna-darts-v1"
+    }
+  },
+  {
+    "expected": {
+      "dualFaceNext": [
+        0,
+        1
+      ],
+      "dualRotation": [
+        1,
+        0
+      ],
+      "faceCycles": [
+        [
+          0,
+          1
+        ]
+      ],
+      "faceNext": [
+        1,
+        0
+      ],
+      "vertexCycles": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "name": "disconnectedIsolates",
+    "source": {
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "edge": [
+        1,
+        0
+      ],
+      "kind": "rotation-map",
+      "originalCircles": [],
+      "portCounts": [
+        1,
+        1,
+        0,
+        3
+      ],
+      "rotation": [
+        0,
+        1
+      ],
+      "version": "neuna-darts-v1"
+    }
+  }
+]
