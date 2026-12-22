@@ -15,11 +15,13 @@ a joint.
 
 This section is a case study in the language of
 \cref{chap:the-link-as-a-tree}.  The conclusion is stated in a form that is
-useful for invariants: it explains why the familiar Reidemeister-one factor
-in the Kauffman bracket is not an accident of a particular state sum.  The
-two smoothing children are the pre-image and the pre-image with a new
-circle, and the collision count identifies them without choosing a
-state-sum convention.
+useful for invariants: it explains the structure of the
+Reidemeister-one factor in the Kauffman bracket, namely which child
+contributes the pre-image and which contributes the extra circle.  It does
+not by itself fix the numerical loop value; that value is supplied by R2
+and R3 in the following sections.  The two smoothing children are the
+pre-image and the pre-image with a new circle, and the collision count
+identifies them without choosing a state-sum convention.
 
 Concretely, imagine a small loop of rope with a crossing at its base.  The
 loop has two ends at the crossing, and the rest of the rope enters and
@@ -224,10 +226,22 @@ pre-image term, and the collision-free child contributes the extra circle.
 The factor is their sum.  The collision count tells us which term is which
 without choosing a state-sum convention.
 
-This is also the sense in which the original hypothesis is correct and
-slightly stronger than needed.  The crossing sign is part of the framing
-bookkeeping; the collision is the invariant marker.  The full dart trace
-retains both.
+The computation uses the Kauffman loop value
+$\delta=-A^2-A^{-2}$; it does not derive that value from R1.
+Abstractly, if $d$ is the value of a free circle, R1 says only that the
+two curl factors
+\[
+    A+A^{-1}d,\qquad Ad+A^{-1}
+\]
+are scalars independent of the rest of the diagram.  R1 alone does not
+determine $d$.  The corrected R2 relation, together with R3, forces
+\(d=-(A^2+A^{-2})\); substituting then gives the two factors
+$-A^{\mp3}$.
+
+The crossing sign is part of the framing bookkeeping; the collision is
+the invariant marker.  The full dart trace retains both.  What R1
+supplies is the structural identification, not the numerical
+normalization.
 
 \begin{example}[One curl on the unknot]
 \label{ex:r1-unknot}
@@ -235,7 +249,9 @@ Let $D$ be the crossing-free unknot.  Insert one positive curl to obtain
 $D'$.  The smoothing tree at the new crossing has children $O[2]$ (the
 pre-image $D$, carrying the two new collisions) and $O[0]O[0]$ ($D$ plus
 the new circle).  The bracket is
-$\Kbracket{D'}=-A^3\Kbracket{D}=-A^3$.  After writhe normalization by
+$\Kbracket{D'}=-A^3\Kbracket{D}=-A^3$.  The factor $-A^3$ is the
+Kauffman normalization, not a consequence of the R1 collision count.
+After writhe normalization by
 $(-A^3)^{-1}$, the Jones polynomial is $1$, as it must be.  The
 annotation $O[2]$ is not the decorated unknot; it is the pre-image branch
 before the local isotopy that pulls the curl straight.  This is the same
