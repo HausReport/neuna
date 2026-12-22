@@ -1,0 +1,182 @@
+% !TeX root = ../main.tex
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,scale=1.02,transform shape]
+\tikzset{
+  r2 panel label/.style={font=\footnotesize,align=center},
+  r2 side label/.style={font=\footnotesize,text=black!70,align=center},
+  r2 arrow/.style={-{Stealth[length=4pt]},draw=black!60,line width=.7pt}
+}
+% A two-crossing 2-braid.  The two strands exchange sides at each
+% crossing, so the middle bigon has two distinct arcs.  At an R2 pair
+% the same physical strand is over at both crossings; the alternating
+% over/under choice is a full twist.
+\newcommand{\rTworoot}{%
+  \draw[strand] (TL) .. controls (-0.25,0.75) and (-0.18,0.55) .. (X1)
+    .. controls (0.38,0.15) and (0.38,-0.15) .. (X2)
+    .. controls (-0.18,-0.55) and (-0.25,-0.75) .. (BL);
+  \draw[strand] (TR) .. controls (0.25,0.75) and (0.18,0.55) .. (X1)
+    .. controls (-0.38,0.15) and (-0.38,-0.15) .. (X2)
+    .. controls (0.18,-0.55) and (0.25,-0.75) .. (BR);
+}
+
+% ---------------------------------------------------------------- (a)
+\begin{scope}
+  \coordinate (TL) at (-0.55,1.05);
+  \coordinate (TR) at ( 0.55,1.05);
+  \coordinate (BL) at (-0.55,-1.05);
+  \coordinate (BR) at ( 0.55,-1.05);
+  \coordinate (X1) at (0,0.38);
+  \coordinate (X2) at (0,-0.38);
+
+  \rTworoot
+  \node[r2 side label] at (0,-1.32) {$0$ collisions};
+  % A over at both X1 and X2
+  \draw[crossing] ($(X1)+(-0.16,0.10)$) -- ($(X1)+(0.16,-0.10)$);
+  \draw[crossing] ($(X2)+(0.16,0.10)$) -- ($(X2)+(-0.16,-0.10)$);
+  \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
+  \draw[r2 arrow] ($(TL)!0.20!(X1)$) -- ($(TL)!0.42!(X1)$);
+  \draw[r2 arrow] ($(TR)!0.20!(X1)$) -- ($(TR)!0.42!(X1)$);
+
+  \begin{scope}[xshift=2.15cm]
+    \coordinate (TL) at (-0.55,1.05);
+    \coordinate (TR) at ( 0.55,1.05);
+    \coordinate (BL) at (-0.55,-1.05);
+    \coordinate (BR) at ( 0.55,-1.05);
+    \draw[strand] (TL) -- (BL);
+    \draw[strand] (TR) -- (BR);
+    \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
+    \draw[r2 arrow] ($(TL)!0.25!(BL)$) -- ($(TL)!0.47!(BL)$);
+    \draw[r2 arrow] ($(TR)!0.25!(BR)$) -- ($(TR)!0.47!(BR)$);
+    \node[r2 side label] at (0,1.38) {identity leaf};
+    \node[r2 side label] at (0,-1.32) {$0$ collisions};
+  \end{scope}
+
+  \draw[r2 arrow] (0.95,0) -- (1.45,0) node[midway,above,font=\footnotesize] {R2};
+  \node[r2 side label] at (-0.55,1.38) {root};
+  \node[r2 panel label] at (1.05,-2.18) {(a) parallel strands,\\ $A$ over at both crossings};
+\end{scope}
+
+% ---------------------------------------------------------------- (b)
+\begin{scope}[yshift=-4.35cm]
+  \coordinate (TL) at (-0.55,1.05);
+  \coordinate (TR) at ( 0.55,1.05);
+  \coordinate (BL) at (-0.55,-1.05);
+  \coordinate (BR) at ( 0.55,-1.05);
+  \coordinate (X1) at (0,0.38);
+  \coordinate (X2) at (0,-0.38);
+
+  \rTworoot
+  \node[r2 side label] at (0,-1.32) {$0$ collisions};
+  % B over at both X1 and X2
+  \draw[crossing] ($(X1)+(0.16,0.10)$) -- ($(X1)+(-0.16,-0.10)$);
+  \draw[crossing] ($(X2)+(-0.16,0.10)$) -- ($(X2)+(0.16,-0.10)$);
+  \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
+  \draw[r2 arrow] ($(TL)!0.20!(X1)$) -- ($(TL)!0.42!(X1)$);
+  \draw[r2 arrow] ($(TR)!0.20!(X1)$) -- ($(TR)!0.42!(X1)$);
+
+  \begin{scope}[xshift=2.15cm]
+    \coordinate (TL) at (-0.55,1.05);
+    \coordinate (TR) at ( 0.55,1.05);
+    \coordinate (BL) at (-0.55,-1.05);
+    \coordinate (BR) at ( 0.55,-1.05);
+    \draw[strand] (TL) -- (BL);
+    \draw[strand] (TR) -- (BR);
+    \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
+    \draw[r2 arrow] ($(TL)!0.25!(BL)$) -- ($(TL)!0.47!(BL)$);
+    \draw[r2 arrow] ($(TR)!0.25!(BR)$) -- ($(TR)!0.47!(BR)$);
+    \node[r2 side label] at (0,1.38) {identity leaf};
+    \node[r2 side label] at (0,-1.32) {$0$ collisions};
+  \end{scope}
+
+  \draw[r2 arrow] (0.95,0) -- (1.45,0) node[midway,above,font=\footnotesize] {R2};
+  \node[r2 side label] at (-0.55,1.38) {root};
+  \node[r2 panel label] at (1.05,-2.18) {(b) parallel strands,\\ $B$ over at both crossings};
+\end{scope}
+
+% ---------------------------------------------------------------- (c)
+\begin{scope}[xshift=4.75cm]
+  \coordinate (TL) at (-0.55,1.05);
+  \coordinate (TR) at ( 0.55,1.05);
+  \coordinate (BL) at (-0.55,-1.05);
+  \coordinate (BR) at ( 0.55,-1.05);
+  \coordinate (X1) at (0,0.38);
+  \coordinate (X2) at (0,-0.38);
+
+  \rTworoot
+  \node[r2 side label] at (0,-1.32) {$0$ collisions};
+  % A over at both X1 and X2
+  \draw[crossing] ($(X1)+(-0.16,0.10)$) -- ($(X1)+(0.16,-0.10)$);
+  \draw[crossing] ($(X2)+(0.16,0.10)$) -- ($(X2)+(-0.16,-0.10)$);
+  \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
+  \draw[r2 arrow] ($(TL)!0.20!(X1)$) -- ($(TL)!0.42!(X1)$);
+  \draw[r2 arrow] ($(TR)!0.42!(X1)$) -- ($(TR)!0.20!(X1)$);
+
+  \begin{scope}[xshift=2.15cm]
+    \coordinate (TL) at (-0.55,1.05);
+    \coordinate (TR) at ( 0.55,1.05);
+    \coordinate (BL) at (-0.55,-1.05);
+    \coordinate (BR) at ( 0.55,-1.05);
+    \draw[strand] (TL) -- (BL);
+    \draw[strand] (TR) -- (BR);
+    \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
+    \draw[r2 arrow] ($(TL)!0.25!(BL)$) -- ($(TL)!0.47!(BL)$);
+    \draw[r2 arrow] ($(TR)!0.47!(BR)$) -- ($(TR)!0.25!(BR)$);
+    \node[r2 side label] at (0,1.38) {identity leaf};
+    \node[r2 side label] at (0,-1.32) {$0$ collisions};
+  \end{scope}
+
+  \draw[r2 arrow] (0.95,0) -- (1.45,0) node[midway,above,font=\footnotesize] {R2};
+  \node[r2 side label] at (-0.55,1.38) {root};
+  \node[r2 panel label] at (1.05,-2.18) {(c) antiparallel strands,\\ $A$ over at both crossings};
+\end{scope}
+
+% ---------------------------------------------------------------- (d)
+\begin{scope}[xshift=4.75cm,yshift=-4.35cm]
+  \coordinate (TL) at (-0.55,1.05);
+  \coordinate (TR) at ( 0.55,1.05);
+  \coordinate (BL) at (-0.55,-1.05);
+  \coordinate (BR) at ( 0.55,-1.05);
+  \coordinate (X1) at (0,0.38);
+  \coordinate (X2) at (0,-0.38);
+
+  \rTworoot
+  \node[r2 side label] at (0,-1.32) {$0$ collisions};
+  % B over at both X1 and X2
+  \draw[crossing] ($(X1)+(0.16,0.10)$) -- ($(X1)+(-0.16,-0.10)$);
+  \draw[crossing] ($(X2)+(-0.16,0.10)$) -- ($(X2)+(0.16,-0.10)$);
+  \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
+  \draw[r2 arrow] ($(TL)!0.20!(X1)$) -- ($(TL)!0.42!(X1)$);
+  \draw[r2 arrow] ($(TR)!0.42!(X1)$) -- ($(TR)!0.20!(X1)$);
+
+  \begin{scope}[xshift=2.15cm]
+    \coordinate (TL) at (-0.55,1.05);
+    \coordinate (TR) at ( 0.55,1.05);
+    \coordinate (BL) at (-0.55,-1.05);
+    \coordinate (BR) at ( 0.55,-1.05);
+    \draw[strand] (TL) -- (BL);
+    \draw[strand] (TR) -- (BR);
+    \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
+    \draw[r2 arrow] ($(TL)!0.25!(BL)$) -- ($(TL)!0.47!(BL)$);
+    \draw[r2 arrow] ($(TR)!0.47!(BR)$) -- ($(TR)!0.25!(BR)$);
+    \node[r2 side label] at (0,1.38) {identity leaf};
+    \node[r2 side label] at (0,-1.32) {$0$ collisions};
+  \end{scope}
+
+  \draw[r2 arrow] (0.95,0) -- (1.45,0) node[midway,above,font=\footnotesize] {R2};
+  \node[r2 side label] at (-0.55,1.38) {root};
+  \node[r2 panel label] at (1.05,-2.18) {(d) antiparallel strands,\\ $B$ over at both crossings};
+\end{scope}
+\end{tikzpicture}
+\caption{The four local R2 configurations.  Each root is a two-crossing
+neighbourhood; the identity leaf is the same neighbourhood after the two
+crossings have been removed.  Arrows record the inherited orientation.
+The labels \(A\) and \(B\) name the two strands.  The two crossings have
+opposite signs, as an R2 pair requires: the same
+physical strand is over at both crossings.  The alternating over/under
+choice would be a full twist, not an R2 pair.  In every case the root and
+the identity leaf are collision-free link neighbourhoods; the collision
+information lives on the intermediate branches of the smoothing tree, not
+on these two endpoints.}
+\label{fig:r2-four-cases}
+\end{figure}

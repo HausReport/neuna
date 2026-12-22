@@ -1,0 +1,54 @@
+% !TeX root = ../main.tex
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  >=Stealth,
+  r2node/.style={draw=black,rounded corners=2pt,align=center,
+    inner sep=5pt,minimum height=10mm,fill=white},
+  r2edge/.style={draw=black!75,line width=.8pt},
+  r2label/.style={font=\footnotesize,fill=white,inner sep=1.5pt}
+]
+  \node[r2node] (root) at (0,0)
+    {root: the R2 tree\\[1pt] $\mathcal T_{\mathrm{R2}}$};
+
+  \node[r2node] (p) at (-2.45,-1.35)
+    {$P$ at the first crossing\\[1pt] $0$ collisions};
+  \node[r2node] (r) at ( 2.45,-1.35)
+    {$R$ at the first crossing\\[1pt] $2$ collisions};
+
+  \node[r2node,fill=black!8,very thick] (pp) at (-4.05,-2.95)
+    {$(P,P)$\\[1pt] identity leaf\\[1pt] $0$ collisions};
+  \node[r2node] (pr) at (-1.45,-2.95)
+    {$(P,R)$\\[1pt] $2$ collisions};
+  \node[r2node] (rp) at ( 1.45,-2.95)
+    {$(R,P)$\\[1pt] $2$ collisions};
+  \node[r2node] (rr) at ( 4.05,-2.95)
+    {$(R,R)$\\[1pt] $4$ collisions};
+
+  \draw[r2edge] (root) -- (p) node[r2label,midway,above left] {$P$};
+  \draw[r2edge] (root) -- (r) node[r2label,midway,above right] {$R$};
+  \draw[r2edge] (p) -- (pp) node[r2label,midway,above left] {$P$};
+  \draw[r2edge] (p) -- (pr) node[r2label,midway,above right] {$R$};
+  \draw[r2edge] (r) -- (rp) node[r2label,midway,above left] {$P$};
+  \draw[r2edge] (r) -- (rr) node[r2label,midway,above right] {$R$};
+
+  \node[r2node,dashed] (id) at (0,-4.90)
+    {the identity skein has no crossings,\\
+     so its whole smoothing tree is one node: $\mathcal T_{\mathrm{id}}$};
+  \draw[r2edge,dashed,->] (pp.south) to[out=-90,in=180] (id.west);
+
+  \node[font=\footnotesize,text=black!65,align=center] at (0,-6.05)
+    {Only the $(P,P)$ leaf is collision-free.  The other three leaves are\\
+     intermediate scaffolding; they need not agree with the identity.};
+\end{tikzpicture}
+\caption{The R2 smoothing tree.  Each crossing contributes a
+traversal-preserving branch $P$ (zero collisions) and a
+traversal-reversing branch $R$ (two collisions).  The four leaves are
+therefore $(P,P)$, $(P,R)$, $(R,P)$, $(R,R)$, with collision counts
+$0,2,2,4$.  The identity leaf $(P,P)$ is the unique collision-free leaf.
+Because it has no crossings, its own smoothing tree is the single node
+$\mathcal T_{\mathrm{id}}$.  The R2 invariance condition compares the
+whole tree $\mathcal T_{\mathrm{R2}}$ with that one-node tree.}
+\label{fig:r2-tree}
+\end{figure}
