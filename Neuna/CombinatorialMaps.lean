@@ -31,3 +31,4 @@ public import Neuna.CombinatorialMaps.Homology.EulerExactness
 
 public import Neuna.CombinatorialMaps.OrderedBoundary
 public import Neuna.CombinatorialMaps.Tait
+public import Neuna.CombinatorialMaps.RotationMapSearch
