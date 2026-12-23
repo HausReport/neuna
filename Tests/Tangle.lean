@@ -277,6 +277,12 @@ theorem r3a_high_kww_b_to_a_pairs :
       true := by
   decide
 
+/-- The black hole at ports 0/3 forces its partner white hole two ports away at 1/2. -/
+theorem r3a_high_kww_holes_paired :
+    Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.BlackHole (0, 0) →
+      Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.WhiteHole (0, 2) :=
+  fun h => Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.white_hole_add_two 0 0 h
+
 /-- An unsmoothed crossing is never a collision site. -/
 theorem r3a_high_root_has_no_collisions :
     Examples.Tangles.R3aHigh.original.collisionCount = 0 := by

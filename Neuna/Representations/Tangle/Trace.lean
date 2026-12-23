@@ -223,6 +223,90 @@ theorem complete_state_turns (T : TangleTrace S) (d : Dart n) (h : T.choice d.1 
     | adjacentA => exact adjacentA_ne_opposite_port p (congrArg Prod.snd he)
     | adjacentB => exact adjacentB_ne_opposite_port p (congrArg Prod.snd he)
 
+/-- Adjacent-A arithmetic on ports: two ports past `1 - p` is `1 - (p + 2)`. -/
+theorem zmod4_one_sub_add_two (p : ZMod 4) : (1 : ZMod 4) - (p + 2) = (1 - p) + 2 := by
+  revert p; decide
+
+/-- Adjacent-B arithmetic on ports: two ports past `3 - p` is `3 - (p + 2)`. -/
+theorem zmod4_three_sub_add_two (p : ZMod 4) : (3 : ZMod 4) - (p + 2) = (3 - p) + 2 := by
+  revert p; decide
+
+/-- A crossing cannot host a single hole: two ports away from a black hole sits a white one.
+
+A smoothed crossing pairs its four ports, two arrows point in and two point out, and
+opposite ports disagree. So a joint that pairs two equal arrows leaves the other two ports
+equal too, carrying the other value. -/
+theorem white_hole_add_two (T : TangleTrace S) (v : Fin n) (p : ZMod 4)
+    (h : T.BlackHole (v, p)) : T.WhiteHole (v, p + 2) := by
+  obtain ⟨⟨hc, hpair⟩, hin⟩ := h
+  have hp2 : S.incoming (.inl (v, p + 2)) = false := by
+    have := S.incoming_opposite (v, p)
+    simpa [opposite, hin] using this
+  refine ⟨⟨?_, ?_⟩, hp2⟩
+  · simpa using hc
+  · cases hcv : T.choice v with
+    | none => exact absurd hcv hc
+    | some s =>
+      cases s with
+      | adjacentA =>
+        have hpair' := hpair
+        simp only [localInterior, hcv, adjacentA] at hpair'
+        have h1 : S.incoming (.inl (v, 1 - p)) = true := hpair'.trans hin
+        have h3 : S.incoming (.inl (v, (1 - p) + 2)) = false := by
+          have := S.incoming_opposite (v, 1 - p)
+          simpa [opposite, h1] using this
+        have heq : (1 : ZMod 4) - (p + 2) = (1 - p) + 2 := zmod4_one_sub_add_two p
+        simp only [localInterior, hcv, adjacentA, heq, hp2]
+        exact h3
+      | adjacentB =>
+        have hpair' := hpair
+        simp only [localInterior, hcv, adjacentB] at hpair'
+        have h1 : S.incoming (.inl (v, 3 - p)) = true := hpair'.trans hin
+        have h3 : S.incoming (.inl (v, (3 - p) + 2)) = false := by
+          have := S.incoming_opposite (v, 3 - p)
+          simpa [opposite, h1] using this
+        have heq : (3 : ZMod 4) - (p + 2) = (3 - p) + 2 := zmod4_three_sub_add_two p
+        simp only [localInterior, hcv, adjacentB, heq, hp2]
+        exact h3
+
+/-- A crossing hosts a black hole exactly when it hosts a white hole. -/
+theorem black_hole_iff_white_hole (T : TangleTrace S) (v : Fin n) :
+    (∃ p : ZMod 4, T.BlackHole (v, p)) ↔ (∃ p : ZMod 4, T.WhiteHole (v, p)) := by
+  constructor
+  · rintro ⟨p, hp⟩
+    exact ⟨p + 2, T.white_hole_add_two v p hp⟩
+  · rintro ⟨p, hp⟩
+    obtain ⟨⟨hc, hpair⟩, hin⟩ := hp
+    have hp2 : S.incoming (.inl (v, p + 2)) = true := by
+      have := S.incoming_opposite (v, p)
+      simpa [opposite, hin] using this
+    refine ⟨p + 2, ⟨⟨?_, ?_⟩, hp2⟩⟩
+    · simpa using hc
+    · cases hcv : T.choice v with
+      | none => exact absurd hcv hc
+      | some s =>
+        cases s with
+        | adjacentA =>
+          have hpair' := hpair
+          simp only [localInterior, hcv, adjacentA] at hpair'
+          have h1 : S.incoming (.inl (v, 1 - p)) = false := hpair'.trans hin
+          have h3 : S.incoming (.inl (v, (1 - p) + 2)) = true := by
+            have := S.incoming_opposite (v, 1 - p)
+            simpa [opposite, h1] using this
+          have heq : (1 : ZMod 4) - (p + 2) = (1 - p) + 2 := zmod4_one_sub_add_two p
+          simp only [localInterior, hcv, adjacentA, heq, hp2]
+          exact h3
+        | adjacentB =>
+          have hpair' := hpair
+          simp only [localInterior, hcv, adjacentB] at hpair'
+          have h1 : S.incoming (.inl (v, 3 - p)) = false := hpair'.trans hin
+          have h3 : S.incoming (.inl (v, (3 - p) + 2)) = true := by
+            have := S.incoming_opposite (v, 3 - p)
+            simpa [opposite, h1] using this
+          have heq : (3 : ZMod 4) - (p + 2) = (3 - p) + 2 := zmod4_three_sub_add_two p
+          simp only [localInterior, hcv, adjacentB, heq, hp2]
+          exact h3
+
 /-- A crossing the trace has not smoothed cannot host a collision. -/
 theorem not_collision_at_unsmoothed (T : TangleTrace S) (d : Dart n)
     (h : T.choice d.1 = none) : ¬ T.CollisionAt d := fun hc => hc.1 h

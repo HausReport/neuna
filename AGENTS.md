@@ -116,3 +116,4 @@ Read this file before making changes and revisit it when the task scope changes.
 - A crossing the trace has not smoothed cannot host a collision (`not_collision_at_unsmoothed`); only smoothed crossings can.
 - **The Seifert state is the collision-free state**: at each crossing choose the smoothing that avoids pairing ports 0 and 1 when their arrows agree. `R3aHigh`'s is all white, `R3aLow`'s all black. Its closed components are *edge circles*; *free circles* have no darts and come from the source. `R3aLow`'s Seifert leaf is `a-f`, `b-c`, `d-e` plus one six-dart edge circle.
 - `R3aLow` is the same three-strand shape as `R3aHigh` with the crossing labels permuted: `d → 2 → 3 → a`, `b → 1 → 2 → e`, `f → 3 → 1 → c`, signs `+ + -`.
+- **Holes come in pairs**: a smoothed crossing has no holes or exactly one black and one white, two ports apart (`white_hole_add_two`, `black_hole_iff_white_hole`). A lone hole at a crossing is impossible.

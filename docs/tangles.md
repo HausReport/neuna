@@ -56,6 +56,12 @@ model, the Python fixtures and the book cannot drift apart.
   counted as `o_+`. The `incoming` field of the record already separates them, and
   in Lean `BlackHole`/`WhiteHole` name the two. A collision is exactly one of the
   two; other kinds are expected and not yet named.
+- **Holes come in pairs at a crossing.** A smoothed crossing has either no holes or exactly
+  one black and one white, two ports apart (`white_hole_add_two`, `black_hole_iff_white_hole`).
+  Its four ports are two arrows in and two out, and opposite ports disagree, so a joint that
+  pairs two equal arrows leaves the other joint pairing two equal arrows of the other value.
+  A crossing therefore never hosts a lone hole, and a description placing a single white hole
+  at one crossing and a single black hole at another matches no state.
 - **An unsmoothed crossing is never a collision site.** A collision needs a
   smoothing choice, and even the pass-through joint of an unsmoothed crossing
   cannot qualify, since `incoming_opposite` makes its two arrows disagree
