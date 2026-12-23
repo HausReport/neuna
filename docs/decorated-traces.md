@@ -2,7 +2,7 @@
 
 `Neuna.Representations.TraceSource` retains the original `Map4`, its incoming
 arrow assignment and orientation proof, optional over bits (true means ports
-0/2 over), and individually indexed original crossing-free circles. Circle
+0/2 over), and individually indexed free circles. Circle
 labels and directions are optional metadata; an unknown direction stays unknown.
 `TraceSource.ofOrientedDiagram` adapts the existing representation without
 changing its APIs.
@@ -27,7 +27,7 @@ Previously introduced joints persist under subsequent smoothings.
 to communicate. These counts can differ for partial states, and coincide for
 complete states. Both counts include the source's dart-free circles separately.
 `collisionMultiset` records one collision count per strand, including zero
-entries for original circles. A newly separated circle remains a component
+entries for free circles. A newly separated circle remains a component
 of original darts; it is never confused with a source circle.
 
 The additive `RotationMap.Search` algorithm saturates finite dart sets under

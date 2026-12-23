@@ -5,6 +5,47 @@ coordinates or rendering state. `Tangle n m` has n interior crossings and 2m
 ordered boundary endpoints. `TangleTrace source` is a partial decorated state
 over that fixed source. All pre-existing map and trace APIs remain unchanged.
 
+## Conventions settled for the trace code
+
+These are decisions, not descriptions of the code; they exist so that the Lean
+model, the Python fixtures and the book cannot drift apart.
+
+- **Boundary count.** Write `k` for the number of boundary pseudo-vertices and
+  keep `k = 2m`; the type stays `Tangle n m`.
+- **Boundary positions.** `a` sits at 9 o'clock and labels run clockwise,
+  `theta_i = 180 - (i-1) * 360/k`. For `k = 6` that is `240 - 60i`, giving
+  `a, b, c` along the top and `f, e, d` along the bottom, left to right. The
+  `Fin (2m)` index order is counterclockwise, so the bridge is
+  `index 0..5 = a, f, e, d, c, b`. Any code comparison must use this bridge and
+  not assume the two orders agree.
+- **Every boundary pseudo-vertex carries exactly one strand.** Empty points are
+  not representable; this matches `edge_no_fixed` and `4n + 2m` darts.
+- **Free circles** is the name for the crossing-free source components, in Lean
+  (`freeCircles`, `FreeCircleDecoration`), in the book and in prose. Circles
+  created by smoothing are ordinary strand components, not free circles.
+- **Smoothing vocabulary is `A` and `B`.** `A` pairs the two upper ports and the
+  two lower ports; `B` pairs upper to lower. In a downward picture these are the
+  horizontal and vertical smoothings; that description is a gloss, not a second
+  set of names. `adjacentA` / `adjacentB` in the code are these two, and the
+  older `H` / `V` letters in the book and in `r3_trace_codes.py` have been
+  retired. Note the letters were crosswise: the old `H` is `A`, the old `V` is
+  `B`.
+- **Channel markers are not smoothings.** A black/white channel marker resolves
+  to `A` or `B` depending on the crossing's checkerboard colour, so the same
+  marker can mean different smoothings at different crossings. Channel markers
+  are written `k`/`w`; `A`/`B` always denote the smoothing.
+- **A collision** is an unordered joint of original ports whose inherited
+  `incoming` values agree, counted once and never cancelled or reoriented. The
+  canonical record is `(vertex, port pair, incoming)`; the Lean `collisionJoints`
+  currently stores the equivalent unordered pair of darts.
+- **The code records the local pairing, not the channel.**
+- **Port zero is unresolved.** Lean fixes port 0 at N; the Python derives port 0
+  from the incident route tangents ("first tangent clockwise from +x"). These
+  need not agree, and the correspondence is deferred until a worked example
+  pins it.
+- **Planarity is not required** of the source for the code's purposes.
+  `IsDiskPlanar` remains available as a certificate but is not a hypothesis.
+
 ## Source data and disk admissibility
 
 `TangleDart n m = Dart n ⊕ Fin (2*m)`. The left summand keeps the existing
@@ -37,7 +78,7 @@ An eventual adapter may supply that additional realization information.
 
 `Tangle` also requires known over bits, inherited incoming arrows, their edge
 and opposite-port laws, and optional labels/reference directions for each
-original crossing-free circle. Over=true selects ports 0/2, exactly as in
+free circle. Over=true selects ports 0/2, exactly as in
 `OrientedDiagram`. `incoming d` is vertex-relative: the strand points toward `d`'s
 vertex. At an interior port the strand enters the crossing; a boundary pseudo-vertex
 sits on the rim, so the same rule makes the strand point *out of the disk*.
@@ -160,7 +201,7 @@ example {n m : ℕ} {S : Tangle n m} (T : TangleTrace S)
 `Tests/Tangle.lean` checks all three states of the crossing and curl, plus the
 arc, against Python component, endpoint-block and collision-multiset observations.
 It also rejects the interlaced raw map, checks boundary traversal and checks a
-closed source with two individually decorated original circles. All finite
+closed source with two individually decorated free circles. All finite
 checks run in the kernel (`decide` / `decide +kernel`), without new axioms.
 These are finite regressions alongside the general theorems above; they are
 not general Reidemeister, geometric-realization, or smoothing-equivalence proofs.

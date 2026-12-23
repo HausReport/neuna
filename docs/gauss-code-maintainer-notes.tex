@@ -128,22 +128,22 @@ Schedules, paths, JSON, comparison & \path{smoothing_expansion.py} \\
 Laurent polynomial arithmetic & \path{laurent_polynomial.py} \\
 Symbolic $d$ and brackets & \path{bracket_algebra.py} \\
 Bracket calculation and trace & \path{kauffman_bracket.py}, \path{bracket_trace.py} \\
-Lean validity and normalization & \path{Formal/GaussCode.lean} \\
-Lean R1 and allocation proofs & \path{Formal/ReidemeisterOne.lean} \\
- & \path{Formal/LabelHistory.lean} \\
+Lean validity and normalization & \path{Neuna/Representations/GaussCode.lean} \\
+Lean R1 and allocation proofs & \path{Neuna/Representations/ReidemeisterOne.lean} \\
+ & \path{Neuna/Representations/LabelHistory.lean} \\
 \bottomrule
 \end{tabular}
 \end{center}
-The last three paths are relative to \texttt{formal/}; the others are relative
-to the repository root. The example table is generated from
+All paths are relative to the repository root. The Python modules named here
+belong to the older checkout and are not part of this repository. The example table is generated from
 \path{examples/linked_trefoils_876.json} and checked against a fresh expansion
 before document compilation.
 
 \paragraph{Reproducible checks.}
 Run the Python suite with
-\texttt{/home/haus/.venv/bin/python -m unittest discover} from the repository
-root. Run \texttt{lake build} in \texttt{formal/}. The script
-\path{formal/check_r1_python.py} generates additional kernel-checked equalities
+\texttt{python3 -m unittest discover} from the repository
+root. Run \texttt{lake build} in the repository root. The older checkout's
+\path{check_r1_python.py} generates additional kernel-checked equalities
 comparing Python and Lean removal results, histories, and normalization cases.
 These finite checks supplement the universal Lean theorems; they do not prove
 the entire Python implementation correct.
@@ -156,7 +156,7 @@ implementation and assurance discussion.
 \clearpage
 \section{Maintainer notes: native Lean smoothing}
 \paragraph{Executable interface.}
-The module \path{Formal/Smoothing.lean}, within \texttt{GaussCode}, reuses the
+The module \path{Neuna/Bracket/Smoothing.lean}, within \texttt{Neuna.Bracket}, reuses the
 existing encounter, component, diagram and state types. It defines
 \texttt{SmoothingChoice.a} and \texttt{.b}, corresponding to A and B.
 The diagram function \texttt{smooth?} accepts a raw diagram, a natural-number
@@ -179,7 +179,7 @@ splice placement, and parity-based global sign correction. It has no calls
 to Python, no geometric simplification, and no crossing renumbering.
 
 \paragraph{Concrete verification.}
-The default build imports \path{Formal/SmoothingExamples.lean}.
+The default build imports \path{Examples/SmoothingExamples.lean}.
 Its 28 named regression theorems cover the four curl cases, positive and
 negative intercomponent crossings, sparse labels, empty-component placement,
 raw cyclic input variations, missing and malformed crossings, and allocation
@@ -187,7 +187,7 @@ history. Sign-correction examples exercise zero, one and two reversed visits,
 including a partner on an otherwise unaffected component. Concrete results
 are proved using ordinary kernel-checked decision procedures.
 
-The deterministic script \path{formal/check_smoothing_python.py} generates
+The deterministic script \path{<older-checkout>/check_smoothing_python.py} generates
 additional Lean equality proofs from Python expectations. Successful cases
 compare full normalized diagrams and allocation states; expected Python
 input rejections correspond to Lean \texttt{none}. Intermediate linked-trefoil
@@ -203,9 +203,9 @@ model. Scheduled expansion and JSON I/O are described below.
 No assertion of geometric knot equivalence follows from these checks alone.
 
 \paragraph{Reproduction.}
-Run \texttt{lake build} from \texttt{formal/}, then, from the repository root:
+Run \texttt{lake build} from the repository root, then, from the repository root:
 \begin{verbatim}
-/home/haus/.venv/bin/python formal/check_smoothing_python.py
+python3 <older-checkout>/check_smoothing_python.py
 \end{verbatim}
 The existing Python suite and R1 comparison script remain separate regression
 checks. This appendix is omitted from the task-only PDF.
@@ -213,7 +213,7 @@ checks. This appendix is omitted from the task-only PDF.
 \clearpage
 \section{Maintainer notes: native Lean scheduled expansion}
 \paragraph{Records and interface.}
-The module \path{Formal/SmoothingExpansion.lean} defines
+The module \path{Neuna/Bracket/SmoothingExpansion.lean} defines
 \texttt{SmoothingPath} as a list of A/B choices,
 \texttt{SmoothingBranch} with fields \texttt{path} and \texttt{state}, and
 \texttt{SmoothingExpansion} with fields \texttt{original}, \texttt{schedule}
@@ -241,13 +241,13 @@ The output has exponential size in the schedule length.
 \paragraph{Concrete verification and limits.}
 The default build includes the examples module:
 \begin{center}
-\path{Formal/SmoothingExpansionExamples.lean}
+\path{Examples/SmoothingExpansionExamples.lean}
 \end{center}
 It checks all eight explicit diagrams in the linked-trefoil schedule
 \texttt{[8,7,6]}, their paths and metadata, as well as invalid inputs and
 schedules, empty schedules, sparse labels, raw cyclic starts, history,
 repeated diagrams and atomic failure. These are ordinary kernel-checked proofs.
-The script \path{formal/check_expansion_python.py} additionally compares full
+The script \path{<older-checkout>/check_expansion_python.py} additionally compares full
 records and derived metadata against Python on a deterministic finite suite,
 and audits the example and generated theorem dependencies for unauthorized
 axioms. No polynomial equality substitutes for diagram equality.
@@ -257,9 +257,9 @@ General expansion-correctness theorems and an independent geometric interpretati
 remain future work. JSON I/O and submitted-data verification are described below.
 
 \paragraph{Reproduction.}
-After \texttt{lake build} in \texttt{formal/}, run from the repository root:
+After \texttt{lake build} in the repository root, run from the repository root:
 \begin{verbatim}
-/home/haus/.venv/bin/python formal/check_expansion_python.py
+python3 <older-checkout>/check_expansion_python.py
 \end{verbatim}
 The shareable task contract is unchanged; this appendix appears only in the
 full maintainer document.
@@ -269,8 +269,8 @@ full maintainer document.
 \paragraph{Interfaces and checked output.}
 The I/O modules are:
 \begin{center}
-\path{Formal/GaussCodeIO.lean}\quad
-\path{Formal/SmoothingExpansionIO.lean}
+\path{Neuna/Representations/GaussCodeIO.lean}\quad
+\path{Neuna/Bracket/SmoothingExpansionIO.lean}
 \end{center}
 They provide pure parsing and checked serialization, returning
 \texttt{Except String} results. They reuse the
@@ -314,7 +314,7 @@ structural I/O and the mathematical verifier described below.
 The thin wrappers \texttt{saveExpansionJson} and \texttt{loadExpansionJson}
 confine filesystem effects to \texttt{IO}. Loading uses the strict string
 decoder; invalid input and filesystem failures raise errors.
-The default build includes \path{Formal/IOExamples.lean}, with 17
+The default build includes \path{Tests/IO.lean}, with 17
 kernel-checked parser/scanner theorems and executable JSON/serialization guards.
 The interoperability harness checks accepted and rejected inputs, all four
 Python/Lean producer--consumer combinations, complete records and histories,
@@ -323,18 +323,18 @@ and failures. It audits the pure example theorem dependencies. Native JSON
 parsing is exercised at runtime; no universal parser or I/O proof is claimed.
 
 \paragraph{Reproduction and remaining work.}
-After \texttt{lake build} in \texttt{formal/}, run from the repository root:
+After \texttt{lake build} in the repository root, run from the repository root:
 \begin{verbatim}
-/home/haus/.venv/bin/python formal/check_io_python.py
+python3 <older-checkout>/check_io_python.py
 \end{verbatim}
-The fixture bridge \path{formal/IOInterop.lean} is test infrastructure.
+The fixture bridge \path{CLI/VerifierInterop.lean} is test infrastructure.
 The mathematical submission verifier is described below; general correctness
 theorems remain future work. The external version 1 contract is unchanged.
 
 \clearpage
 \section{Maintainer notes: native Lean verifier}
 \paragraph{Trusted problem and public API.}
-The module \path{Formal/Verifier.lean} defines \texttt{SmoothingProblem} with
+The module \path{Neuna/Verifier.lean} defines \texttt{SmoothingProblem} with
 an original diagram state and ordered schedule supplied independently of the
 answer. Its pure entry points are \texttt{compareExpansions},
 \texttt{verifyExpansion} and \texttt{verifyJson}. The wrapper
@@ -365,7 +365,7 @@ classification is tested directly without injecting a fake smoothing routine.
 The trusted JSON file contains exactly \texttt{original} and \texttt{schedule};
 the original uses the existing code-state object. Strict JSON decoding and
 integer-token validation are reused. Submitted answers retain version 1 JSON.
-From \texttt{formal/}, build with \texttt{lake build}, then run:
+From the repository root, build with \texttt{lake build}, then run:
 \begin{verbatim}
 lake exe verify-expansion ../examples/linked_trefoils_problem.json \
   ../examples/linked_trefoils_876.json
@@ -380,7 +380,7 @@ checkout and Lean/Lake tools are required; Python is not involved.
 
 \paragraph{Concrete checks and scope.}
 The default build includes 15 kernel-checked native regression theorems in
-\path{Formal/VerifierExamples.lean}, plus executable JSON guards.
+\path{Tests/Verifier.lean}, plus executable JSON guards.
 The trusted-problem-anchored Python harness checks native, JSON, file and CLI
 decisions, invalid native objects, wrong problem bindings, alternative cyclic
 starts and row order, allocation histories, and structurally admissible wrong
@@ -388,7 +388,7 @@ results. One rejected circle relocation is independently checked in Python to
 have the same bracket polynomial. The harness also audits theorem dependencies.
 Run from the repository root:
 \begin{verbatim}
-/home/haus/.venv/bin/python formal/check_verifier_python.py
+python3 <older-checkout>/check_verifier_python.py
 \end{verbatim}
 This completes the executable Level 1 verifier. Universal soundness and
 completeness, geometric smoothing correctness, and formal JSON/filesystem

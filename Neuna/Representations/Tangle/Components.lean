@@ -82,11 +82,11 @@ def strandDartComponents (T : TangleTrace S) : Finset (Finset (TangleDart n m)) 
 def graphDartComponents (T : TangleTrace S) : Finset (Finset (TangleDart n m)) :=
   RotationMap.Search.components T.graphMap
 
-/-- Strand components include every separately indexed original circle. -/
+/-- Strand components include every separately indexed free circle. -/
 def strandComponentCount (T : TangleTrace S) : ℕ :=
   T.strandDartComponents.card + S.freeCircles
 
-/-- Underlying graph components include original circles, even in partial states. -/
+/-- Underlying graph components include free circles, even in partial states. -/
 def graphComponentCount (T : TangleTrace S) : ℕ :=
   T.graphDartComponents.card + S.freeCircles
 
@@ -129,7 +129,7 @@ def openComponentCount (T : TangleTrace S) : ℕ :=
 def closedComponentCount (T : TangleTrace S) : ℕ :=
   (T.strandDartComponents.filter (fun c => ¬ (T.endpoints c).Nonempty)).card + S.freeCircles
 
-/-- Every strand is open or closed, with original circles counted on the closed side. -/
+/-- Every strand is open or closed, with free circles counted on the closed side. -/
 theorem strand_component_count_eq_open_add_closed (T : TangleTrace S) :
     T.strandComponentCount = T.openComponentCount + T.closedComponentCount := by
   have h := Finset.card_filter_add_card_filter_not (s := T.strandDartComponents)
@@ -162,7 +162,7 @@ theorem graph_map_eq_of_complete (T : TangleTrace S) (h : T.Complete) :
   unfold graphMap strandMap strandRotation
   rw [T.graph_interior_perm_eq_of_complete h]
 
-/-- Complete graph and strand component counts coincide, including all original circles. -/
+/-- Complete graph and strand component counts coincide, including all free circles. -/
 theorem counts_eq_of_complete (T : TangleTrace S) (h : T.Complete) :
     T.graphComponentCount = T.strandComponentCount := by
   simp only [graphComponentCount, strandComponentCount, graphDartComponents,

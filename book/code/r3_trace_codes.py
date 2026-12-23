@@ -21,8 +21,11 @@ Both strands point downward, so both upper ports carry one inherited
 orientation and both lower ports the other.  The two smoothings and their
 joints are therefore:
 
-    V (vertical):   joints n0-s0 and n1-s1     both collision-free
-    H (horizontal): joints n0-n1 and s0-s1     both collisions
+    B (vertical):   joints n0-s0 and n1-s1     both collision-free
+    A (horizontal): joints n0-n1 and s0-s1     both collisions
+
+`A` and `B` are the names; vertical and horizontal describe them in this
+downward picture only.
 
 The sign of the crossing plays no part; only co-orientation does.
 
@@ -71,15 +74,15 @@ def build(word, states):
         if state is None:                       # untouched: the strands swap
             edges.append((("n", level, p), ("s", level, p1), None))
             edges.append((("n", level, p1), ("s", level, p), None))
-        elif state == "V":                      # n0-s0 and n1-s1
+        elif state == "B":                      # n0-s0 and n1-s1
             for q, side in ((p, 0), (p1, 1)):
                 pair = f"n{side}s{side}"
                 edges.append((("n", level, q), ("s", level, q), (k, pair, False)))
-            legend[k] = ("V", ["n0s0", "n1s1"])
-        else:                                   # H: n0-n1 and s0-s1, both collisions
+            legend[k] = ("B", ["n0s0", "n1s1"])
+        else:                                   # A: n0-n1 and s0-s1, both collisions
             edges.append((("n", level, p), ("n", level, p1), (k, "n0n1", True)))
             edges.append((("s", level, p), ("s", level, p1), (k, "s0s1", True)))
-            legend[k] = ("H", ["n0n1", "s0s1"])
+            legend[k] = ("A", ["n0n1", "s0s1"])
     for level in range(len(levels) - 1):
         for q in range(3):
             edges.append((("s", level, q), ("n", level + 1, q), None))
@@ -146,7 +149,7 @@ def render(arcs):
 def leaves():
     for count in range(4):
         for hs in combinations(range(3), count):
-            yield tuple("H" if level in hs else "V" for level in range(3))
+            yield tuple("A" if level in hs else "B" for level in range(3))
 
 
 def main():

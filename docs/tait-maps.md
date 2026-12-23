@@ -74,7 +74,7 @@ reversal dictated by these permutation conventions.
 ## Boundaries of scope and validation
 
 These APIs consume a Map4 with its combinatorial face orbits. They do not add
-geometric exterior-region merging, original crossing-free circles, or nesting.
+geometric exterior-region merging, free circles, or nesting.
 Tait graphs of decorated partial traces require the later trace/region layer.
 No crossing assignments, oriented signs, or collision data are inferred.
 

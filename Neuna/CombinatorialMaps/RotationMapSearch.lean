@@ -84,7 +84,7 @@ theorem mem_close (d e : D) : e ∈ close M {d} ↔ M.sameGraphComponent d e := 
 /-- Distinct finite occupied components, represented by their saturated dart sets. -/
 def components : Finset (Finset D) := Finset.univ.image (fun d => close M {d})
 
-/-- Count occupied components; metadata for isolates or original circles is separate. -/
+/-- Count occupied components; metadata for isolates or free circles is separate. -/
 def componentCount : ℕ := (components M).card
 
 end Neuna.CombinatorialMaps.RotationMap.Search

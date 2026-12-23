@@ -18,7 +18,7 @@ orbit. A separate boundary-fixing permutation is available for component search;
 its fixed boundary darts are an algorithmic device, not boundary strand edges.
 
 Collisions are unordered pairs of original interior darts. Their type excludes
-boundary darts. Source orientation, over data and original circles stay fixed
+boundary darts. Source orientation, over data and free circles stay fixed
 in the trace's source parameter, including at conflicting smoothing joints.
 -/
 

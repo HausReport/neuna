@@ -15,7 +15,7 @@ A trace is relative to immutable original four-port data and its compatible
 incoming assignment. At each original vertex it retains either the opposite
 pairing or one of the two adjacent pairings. No original darts are deleted.
 A collision is an unordered smoothing joint with equal inherited arrows;
-it is never silently cancelled. Original crossing-free circles have stable
+it is never silently cancelled. Free circles have stable
 indices and optional labels/reference directions, separate from dart cycles.
 No geometric nesting or link-equivalence relation is supplied by this model.
 -/
@@ -32,9 +32,9 @@ inductive TraceSmoothing where
   | adjacentB
   deriving DecidableEq, Fintype
 
-/-- Optional decoration relative to an original circle's supplied reference path. -/
-structure OriginalCircleDecoration where
-  /-- A label, when known; the original circle index remains its identity. -/
+/-- Optional decoration relative to an free circle's supplied reference path. -/
+structure FreeCircleDecoration where
+  /-- A label, when known; the free circle index remains its identity. -/
   label : Option String := none
   /-- Direction relative to a retained reference path; unknown is explicit. -/
   forward : Option Bool := none
@@ -50,10 +50,10 @@ structure TraceSource (n : ℕ) where
   consistent : IsOrientation map incoming
   /-- Optional over-pair bits in the existing Lean polarity. -/
   «over» : Option (Fin n → Bool) := none
-  /-- Number of original circles without original darts. -/
+  /-- Number of free circles without darts. -/
   freeCircles : ℕ := 0
   /-- Stable per-original-circle metadata, indexed separately from darts. -/
-  circles : Fin freeCircles → OriginalCircleDecoration := fun _ => {}
+  circles : Fin freeCircles → FreeCircleDecoration := fun _ => {}
 
 /-- Preserve an existing diagram's data without inventing missing free-circle decorations. -/
 def TraceSource.ofOrientedDiagram (D : OrientedDiagram n) : TraceSource n where

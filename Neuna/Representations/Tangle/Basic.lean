@@ -99,10 +99,10 @@ structure Tangle (n m : ℕ) extends TangleMap n m where
   incoming_edge : ∀ d, incoming (edge d) = !incoming d
   /-- The original passages use opposite interior ports with opposite arrows. -/
   incoming_opposite : ∀ d : Dart n, incoming (.inl (opposite d)) = !incoming (.inl d)
-  /-- Original crossing-free circles, separate from every dart-bearing component. -/
+  /-- Free circles, separate from every dart-bearing component. -/
   freeCircles : ℕ := 0
   /-- Stable individual source-circle labels and optional reference directions. -/
-  circles : Fin freeCircles → OriginalCircleDecoration := fun _ => {}
+  circles : Fin freeCircles → FreeCircleDecoration := fun _ => {}
 
 namespace Tangle
 variable {n m : ℕ}

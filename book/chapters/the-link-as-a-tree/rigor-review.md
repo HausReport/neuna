@@ -16,7 +16,7 @@ it does not recover discarded crossing assignments or spatial links.
 
 The depthwise binomial theorem allows adaptive selection and recovers the leaf
 law. Boundary cases include the zero-crossing root/leaf, disconnected objects,
-and nested versus unnested original circles. Existing loops and parallel
+and nested versus unnested free circles. Existing loops and parallel
 edges are retained, as are isolated Tait vertices.
 
 The ordinary-dual section is now included in the chapter. Its projection,
@@ -36,7 +36,7 @@ collision-decorated traces or full plane embeddings.
 | Collision distribution | Added binomial(k,j) nodes at depth k with 2j collisions | Pascal recurrence works with adaptive selection |
 | Tree order independence | Fixed complete states are order independent; intermediate decorated trees need not be | Adaptive rules can select different vertices |
 | R1 factorization | Identity of state statistics; outcomes retain their collision decorations | O[2] is not the collision-free decorated unknot |
-| Original circles | Count q0 separately from all current circles q | Permutation cycles omit original circles only |
+| Free circles | Count q0 separately from all current circles q | Permutation cycles omit free circles only |
 | Ordinary dual counts | Use geometric faces and auxiliary vertices on all free circles | Separate component dart orbits do not encode nesting |
 | Dual smoothing compatibility | Added endpoint consistency argument; retain crossing incidences | Counts alone cannot establish graph isomorphism |
 | Ordinary-dual noninjectivity | Establish path shape from lobe/exterior incidences | Connected multigraph counts alone are insufficient |

@@ -11,7 +11,7 @@ public import Neuna.Representations.Tangle.Trace
 # Zero-boundary compatibility
 
 Empty-boundary tangle darts identify with the established `Dart n`. These
-adapters retain edge wiring, arrows, over bits, state choices and original circle
+adapters retain edge wiring, arrows, over bits, state choices and free circle
 decorations. Importing a closed source as a disk tangle requires an explicit
 capped Euler certificate and a known over assignment: arbitrary-surface maps
 and unknown crossing assignments are not silently declared plane diagrams.

@@ -1,7 +1,12 @@
 # Formalization notes
 
-Run `~/.elan/bin/lake build` in `/home/haus/kt/formal` to check the proofs.
-The default target imports `Formal/GaussCode.lean`. `Test.lean` is unchanged.
+Paths below follow the current layout. The `check_*.py` cross-check harnesses
+and the `examples/*.json` problems this note refers to belong to the older
+`kt/formal` checkout and are **not** part of this repository; the Lean theorems
+they used to supplement stand on their own.
+
+Run `~/.elan/bin/lake build` in the repository root to check the proofs. The
+default target builds the `Neuna` library plus `Examples` and `Tests`.
 
 The first milestone covers structural well-formedness, examples, and a general
 proof that normalization preserves validity, component count, and encounter
@@ -12,7 +17,7 @@ Build the write-up from the repository root with:
 
 ```bash
 mkdir -p output/pdf
-tectonic formal/docs/gauss-code-foundations.tex --outdir output/pdf
+tectonic docs/gauss-code-foundations.tex --outdir output/pdf
 ```
 
 The Lean model accepts arbitrary positive labels for structural validity;
@@ -43,44 +48,44 @@ appendices. Use that PDF when supplying conventions to a solver.
 From the repository root, regenerate the eight-branch example with:
 
 ```bash
-/home/haus/.venv/bin/python formal/docs/generate_example_table.py
+python3 docs/generate_example_table.py
 ```
 
 The generator checks the saved JSON against a fresh expansion before writing
-the LaTeX table. From `formal/docs`, compile both variants with Tectonic:
+the LaTeX table. From `docs`, compile both variants with Tectonic:
 
 ```text
-tectonic gauss-code-foundations.tex --outdir ../../output/pdf
-tectonic task-specification.tex --outdir ../../output/pdf
+tectonic gauss-code-foundations.tex --outdir ../output/pdf
+tectonic task-specification.tex --outdir ../output/pdf
 ```
 
 ## Reductive R1
 
-`Formal/ReidemeisterOne.lean` implements the ordered-visit adjacency test and
+`Neuna/Representations/ReidemeisterOne.lean` implements the ordered-visit adjacency test and
 optional normalized removal. General theorems characterize success/refusal and
 prove preservation of well-formedness and component count, with exactly two
 encounters (one crossing) removed. `removeR1Valid?` returns a proof-carrying
 diagram on success. Kernel-checked examples include both signs and O/U orders,
 wraparound adjacency, newly empty components, and refusals.
 
-After building, run `/home/haus/.venv/bin/python formal/check_r1_python.py` from
-the repository root to compare Python and Lean on a generated finite suite.
-Those checks supplement the universal Lean theorems; they do not constitute
-a universal proof of the Python interpreter or a geometric isotopy theorem.
+The older checkout compares Python and Lean on a generated finite suite with
+`check_r1_python.py`. Those checks supplement the universal Lean theorems and
+do not constitute a universal proof of the Python interpreter or a geometric
+isotopy theorem.
 
 ## Label allocation history
 
-`Formal/LabelHistory.lean` records a diagram plus its allocation ceiling.
+`Neuna/Representations/LabelHistory.lean` records a diagram plus its allocation ceiling.
 It proves that the next label (ceiling + 1) is absent from a state satisfying
 the bound invariant, and that successful R1 removal preserves both the ceiling
 and state validity. This is a freshness proof, not a full formalization of
 R1 addition. Python also carries the ceiling through smoothing. Its JSON-ready
 `to_dict`/`from_dict` state format preserves history that plain Gauss text omits.
-The Python/Lean correspondence script checks removal states as well as codes.
+The Python/Lean correspondence script (older checkout) checks removal states as well as codes.
 
 ## Native Lean smoothing
 
-`Formal/Smoothing.lean` implements `SmoothingChoice.a` / `.b`, `smooth?`,
+`Neuna/Bracket/Smoothing.lean` implements `SmoothingChoice.a` / `.b`, `smooth?`,
 `smoothState?`, and the diagram aliases `aSmoothing?` / `bSmoothing?`.
 Both entry points reject malformed diagrams and missing labels with `none`;
 the state entry point also validates the allocation ceiling. Normalization,
@@ -90,17 +95,17 @@ follow the English task specification. Functions return no polynomial factors.
 The executable checks `wellFormedCheck` and `stateWellFormedCheck` have general
 equivalence proofs to the existing predicates, in their respective owning
 modules. This validation proof is distinct from a proof of smoothing correctness.
-The default build imports `Formal/SmoothingExamples.lean`, whose 28 named
+The default build imports `Examples/SmoothingExamples.lean`, whose 28 named
 regressions cover both choices/signs, split/merge placement, parity, cyclic raw
 inputs, malformed input, sparse labels and allocation history.
 
 After `lake build`, run from the repository root:
 
 ```bash
-/home/haus/.venv/bin/python formal/check_smoothing_python.py
+python3 <older-checkout>/check_smoothing_python.py
 ```
 
-The deterministic harness generates concrete Lean equality proofs comparing
+The deterministic harness (older checkout) generates concrete Lean equality proofs comparing
 both native smoothing entry points to Python, including expected rejection
 outcomes. It audits the validator proofs, every named smoothing regression and
 all generated equality proofs for unauthorized axioms. Python exceptions for
@@ -112,7 +117,7 @@ remain deferred. Native scheduled expansion and JSON I/O are described below.
 
 ## Native Lean scheduled expansion
 
-`Formal/SmoothingExpansion.lean` defines `SmoothingPath`, `SmoothingBranch`
+`Neuna/Bracket/SmoothingExpansion.lean` defines `SmoothingPath`, `SmoothingBranch`
 (`path`, `state`) and `SmoothingExpansion` (`original`, `schedule`, `branches`).
 All records derive `Repr` and `DecidableEq`. `computeExpansion?` validates the
 whole state and schedule before doing any smoothing, stores a normalized
@@ -125,7 +130,7 @@ branch with exponent 0 and index 1. `.exponent : Int` counts A minus B without
 natural-number subtraction; `.index : Nat` interprets A/B as binary 0/1 and
 adds one. Duplicate diagrams at different paths and all empty components remain.
 
-`Formal/SmoothingExpansionExamples.lean` checks the full linked-trefoil
+`Examples/SmoothingExpansionExamples.lean` checks the full linked-trefoil
 `[8,7,6]` expansion, including all eight diagrams, paths and metadata, as well
 as empty schedules, malformed inputs, sparse labels, reserved ceilings,
 normalization, repeated diagrams and atomic frontier failure.
@@ -133,16 +138,16 @@ normalization, repeated diagrams and atomic frontier failure.
 After `lake build`, run from the repository root:
 
 ```bash
-/home/haus/.venv/bin/python formal/check_expansion_python.py
+python3 <older-checkout>/check_expansion_python.py
 ```
 
-The deterministic harness compares complete records and derived exponent/index
+The deterministic harness (older checkout) compares complete records and derived exponent/index
 lists to Python using ordinary kernel-checked `decide` proofs. It audits all
 named expansion regressions and generated proofs for unauthorized axioms.
 Failed fixtures are retained under `.lake/` for diagnosis. These are concrete
 checks, not universal expansion-correctness proofs. The expansion layer retains
 raw diagram branches. Polynomial evaluation is now provided separately by
-`Neuna/KauffmanBracket.lean` and `Neuna/JonesPolynomial.lean`; see the repository
+`Neuna/Bracket.lean` and `Neuna/Algebra.lean`; see the repository
 README for current APIs, normalization conventions, and proof scope. JSON I/O
 and verification are described below.
 
@@ -164,10 +169,10 @@ that preserves number tokens. Our schema has no floating-point fields, so a
 JSON-aware lexical pass rejecting fraction/exponent syntax in numeric tokens
 (while respecting strings and escapes) is the solution implemented below.
 
-Reproduce the runtime probes and guards from `formal/`:
+Reproduce the runtime probes and guards from the repository root:
 
 ```bash
-/home/haus/.elan/bin/lake env lean check_json_parser.lean
+/home/haus/.elan/bin/lake env lean Tests/check_json_parser.lean
 ```
 
 These are parser behavior probes, not kernel proofs of parser correctness or
@@ -175,7 +180,7 @@ an exhaustive claim of Python/Lean JSON compatibility.
 
 ## Native Lean text and JSON I/O
 
-`Formal/GaussCodeIO.lean` exports `parseCode`, checked `printCode`,
+`Neuna/Representations/GaussCodeIO.lean` exports `parseCode`, checked `printCode`,
 `parseCodeState`, `stateFromJson` / `stateToJson`, and string counterparts.
 Code parsing accepts `[O1+U1+]` and `[[O1+U1+]]`, but rejects bare encounters,
 whitespace, non-ASCII syntax, zero/leading-zero labels and invalid crossing data.
@@ -184,7 +189,7 @@ fuel. Successful parsing and printing normalize cyclic starts only. A missing
 standalone ceiling defaults to the maximum present label (zero for unlinks).
 JSON state objects always require an explicit ceiling.
 
-`Formal/SmoothingExpansionIO.lean` exports `expansionFromJson`,
+`Neuna/Bracket/SmoothingExpansionIO.lean` exports `expansionFromJson`,
 `expansionToJson`, their string counterparts, and `loadExpansionJson` /
 `saveExpansionJson`. Checked pure conversions return `Except String …`.
 Filesystem effects occur only in the wrappers, which raise `IO` errors.
@@ -213,10 +218,10 @@ parser/scanner theorems plus executable JSON and checked-serialization guards.
 Run from the repository root after `lake build`:
 
 ```bash
-/home/haus/.venv/bin/python formal/check_io_python.py
+python3 <older-checkout>/check_io_python.py
 ```
 
-`IOInterop.lean` is its executable fixture bridge, not a submission verifier.
+`CLI/VerifierInterop.lean` is its executable fixture bridge, not a submission verifier.
 The harness compares Python/Lean input acceptance, complete normalized records,
 history, exponents and indices; exercises all four producer/consumer
 combinations; checks file roundtrips and failures; and audits the pure example
@@ -226,7 +231,7 @@ correctness claim is made.
 
 ## Native Lean verifier
 
-`Formal/Verifier.lean` is the public library. `SmoothingProblem` has fields
+`Neuna/Verifier.lean` is the public library. `SmoothingProblem` has fields
 `original : DiagramState` and `schedule : List Nat`. The pure entry points are
 `compareExpansions expected submitted`, `verifyExpansion problem submitted`,
 and `verifyJson problem text`. `verifyFile problem path : IO VerificationResult`
@@ -255,7 +260,7 @@ error and lets its failure branch be tested without changing smoothing.
 Programmatic example:
 
 ```lean
-import Formal.Verifier
+import Neuna.Verifier
 open GaussCode
 def p : SmoothingProblem := ⟨⟨[[]], 0⟩, []⟩
 def answer : SmoothingExpansion := ⟨p.original, [], [⟨[], p.original⟩]⟩
@@ -270,13 +275,13 @@ The strict trusted problem decoder `problemFromJsonString` requires exactly:
 
 It reuses strict integer-token/native JSON parsing, state loading and schedule
 validation. The submitted JSON keeps the unchanged version 1 expansion envelope.
-From `formal/`, run `lake build` and then:
+From the repository root, run `lake build` and then:
 
 ```bash
-lake exe verify-expansion ../examples/linked_trefoils_problem.json ../examples/linked_trefoils_876.json
+lake exe verify-expansion <problem.json> <submission.json>
 ```
 
-`VerifyExpansionRun.lean` consumes the public API; `VerifyExpansion.lean` is a
+`CLI/VerifyExpansionRun.lean` consumes the public API; `CLI/VerifyExpansion.lean` is a
 small compiled launcher using the pinned Lake/Lean runner. This avoids compiling
 all Mathlib dependencies to native objects. It locates the runner relative to
 its build path, uses the checkout as working directory, checks the runner's
@@ -288,10 +293,10 @@ submission JSON gives 1; invalid/missing trusted files and unreadable submission
 files give 2. Invalid trusted input takes precedence over any submission defect.
 
 `Tests/Verifier.lean` supplies kernel-checked concrete native proofs
-and runtime JSON guards. `VerifierInterop.lean` supports the regression harness:
+and runtime JSON guards. `CLI/VerifierInterop.lean` supports the regression harness:
 
 ```bash
-/home/haus/.venv/bin/python formal/check_verifier_python.py
+python3 <older-checkout>/check_verifier_python.py
 ```
 
 The harness independently computes the Python reference from trusted data,

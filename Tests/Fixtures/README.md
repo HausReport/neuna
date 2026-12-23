@@ -49,7 +49,7 @@ geometric realization field yet; those require a later explicit extension.
 
 ## Coverage and evidence
 
-The 12 fixtures cover empty data, one/two original circles, triangle, single
+The 12 fixtures cover empty data, one/two free circles, triangle, single
 edge, theta, R1, Hopf, trefoil, interlaced loops, higher valence with a vacant
 slot, and disconnected data with isolated vertices.
 
@@ -76,7 +76,7 @@ or geometric nesting.
 companion Python checkout, using the same `--neuna PATH` and `--check` arguments.
 It contains six original sources and every one of their 50 partial states.
 Each source uses the contract above, with optional `circleDirections`: one Bool
-or null (unknown) per original circle. Each state carries explicit local choices
+or null (unknown) per free circle. Each state carries explicit local choices
 and expected local pairing, collision joint identities/arrows, strand and graph
 counts, per-strand collision multiset, and traversal cycles.
 

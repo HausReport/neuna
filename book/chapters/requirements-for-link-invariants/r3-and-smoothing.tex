@@ -87,11 +87,11 @@ this section would otherwise leave open, and it shows that the difference
 between the two trees is far more concentrated than the count suggests.
 
 Fix the all-positive configuration of \cref{subsec:two-economies}: all three
-strands directed downward, all three crossings positive.  Write $H$ for the
-horizontal smoothing of a crossing, the one that pairs the two upper ports and
-the two lower ports, and $V$ for the vertical one, which lets both strands
-pass through.  A state is determined by the set of crossings smoothed
-horizontally, and the word determines which pair of positions each crossing
+strands directed downward, all three crossings positive.  Write $A$ for the
+smoothing that pairs the two upper ports and the two lower ports, and $B$ for
+the one that lets both strands pass through; in this downward picture those are
+the horizontal and the vertical smoothing respectively.  A state is determined
+by the set of crossings smoothed with $A$, and the word determines which pair of positions each crossing
 involves: $\sigma_1\sigma_2\sigma_1$ uses positions $(1,2,1)$ and
 $\sigma_2\sigma_1\sigma_2$ uses $(2,1,2)$.
 
@@ -101,7 +101,7 @@ Two facts make the enumeration mechanical.
 and two such tangles are the same object exactly when they have the same
 connectivity.  Writing $E_i$ for the cup-cap on positions $i$ and $i+1$ and
 identities as in \cref{sec:kauffman-bracket}, the resolution of a state is the
-product of $E_i$ over the crossings smoothed horizontally, reduced by
+product of $E_i$ over the crossings smoothed with $A$, reduced by
 $E_i^2=\delta E_i$ and the two collapse identities.  A $\delta$ in the reduced
 form records a closed circle; the remaining basis word records the
 connectivity.
@@ -112,10 +112,10 @@ by \cref{lem:r2-local-collision}.  In the all-positive all-downward
 configuration the same choice is the collision-free one at all three crossings,
 and the reason is co-orientation rather than positivity.  When both strands at
 a crossing point downward, both upper ports carry the same inherited
-orientation and both lower ports carry the other, so the vertical smoothing
-joins an upper port to a lower one while the horizontal smoothing joins two
+orientation and both lower ports carry the other, so the $B$ smoothing
+joins an upper port to a lower one while the $A$ smoothing joins two
 ports of the same sign.  The sign of the crossing plays no part.  So the
-collision count of a state is twice the number of its horizontal smoothings,
+collision count of a state is twice the number of its $A$ smoothings,
 and it is constant on the set of states with a given number of them.
 
 The general rule behind the sentence is worth recording, since the book will
@@ -129,7 +129,7 @@ a port records only whether the strand enters or leaves the crossing there.
 \centering
 \begin{tabular}{@{}lccl@{}}
 \toprule
-horizontal at & $\sigma_1\sigma_2\sigma_1$ & $\sigma_2\sigma_1\sigma_2$ & collisions \\
+$A$ at & $\sigma_1\sigma_2\sigma_1$ & $\sigma_2\sigma_1\sigma_2$ & collisions \\
 \midrule
 none            & $I$              & $I$              & $0$ \\
 first           & $E_1$            & $E_2$            & $2$ \\
@@ -147,7 +147,7 @@ not of the side.}
 \label{tab:r3-leaves}
 \end{table}
 
-Now sum each side stratum by stratum, weighting a state with $k$ horizontal
+Now sum each side stratum by stratum, weighting a state with $k$ $A$
 smoothings by $a^{3-k}b^k$:
 \begin{align}
 k=0:\quad & I &&\text{versus}&& I, \\
@@ -179,7 +179,7 @@ in \cref{tab:r3-leaves}.  Six of the eight rows pair across the two sides with
 the \emph{same} reduced element --- the two middle rows cancel against each
 other, since $E_1E_2$ and $E_2E_1$ each occur once on each side, merely at
 different positions.  What survives is the imbalance in the three rows where
-the horizontal smoothing sits at a position that appears twice in one word and
+the $A$ smoothing sits at a position that appears twice in one word and
 once in the other: the ends of $\sigma_1\sigma_2\sigma_1$ are both position
 $1$, while the ends of $\sigma_2\sigma_1\sigma_2$ are both position $2$.  Every
 formula in \eqref{eq:r3-graded-difference} is a count of that imbalance.
@@ -192,7 +192,7 @@ column only stratifies.  Two consequences follow for a functional that sees
 more than connectivity.
 
 First, the collision count refines nothing inside a stratum: it is a function
-of the number of horizontal smoothings, so it separates the four strata and
+of the number of $A$ smoothings, so it separates the four strata and
 nothing finer.  A functional whose only collision data are counts behaves, on
 this configuration, like one that sees the weight $b$ and not the leaves.
 
@@ -270,10 +270,10 @@ than the classification of \cref{tab:r3-leaves}.
 
 \begin{remark}[What the distribution adds to the count]
 \label{rem:r3-distribution}
-The collision count is \(2\cdot\#H\), so it is constant on every set of leaves
-with the same number of horizontal smoothings.  The number of
+The collision count is \(2\cdot\#A\), so it is constant on every set of leaves
+with the same number of $A$ smoothings.  The number of
 \emph{collision-bearing arcs} is not: it is \(0\), \(2\) and \(3\) for zero, one
-and two or more horizontal smoothings.  Two leaves can therefore agree in
+and two or more $A$ smoothings.  Two leaves can therefore agree in
 connectivity, in circle count and in collision count, and still differ in where
 their collisions sit.  That difference is what a joint-level functional sees,
 and it is the refinement step five of the exploration plan was asking for.

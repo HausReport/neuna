@@ -14,7 +14,7 @@ public import Neuna.CombinatorialMaps.Map4Adapter
 
 Strand connectivity uses only edge and local pairing steps. Underlying graph
 connectivity allows all ports at unsmoothed crossings, but only the prescribed
-pairing at smoothing joints. Both retain original darts. Original circles are
+pairing at smoothing joints. Both retain original darts. Free circles are
 counted separately and remain individually indexed in the immutable source.
 The component search is executable and proved against equivalence closure.
 -/
@@ -63,7 +63,7 @@ def graphMap (T : DecoratedTrace S) : RotationMap (Dart n) where
 def strandDartComponents (T : DecoratedTrace S) : Finset (Finset (Dart n)) :=
   RotationMap.Search.components T.strandMap
 
-/-- Underlying occupied graph components; original circles are recorded separately. -/
+/-- Underlying occupied graph components; free circles are recorded separately. -/
 def graphDartComponents (T : DecoratedTrace S) : Finset (Finset (Dart n)) :=
   RotationMap.Search.components T.graphMap
 
@@ -75,7 +75,7 @@ def strandComponentCount (T : DecoratedTrace S) : ℕ :=
 def graphComponentCount (T : DecoratedTrace S) : ℕ :=
   T.graphDartComponents.card + S.freeCircles
 
-/-- Per-strand collision counts; zero entries for original circles are retained. -/
+/-- Per-strand collision counts; zero entries for free circles are retained. -/
 def collisionMultiset (T : DecoratedTrace S) : Multiset ℕ :=
   T.strandDartComponents.val.map (fun component =>
     (T.collisionJoints.filter (fun joint => joint ⊆ component)).card) +
@@ -235,7 +235,7 @@ theorem graphRotation_eq_localPerm_of_complete (T : DecoratedTrace S) (h : T.Com
   | none => exact False.elim (h d.1 hc)
   | some s => cases s <;> simp [localPairing, hc]
 
-/-- Complete graph and strand counts coincide, including original circles. -/
+/-- Complete graph and strand counts coincide, including free circles. -/
 theorem counts_eq_of_complete (T : DecoratedTrace S) (h : T.Complete) :
     T.graphComponentCount = T.strandComponentCount := by
   have he : T.graphMap = T.strandMap := by

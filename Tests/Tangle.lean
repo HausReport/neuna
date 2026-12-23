@@ -7,6 +7,7 @@ module
 
 public import Examples.Tangles
 public import Tests.FiniteFixtures
+public import Neuna.Representations.GaussDart.Basic
 import all Examples.Tangles
 import all Tests.FiniteFixtures
 import all Mathlib.Data.List.Defs
@@ -157,7 +158,14 @@ theorem arc_walk_endpoints :
 theorem crossing_strand_enters_disk :
     Examples.Tangles.Crossing.diagram.strandEntersDisk 0 = true := by decide
 
-/-- A known closed source with independently decorated original circles. -/
+/-- The over bit selects ports 0/2, the same reading the Python `leanOver` reports. -/
+theorem over_selects_ports_0_2 :
+    (List.finRange 4).map (fun p => Neuna.Representations.GaussDart.isOver
+      Tests.FiniteFixtures.R1.diagram (0, ((p : ℕ) : ZMod 4)))
+      = [true, false, true, false] := by
+  decide
+
+/-- A known closed source with independently decorated free circles. -/
 def closedSource : TraceSource 1 where
   map := Tests.FiniteFixtures.R1.map
   incoming := Tests.FiniteFixtures.R1.incoming

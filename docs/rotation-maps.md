@@ -46,7 +46,7 @@ are proved for all such finite maps, not just the regression fixtures.
 ## Boundaries
 
 The carrier contains occupied darts only. Isolated vertices, allocated vacant
-slots, original crossing-free circles, exterior faces, orientation/collision
+slots, free circles, exterior faces, orientation/collision
 marks, and disconnected geometric nesting require separate metadata or later
 representations. A rotation orbit of length one is a degree-one vertex, not
 an isolate. Loops have two distinct dart incidences, as usual.

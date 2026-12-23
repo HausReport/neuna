@@ -1184,7 +1184,7 @@ theorem collision_multiset_0 : state0.collisionMultiset =
     (([] : List Nat) : Multiset Nat) := by decide
 end Empty
 
-namespace TwoOriginalCircles
+namespace TwoFreeCircles
 def edge (d : Dart 0) : Dart 0 :=
   match d.1.val, d.2.val with
   | _, _ => d
@@ -1213,6 +1213,6 @@ theorem strands_0 : state0.strandComponentCount = 2 := by decide
 theorem graphs_0 : state0.graphComponentCount = 2 := by decide
 theorem collision_multiset_0 : state0.collisionMultiset =
     (([0, 0] : List Nat) : Multiset Nat) := by decide
-end TwoOriginalCircles
+end TwoFreeCircles
 
 end Tests.DecoratedTrace
