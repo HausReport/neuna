@@ -121,13 +121,13 @@ start from:
 (a^2I + abE_1 + abE_2 + b^2E_1E_2)(aI + bE_1)
 ={}&
    a^3I + a^2bE_1
- && (a^2I\cdot aI,\ a^2I\cdot bE_1)\\
+ && \text{($a^2I$)}\\
 &{}+ a^2bE_1 + ab^2E_1^2
- && (abE_1\cdot aI,\ abE_1\cdot bE_1)\\
+ && \text{($abE_1$)}\\
 &{}+ a^2bE_2 + ab^2E_2E_1
- && (abE_2\cdot aI,\ abE_2\cdot bE_1)\\
+ && \text{($abE_2$)}\\
 &{}+ ab^2E_1E_2 + b^3E_1E_2E_1
- && (b^2E_1E_2\cdot aI,\ b^2E_1E_2\cdot bE_1).
+ && \text{($b^2E_1E_2$)}.
 \end{aligned}
 \end{equation}
 Two of the products involve the same tangle $E_1$, so collecting them gives
@@ -264,10 +264,10 @@ two terms that carry no $\delta$ across, then divide:
 a^2+ab\delta+b^2=0
 &\;\Longrightarrow\;
 ab\delta=-\bigl(a^2+b^2\bigr)
-&&\text{(move the two terms without $\delta$)}\\
+&&\text{(isolate $\delta$)}\\
 &\;\Longrightarrow\;
 \delta=-\frac{a^2+b^2}{ab}=-\frac{a}{b}-\frac{b}{a},
-&&\text{(divide by $ab$, then split the fraction)}
+&&\text{(divide by $ab$, split)}
 \end{aligned}
 \end{equation}
 with $a,b$ invertible.  Only the ratio $r=a/b$ enters, since the condition
@@ -369,20 +369,20 @@ or verify that a supplied expansion came from a smoothing history.  It is a
 worked instance of the requirements, in the smallest algebra in which they can
 be met.
 
-\paragraph{Lean.}
+\paragraph{Lean.}{\sloppy
 \leanref{Neuna.Metrics.kauffmanBracket?} computes the reference value and
 \leanref{Neuna.Metrics.bracketOfExpansion?} evaluates supplied terminal data
 without verifying the history.  Polynomial regressions are kernel-checked in
-\texttt{Tests/Polynomials.lean}; the Jones conversion is in
-\texttt{Neuna/Metrics/JonesPolynomial.lean}.
+\texttt{Tests/\allowbreak Polynomials.\allowbreak lean}; the Jones conversion is in
+\texttt{Neuna/\allowbreak Metrics/\allowbreak JonesPolynomial.\allowbreak lean}.\par}
 
 \paragraph{Check.}
-\texttt{book/code/r3\_smoothing\_check.py} expands the two braid words in the
+\texttt{book/\allowbreak code/\allowbreak r3\_smoothing\_check.\allowbreak py} expands the two braid words in the
 Temperley--Lieb algebra and verifies the factorisation of
 \eqref{eq:bracket-factored} in the $A$-weighted form.  It also enumerates the
 sixteen leaves of \cref{tab:r3-leaves} and checks that each stratum's
 difference is a multiple of $E_1-E_2$.  The trace codes of
 \cref{subsec:r3-trace-codes} are produced by
-\texttt{book/code/r3\_trace\_codes.py}.  It compares closed
+\texttt{book/\allowbreak code/\allowbreak r3\_trace\_codes.\allowbreak py}.  It compares closed
 braids, so it confirms the closed statement; the open family comparison is
 still outstanding, as \cref{subsec:r3-two-families} records.
