@@ -36,10 +36,30 @@ model, the Python fixtures and the book cannot drift apart.
   to `A` or `B` depending on the crossing's checkerboard colour, so the same
   marker can mean different smoothings at different crossings. Channel markers
   are written `k`/`w`; `A`/`B` always denote the smoothing.
+- **The marker mnemonic.** The black smoothing is the one that *joins the two
+  black faces*; the white smoothing joins the two white faces. Equivalently, the
+  black smoothing's arcs run through the two white quadrants. The two are always
+  different smoothings, since the four quadrants alternate colour.
+- **A marker needs a reference face.** The checkerboard colouring is only
+  defined up to a global swap, so `k`/`w` are meaningless until one face is
+  named black. The reference face is part of the example, not of the model:
+  `R3aHigh` takes the face `a,1,b,a` as black. Because the code samples the
+  quadrant between local ports 0 and 1, the marker also depends on port zero
+  modulo 2; a shift by two ports changes nothing, a shift by one swaps `k`/`w`.
 - **A collision** is an unordered joint of original ports whose inherited
   `incoming` values agree, counted once and never cancelled or reoriented. The
   canonical record is `(vertex, port pair, incoming)`; the Lean `collisionJoints`
   currently stores the equivalent unordered pair of darts.
+- **Collisions come in two named kinds.** Both darts point toward the joint: a
+  *black hole*, which the book also calls an **incoming collision** and counts as
+  `o_-`. Both point away: a *white hole*, the book's **outgoing collision**,
+  counted as `o_+`. The `incoming` field of the record already separates them, and
+  in Lean `BlackHole`/`WhiteHole` name the two. A collision is exactly one of the
+  two; other kinds are expected and not yet named.
+- **An unsmoothed crossing is never a collision site.** A collision needs a
+  smoothing choice, and even the pass-through joint of an unsmoothed crossing
+  cannot qualify, since `incoming_opposite` makes its two arrows disagree
+  (`not_collision_at_unsmoothed`). Only smoothed crossings can host collisions.
 - **The code records the local pairing, not the channel.**
 - **Port zero is unresolved.** Lean fixes port 0 at N; the Python derives port 0
   from the incident route tangents ("first tangent clockwise from +x"). These

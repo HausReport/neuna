@@ -240,6 +240,13 @@ def signs : Fin 3 → Bool := fun i => match i.val with
   | _ => true
 /-- The original source as an unsmoothed tangle trace. -/
 def original : TangleTrace diagram := TangleTrace.root diagram
+/-- The black smoothing at crossing 1.
+
+Lean carries no checkerboard colouring, so the name records the convention rather than a
+computed fact: with the face `a,1,b,a` taken as the black reference face, the black
+smoothing at crossing 1 is `adjacentB`, the one that joins the two black faces. It splits
+`d,a,b,e` into the sink strand `d → b` and the source strand `a → e`. -/
+def blackAt1 : TangleTrace diagram := original.smooth 0 .adjacentB rfl
 end R3aHigh
 
 end Examples.Tangles

@@ -167,6 +167,43 @@ def CollisionAt (T : TangleTrace S) (d : Dart n) : Prop :=
 instance (T : TangleTrace S) (d : Dart n) : Decidable (T.CollisionAt d) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
+/-- A collision whose two darts both point toward the joint: a black hole, which the book
+also calls an incoming collision. -/
+def BlackHole (T : TangleTrace S) (d : Dart n) : Prop :=
+  T.CollisionAt d ∧ S.incoming (.inl d) = true
+
+/-- A collision whose two darts both point away from the joint: a white hole, the book's
+outgoing collision. -/
+def WhiteHole (T : TangleTrace S) (d : Dart n) : Prop :=
+  T.CollisionAt d ∧ S.incoming (.inl d) = false
+
+/-- Hole colour is decidable from the source arrows and state choices. -/
+instance (T : TangleTrace S) (d : Dart n) : Decidable (T.BlackHole d) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Hole colour is decidable from the source arrows and state choices. -/
+instance (T : TangleTrace S) (d : Dart n) : Decidable (T.WhiteHole d) :=
+  inferInstanceAs (Decidable (_ ∧ _))
+
+/-- Every collision is a black hole or a white hole, and never both. -/
+theorem black_hole_or_white_hole (T : TangleTrace S) (d : Dart n)
+    (h : T.CollisionAt d) : T.BlackHole d ∨ T.WhiteHole d := by
+  cases hb : S.incoming (.inl d)
+  · exact Or.inr ⟨h, hb⟩
+  · exact Or.inl ⟨h, hb⟩
+
+/-- Both darts of a collision share their arrow, so the hole colour is well defined. -/
+theorem black_hole_partner (T : TangleTrace S) (d : Dart n) (h : T.BlackHole d) :
+    S.incoming (.inl (T.localInterior d)) = true := h.1.2.trans h.2
+
+/-- Both darts of a white hole point away from the joint. -/
+theorem white_hole_partner (T : TangleTrace S) (d : Dart n) (h : T.WhiteHole d) :
+    S.incoming (.inl (T.localInterior d)) = false := h.1.2.trans h.2
+
+/-- A crossing the trace has not smoothed cannot host a collision. -/
+theorem not_collision_at_unsmoothed (T : TangleTrace S) (d : Dart n)
+    (h : T.choice d.1 = none) : ¬ T.CollisionAt d := fun hc => hc.1 h
+
 /-- Original interior dart incidences of conflicting joints. -/
 def collisionDarts (T : TangleTrace S) : Finset (Dart n) :=
   Finset.univ.filter T.CollisionAt

@@ -205,6 +205,44 @@ theorem r3a_high_over :
     Examples.Tangles.R3aHigh.diagram.over 2 = true := by
   decide
 
+/-! ### The black smoothing at crossing 1 of `R3aHigh` -/
+
+/-- `d → 2 → 1 → b`: the smoothing turns the first strand into the sink `d → b`. -/
+theorem r3a_high_black_walk_d_to_b :
+    (Examples.Tangles.R3aHigh.blackAt1.walkPrefix 3 (.inr 3)).darts =
+      [.inr 3, .inl (1, 0), .inl (1, 2), .inl (0, 0), .inl (0, 3), .inr 5] := by
+  decide
+
+/-- `a → 1 → 3 → e`: the second strand becomes the source `a → e`. -/
+theorem r3a_high_black_walk_a_to_e :
+    (Examples.Tangles.R3aHigh.blackAt1.walkPrefix 3 (.inr 0)).darts =
+      [.inr 0, .inl (0, 2), .inl (0, 1), .inl (2, 2), .inl (2, 0), .inr 2] := by
+  decide
+
+/-- The third strand is untouched by a smoothing at crossing 1. -/
+theorem r3a_high_black_leaves_f_to_c :
+    (Examples.Tangles.R3aHigh.blackAt1.walkPrefix 3 (.inr 1)).darts =
+      [.inr 1, .inl (2, 1), .inl (2, 3), .inl (1, 1), .inl (1, 3), .inr 4] := by
+  decide
+
+/-- The smoothing creates exactly two collision joints, both at crossing 1. -/
+theorem r3a_high_black_collisions :
+    Examples.Tangles.R3aHigh.blackAt1.collisionCount = 2 ∧
+    Examples.Tangles.R3aHigh.blackAt1.collisionJoints =
+      {{(0, 0), (0, 3)}, {(0, 1), (0, 2)}} := by
+  decide
+
+/-- Ports 0/3 form the black hole and ports 1/2 the white hole. -/
+theorem r3a_high_black_holes :
+    Examples.Tangles.R3aHigh.blackAt1.BlackHole (0, 0) ∧
+    Examples.Tangles.R3aHigh.blackAt1.WhiteHole (0, 1) := by
+  decide
+
+/-- An unsmoothed crossing is never a collision site. -/
+theorem r3a_high_root_has_no_collisions :
+    Examples.Tangles.R3aHigh.original.collisionCount = 0 := by
+  decide
+
 /-- The signs carried by the code are `+ - +`. -/
 theorem r3a_high_signs :
     Examples.Tangles.R3aHigh.signs 0 = true ∧
