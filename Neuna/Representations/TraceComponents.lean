@@ -1,0 +1,258 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
+module
+
+public import Neuna.Representations.DecoratedTrace
+public import Neuna.CombinatorialMaps.RotationMapSearch
+public import Neuna.CombinatorialMaps.Map4Adapter
+
+/-!
+# Components of decorated traces
+
+Strand connectivity uses only edge and local pairing steps. Underlying graph
+connectivity allows all ports at unsmoothed crossings, but only the prescribed
+pairing at smoothing joints. Both retain original darts. Original circles are
+counted separately and remain individually indexed in the immutable source.
+The component search is executable and proved against equivalence closure.
+-/
+
+@[expose] public section
+namespace Neuna.Representations.DecoratedTrace
+open Neuna.CombinatorialMaps
+variable {n : ℕ} {S : TraceSource n}
+
+/-- A pairing graph whose occupied components are the trace's strand components. -/
+def strandMap (T : DecoratedTrace S) : RotationMap (Dart n) where
+  edge := S.map.edge
+  edge_involutive := S.map.edge_involutive
+  edge_no_fixed := S.map.edge_no_fixed
+  rotation := T.localPerm
+
+/-- Underlying graph rotation allows a full turn at unsmoothed crossings only. -/
+def graphRotation (T : DecoratedTrace S) : Equiv.Perm (Dart n) where
+  toFun := fun d => match T.choice d.1 with
+    | none => rotate d
+    | some .adjacentA => adjacentA d
+    | some .adjacentB => adjacentB d
+  invFun := fun d => match T.choice d.1 with
+    | none => rotateBack d
+    | some .adjacentA => adjacentA d
+    | some .adjacentB => adjacentB d
+  left_inv := by
+    intro d
+    cases h : T.choice d.1 with
+    | none => simp [h, rotate, rotateBack]
+    | some s => cases s <;> simp [h, adjacentA, adjacentB]
+  right_inv := by
+    intro d
+    cases h : T.choice d.1 with
+    | none => simp [h, rotate, rotateBack]
+    | some s => cases s <;> simp [h, adjacentA, adjacentB]
+
+/-- The occupied underlying graph; no new darts are inserted at smoothing joints. -/
+def graphMap (T : DecoratedTrace S) : RotationMap (Dart n) where
+  edge := S.map.edge
+  edge_involutive := S.map.edge_involutive
+  edge_no_fixed := S.map.edge_no_fixed
+  rotation := T.graphRotation
+
+/-- Unoriented dart-bearing strand components computed by certified finite saturation. -/
+def strandDartComponents (T : DecoratedTrace S) : Finset (Finset (Dart n)) :=
+  RotationMap.Search.components T.strandMap
+
+/-- Underlying occupied graph components; original circles are recorded separately. -/
+def graphDartComponents (T : DecoratedTrace S) : Finset (Finset (Dart n)) :=
+  RotationMap.Search.components T.graphMap
+
+/-- Strand count includes every original dart-free circle exactly once. -/
+def strandComponentCount (T : DecoratedTrace S) : ℕ :=
+  T.strandDartComponents.card + S.freeCircles
+
+/-- Graph count includes every original dart-free circle exactly once. -/
+def graphComponentCount (T : DecoratedTrace S) : ℕ :=
+  T.graphDartComponents.card + S.freeCircles
+
+/-- Per-strand collision counts; zero entries for original circles are retained. -/
+def collisionMultiset (T : DecoratedTrace S) : Multiset ℕ :=
+  T.strandDartComponents.val.map (fun component =>
+    (T.collisionJoints.filter (fun joint => joint ⊆ component)).card) +
+      Multiset.replicate S.freeCircles 0
+
+/-- A directed traversal orbit on the original dart set. -/
+def pathOf (T : DecoratedTrace S) (d : Dart n) : Finset (Dart n) :=
+  Finset.univ.filter (T.traversal.SameCycle d)
+
+/-- The union of the two traversal directions of one dart-bearing strand. -/
+def componentOf (T : DecoratedTrace S) (d : Dart n) : Finset (Dart n) :=
+  T.pathOf d ∪ T.pathOf (S.map.edge d)
+
+/-- Membership in a directed traversal is membership in its permutation orbit. -/
+@[simp] theorem mem_pathOf (T : DecoratedTrace S) (d e : Dart n) :
+    e ∈ T.pathOf d ↔ T.traversal.SameCycle d e := by simp [pathOf]
+
+/-- Reversing an edge conjugates traversal to its inverse, even at collision joints. -/
+theorem edge_conj_traversal (T : DecoratedTrace S) :
+    S.map.edge * T.traversal * S.map.edge⁻¹ = T.traversal⁻¹ := by
+  ext d : 1
+  apply T.traversal.injective
+  simp only [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
+  change T.localPairing (S.map.edge (S.map.edge
+    (T.localPairing (S.map.edge (S.map.edge⁻¹ d))))) = d
+  rw [S.map.edge_involutive, T.localPairing_involutive,
+    Equiv.Perm.inv_def, Equiv.apply_symm_apply]
+
+/-- Directed cycle membership is respected by reversal of original edge incidences. -/
+theorem sameCycle_edge (T : DecoratedTrace S) {d e : Dart n}
+    (h : T.traversal.SameCycle d e) : T.traversal.SameCycle (S.map.edge d) (S.map.edge e) := by
+  have hr := h.conj (g := S.map.edge)
+  rw [T.edge_conj_traversal] at hr
+  exact hr.of_inv
+
+/-- A directed cycle cannot contain both directions of the same original edge.
+Two fixed-point-free involutions rule out the midpoint of such a reversal. -/
+theorem not_sameCycle_edge (T : DecoratedTrace S) (d : Dart n) :
+    ¬ T.traversal.SameCycle d (S.map.edge d) := by
+  intro h
+  obtain ⟨k, hk⟩ := h.exists_nat_pow_eq
+  clear h
+  induction k using Nat.twoStepInduction generalizing d with
+  | zero => exact S.map.edge_no_fixed d hk.symm
+  | one =>
+    rw [pow_one] at hk
+    exact T.localPairing_no_fixed (S.map.edge d) hk
+  | more k ih _ =>
+    have hs : (T.traversal ^ k) (T.traversal d) = S.map.edge (T.traversal d) := by
+      apply T.traversal.injective
+      rw [pow_succ', pow_succ, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply] at hk
+      rw [hk]
+      change S.map.edge d = T.localPairing
+        (S.map.edge (S.map.edge (T.localPairing (S.map.edge d))))
+      rw [S.map.edge_involutive, T.localPairing_involutive]
+    exact ih _ hs
+
+/-- The two directed cycles of a strand are disjoint dart sets. -/
+theorem component_cycles_disjoint (T : DecoratedTrace S) (d : Dart n) :
+    Disjoint (T.pathOf d) (T.pathOf (S.map.edge d)) := by
+  rw [Finset.disjoint_left]
+  intro x hx hy
+  exact T.not_sameCycle_edge d ((T.mem_pathOf d x).mp hx |>.trans
+    ((T.mem_pathOf (S.map.edge d) x).mp hy).symm)
+
+/-- The two-cycle component is closed under original edge traversal. -/
+theorem componentOf_edge_closed (T : DecoratedTrace S) {d x : Dart n}
+    (h : x ∈ T.componentOf d) : S.map.edge x ∈ T.componentOf d := by
+  rcases Finset.mem_union.mp h with hx | hx
+  · exact Finset.mem_union_right _ ((T.mem_pathOf _ _).mpr
+      (T.sameCycle_edge ((T.mem_pathOf _ _).mp hx)))
+  · have hs := T.sameCycle_edge ((T.mem_pathOf _ _).mp hx)
+    rw [S.map.edge_involutive] at hs
+    exact Finset.mem_union_left _ ((T.mem_pathOf _ _).mpr hs)
+
+/-- The two-cycle component is closed under local strand pairing, regardless of collisions. -/
+theorem componentOf_local_closed (T : DecoratedTrace S) {d x : Dart n}
+    (h : x ∈ T.componentOf d) : T.localPairing x ∈ T.componentOf d := by
+  have he := T.componentOf_edge_closed h
+  have step : T.traversal.SameCycle (S.map.edge x) (T.localPairing x) := by
+    have hh := (Equiv.Perm.SameCycle.refl T.traversal (S.map.edge x)).apply_right
+    change T.traversal.SameCycle (S.map.edge x)
+      (T.localPairing (S.map.edge (S.map.edge x))) at hh
+    rw [S.map.edge_involutive] at hh
+    exact hh
+  rcases Finset.mem_union.mp he with hx | hx
+  · exact Finset.mem_union_left _ ((T.mem_pathOf _ _).mpr
+      (((T.mem_pathOf _ _).mp hx).trans step))
+  · exact Finset.mem_union_right _ ((T.mem_pathOf _ _).mpr
+      (((T.mem_pathOf _ _).mp hx).trans step))
+
+/-- Directed traversal is a path in the strand pairing graph. -/
+theorem sameCycle_strand_connected (T : DecoratedTrace S) {d e : Dart n}
+    (h : T.traversal.SameCycle d e) : T.strandMap.sameGraphComponent d e := by
+  obtain ⟨k, rfl⟩ := h.exists_nat_pow_eq
+  clear h
+  have step (x : Dart n) : T.strandMap.sameGraphComponent x (T.traversal x) :=
+    .trans _ _ _ (.rel _ _ (Or.inl rfl)) (.rel _ _ (Or.inr rfl))
+  induction k with
+  | zero => exact .refl _
+  | succ k ih => simpa [pow_succ', Equiv.Perm.mul_apply, RotationMap.sameGraphComponent] using
+      Relation.EqvGen.trans _ _ _ ih (step ((T.traversal ^ k) d))
+
+/-- Exact two-cycle decomposition of a strand's certified graph-search component. -/
+theorem strand_close_eq_componentOf (T : DecoratedTrace S) (d : Dart n) :
+    RotationMap.Search.close T.strandMap {d} = T.componentOf d := by
+  ext e
+  rw [RotationMap.Search.mem_close]
+  constructor
+  · intro h
+    have transfer {a b} (hab : T.strandMap.sameGraphComponent a b) :
+        a ∈ T.componentOf d ↔ b ∈ T.componentOf d := by
+      induction hab with
+      | rel x y h =>
+        rcases h with rfl | rfl
+        · constructor
+          · exact T.componentOf_edge_closed
+          · intro hx
+            change S.map.edge x ∈ T.componentOf d at hx
+            have hh := T.componentOf_edge_closed hx
+            rwa [S.map.edge_involutive] at hh
+        · constructor
+          · exact T.componentOf_local_closed
+          · intro hx
+            change T.localPairing x ∈ T.componentOf d at hx
+            have hh := T.componentOf_local_closed hx
+            rwa [T.localPairing_involutive] at hh
+      | refl => rfl
+      | symm _ _ _ ih => exact ih.symm
+      | trans _ _ _ _ _ ih ij => exact ih.trans ij
+    exact (transfer h).mp (Finset.mem_union_left _ ((T.mem_pathOf d d).mpr (.refl _ _)))
+  · intro h
+    rcases Finset.mem_union.mp h with hd | he
+    · exact T.sameCycle_strand_connected ((T.mem_pathOf _ _).mp hd)
+    · exact .trans _ _ _ (.rel _ _ (Or.inl rfl))
+        (T.sameCycle_strand_connected ((T.mem_pathOf _ _).mp he))
+
+/-- Each dart-bearing component is exactly two disjoint nonempty directed cycles.
+This is valid for partial traces too; completeness is not needed for strand traversal. -/
+theorem component_two_cycles (T : DecoratedTrace S) (d : Dart n) :
+    RotationMap.Search.close T.strandMap {d} = T.pathOf d ∪ T.pathOf (S.map.edge d) ∧
+      Disjoint (T.pathOf d) (T.pathOf (S.map.edge d)) ∧
+      d ∈ T.pathOf d ∧ S.map.edge d ∈ T.pathOf (S.map.edge d) :=
+  ⟨T.strand_close_eq_componentOf d, T.component_cycles_disjoint d,
+    (T.mem_pathOf d d).mpr (.refl _ _), (T.mem_pathOf _ _).mpr (.refl _ _)⟩
+
+/-- In complete traces graph and strand rotations coincide. -/
+theorem graphRotation_eq_localPerm_of_complete (T : DecoratedTrace S) (h : T.Complete) :
+    T.graphRotation = T.localPerm := by
+  apply Equiv.ext
+  intro d
+  change (match T.choice d.1 with
+    | none => rotate d
+    | some .adjacentA => adjacentA d
+    | some .adjacentB => adjacentB d) = T.localPairing d
+  cases hc : T.choice d.1 with
+  | none => exact False.elim (h d.1 hc)
+  | some s => cases s <;> simp [localPairing, hc]
+
+/-- Complete graph and strand counts coincide, including original circles. -/
+theorem counts_eq_of_complete (T : DecoratedTrace S) (h : T.Complete) :
+    T.graphComponentCount = T.strandComponentCount := by
+  have he : T.graphMap = T.strandMap := by
+    unfold graphMap strandMap
+    rw [T.graphRotation_eq_localPerm_of_complete h]
+  simp only [graphComponentCount, strandComponentCount, graphDartComponents,
+    strandDartComponents, he]
+
+/-- The new strand count agrees with the existing component API at the original root. -/
+theorem root_strandComponentCount (S : TraceSource n) :
+    (root S).strandComponentCount =
+      Neuna.CombinatorialMaps.componentCount S.map + S.freeCircles := by
+  have he : (root S).strandDartComponents = Neuna.CombinatorialMaps.components S.map := by
+    unfold strandDartComponents RotationMap.Search.components Neuna.CombinatorialMaps.components
+    congr 1
+    funext d
+    exact (root S).strand_close_eq_componentOf d
+  rw [strandComponentCount, he, card_components]
+
+end Neuna.Representations.DecoratedTrace

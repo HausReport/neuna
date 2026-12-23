@@ -1,0 +1,3276 @@
+[
+  {
+    "name": "trefoil",
+    "source": {
+      "circleDirections": [],
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "edge": [
+        7,
+        6,
+        9,
+        8,
+        11,
+        10,
+        1,
+        0,
+        3,
+        2,
+        5,
+        4
+      ],
+      "incoming": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "kind": "map4",
+      "originalCircles": [],
+      "portCounts": [
+        4,
+        4,
+        4
+      ],
+      "rotation": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4,
+        9,
+        10,
+        11,
+        8
+      ],
+      "state": [
+        "unchanged",
+        "unchanged",
+        "unchanged"
+      ],
+      "version": "neuna-darts-v1"
+    },
+    "states": [
+      {
+        "choice": [
+          "unchanged",
+          "unchanged",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              8,
+              1,
+              4,
+              9
+            ],
+            [
+              2,
+              11,
+              6,
+              3,
+              10,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "unchanged",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 2
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 2
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            9,
+            8,
+            11,
+            10
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              11,
+              6,
+              3,
+              9
+            ],
+            [
+              1,
+              4,
+              10,
+              7,
+              2,
+              8
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "unchanged",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5,
+            11,
+            10,
+            9,
+            8
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              9
+            ],
+            [
+              1,
+              4,
+              8
+            ],
+            [
+              2,
+              10,
+              7
+            ],
+            [
+              3,
+              11,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "adjacentA",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            5,
+            4,
+            7,
+            6,
+            10,
+            11,
+            8,
+            9
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              6,
+              3,
+              10,
+              4,
+              9
+            ],
+            [
+              1,
+              7,
+              2,
+              11,
+              5,
+              8
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "adjacentA",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 4,
+          "collisionMultiset": [
+            2,
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 2
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 2
+            }
+          ],
+          "graphCount": 2,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            5,
+            4,
+            7,
+            6,
+            9,
+            8,
+            11,
+            10
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              6,
+              3,
+              9
+            ],
+            [
+              1,
+              7,
+              2,
+              8
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              5,
+              11
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "adjacentA",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            5,
+            4,
+            7,
+            6,
+            11,
+            10,
+            9,
+            8
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              6,
+              3,
+              11,
+              5,
+              9
+            ],
+            [
+              1,
+              7,
+              2,
+              10,
+              4,
+              8
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "adjacentB",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            7,
+            6,
+            5,
+            4,
+            10,
+            11,
+            8,
+            9
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              9
+            ],
+            [
+              1,
+              5,
+              8
+            ],
+            [
+              2,
+              11,
+              7
+            ],
+            [
+              3,
+              10,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "adjacentB",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 2
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 2
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            7,
+            6,
+            5,
+            4,
+            9,
+            8,
+            11,
+            10
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              10,
+              6,
+              3,
+              9
+            ],
+            [
+              1,
+              5,
+              11,
+              7,
+              2,
+              8
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "adjacentB",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            7,
+            6,
+            5,
+            4,
+            11,
+            10,
+            9,
+            8
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              8,
+              1,
+              5,
+              9
+            ],
+            [
+              2,
+              10,
+              6,
+              3,
+              11,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "unchanged",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              8,
+              2,
+              11,
+              6
+            ],
+            [
+              1,
+              4,
+              9,
+              3,
+              10,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "unchanged",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 4,
+          "collisionMultiset": [
+            2,
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 2
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 2
+            }
+          ],
+          "graphCount": 2,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            6,
+            7,
+            4,
+            5,
+            9,
+            8,
+            11,
+            10
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              11,
+              6
+            ],
+            [
+              1,
+              4,
+              10,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "unchanged",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            6,
+            7,
+            4,
+            5,
+            11,
+            10,
+            9,
+            8
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              9,
+              3,
+              11,
+              6
+            ],
+            [
+              1,
+              4,
+              8,
+              2,
+              10,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "adjacentA",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 4,
+          "collisionMultiset": [
+            2,
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 2,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            4,
+            7,
+            6,
+            10,
+            11,
+            8,
+            9
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              11,
+              5,
+              8
+            ],
+            [
+              3,
+              10,
+              4,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "adjacentA",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 6,
+          "collisionMultiset": [
+            2,
+            2,
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 2
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 2
+            }
+          ],
+          "graphCount": 3,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            4,
+            7,
+            6,
+            9,
+            8,
+            11,
+            10
+          ],
+          "strandCount": 3,
+          "traversalCycles": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              5,
+              11
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "adjacentA",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 4,
+          "collisionMultiset": [
+            2,
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 2,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            4,
+            7,
+            6,
+            11,
+            10,
+            9,
+            8
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              10,
+              4,
+              8
+            ],
+            [
+              3,
+              11,
+              5,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "adjacentB",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            7,
+            6,
+            5,
+            4,
+            10,
+            11,
+            8,
+            9
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              9,
+              3,
+              10,
+              6
+            ],
+            [
+              1,
+              5,
+              8,
+              2,
+              11,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "adjacentB",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 4,
+          "collisionMultiset": [
+            2,
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 2
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 2
+            }
+          ],
+          "graphCount": 2,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            7,
+            6,
+            5,
+            4,
+            9,
+            8,
+            11,
+            10
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              10,
+              6
+            ],
+            [
+              1,
+              5,
+              11,
+              7
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "adjacentB",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            7,
+            6,
+            5,
+            4,
+            11,
+            10,
+            9,
+            8
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              8,
+              2,
+              10,
+              6
+            ],
+            [
+              1,
+              5,
+              9,
+              3,
+              11,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "unchanged",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            6,
+            7,
+            4,
+            5,
+            10,
+            11,
+            8,
+            9
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              8
+            ],
+            [
+              1,
+              4,
+              9
+            ],
+            [
+              2,
+              11,
+              6
+            ],
+            [
+              3,
+              10,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "unchanged",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 2
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 2
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            6,
+            7,
+            4,
+            5,
+            9,
+            8,
+            11,
+            10
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              11,
+              6,
+              2,
+              8
+            ],
+            [
+              1,
+              4,
+              10,
+              7,
+              3,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "unchanged",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            6,
+            7,
+            4,
+            5,
+            11,
+            10,
+            9,
+            8
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              9,
+              1,
+              4,
+              8
+            ],
+            [
+              2,
+              10,
+              7,
+              3,
+              11,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "adjacentA",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4,
+            7,
+            6,
+            10,
+            11,
+            8,
+            9
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              6,
+              2,
+              11,
+              5,
+              8
+            ],
+            [
+              1,
+              7,
+              3,
+              10,
+              4,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "adjacentA",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 4,
+          "collisionMultiset": [
+            2,
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 2
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 2
+            }
+          ],
+          "graphCount": 2,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4,
+            7,
+            6,
+            9,
+            8,
+            11,
+            10
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              6,
+              2,
+              8
+            ],
+            [
+              1,
+              7,
+              3,
+              9
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              5,
+              11
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "adjacentA",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4,
+            7,
+            6,
+            11,
+            10,
+            9,
+            8
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              6,
+              2,
+              10,
+              4,
+              8
+            ],
+            [
+              1,
+              7,
+              3,
+              11,
+              5,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "adjacentB",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            7,
+            6,
+            5,
+            4,
+            10,
+            11,
+            8,
+            9
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              9,
+              1,
+              5,
+              8
+            ],
+            [
+              2,
+              11,
+              7,
+              3,
+              10,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "adjacentB",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 2
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 2
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            7,
+            6,
+            5,
+            4,
+            9,
+            8,
+            11,
+            10
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              10,
+              6,
+              2,
+              8
+            ],
+            [
+              1,
+              5,
+              11,
+              7,
+              3,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "adjacentB",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 2,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            7,
+            6,
+            5,
+            4,
+            11,
+            10,
+            9,
+            8
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              8
+            ],
+            [
+              1,
+              5,
+              9
+            ],
+            [
+              2,
+              10,
+              6
+            ],
+            [
+              3,
+              11,
+              7
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "r1",
+    "source": {
+      "circleDirections": [],
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "edge": [
+        1,
+        0,
+        3,
+        2
+      ],
+      "incoming": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "kind": "map4",
+      "originalCircles": [],
+      "over": [
+        true
+      ],
+      "portCounts": [
+        4
+      ],
+      "rotation": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "state": [
+        "unchanged"
+      ],
+      "version": "neuna-darts-v1"
+    },
+    "states": [
+      {
+        "choice": [
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 2,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                3
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                1,
+                2
+              ],
+              "vertex": 0
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "hopf",
+    "source": {
+      "circleDirections": [],
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "edge": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "incoming": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "kind": "map4",
+      "originalCircles": [],
+      "over": [
+        true,
+        true
+      ],
+      "portCounts": [
+        4,
+        4
+      ],
+      "rotation": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "state": [
+        "unchanged",
+        "unchanged"
+      ],
+      "version": "neuna-darts-v1"
+    },
+    "states": [
+      {
+        "choice": [
+          "unchanged",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            5,
+            4,
+            7,
+            6
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              6,
+              3,
+              5
+            ],
+            [
+              1,
+              7,
+              2,
+              4
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            7,
+            6,
+            5,
+            4
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              1,
+              5
+            ],
+            [
+              2,
+              6,
+              3,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            6,
+            7,
+            4,
+            5
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              3,
+              6
+            ],
+            [
+              1,
+              4,
+              2,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 4,
+          "collisionMultiset": [
+            2,
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 2,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            4,
+            7,
+            6
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 0
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            7,
+            6,
+            5,
+            4
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              4,
+              2,
+              6
+            ],
+            [
+              1,
+              5,
+              3,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            6,
+            7,
+            4,
+            5
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              5,
+              1,
+              4
+            ],
+            [
+              2,
+              7,
+              3,
+              6
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                1
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                2,
+                3
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4,
+            7,
+            6
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              6,
+              2,
+              4
+            ],
+            [
+              1,
+              7,
+              3,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 2,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            7,
+            6,
+            5,
+            4
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              7
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "doubleCurl",
+    "source": {
+      "circleDirections": [],
+      "dartPorts": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "edge": [
+        1,
+        0,
+        4,
+        5,
+        2,
+        3,
+        7,
+        6
+      ],
+      "incoming": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true
+      ],
+      "kind": "map4",
+      "originalCircles": [],
+      "portCounts": [
+        4,
+        4
+      ],
+      "rotation": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "state": [
+        "unchanged",
+        "unchanged"
+      ],
+      "version": "neuna-darts-v1"
+    },
+    "states": [
+      {
+        "choice": [
+          "unchanged",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0
+          ],
+          "collisions": [],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            6,
+            7,
+            4,
+            5
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              3,
+              7,
+              4
+            ],
+            [
+              1,
+              2,
+              6,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 2,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            5,
+            4,
+            7,
+            6
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "unchanged",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                3
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                1,
+                2
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            2,
+            3,
+            0,
+            1,
+            7,
+            6,
+            5,
+            4
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              3,
+              6,
+              4
+            ],
+            [
+              1,
+              2,
+              7,
+              5
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 2,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            6,
+            7,
+            4,
+            5
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              6,
+              5
+            ],
+            [
+              3,
+              7,
+              4
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 3,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            5,
+            4,
+            7,
+            6
+          ],
+          "strandCount": 3,
+          "traversalCycles": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentA",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            0,
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                3
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                1,
+                2
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 2,
+          "localPairing": [
+            1,
+            0,
+            3,
+            2,
+            7,
+            6,
+            5,
+            4
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2,
+              7,
+              5
+            ],
+            [
+              3,
+              6,
+              4
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "unchanged"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                3
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                1,
+                2
+              ],
+              "vertex": 0
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            6,
+            7,
+            4,
+            5
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              2,
+              6,
+              5
+            ],
+            [
+              1,
+              3,
+              7,
+              4
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "adjacentA"
+        ],
+        "expected": {
+          "collisionCount": 2,
+          "collisionMultiset": [
+            0,
+            2
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                3
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                1,
+                2
+              ],
+              "vertex": 0
+            }
+          ],
+          "graphCount": 2,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            5,
+            4,
+            7,
+            6
+          ],
+          "strandCount": 2,
+          "traversalCycles": [
+            [
+              0,
+              2,
+              5
+            ],
+            [
+              1,
+              3,
+              4
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "choice": [
+          "adjacentB",
+          "adjacentB"
+        ],
+        "expected": {
+          "collisionCount": 4,
+          "collisionMultiset": [
+            4
+          ],
+          "collisions": [
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                3
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": false,
+              "ports": [
+                1,
+                2
+              ],
+              "vertex": 0
+            },
+            {
+              "incoming": true,
+              "ports": [
+                0,
+                3
+              ],
+              "vertex": 1
+            },
+            {
+              "incoming": false,
+              "ports": [
+                1,
+                2
+              ],
+              "vertex": 1
+            }
+          ],
+          "graphCount": 1,
+          "localPairing": [
+            3,
+            2,
+            1,
+            0,
+            7,
+            6,
+            5,
+            4
+          ],
+          "strandCount": 1,
+          "traversalCycles": [
+            [
+              0,
+              2,
+              7,
+              5
+            ],
+            [
+              1,
+              3,
+              6,
+              4
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "empty",
+    "source": {
+      "circleDirections": [],
+      "dartPorts": [],
+      "edge": [],
+      "incoming": [],
+      "kind": "map4",
+      "originalCircles": [],
+      "portCounts": [],
+      "rotation": [],
+      "state": [],
+      "version": "neuna-darts-v1"
+    },
+    "states": [
+      {
+        "choice": [],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [],
+          "collisions": [],
+          "graphCount": 0,
+          "localPairing": [],
+          "strandCount": 0,
+          "traversalCycles": []
+        }
+      }
+    ]
+  },
+  {
+    "name": "twoOriginalCircles",
+    "source": {
+      "circleDirections": [
+        true,
+        false
+      ],
+      "dartPorts": [],
+      "edge": [],
+      "incoming": [],
+      "kind": "map4",
+      "originalCircles": [
+        "outer",
+        "inner"
+      ],
+      "portCounts": [],
+      "rotation": [],
+      "state": [],
+      "version": "neuna-darts-v1"
+    },
+    "states": [
+      {
+        "choice": [],
+        "expected": {
+          "collisionCount": 0,
+          "collisionMultiset": [
+            0,
+            0
+          ],
+          "collisions": [],
+          "graphCount": 2,
+          "localPairing": [],
+          "strandCount": 2,
+          "traversalCycles": []
+        }
+      }
+    ]
+  }
+]

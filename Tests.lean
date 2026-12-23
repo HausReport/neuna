@@ -22,3 +22,4 @@ public import Tests.FiniteFixtures
 public import Tests.RotationMap
 
 public import Tests.Tait
+public import Tests.DecoratedTrace
