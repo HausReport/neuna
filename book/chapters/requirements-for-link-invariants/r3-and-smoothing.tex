@@ -80,19 +80,133 @@ it is the subject of the next two subsections.
 \subsection{The two families}
 \label{subsec:r3-two-families}
 
-At the two underpasses of the marked strand there are four smoothing choices,
-and at the third crossing there are two more.  The eight leaves of the tree
-fall into families according to what the third crossing does: it either closes
-the family, joining the two underpasses into a single local object, or splits
-it.  The two sides of the move produce the same \emph{kinds} of families but
-not the same multiset of them, and the mismatch is what the move has to
-repair.
+Three crossings with two smoothings each give eight leaves per side, sixteen
+leaves in all.  The classification of those leaves can be written out
+completely, and doing so is worth the space: it answers three of the questions
+this section would otherwise leave open, and it shows that the difference
+between the two trees is far more concentrated than the count suggests.
 
-\sectiontodo[author=TJW]{Enumerate the eight leaves for both braid words, with
-collision annotations, and record which leaves pair across the two trees and
-which do not.  Extend \texttt{book/code/r3\_smoothing\_check.py} rather than
-starting a second script, and make the open-state comparison, not the closed
-one.}
+Fix the all-positive configuration of \cref{subsec:two-economies}: all three
+strands directed downward, all three crossings positive.  Write $H$ for the
+horizontal smoothing of a crossing, the one that pairs the two upper ports and
+the two lower ports, and $V$ for the vertical one, which lets both strands
+pass through.  A state is determined by the set of crossings smoothed
+horizontally, and the word determines which pair of positions each crossing
+involves: $\sigma_1\sigma_2\sigma_1$ uses positions $(1,2,1)$ and
+$\sigma_2\sigma_1\sigma_2$ uses $(2,1,2)$.
+
+Two facts make the enumeration mechanical.
+
+\emph{Connectivity.}  A state resolves to a crossing-free tangle in the disk,
+and two such tangles are the same object exactly when they have the same
+connectivity.  Writing $E_i$ for the cup-cap on positions $i$ and $i+1$ and
+identities as in \cref{sec:kauffman-bracket}, the resolution of a state is the
+product of $E_i$ over the crossings smoothed horizontally, reduced by
+$E_i^2=\delta E_i$ and the two collapse identities.  A $\delta$ in the reduced
+form records a closed circle; the remaining basis word records the
+connectivity.
+
+\emph{Collisions.}  At each crossing exactly one smoothing is collision-free
+and the other creates two collisions,
+by \cref{lem:r2-local-collision}.  In the all-positive all-downward
+configuration the same choice is the collision-free one at all three crossings:
+at a positive crossing of two downward strands the vertical smoothing pairs
+ports of opposite inherited orientation and the horizontal one pairs ports of
+the same orientation.  So the collision count of a state is twice the number of
+its horizontal smoothings, and it is constant on the set of states with a
+given number of them.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lccl@{}}
+\toprule
+horizontal at & $\sigma_1\sigma_2\sigma_1$ & $\sigma_2\sigma_1\sigma_2$ & collisions \\
+\midrule
+none            & $I$              & $I$              & $0$ \\
+first           & $E_1$            & $E_2$            & $2$ \\
+middle          & $E_2$            & $E_1$            & $2$ \\
+last            & $E_1$            & $E_2$            & $2$ \\
+first, middle   & $E_1E_2$         & $E_2E_1$         & $4$ \\
+middle, last    & $E_2E_1$         & $E_1E_2$         & $4$ \\
+first, last     & $\delta E_1$     & $\delta E_2$     & $4$ \\
+all three       & $E_1$            & $E_2$            & $6$ \\
+\bottomrule
+\end{tabular}
+\caption{The sixteen leaves of the two smoothing trees, reduced to
+connectivity and circle count.  The collision column is a function of the row,
+not of the side.}
+\label{tab:r3-leaves}
+\end{table}
+
+Now sum each side stratum by stratum, weighting a state with $k$ horizontal
+smoothings by $a^{3-k}b^k$:
+\begin{align}
+k=0:\quad & I &&\text{versus}&& I, \\
+k=1:\quad & 2E_1+E_2 &&\text{versus}&& E_1+2E_2, \\
+k=2:\quad & E_1E_2+E_2E_1+\delta E_1 &&\text{versus}&&
+            E_2E_1+E_1E_2+\delta E_2, \\
+k=3:\quad & E_1 &&\text{versus}&& E_2.
+\end{align}
+Subtracting, and restoring the weights, the difference in stratum $k$ is a
+multiple of the \emph{same} element $E_1-E_2$:
+\begin{equation}
+\label{eq:r3-graded-difference}
+    \underbrace{a^2b}_{k=1}(E_1-E_2)
+    \;+\;
+    \underbrace{ab^2\delta}_{k=2}(E_1-E_2)
+    \;+\;
+    \underbrace{b^3}_{k=3}(E_1-E_2)
+    \;=\;
+    b\bigl(a^2+ab\delta+b^2\bigr)(E_1-E_2),
+\end{equation}
+which is the factorisation computed in \cref{sec:kauffman-bracket}, now
+decomposed into its three strata.  Nothing cancels between strata: each stratum
+of the difference already has the shape $(\text{scalar})\cdot(E_1-E_2)$.
+
+\begin{remark}[What the enumeration actually shows]
+\label{rem:r3-what-the-table-shows}
+The difference is one-dimensional in every stratum, and the reason is visible
+in \cref{tab:r3-leaves}.  Six of the eight rows pair across the two sides with
+the \emph{same} reduced element --- the two middle rows cancel against each
+other, since $E_1E_2$ and $E_2E_1$ each occur once on each side, merely at
+different positions.  What survives is the imbalance in the three rows where
+the horizontal smoothing sits at a position that appears twice in one word and
+once in the other: the ends of $\sigma_1\sigma_2\sigma_1$ are both position
+$1$, while the ends of $\sigma_2\sigma_1\sigma_2$ are both position $2$.  Every
+formula in \eqref{eq:r3-graded-difference} is a count of that imbalance.
+\end{remark}
+
+\begin{remark}[Where a collision-sensitive functional enters]
+\label{rem:r3-collision-sensitive-entry}
+\Cref{tab:r3-leaves} is a classification of connectivity, and the collision
+column only stratifies.  Two consequences follow for a functional that sees
+more than connectivity.
+
+First, the collision count refines nothing inside a stratum: it is a function
+of the number of horizontal smoothings, so it separates the four strata and
+nothing finer.  A functional whose only collision data are counts behaves, on
+this configuration, like one that sees the weight $b$ and not the leaves.
+
+Second, the cancellation of six rows across the two sides is a statement about
+\emph{connectivity}, and it survives for a collision-sensitive $F$ only if $F$
+takes the same value on leaves that agree in connectivity but sit at different
+crossings.  In $\sigma_1\sigma_2\sigma_1$ there are two leaves reduced to
+$E_1$, one at the first crossing and one at the last; they carry their joints
+at different places, and nothing in \cref{tab:r3-leaves} distinguishes them.
+So the minimum conditions on $F$ are not yet visible here, and the next
+refinement --- joints attached to individual arcs, not counts --- is where they
+will appear.
+\end{remark}
+
+\sectiontodo[author=TJW]{The enumeration above settles the connectivity and
+collision-count questions, and \texttt{book/code/r3\_smoothing\_check.py}
+reproduces both tables and checks that each stratum's difference is a multiple
+of $E_1-E_2$.  The open question is the joint-level refinement: record, for
+every leaf, which arcs carry which joints, and decide whether a functional can
+separate a leaf from its partner without breaking the cancellation.  The sharp
+case is the pair of leaves of $\sigma_1\sigma_2\sigma_1$ that both reduce to
+$E_1$, one at the first crossing and one at the last: they agree in
+connectivity and in collision count, so nothing above can tell them apart.}
 
 \sectiontodo[author=TJW]{Pending restatement.  The book's R3 is the cyclic move
 \(\Omega_{3a}\) of \cref{subsec:moves-orientation-convention}; this section
