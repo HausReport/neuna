@@ -99,3 +99,14 @@ Read this file before making changes and revisit it when the task scope changes.
 - `Neuna/Bracket/BracketExpression.lean` owns the small symbolic AST and formatting/algebra operations; `Neuna/Bracket/BracketSolution.lean` generates bracket solutions. No text parser is needed.
 - Bracket-rule rows rewrite one selected bracket in left-to-right depth-first order. Keep fresh children for later rows and preserve grouping until the explicit algebra stages. Record rule/location metadata independently of English rendering.
 - Worked usage lives in `Examples/BracketSolutions.lean`; runtime regression checks, including intermediate value preservation, live in `Tests/BracketSolution.lean`. The checked-in positive-curl Markdown is a demonstration artifact; it does not require regenerating API HTML.
+
+## Tangle vocabulary and the Python sibling project
+
+- Smoothings are `A` and `B` and nothing else. `A` pairs the two upper ports and the two lower ports; `B` pairs upper to lower. The book's old `H`/`V` letters were **crosswise** with these (`H` = `A`, `V` = `B`); they are retired, and "horizontal"/"vertical" survive only as glosses for a downward picture.
+- Channel markers are not smoothings. A black/white channel resolves to `A` or `B` according to the crossing's checkerboard colour, so the same marker means different smoothings at different crossings. Markers are written `k`/`w` (lower case) so they cannot be read as `A`/`B`.
+- Source circles are **free circles**: `freeCircles`, `FreeCircleDecoration`. "Original circles" was the old name.
+- `incoming` is vertex-relative everywhere, so at a boundary pseudo-vertex the strand points out of the disk. `strandEntersDisk` is the disk-relative reading; the two differ by negation only. Do not store the disk-relative bit in the field.
+- Boundary conventions: `k = 2m`; `a` at 9 o'clock, labels clockwise, `theta_i = 180 - (i-1)*360/k`; `Fin (2m)` index order is counterclockwise, so `index 0..5 = a, f, e, d, c, b`. Comparisons must use that bridge, never assume the orders agree.
+- Port zero is still unresolved: Lean fixes it at N, the Python derives it from incident tangents. Do not "fix" either side until a worked example pins the correspondence.
+- `docs/tangles.md` holds the settled decisions for the trace code; `docs/gauss-code.md` holds the signed Gauss convention.
+- The Python sibling project lives at `/mnt/c/Users/Haus/PycharmProjects/PythonProject/knots` (Windows mount, **no git**). Its `Tangle`/`TangleTrace`/`SmoothingTree` already implement the trace object and export `observations` (`boundaryPairing`, `collisions`, `collisionCount`, `collisionMultiset`, `strandCount`, `graphCount`, `traversalCycles`, `closedCount`, `localPairing`) plus `tangle-previews/*-tree.json` fixtures. Tests run with `python3 -m unittest` (needs numpy, networkx, matplotlib). Back up before editing, since there is no history.
