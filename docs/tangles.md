@@ -56,15 +56,19 @@ model, the Python fixtures and the book cannot drift apart.
   counted as `o_+`. The `incoming` field of the record already separates them, and
   in Lean `BlackHole`/`WhiteHole` name the two. A collision is exactly one of the
   two; other kinds are expected and not yet named.
-- **The two R3a trees correspond.** `R3aHigh` at state `(x1, x2, x3)` carries the same
-  decorations as `R3aLow` at `(x1, x2, ¬x3)` once every boundary label shifts one step
-  counterclockwise, `a→f→e→d→c→b→a`. The decorations compared are the boundary pairing,
-  the collision count, the per-strand collision multiset and the component count; the two
-  Seifert leaves correspond, and each tree has exactly one leaf with a closed component.
+- **The two R3a trees correspond only up to relabelling the boundary.** `R3aHigh` at state
+  `(x1, x2, x3)` carries the same decorations as `R3aLow` at `(x1, x2, ¬x3)` once every
+  boundary label shifts one step counterclockwise, `a→f→e→d→c→b→a`. This holds at all 27
+  nodes of each cube, not only the leaves, and the flipped coordinate is the same at every
+  node, so nodes with crossing 3 unset match directly. Decorations compared are the boundary
+  pairing, the collision count, the per-strand collision multiset and the component count.
   Both collision-count distributions are `{0,2,2,2,4,4,4,6}` and both component-count
   distributions are `{3,3,3,3,3,3,3,4}`. Each tree separately has six decoration-preserving
-  symmetries, one for every permutation of the three crossings with compensating `A`/`B`
-  flips — the symmetry group of the crossing triangle.
+  symmetries, one per permutation of the three crossings with compensating `A`/`B` flips.
+  **With the boundary labels pinned there is no correspondence at all**: 1 of 27 nodes
+  agrees, and no crossing permutation with `A`/`B` flips gives an isomorphism. The shift is a
+  relabelling of the six ends, not a rotation of the disk, and it is not available for a
+  tangle sitting inside a knot, where the ends are pinned by the external strands.
 - **Holes come in pairs at a crossing.** A smoothed crossing has either no holes or exactly
   one black and one white, two ports apart (`white_hole_add_two`, `black_hole_iff_white_hole`).
   Its four ports are two arrows in and two out, and opposite ports disagree, so a joint that
