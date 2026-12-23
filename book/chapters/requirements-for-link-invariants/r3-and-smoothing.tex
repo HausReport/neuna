@@ -109,12 +109,21 @@ connectivity.
 \emph{Collisions.}  At each crossing exactly one smoothing is collision-free
 and the other creates two collisions,
 by \cref{lem:r2-local-collision}.  In the all-positive all-downward
-configuration the same choice is the collision-free one at all three crossings:
-at a positive crossing of two downward strands the vertical smoothing pairs
-ports of opposite inherited orientation and the horizontal one pairs ports of
-the same orientation.  So the collision count of a state is twice the number of
-its horizontal smoothings, and it is constant on the set of states with a
-given number of them.
+configuration the same choice is the collision-free one at all three crossings,
+and the reason is co-orientation rather than positivity.  When both strands at
+a crossing point downward, both upper ports carry the same inherited
+orientation and both lower ports carry the other, so the vertical smoothing
+joins an upper port to a lower one while the horizontal smoothing joins two
+ports of the same sign.  The sign of the crossing plays no part.  So the
+collision count of a state is twice the number of its horizontal smoothings,
+and it is constant on the set of states with a given number of them.
+
+The general rule behind the sentence is worth recording, since the book will
+need it for links whose components are not co-oriented.  At a crossing of two
+strands pointing the same way, one smoothing is collision-free and the other
+carries collisions; at a crossing of two strands pointing opposite ways, the
+roles are exchanged.  Nothing else enters, because the inherited orientation of
+a port records only whether the strand enters or leaves the crossing there.
 
 \begin{table}[htbp]
 \centering
