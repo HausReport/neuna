@@ -257,4 +257,86 @@ def blackAt1WhiteAt2WhiteAt3 : TangleTrace diagram :=
     (by decide)
 end R3aHigh
 
+/-! ### Polyak's `Ω3a`, low drawing
+
+The same three-strand shape with the crossing labels permuted: `d → 2 → 3 → a` over
+twice, `b → 1 → 2 → e` over then under, `f → 3 → 1 → c` under twice. Signs are `+ + -`.
+Strand pairwise intersections are strand1–strand2 at crossing 2, strand2–strand3 at
+crossing 1 and strand3–strand1 at crossing 3. -/
+namespace R3aLow
+/-- Original edge table in interior-then-CCW-boundary dart order. -/
+def edge (d : TangleDart 3 3) : TangleDart 3 3 :=
+  match d with
+  | .inl (v, p) => match v.val, p.val with
+    | 0, 0 => (Sum.inl (1, 2))
+    | 0, 1 => (Sum.inl (2, 3))
+    | 0, 2 => (Sum.inr 5)
+    | 0, 3 => (Sum.inr 4)
+    | 1, 0 => (Sum.inr 2)
+    | 1, 1 => (Sum.inl (2, 0))
+    | 1, 2 => (Sum.inl (0, 0))
+    | 1, 3 => (Sum.inr 3)
+    | 2, 0 => (Sum.inl (1, 1))
+    | 2, 1 => (Sum.inr 1)
+    | 2, 2 => (Sum.inr 0)
+    | 2, 3 => (Sum.inl (0, 1))
+    | _, _ => .inl (v, p)
+  | .inr b => match b.val with
+    | 0 => (Sum.inl (2, 2))
+    | 1 => (Sum.inl (2, 1))
+    | 2 => (Sum.inl (1, 0))
+    | 3 => (Sum.inl (1, 3))
+    | 4 => (Sum.inl (0, 3))
+    | 5 => (Sum.inl (0, 2))
+    | _ => .inr b
+/-- Valid original edge wiring, allowing loops and boundary ends. -/
+def map : TangleMap 3 3 where
+  edge := { toFun := edge, invFun := edge, left_inv := by decide, right_inv := by decide }
+  edge_involutive := by change ∀ d, edge (edge d) = d; decide
+  edge_no_fixed := by decide
+/-- Incoming-to-vertex arrows; incoming-to-disk boundary arrows are their negation. -/
+def incoming (d : TangleDart 3 3) : Bool :=
+  match d with
+  | .inl (v, p) => match v.val, p.val with
+    | 0, 0 => false
+    | 0, 1 => true
+    | 0, 2 => true
+    | 0, 3 => false
+    | 1, 0 => false
+    | 1, 1 => false
+    | 1, 2 => true
+    | 1, 3 => true
+    | 2, 0 => true
+    | 2, 1 => true
+    | 2, 2 => false
+    | 2, 3 => false
+    | _, _ => false
+  | .inr b => match b.val with
+    | 0 => true
+    | 1 => false
+    | 2 => true
+    | 3 => false
+    | 4 => true
+    | 5 => false
+    | _ => false
+/-- The oriented source, including its checked disk-admissibility certificate. -/
+def diagram : Tangle 3 3 where
+  toTangleMap := map
+  diskPlanar := by decide +kernel
+  «over» := fun i => i.val != 1
+  incoming := incoming
+  incoming_edge := by decide
+  incoming_opposite := by decide
+/-- Crossing signs in crossing order, true for `+`. Data, not yet a theorem. -/
+def signs : Fin 3 → Bool := fun i => i.val != 2
+/-- The original source as an unsmoothed tangle trace. -/
+def original : TangleTrace diagram := TangleTrace.root diagram
+/-- The Seifert state: every crossing smoothed so that no joint joins two equal arrows.
+
+In marker terms this tangle's Seifert state is all black. -/
+def seifert : TangleTrace diagram :=
+  ((original.smooth 0 .adjacentA rfl).smooth 1 .adjacentB (by decide)).smooth 2 .adjacentB
+    (by decide)
+end R3aLow
+
 end Examples.Tangles

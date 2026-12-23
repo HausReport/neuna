@@ -289,6 +289,69 @@ theorem r3a_high_signs :
     Examples.Tangles.R3aHigh.signs 2 = true := by
   decide
 
+namespace R3aLow
+
+/-- `d → 2 → 3 → a`, over at both crossings. -/
+theorem walk_d_to_a :
+    (Examples.Tangles.R3aLow.original.walkPrefix 3 (.inr 3)).darts =
+      [.inr 3, .inl (1, 3), .inl (1, 1), .inl (2, 0), .inl (2, 2), .inr 0] := by
+  decide
+
+/-- `b → 1 → 2 → e`, over then under. -/
+theorem walk_b_to_e :
+    (Examples.Tangles.R3aLow.original.walkPrefix 3 (.inr 5)).darts =
+      [.inr 5, .inl (0, 2), .inl (0, 0), .inl (1, 2), .inl (1, 0), .inr 2] := by
+  decide
+
+/-- `f → 3 → 1 → c`, under at both crossings. -/
+theorem walk_f_to_c :
+    (Examples.Tangles.R3aLow.original.walkPrefix 3 (.inr 1)).darts =
+      [.inr 1, .inl (2, 1), .inl (2, 3), .inl (0, 1), .inl (0, 3), .inr 4] := by
+  decide
+
+/-- `d`, `b` and `f` start the strands; `a`, `e` and `c` finish them. -/
+theorem boundary_arrows :
+    Examples.Tangles.R3aLow.diagram.strandEntersDisk 0 = false ∧
+    Examples.Tangles.R3aLow.diagram.strandEntersDisk 1 = true ∧
+    Examples.Tangles.R3aLow.diagram.strandEntersDisk 2 = false ∧
+    Examples.Tangles.R3aLow.diagram.strandEntersDisk 3 = true ∧
+    Examples.Tangles.R3aLow.diagram.strandEntersDisk 4 = false ∧
+    Examples.Tangles.R3aLow.diagram.strandEntersDisk 5 = true := by
+  decide
+
+/-- Crossing 2 puts the odd ports on top; crossings 1 and 3 the even ports. -/
+theorem over_bits :
+    Examples.Tangles.R3aLow.diagram.over 0 = true ∧
+    Examples.Tangles.R3aLow.diagram.over 1 = false ∧
+    Examples.Tangles.R3aLow.diagram.over 2 = true := by
+  decide
+
+/-- The signs carried by the code are `+ + -`. -/
+theorem sign_data :
+    Examples.Tangles.R3aLow.signs 0 = true ∧
+    Examples.Tangles.R3aLow.signs 1 = true ∧
+    Examples.Tangles.R3aLow.signs 2 = false := by
+  decide
+
+/-- The Seifert state has no collisions and four components, one of them closed. -/
+theorem seifert_counts :
+    Examples.Tangles.R3aLow.seifert.collisionCount = 0 ∧
+    Examples.Tangles.R3aLow.seifert.strandComponentCount = 4 ∧
+    Examples.Tangles.R3aLow.seifert.closedComponentCount = 1 := by
+  decide
+
+/-- Seifert leaves three short strands, each joining neighbouring boundary ends. -/
+theorem seifert_walks :
+    (Examples.Tangles.R3aLow.seifert.walkPrefix 2 (.inr 0)).darts =
+        [.inr 0, .inl (2, 2), .inl (2, 1), .inr 1] ∧
+    (Examples.Tangles.R3aLow.seifert.walkPrefix 2 (.inr 3)).darts =
+        [.inr 3, .inl (1, 3), .inl (1, 0), .inr 2] ∧
+    (Examples.Tangles.R3aLow.seifert.walkPrefix 2 (.inr 4)).darts =
+        [.inr 4, .inl (0, 3), .inl (0, 2), .inr 5] := by
+  decide
+
+end R3aLow
+
 /-- The over bit selects ports 0/2, the same reading the Python `leanOver` reports. -/
 theorem over_selects_ports_0_2 :
     (List.finRange 4).map (fun p => Neuna.Representations.GaussDart.isOver

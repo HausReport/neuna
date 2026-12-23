@@ -66,6 +66,19 @@ model, the Python fixtures and the book cannot drift apart.
   need not agree, and the correspondence is deferred until a worked example
   pins it.
 - **Planarity is not required** of the source for the code's purposes.
+- **The Seifert state is the collision-free one.** At each crossing choose the smoothing
+  that does not pair ports 0 and 1 when their arrows agree; that choice always leaves both
+  joints with opposite arrows, so the Seifert state has no collisions and is the origin of
+  the book's state hypercube. In marker terms `R3aHigh` is all white and `R3aLow` all black,
+  which is a fact about those two drawings, not about Seifert states.
+- **Edge circles versus free circles.** A leaf's closed components are *edge circles*: they
+  are built from darts, so they appear only after smoothing. A *free circle* has no darts
+  at all and comes from the source, so a leaf of a source with no free circles has none.
+  `R3aLow`'s Seifert leaf is three short strands `a-f`, `b-c`, `d-e` and one edge circle of
+  six darts. Closing that tangle along the leaf's own boundary pairing would turn each
+  short strand into a circle, giving four circles in total; the model does not close the
+  tangle, since the cap is a rotation-system device for the Euler certificate and leaves
+  `edge` untouched.
 - **In a complete state every visit is a turn.** Once a crossing is smoothed its joint
   uses adjacent ports, never the opposite pair (`complete_state_turns`), so no strand
   passes straight through a smoothed crossing. A leaf word therefore lists *joints*, not
