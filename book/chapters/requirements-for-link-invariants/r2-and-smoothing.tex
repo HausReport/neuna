@@ -369,11 +369,8 @@ the usual framing and writhe bookkeeping.
 The script \texttt{book/code/r2\_smoothing\_check.py} enumerates the two
 local orientation patterns and all four \(P/R\) choices.  In every case it
 finds collision counts \(0,2,2,4\), with \((P,P)\) the unique
-collision-free leaf.  The script \texttt{book/code/r3\_smoothing\_check.py}
-expands the two R3 braid words in the Temperley--Lieb algebra and verifies
-that their difference is
-\((A+A^{-3}+A^{-1}d)(e_1-e_2)\), which vanishes after the same circle
-relation.
+collision-free leaf.  The R3 script, and the open family comparison that it
+does not make, are described in \cref{sec:r3-and-smoothing}.
 
 \paragraph{Lean.}
 The executable smoothing API is \leanref{Neuna.Bracket.smooth?} and
@@ -391,39 +388,14 @@ specialization, and leaves the general \(F\) condition as the definition
 of R2 invariance for the intended metric.
 
 
-\subsection{R3 is a family cancellation}
-\label{subsec:r3-family-cancellation}
+\subsection{What R2 leaves to R3}
 
-The R3 move is often described as a symmetry of the state cube.  That
-description is wrong.  The two braid words
-\[
-    \sigma_1\sigma_2\sigma_1
-    \qquad\text{and}\qquad
-    \sigma_2\sigma_1\sigma_2
-\]
-have different multisets of \(e_1\) and \(e_2\) terms.  With
-\(\sigma_i=A+A^{-1}e_i\) and the Temperley--Lieb relations
-\[
-    e_i^2=d\,e_i,\qquad
-    e_1e_2e_1=e_1,\qquad
-    e_2e_1e_2=e_2,
-\]
-their difference is
-\[
-    \sigma_1\sigma_2\sigma_1-\sigma_2\sigma_1\sigma_2
-    =(A+A^{-3}+A^{-1}d)(e_1-e_2).
-\]
-After closing with the rest of the diagram, this becomes
-\[
-(A+A^{-3})\bigl(F(D_{e_1})-F(D_{e_2})\bigr)
-+A^{-1}\bigl(F(D_{e_1}\sqcup\bigcirc)-F(D_{e_2}\sqcup\bigcirc)\bigr)=0.
-\]
-It vanishes after the same loop relation \(d=-A^2-A^{-2}\) that R2
-supplies.  Thus R3 is a families-that-cancel statement, not a
-leaf-by-leaf identification and not a cube isomorphism.  A check that
-closes the braid before comparing states can miss this: the closure can
-make \(e_1\) and \(e_2\) have the same circle count even though the open
-state families differ.
+R2 supplies the circle value and nothing more.  The remaining move, the one
+with three crossings, is not a statement about a single tree: it relates two
+families of states, and its difference vanishes only after the circle value
+supplied here is substituted.  That move is treated in
+\cref{sec:r3-and-smoothing}, where the family cancellation is stated and
+compared with the trigon that supports it.
 
 \subsection{Summary}
 
@@ -440,10 +412,9 @@ which is the \(D_e\) form of \(e^2=\delta e\).  The structural part is
 independent of the range of \(F\); the metric enters only when one asks
 whether the equality holds for a particular \(F\).
 
-The R2 and R3 stories now reduce to the same skein relation.  R2 gives
-the circle value \(d=-(A^2+A^{-2})\) by requiring the mixed cup-cap
-terms to cancel.  R3 gives the difference \((A+A^{-3}+A^{-1}d)(e_1-e_2)\).
-Substituting the same circle value makes that difference vanish.  In this
-sense the skein, or planar-algebra, representation is the primary one:
-the cube of smoothings is its bookkeeping shadow, not a separate state
-model.
+R2 and R3 reduce to the same skein relation, as
+\cref{sec:r3-and-smoothing} shows: R2 gives the circle value
+\(d=-(A^2+A^{-2})\) by requiring the mixed cup-cap terms to cancel, and R3
+gives a difference that vanishes once that value is substituted.  In this
+sense the skein, or planar-algebra, representation is the primary one: the
+cube of smoothings is its bookkeeping shadow, not a separate state model.

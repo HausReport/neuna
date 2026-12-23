@@ -1,0 +1,93 @@
+% !TeX root = ../../main.tex
+\section{What an Invariant Must Satisfy}
+\label{sec:invariance-requirements}
+
+Two diagrams represent the same link when one can be carried to the other by
+an ambient isotopy of the plane, and by the three Reidemeister moves applied
+inside a disk that meets the rest of the diagram only on its boundary.  This
+is the standard statement, and it is usually written as a theorem about
+links.  Here it is used the other way round: the three moves are a list of
+demands, and a function is an invariant exactly when it meets them.
+
+The moves are local, so the demands are local as well.  Fix a diagram $D$ and
+a disk $N$ containing a configuration of crossings that is one of the three
+types.  Replacing $N$ by the corresponding post-move configuration gives a
+diagram $D_\mu$, where $\mu$ names the move.  Nothing outside $N$ changes.
+
+\begin{definition}[Move requirement]
+\label{def:move-requirement}
+Let $F$ be a function whose domain contains the diagrams under discussion.
+We say that $F$ \emph{satisfies the $\mu$ requirement at $D$} if
+$F(D)=F(D_\mu)$.  We say that $F$ \emph{satisfies the $\mu$ requirement} if
+this holds at every diagram $D$ and every site of type $\mu$.
+\end{definition}
+
+The definition is empty until the domain of $F$ is fixed, and that is where
+the difficulty lies.  A function defined on finished diagrams sees only the
+two endpoints $D$ and $D_\mu$.  A function defined on smoothing trees sees
+the intermediate states as well, and those states are not links: they carry
+orientation collisions, and some of them are traces rather than diagrams.
+The same move therefore produces three different kinds of obligation,
+depending on what $F$ is allowed to look at.
+
+\paragraph{Endpoint functionals.}
+If $F$ depends only on the diagram and not on the tree, the requirement is
+the equality $F(D)=F(D_\mu)$ and nothing more.  This is the case for
+polynomial invariants evaluated on a closed diagram, and it is the case in
+which the local move is easiest to state and hardest to satisfy, because no
+intermediate structure is available to explain why the two sides agree.
+
+\paragraph{Leaf state sums.}
+If $F$ is computed by summing local weights over the complete smoothings of a
+neighbourhood, the requirement becomes a relation among the resulting
+diagrams.  This is the form in which the Kauffman bracket is usually met, and
+it is the form in which R2 and R3 both reduce to one circle relation.  The
+sum is over leaves, but the relation it produces is not a leaf-by-leaf
+identification.
+
+\paragraph{General tree functionals.}
+If $F$ sees the whole tree, the requirement compares two trees.  It is then a
+design condition on $F$ rather than a consequence of any local count: a
+metric that is sensitive to the scaffolding of a tree can distinguish two
+trees whose roots and collision-free leaves agree.  Keeping the whole tree in
+the domain is what makes this case visible, and it is the reason the
+smoothing tree is defined as a tree of traces rather than as a set of leaves.
+
+\paragraph{The framing caveat.}
+One move does not fit the pattern cleanly.  A Reidemeister-one curl changes
+the writhe of a diagram, so a function that ignores the framing cannot be
+invariant under R1 without a correction.  The usual remedy is to normalise by
+a power of the framing variable, and the correction is bookkeeping rather
+than geometry: it records how many curls were added and with which sign.  The
+chapter returns to this in \cref{sec:framing-and-writhe}; until then, the R1
+requirement is stated for the unframed local picture, where the collision
+marker does its work.
+
+\begin{remark}[What the three moves ask for]
+\label{rem:three-shapes}
+The moves are usually listed together, as though one statement covered all
+three.  The list below is the summary this chapter is built to justify, and
+it is worth keeping in view while reading the individual sections.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+move & crossings & what it selects \\
+\midrule
+R1 & one & a child of a two-leaf tree \\
+R2 & two & one leaf among four, the unique collision-free one \\
+R3 & three & no leaf; a cancellation between two families \\
+\bottomrule
+\end{tabular}
+\end{center}
+The pattern is not a matter of taste.  It follows from the number of
+crossings and from the fact that a smoothing tree has one more level for each
+crossing it resolves.
+\end{remark}
+
+The rest of the chapter takes the three rows of
+\cref{rem:three-shapes} in order.  Each move is first analysed for a
+neighbourhood of a diagram, because that is where the collision count is
+defined, and then re-read for a tangle, because that is where the boundary
+data can be held fixed.  The two readings are not different theorems.  They
+are the same local statement written in the two languages the book has
+available.

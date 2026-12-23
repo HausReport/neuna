@@ -1,0 +1,105 @@
+% !TeX root = ../../main.tex
+\section{Reidemeister Moves for Tangles}
+\label{sec:reidemeister-for-tangles}
+
+The three sections before this one stated each move for a neighbourhood of a
+diagram.  A neighbourhood is a tangle whose boundary data nobody wrote down,
+which is why the diagram-level statement can afford to ignore the ports.  Once
+the ports are recorded, each move splits into cases according to which ports
+its strands use, and the requirement becomes an equality between traces with
+the same boundary rather than between two finished diagrams.
+
+The change of language buys three things.  It makes the comparison local
+without qualification, since the two sides agree outside the disk by
+construction.  It gives the move a type, so that a statement cannot silently
+apply a move to the wrong configuration.  And it puts the collisions where
+they can be counted, because a trace keeps its arrows on original darts
+instead of forgetting them at the boundary.
+
+\begin{remark}[What a tangle requirement is]
+\label{rem:tangle-requirement}
+A tangle requirement is an equality $F(T)=F(T_\mu)$ between two traces of the
+same tangle type, where $T_\mu$ differs from $T$ by the local replacement
+$\mu$ inside the disk and agrees with $T$ on the boundary.  The traces need
+not be complete, and they need not be collision-free.  The equality is
+therefore stronger than the diagram-level one: it must hold before any
+closing is chosen.
+\end{remark}
+
+\subsection{R1 for tangles}
+\label{subsec:tangle-r1}
+
+A curl inside the disk consumes no ports.  Its two smoothing children are the
+trace with the curl removed and the trace with the curl removed together with
+a new circle.  The collision count still separates them, and the ports are
+untouched, so the R1 requirement for a tangle is the diagram-level statement
+with a fixed boundary attached.
+
+The case that does not appear at diagram level is a curl made with a boundary
+arc, where the strand leaves the disk and returns.  Such a curl uses two
+ports, and removing it changes which ports are joined by the strand.  Whether
+the collision marker still separates the two children in this case is the
+first question a tangle treatment has to answer.
+
+\sectiontodo[author=TJW]{Work both R1 cases for a general tangle type, with
+joints rather than collisions where the trace is partial.  Say explicitly
+whether the framing factor is still needed inside a disk: a curl adds writhe
+but leaves the boundary alone, so an invariant of traces may see it directly.}
+
+\subsection{R2 for tangles}
+\label{subsec:tangle-r2}
+
+At an R2 pair the identity leaf is the trace with both crossings removed, and
+the requirement compares the four-leaf tree with the one-node tree of that
+trace.  The cup-cap leaf is the interesting one.  At diagram level the
+cup-cap can merge two components, and the corrected expansion in
+\cref{sec:r2-and-smoothing} accounts for that with the diagram $D_e$.  Inside
+a disk the same merging can happen, but the ports that survive are fixed, so
+the family of possible $D_e$ is smaller and can be enumerated.
+
+\sectiontodo[author=TJW]{Enumerate the four leaves for a general tangle type
+and decide which pairs are admissible when the ports are fixed.  The
+diagram-level theorem says the identity leaf is the unique collision-free
+leaf; check whether that survives when the ports force particular pairings.}
+
+\subsection{R3 for tangles}
+\label{subsec:tangle-r3}
+
+The trigon of \cref{sec:r3-and-smoothing} sits inside the disk, and the marked
+strand may run to the boundary.  The two families $e_1$ and $e_2$ are then
+families of traces of the same type, and the cancellation has to be read as an
+equality of open objects.  This is where the tangle language should pay off
+most: the closed check in the script cannot distinguish the two families,
+while the open traces can, and the fixed boundary removes the ambiguity about
+which closing was used.
+
+\sectiontodo[author=TJW]{State the R3 requirement for a tangle type, then test
+whether the trigon criterion needs a boundary condition on the marked strand.
+The working conjecture is that the tangle statement is strictly stronger than
+the diagram statement, not merely a restatement of it.}
+
+\subsection{Open questions}
+\label{subsec:tangle-open-questions}
+
+\begin{problem}[Framing inside a disk]
+\label{prob:tangle-framing}
+Does the R1 requirement for tangles need the framing correction of
+\cref{sec:framing-and-writhe}, or does a fixed boundary absorb it?  A curl
+changes the writhe of a closed diagram, but inside a disk it changes no port,
+so the two answers are both defensible and only one is right.
+\end{problem}
+
+\begin{problem}[Distinguishing the R2 leaves]
+\label{prob:tangle-r2-leaves}
+With the ports fixed, are the four R2 leaves distinguished by their joint
+multisets alone, or do two of them agree on every tangle type?  If two agree,
+the collision marker is weaker than the diagram-level theorem suggests.
+\end{problem}
+
+\begin{problem}[Leaf-by-leaf R3]
+\label{prob:tangle-r3-leafwise}
+Does fixing the boundary turn the R3 cancellation into a leaf-by-leaf
+statement?  The diagram-level answer is no, and the reason given is that the
+closure can hide the difference.  If the closure is fixed by the tangle type,
+that reason disappears, and the statement may become stronger than expected.
+\end{problem}

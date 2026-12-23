@@ -1,0 +1,188 @@
+% !TeX root = ../../main.tex
+\section{R3 and Smoothing}
+\label{sec:r3-and-smoothing}
+
+The first two moves each selected something.  At a curl the collision count
+picked one child of a two-leaf tree, and at an R2 pair it picked the unique
+collision-free leaf of a four-leaf tree.  The third move does not select
+anything.  It has three crossings, so its tree has eight leaves, and the
+equality that R3 requires relates two families of leaves rather than two
+nodes of one tree.
+
+That difference is the reason this section exists separately from the two
+before it.  It is also the reason for a warning.  R3 is often described as a
+symmetry of the state cube, and that description is wrong in a way that
+matters: it suggests that the two sides of the move can be matched leaf by
+leaf, and they cannot.  What matches is a family against a family, and the
+match is only completed by the circle relation that R2 supplies.
+
+\subsection{The local picture}
+\label{subsec:r3-local-picture}
+
+Take a disk meeting the rest of the diagram in six boundary points, and put
+three crossings inside it, arranged as one of the two braid words
+\[
+    \sigma_1\sigma_2\sigma_1
+    \qquad\text{and}\qquad
+    \sigma_2\sigma_1\sigma_2 .
+\]
+The two words are the two sides of the move.  In either word one strand passes
+under at two consecutive crossings, and the third crossing is where the other
+two strands meet.  Those three crossings bound a triangular face, and the
+strand carrying the two underpasses is one of its three sides.
+
+The triangle is the R3 analogue of the R1 monogon and the R2 bigon: it is the
+local face that names the configuration.  The monogon names a curl, the bigon
+names a pair of crossings through which the same two strands pass twice, and
+the trigon names the three crossings that the move rearranges.  The analogy
+stops there, because the first two faces support a collision count and the
+third does not.
+
+\subsection{The marked trigon}
+\label{subsec:marked-trigon}
+
+A degree-three face on its own is not enough.  The book's discussion of face
+degrees records that a face of low degree can repeat a vertex or an edge, and
+can enclose other components; none of those cases is an R3 site.  The
+configuration needs to be named with its nondegeneracy conditions attached.
+
+\begin{definition}[Marked trigon]
+\label{def:marked-trigon}
+A \emph{marked trigon} is a trigon in a diagram together with a choice of one
+of its three boundary strands, such that
+\begin{enumerate}
+  \item the three vertices and the three boundary edges are distinct;
+  \item the marked strand is under at both of its trigon vertices, and those
+        two crossings are consecutive along it;
+  \item the third vertex is the crossing of the two strands that are not the
+        marked one;
+  \item no other component of the diagram lies inside the triangle.
+\end{enumerate}
+\end{definition}
+
+\begin{conjecture}[Trigon criterion]
+\label{conj:trigon-criterion}
+A nondegenerate marked trigon is an R3 site, and every R3 site contains one.
+\end{conjecture}
+
+\sectiontodo[author=TJW]{Test \cref{conj:trigon-criterion} against the two
+positive braid words and their mirrors, against the trefoil, figure-eight and
+Hopf fixtures, and against deliberately degenerate trigons.  The point of the
+test is to find which of the four conditions in
+\cref{def:marked-trigon} is load-bearing; if one can be dropped, drop it
+rather than keeping it for safety.}
+
+The criterion, if it survives, is the geometric half of the R3 story: it says
+where the move lives.  It does not say what the move does to a state sum, and
+it does not produce a collision-free leaf.  That is the algebraic half, and
+it is the subject of the next two subsections.
+
+\subsection{The two families}
+\label{subsec:r3-two-families}
+
+At the two underpasses of the marked strand there are four smoothing choices,
+and at the third crossing there are two more.  The eight leaves of the tree
+fall into families according to what the third crossing does: it either closes
+the family, joining the two underpasses into a single local object, or splits
+it.  The two sides of the move produce the same \emph{kinds} of families but
+not the same multiset of them, and the mismatch is what the move has to
+repair.
+
+\sectiontodo[author=TJW]{Enumerate the eight leaves for both braid words, with
+collision annotations, and record which leaves pair across the two trees and
+which do not.  Extend \texttt{book/code/r3\_smoothing\_check.py} rather than
+starting a second script, and make the open-state comparison, not the closed
+one.}
+
+\subsection{The cancellation}
+\label{subsec:r3-family-cancellation}
+
+The two braid words
+\[
+    \sigma_1\sigma_2\sigma_1
+    \qquad\text{and}\qquad
+    \sigma_2\sigma_1\sigma_2
+\]
+have different multisets of \(e_1\) and \(e_2\) terms.  With
+\(\sigma_i=A+A^{-1}e_i\) and the Temperley--Lieb relations
+\[
+    e_i^2=d\,e_i,\qquad
+    e_1e_2e_1=e_1,\qquad
+    e_2e_1e_2=e_2,
+\]
+their difference is
+\[
+    \sigma_1\sigma_2\sigma_1-\sigma_2\sigma_1\sigma_2
+    =(A+A^{-3}+A^{-1}d)(e_1-e_2).
+\]
+After closing with the rest of the diagram, this becomes
+\[
+(A+A^{-3})\bigl(F(D_{e_1})-F(D_{e_2})\bigr)
++A^{-1}\bigl(F(D_{e_1}\sqcup\bigcirc)-F(D_{e_2}\sqcup\bigcirc)\bigr)=0.
+\]
+It vanishes after the same loop relation \(d=-A^2-A^{-2}\) that R2
+supplies.  Thus R3 is a families-that-cancel statement, not a
+leaf-by-leaf identification and not a cube isomorphism.  A check that
+closes the braid before comparing states can miss this: the closure can
+make \(e_1\) and \(e_2\) have the same circle count even though the open
+state families differ.
+
+\subsection{The Tait-graph view}
+\label{subsec:r3-tait-view}
+
+On the Tait graph the move is a \(\Delta\)--\(Y\) exchange: a triangle of
+edges is replaced by a three-valent vertex with three incident edges, or the
+reverse.  The exchange is local, it preserves the number of edges, and it
+changes the cycle space in a controlled way.  This is the graph-level shadow
+of the family cancellation above, and it is developed with the other two
+moves in \cref{sec:tait-dictionary}.
+
+\subsection{What must be recorded}
+\label{subsec:r3-what-to-record}
+
+For R1 the load-bearing data were the self-loop and the collision count.  For
+R2 the tree itself was the data.  For R3 the data are the trigon and the
+family pairing.
+\begin{enumerate}
+  \item \emph{The marked strand.}  Which of the three boundary strands carries
+        the two underpasses is part of the configuration, not a convention.
+  \item \emph{The two underpasses.}  They are the crossings that appear as
+        \(e_1\) and \(e_2\), and the order in which they are smoothed does not
+        change the family.
+  \item \emph{The third crossing.}  It closes or splits the family, and it is
+        the crossing that makes the statement a cancellation rather than a
+        comparison of two isolated states.
+  \item \emph{The arrows and joints.}  A trace carries its arrows on original
+        darts, so the joints of a family member are part of what is compared.
+        Two families can have the same circle counts and different joints.
+  \item \emph{No identity leaf.}  Unlike R1 and R2, there is no leaf to mark.
+        A claim that a particular leaf is canonical should be treated as a
+        conjecture about a special case, not as the general statement.
+\end{enumerate}
+
+\subsection{Caveats}
+\label{subsec:r3-caveats}
+
+The statement is local, and it is conditional on the circle relation.  It does
+not assert that an arbitrary eight-leaf tree with matching family counts is an
+R3 tree, and it does not prove R3 invariance for an arbitrary \(F\).  It also
+does not by itself give a link invariant: R1 needs the framing correction of
+\cref{sec:framing-and-writhe}, and R2 is needed for the circle value that
+makes the cancellation work.  What it does give is the shape of the
+requirement, which is the thing a representation has to expose.
+
+\paragraph{Check.}
+The script \texttt{book/code/r3\_smoothing\_check.py} expands the two R3
+braid words in the Temperley--Lieb algebra and verifies that their difference
+is \((A+A^{-3}+A^{-1}d)(e_1-e_2)\), which vanishes after the same circle
+relation.  The script compares closed braids, so it confirms the closed
+statement and cannot see the open families; the enumeration of
+\cref{subsec:r3-two-families} is the missing open comparison.
+
+\paragraph{Lean.}
+The executable smoothing API is \leanref{Neuna.Bracket.smooth?} and
+\leanref{Neuna.Bracket.smoothState?}, with the two branches named by
+\leanref{Neuna.Bracket.SmoothingChoice}.  Complete frontiers are recorded by
+\leanref{Neuna.Bracket.SmoothingExpansion}.  The library has no geometric R3
+move and no trigon criterion; the trace layer supplies the joints that a
+family comparison would need.

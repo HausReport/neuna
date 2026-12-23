@@ -1,0 +1,73 @@
+% !TeX root = ../../main.tex
+\section{Tangles and Tangle Traces}
+\label{sec:tangles}
+
+\sectiontodo[author=TJW]{Placeholder.  Write this section before the tangle
+readings of the three moves, and keep it to the minimum the moves need: a
+disk with marked boundary points, the pairings, and the closing map.  The Lean
+side is already there (\texttt{Neuna/Representations/Tangle/} and
+\texttt{Neuna/Representations/DecoratedTrace.lean}); the prose is not.}
+
+A Reidemeister move happens inside a small disk.  Outside the disk the
+diagram is untouched, and the strands that cross the boundary of the disk
+enter and leave at the same points before and after the move.  That is what
+makes the move local, and it is also why a diagram-level statement is a
+blunt instrument for studying it: the interesting data sit at the boundary,
+and a diagram has no place to record them.
+
+A tangle is the disk with that boundary data attached.  Draw a disk, mark
+finitely many points on its boundary, and draw properly embedded arcs and
+circles inside it, meeting the boundary only at the marked points.  The
+marked points are the ports through which the tangle communicates with the
+rest of the diagram, and the number of them is part of the type of the
+tangle.  Closing the tangle connects its ports to one another outside the
+disk; that closing is how a tangle becomes a diagram again.
+
+A tangle trace is the same object with its crossings partly erased.  Each
+original crossing is either left unsmoothed or replaced by one of the two
+adjacent pairings of its ports, exactly as in the smoothing tree of
+\cref{chap:the-link-as-a-tree}.  The difference is that a trace keeps the
+source data: which original dart carried which arrow, which vertices have
+been smoothed, and which joints have acquired equal incoming values.  A
+trace is therefore not a diagram, and a joint is not a defect to be repaired.
+It is the record of a local choice.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,scale=1.0]
+  \draw[auxiliary] (0,0) circle (1.25);
+  \foreach \a in {25,65,115,155,205,245,295,335}
+    \node[boundary point] at (\a:1.25) {};
+  \draw[strand] (-1.25,0) .. controls (-0.4,0.55) and (0.4,-0.55) .. (1.25,0);
+  \node[font=\footnotesize,text=black!70,align=center] at (0,-1.65)
+    {a disk tangle: marked boundary points,\\ arcs inside, nothing outside};
+\end{tikzpicture}
+\caption{A tangle is a disk with marked boundary points and arcs inside.
+The marked points are the ports through which the tangle meets the rest of
+the diagram.  A Reidemeister move inside the disk changes the arcs and leaves
+the ports fixed.}
+\label{fig:tangle-disk}
+\end{figure}
+
+\missingfigure[author=TJW]{The microscope view: the same diagram seen at two
+magnifications, with the tangle boundary drawn on the zoomed copy and the
+ports labelled.  Reuse the \texttt{boundary point} style from
+\texttt{styles/neuna-diagrams.sty}.}
+
+The Lean representation follows this description closely.  A tangle is
+indexed by its two boundary counts, and a \lean{TangleTrace} carries the
+source tangle together with the smoothing choices already made.
+\leanref{Neuna.Representations.TangleTrace.collision_joints_subset_smooth}
+records that the joints of a trace lie at smoothed vertices, and the closing
+map is what turns a complete trace back into a closed object.  On the
+decoration side, \leanref{Neuna.Representations.DecoratedTrace.collisionJoints}
+counts each joint once while retaining its location and both arrows.
+
+Two cautions belong here rather than later.  First, the count of components
+of a trace is not a single number: following the selected pairings gives
+strands, while allowing the ports of an unsmoothed crossing to communicate
+gives graph components, and the two counts agree only for complete traces.
+Second, closing a trace can merge components, so a statement checked after
+closing is weaker than the corresponding statement about open traces.  Both
+points matter for R2 and R3, where a closed check can hide a difference that
+the open families display.
