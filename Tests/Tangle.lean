@@ -158,6 +158,60 @@ theorem arc_walk_endpoints :
 theorem crossing_strand_enters_disk :
     Examples.Tangles.Crossing.diagram.strandEntersDisk 0 = true := by decide
 
+/-! ### Polyak's `Ω3a` tangle
+
+The three strand walks, the boundary arrows and the sign data. These pin the
+example against the drawing it came from; they are not move-invariance claims. -/
+
+/-- `d → 2 → 1 → a`, over at both crossings. -/
+theorem r3a_high_walk_d_to_a :
+    (Examples.Tangles.R3aHigh.original.walkPrefix 3 (.inr 3)).darts =
+      [.inr 3, .inl (1, 0), .inl (1, 2), .inl (0, 0), .inl (0, 2), .inr 0] := by
+  decide
+
+/-- `b → 1 → 3 → e`, under at 1 and over at 3. -/
+theorem r3a_high_walk_b_to_e :
+    (Examples.Tangles.R3aHigh.original.walkPrefix 3 (.inr 5)).darts =
+      [.inr 5, .inl (0, 3), .inl (0, 1), .inl (2, 2), .inl (2, 0), .inr 2] := by
+  decide
+
+/-- `f → 3 → 2 → c`, under at both crossings. -/
+theorem r3a_high_walk_f_to_c :
+    (Examples.Tangles.R3aHigh.original.walkPrefix 3 (.inr 1)).darts =
+      [.inr 1, .inl (2, 1), .inl (2, 3), .inl (1, 1), .inl (1, 3), .inr 4] := by
+  decide
+
+/-- Each walk stops at the boundary end the drawing names. -/
+theorem r3a_high_walks_end :
+    (Examples.Tangles.R3aHigh.original.walkPrefix 3 (.inr 3)).endedAtBoundary = true ∧
+    (Examples.Tangles.R3aHigh.original.walkPrefix 3 (.inr 5)).endedAtBoundary = true ∧
+    (Examples.Tangles.R3aHigh.original.walkPrefix 3 (.inr 1)).endedAtBoundary = true := by
+  decide
+
+/-- `d`, `b` and `f` start the three strands; `a`, `e` and `c` finish them. -/
+theorem r3a_high_boundary_arrows :
+    Examples.Tangles.R3aHigh.diagram.strandEntersDisk 0 = false ∧
+    Examples.Tangles.R3aHigh.diagram.strandEntersDisk 1 = true ∧
+    Examples.Tangles.R3aHigh.diagram.strandEntersDisk 2 = false ∧
+    Examples.Tangles.R3aHigh.diagram.strandEntersDisk 3 = true ∧
+    Examples.Tangles.R3aHigh.diagram.strandEntersDisk 4 = false ∧
+    Examples.Tangles.R3aHigh.diagram.strandEntersDisk 5 = true := by
+  decide
+
+/-- All three crossings put the even ports on top. -/
+theorem r3a_high_over :
+    Examples.Tangles.R3aHigh.diagram.over 0 = true ∧
+    Examples.Tangles.R3aHigh.diagram.over 1 = true ∧
+    Examples.Tangles.R3aHigh.diagram.over 2 = true := by
+  decide
+
+/-- The signs carried by the code are `+ - +`. -/
+theorem r3a_high_signs :
+    Examples.Tangles.R3aHigh.signs 0 = true ∧
+    Examples.Tangles.R3aHigh.signs 1 = false ∧
+    Examples.Tangles.R3aHigh.signs 2 = true := by
+  decide
+
 /-- The over bit selects ports 0/2, the same reading the Python `leanOver` reports. -/
 theorem over_selects_ports_0_2 :
     (List.finRange 4).map (fun p => Neuna.Representations.GaussDart.isOver

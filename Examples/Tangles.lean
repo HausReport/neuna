@@ -154,4 +154,92 @@ def smoothedA : TangleTrace diagram := original.smooth 0 .adjacentA rfl
 def smoothedB : TangleTrace diagram := original.smooth 0 .adjacentB rfl
 end Curl
 
+/-! ### Polyak's `Ω3a`, drawn as a three-strand tangle
+
+Three strands, each pair crossing exactly once, so the three crossings form a
+triangle rather than a braid. Boundary ends run counterclockwise from `a` at
+9 o'clock: `a b c` along the top, `f e d` along the bottom, and the `Fin 6`
+index order is `a, f, e, d, c, b`.
+
+Strands, read in the direction of their arrows:
+
+* `d → 2 → 1 → a`, over at both crossings;
+* `b → 1 → 3 → e`, under at 1 and over at 3;
+* `f → 3 → 2 → c`, under at both crossings.
+
+Crossing signs are `+ - +`. They are carried as data here: the ports and arrows
+already determine them, but that theorem is not proved yet, so the code keeps
+the signs. -/
+namespace R3aHigh
+/-- Original edge table in interior-then-CCW-boundary dart order. -/
+def edge (d : TangleDart 3 3) : TangleDart 3 3 :=
+  match d with
+  | .inl (v, p) => match v.val, p.val with
+    | 0, 0 => (Sum.inl (1, 2))
+    | 0, 1 => (Sum.inl (2, 2))
+    | 0, 2 => (Sum.inr 0)
+    | 0, 3 => (Sum.inr 5)
+    | 1, 0 => (Sum.inr 3)
+    | 1, 1 => (Sum.inl (2, 3))
+    | 1, 2 => (Sum.inl (0, 0))
+    | 1, 3 => (Sum.inr 4)
+    | 2, 0 => (Sum.inr 2)
+    | 2, 1 => (Sum.inr 1)
+    | 2, 2 => (Sum.inl (0, 1))
+    | 2, 3 => (Sum.inl (1, 1))
+    | _, _ => .inl (v, p)
+  | .inr b => match b.val with
+    | 0 => (Sum.inl (0, 2))
+    | 1 => (Sum.inl (2, 1))
+    | 2 => (Sum.inl (2, 0))
+    | 3 => (Sum.inl (1, 0))
+    | 4 => (Sum.inl (1, 3))
+    | 5 => (Sum.inl (0, 3))
+    | _ => .inr b
+/-- Valid original edge wiring, allowing loops and boundary ends. -/
+def map : TangleMap 3 3 where
+  edge := { toFun := edge, invFun := edge, left_inv := by decide, right_inv := by decide }
+  edge_involutive := by change ∀ d, edge (edge d) = d; decide
+  edge_no_fixed := by decide
+/-- Incoming-to-vertex arrows; incoming-to-disk boundary arrows are their negation. -/
+def incoming (d : TangleDart 3 3) : Bool :=
+  match d with
+  | .inl (v, p) => match v.val, p.val with
+    | 0, 0 => true
+    | 0, 1 => false
+    | 0, 2 => false
+    | 0, 3 => true
+    | 1, 0 => true
+    | 1, 1 => true
+    | 1, 2 => false
+    | 1, 3 => false
+    | 2, 0 => false
+    | 2, 1 => true
+    | 2, 2 => true
+    | 2, 3 => false
+    | _, _ => false
+  | .inr b => match b.val with
+    | 0 => true
+    | 1 => false
+    | 2 => true
+    | 3 => false
+    | 4 => true
+    | 5 => false
+    | _ => false
+/-- The oriented source, including its checked disk-admissibility certificate. -/
+def diagram : Tangle 3 3 where
+  toTangleMap := map
+  diskPlanar := by decide +kernel
+  «over» := fun _ => true
+  incoming := incoming
+  incoming_edge := by decide
+  incoming_opposite := by decide
+/-- Crossing signs in crossing order, true for `+`. Data, not yet a theorem. -/
+def signs : Fin 3 → Bool := fun i => match i.val with
+  | 1 => false
+  | _ => true
+/-- The original source as an unsmoothed tangle trace. -/
+def original : TangleTrace diagram := TangleTrace.root diagram
+end R3aHigh
+
 end Examples.Tangles
