@@ -15,9 +15,11 @@ model, the Python fixtures and the book cannot drift apart.
 - **Boundary positions.** `a` sits at 9 o'clock and labels run clockwise,
   `theta_i = 180 - (i-1) * 360/k`. For `k = 6` that is `240 - 60i`, giving
   `a, b, c` along the top and `f, e, d` along the bottom, left to right. The
-  `Fin (2m)` index order is counterclockwise, so the bridge is
-  `index 0..5 = a, f, e, d, c, b`. Any code comparison must use this bridge and
-  not assume the two orders agree.
+  `Fin (2m)` index order is counterclockwise from the marked point `a`, so the
+  bridge is `index 0..5 = a, f, e, d, c, b`. The Python sibling project instead
+  rotates its boundary array to start at the smallest non-negative angle, which
+  for this placement puts `d` at index 0: its order is `d, c, b, a, f, e`. Any
+  comparison must use the bridge and not assume the two orders agree.
 - **Every boundary pseudo-vertex carries exactly one strand.** Empty points are
   not representable; this matches `edge_no_fixed` and `4n + 2m` darts.
 - **Free circles** is the name for the crossing-free source components, in Lean
