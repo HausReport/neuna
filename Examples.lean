@@ -13,3 +13,4 @@ public import Examples.Diagnostics
 public import Examples.GaussDart
 public import Examples.Genus
 public import Examples.KauffmanExercise23
+public import Examples.Tangles

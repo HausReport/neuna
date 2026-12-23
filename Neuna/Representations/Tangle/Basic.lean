@@ -1,0 +1,116 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
+module
+
+public import Neuna.Representations.DecoratedTrace
+public import Neuna.CombinatorialMaps.RotationMapSearch
+
+/-!
+# Combinatorial disk tangles
+
+Interior darts use the established clockwise four-port convention. Boundary
+indices specify counterclockwise order on one marked boundary circle; index
+zero is distinguished. The boundary circle contributes no strand edges.
+
+`TangleMap` is raw ribbon incidence data. To test disk admissibility, cap its
+boundary ends at one exterior vertex, whose rotation follows boundary order.
+`IsDiskPlanar` requires Euler equality for this capped occupied rotation map.
+This is a combinatorial genus-zero certificate, following the library's Euler
+convention; no theorem identifying it with an analytic disk embedding is claimed.
+In particular, two crossing-free interlaced boundary arcs fail this condition.
+
+`Tangle` adds that certificate, inherited arrows, overpasses and indexed source
+circles. Circle nesting and a merged geometric exterior region are not encoded.
+No coordinates, layout, polygon sampling, or rendering data occur in this layer.
+-/
+
+@[expose] public section
+namespace Neuna.Representations
+open Neuna.CombinatorialMaps
+
+/-- Original incidences: four darts per crossing and one per boundary endpoint. -/
+abbrev TangleDart (n m : ℕ) := Dart n ⊕ Fin (2 * m)
+
+/-- The full dart count includes every boundary incidence exactly once. -/
+theorem tangle_dart_card (n m : ℕ) : Fintype.card (TangleDart n m) = 4 * n + 2 * m := by
+  simp [TangleDart, Dart, Fintype.card_sum, Fintype.card_prod, ZMod.card, Nat.mul_comm]
+
+/-- Raw edge wiring with labeled clockwise interior ports and a marked boundary order. -/
+structure TangleMap (n m : ℕ) where
+  /-- Original edge involution, including boundary-to-boundary edges. -/
+  edge : Equiv.Perm (TangleDart n m)
+  /-- Every edge has two ends, and traversal twice restores the dart. -/
+  edge_involutive : Function.Involutive edge
+  /-- Loops at crossings still have two distinct dart incidences. -/
+  edge_no_fixed : ∀ d, edge d ≠ d
+
+namespace TangleMap
+variable {n m : ℕ}
+
+/-- Interior cyclic rotation; the exterior cap follows CCW boundary index order. -/
+def capRotation (n m : ℕ) : Equiv.Perm (TangleDart n m) :=
+  Equiv.sumCongr (rotatePerm n) (finRotate (2 * m))
+
+/-- Cap all boundary ends at one exterior vertex, without adding strand edges.
+For m = 0 there is no exterior vertex and no extra dart. -/
+def capMap (M : TangleMap n m) : RotationMap (TangleDart n m) where
+  edge := M.edge
+  edge_involutive := M.edge_involutive
+  edge_no_fixed := M.edge_no_fixed
+  rotation := capRotation n m
+
+/-- Combinatorial genus-zero certificate for the capped occupied ribbon map.
+Componentwise Euler equality handles disconnected occupied components. Original
+circles are separate decorations and do not contribute occupied darts here. -/
+def IsDiskPlanar (M : TangleMap n m) : Prop :=
+  M.capMap.vertexCount + M.capMap.faceCount =
+    M.capMap.edgeCount + 2 * RotationMap.Search.componentCount M.capMap
+
+/-- Disk admissibility is decidable on finite original incidence tables. -/
+instance (M : TangleMap n m) : Decidable M.IsDiskPlanar :=
+  inferInstanceAs (Decidable (_ = _))
+
+/-- The rotation at an interior crossing agrees with the existing Map4 convention. -/
+@[simp] theorem cap_rotation_interior (d : Dart n) :
+    capRotation n m (Sum.inl d) = Sum.inl (rotate d) := rfl
+
+/-- Exterior rotation advances in the prescribed CCW boundary order. -/
+@[simp] theorem cap_rotation_boundary (b : Fin (2 * m)) :
+    capRotation n m (Sum.inr b) = Sum.inr (finRotate (2 * m) b) := rfl
+
+end TangleMap
+
+/-- An oriented combinatorial disk tangle with n crossings and 2m boundary ends.
+The planarity certificate constrains the original source only. Smoothing traces
+retain its decorations without requiring their inherited arrows to be compatible. -/
+structure Tangle (n m : ℕ) extends TangleMap n m where
+  /-- Euler certificate for the original capped map, not a geometric realization. -/
+  diskPlanar : toTangleMap.IsDiskPlanar
+  /-- True selects interior ports 0/2 over, as in OrientedDiagram. -/
+  «over» : Fin n → Bool
+  /-- Incoming to the incident vertex; at a boundary end this means leaving the disk. -/
+  incoming : TangleDart n m → Bool
+  /-- The two ends of each oriented source edge have opposite incoming values. -/
+  incoming_edge : ∀ d, incoming (edge d) = !incoming d
+  /-- The original passages use opposite interior ports with opposite arrows. -/
+  incoming_opposite : ∀ d : Dart n, incoming (.inl (opposite d)) = !incoming (.inl d)
+  /-- Original crossing-free circles, separate from every dart-bearing component. -/
+  freeCircles : ℕ := 0
+  /-- Stable individual source-circle labels and optional reference directions. -/
+  circles : Fin freeCircles → OriginalCircleDecoration := fun _ => {}
+
+namespace Tangle
+variable {n m : ℕ}
+
+/-- Boundary orientation relative to the disk, the reverse of incoming-to-vertex. -/
+def boundaryIncoming (T : Tangle n m) (b : Fin (2 * m)) : Bool := !T.incoming (.inr b)
+
+/-- Vertex and disk orientation conventions disagree precisely by Boolean negation. -/
+@[simp] theorem not_boundary_incoming (T : Tangle n m) (b : Fin (2 * m)) :
+    !T.boundaryIncoming b = T.incoming (.inr b) := by simp [boundaryIncoming]
+
+end Tangle
+end Neuna.Representations

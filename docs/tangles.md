@@ -1,0 +1,169 @@
+# A combinatorial starting point for disk tangles
+
+`Neuna.Representations.Tangle` is the public umbrella. The model contains no
+coordinates or rendering state. `Tangle n m` has n interior crossings and 2m
+ordered boundary endpoints. `TangleTrace source` is a partial decorated state
+over that fixed source. All pre-existing map and trace APIs remain unchanged.
+
+## Source data and disk admissibility
+
+`TangleDart n m = Dart n ⊕ Fin (2*m)`. The left summand keeps the existing
+`Fin n × ZMod 4` clockwise crossing ports. The right summand lists boundary
+endpoints counterclockwise around one marked circle; index zero is marked.
+The dart-cardinality theorem gives `4*n + 2*m`. The circumference is not an edge.
+
+`TangleMap` is raw edge pairing: a permutation with involution and no-fixed-point
+proofs. To check disk admissibility, `capMap` joins the boundary ends at a single
+exterior vertex, with rotation advancing boundary indices. Interior rotation
+remains the established clockwise +1. The exterior cap is used only for this
+certificate; strand connectivity never joins boundary ends at the cap.
+
+`IsDiskPlanar` asks for
+
+```
+occupied vertices + face orbits = edges + 2 * occupied graph components
+```
+
+in this capped ribbon map. This is a finite, decidable, combinatorial Euler
+certificate, consistent with the existing library convention for genus zero.
+`Tangle` requires it. It rejects two crossing-free arcs whose endpoints interlace
+in the specified boundary order. For m=0 there is no occupied exterior vertex;
+empty incidence data has Euler equality 0=0. Separately indexed source circles
+are retained outside the occupied map, as in `TraceSource`.
+
+No geometric realization theorem is being claimed for this certificate. No
+nesting placement, exterior-region merging, or analytic disk embedding is stored.
+An eventual adapter may supply that additional realization information.
+
+`Tangle` also requires known over bits, inherited incoming arrows, their edge
+and opposite-port laws, and optional labels/reference directions for each
+original crossing-free circle. Over=true selects ports 0/2, exactly as in
+`OrientedDiagram`. Incoming means into the incident vertex. At a boundary
+endpoint it therefore means *out of the disk*. `boundaryIncoming` reverses it.
+The model has loops, parallel edges, disconnected occupied components and
+separate source circles without special restrictions beyond the certificate.
+
+Checkerboard region/color decoration is not yet an extra field of this core.
+It can be developed from capped face data, with geometric nesting supplied
+separately where required. A/B refer to explicit adjacent port pairings; no
+checkerboard or bracket interpretation is silently attached to those names.
+
+## Trace data and first general results
+
+A trace assigns `Option TraceSmoothing` at each interior crossing. None keeps
+the original opposite pairing; adjacentA and adjacentB reuse the existing
+four-port operations. Boundary endpoints cannot be smoothing targets.
+
+The entire decorated source is retained as a type parameter: arrows, over bits,
+original edge wiring and individually indexed circles survive every update.
+`localInterior` is an involution without fixed points. `localPairing` returns
+an optional original tangle dart, with no value at a boundary. `nextDart` first
+crosses the original edge and then applies this optional continuation.
+
+Proved facts include:
+
+- The exact dart cardinality and the boundary orientation-convention bridge.
+- Local pairing reversal, fixed-point exclusion, and retention of crossing labels.
+- `nextDart = none` precisely on arrival at a boundary, with no artificial return
+  edge or opposite port at that endpoint.
+- A positive-fuel walk reaching the boundary on its first edge records the
+  endpoint and reports actual boundary termination.
+- Smoothing changes only its selected crossing, and updates at distinct
+  crossings commute as decorated states.
+- Previously introduced unordered collision identities persist under smoothing.
+- The unsmoothed root has no marked collision joint; the established local
+  compatible/incompatible zero-or-two collision theorem applies unchanged.
+- Complete trace graph and strand maps coincide, and hence so do their counts.
+- Every strand is counted as open or closed, with source circles on the closed side.
+
+`walkPrefix` is deliberately fuel limited and returns both incidence data and a
+boundary-termination flag. Exhausted fuel does not declare a walk closed or
+finished. A general sharp termination bound is a theorem for subsequent work.
+
+Collision joints are finite unordered pairs of original *interior* darts, so a
+boundary incidence cannot accidentally become a collision joint. Equal inherited
+incoming values mark a collision; neither cancellation nor reorientation occurs.
+Source-arrow consistency across original edges remains available in every state.
+
+## Components and boundary data
+
+`strandMap` feeds the original edge pairing and local joints to the already
+certified `RotationMap.Search`. Its rotation fixes each boundary dart separately.
+These fixed points are a connectivity device, not local strand continuations.
+`graphMap` instead permits all four turns at an unsmoothed crossing. Thus graph
+and strand counts can differ before all crossings have been smoothed.
+
+`strandDartComponents` and `graphDartComponents` are computed finite dart sets.
+Their count methods add `source.freeCircles`. `openComponentCount` filters for
+components with boundary endpoints; `closedComponentCount` includes source
+circles. `collisionMultiset` records one multiplicity per strand, including zeros.
+
+`boundaryConnected` is executable and proved equivalent to the underlying
+mathematical connectivity relation. `boundaryBlocks` records nonempty endpoint
+sets. Its definition does not assume the desired general two-endpoint theorem.
+That theorem, the resulting exact count m of open strands, and complete
+endpoint-matching operations are natural next results to prove.
+
+The single-crossing example illustrates a boundary-specific distinction: its
+two adjacent smoothings both have two open strands. The incompatible state has
+collision multiset [1,1], so a statement that each *closed* component has an even
+number of collisions cannot simply be applied to open strands.
+
+## Closed compatibility
+
+`TangleMap.ofMap4` and `toMap4` bridge zero-boundary incidence data. Their round
+trip on an existing Map4 is proved to be the identity. `Tangle.toTraceSource`
+preserves source arrows, known over data and all circle metadata.
+
+`Tangle.ofTraceSource` requires an explicitly known over assignment and the
+capped disk certificate; unknown crossing data or arbitrary-surface maps are
+not silently completed. `Tangle.ofOrientedDiagram` is a convenience adapter
+with the same certificate requirement. A general equivalence between the old
+Map4 planarity predicate and the capped zero-boundary predicate has not yet
+been added; the current adapter states exactly the certificate it consumes.
+
+`TangleTrace.toClosedTrace` retains choices and local pairings literally.
+General compatibility theorems preserve the complete set of collision identities
+and its cardinality. General component-count transport across the dart-type
+wrapper is left for subsequent work; concrete closed regressions check it here.
+
+## Working examples and validation
+
+`Examples/Tangles.lean` contains `Arc`, `Crossing`, and `Curl`, with valid edge
+involutions, inherited orientations and kernel-checked disk certificates. The
+crossing and curl each expose `original`, `smoothedA`, and `smoothedB`.
+The tables and finite observations use the Python tangle examples' conventions.
+
+```lean
+import Neuna
+import Examples.Tangles
+
+open Neuna.Representations
+
+#check Examples.Tangles.Crossing.diagram
+#check Examples.Tangles.Crossing.smoothedA
+#check TangleTrace.next_dart_eq_none_iff
+#check TangleTrace.collision_joints_subset_smooth
+#check TangleTrace.counts_eq_of_complete
+#check TangleTrace.to_closed_trace_collision_joints
+
+example {n m : ℕ} {S : Tangle n m} (T : TangleTrace S)
+    (v : Fin n) (s : TraceSmoothing) (h : T.choice v = none) :
+    T.collisionJoints ⊆ (T.smooth v s h).collisionJoints :=
+  T.collision_joints_subset_smooth v s h
+```
+
+`Tests/Tangle.lean` checks all three states of the crossing and curl, plus the
+arc, against Python component, endpoint-block and collision-multiset observations.
+It also rejects the interlaced raw map, checks boundary traversal and checks a
+closed source with two individually decorated original circles. All finite
+checks run in the kernel (`decide` / `decide +kernel`), without new axioms.
+These are finite regressions alongside the general theorems above; they are
+not general Reidemeister, geometric-realization, or smoothing-equivalence proofs.
+
+Validation of this initial layer: the full `lake build` completed successfully
+(18530 jobs), including all existing suites and the new kernel regressions.
+Standalone fixture bridges, an outside-checkout consumer importing only the
+public library plus worked examples, interpreted tangle calculations, and the
+existing verifier's accepted/rejected/error paths also passed. Audited new
+structural proofs use only propext, Classical.choice and Quot.sound.

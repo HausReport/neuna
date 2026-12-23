@@ -1,0 +1,157 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
+module
+
+public import Neuna.Representations.Tangle
+import all Mathlib.Data.List.Defs
+import all Mathlib.Data.List.Perm.Basic
+
+/-! Small oriented disk tangles with kernel-checked capped Euler certificates.
+Boundary labels are the Python examples' counterclockwise endpoint order.
+These are concrete constructions, not Reidemeister-invariance proofs. -/
+public section
+-- Permit kernel reduction of certified well-founded component saturation.
+attribute [local semireducible] Neuna.CombinatorialMaps.RotationMap.Search.close
+namespace Examples.Tangles
+open Neuna.CombinatorialMaps Neuna.Representations
+
+namespace Arc
+/-- Original edge table in interior-then-CCW-boundary dart order. -/
+def edge (d : TangleDart 0 1) : TangleDart 0 1 :=
+  match d with
+  | .inl (v, p) => match v.val, p.val with
+    | _, _ => .inl (v, p)
+  | .inr b => match b.val with
+    | 0 => (Sum.inr 1)
+    | 1 => (Sum.inr 0)
+    | _ => .inr b
+/-- Valid original edge wiring, allowing loops and boundary ends. -/
+def map : TangleMap 0 1 where
+  edge := { toFun := edge, invFun := edge, left_inv := by decide, right_inv := by decide }
+  edge_involutive := by change ∀ d, edge (edge d) = d; decide
+  edge_no_fixed := by decide
+/-- Incoming-to-vertex arrows; incoming-to-disk boundary arrows are their negation. -/
+def incoming (d : TangleDart 0 1) : Bool :=
+  match d with
+  | .inl (v, p) => match v.val, p.val with
+    | _, _ => false
+  | .inr b => match b.val with
+    | 0 => true
+    | 1 => false
+    | _ => false
+/-- The oriented source, including its checked disk-admissibility certificate. -/
+def diagram : Tangle 0 1 where
+  toTangleMap := map
+  diskPlanar := by decide +kernel
+  «over» := fun _ => true
+  incoming := incoming
+  incoming_edge := by decide
+  incoming_opposite := by decide
+/-- The original source as an unsmoothed tangle trace. -/
+def original : TangleTrace diagram := TangleTrace.root diagram
+end Arc
+
+namespace Crossing
+/-- Original edge table in interior-then-CCW-boundary dart order. -/
+def edge (d : TangleDart 1 2) : TangleDart 1 2 :=
+  match d with
+  | .inl (v, p) => match v.val, p.val with
+    | 0, 0 => (Sum.inr 3)
+    | 0, 1 => (Sum.inr 2)
+    | 0, 2 => (Sum.inr 1)
+    | 0, 3 => (Sum.inr 0)
+    | _, _ => .inl (v, p)
+  | .inr b => match b.val with
+    | 0 => (Sum.inl (0, 3))
+    | 1 => (Sum.inl (0, 2))
+    | 2 => (Sum.inl (0, 1))
+    | 3 => (Sum.inl (0, 0))
+    | _ => .inr b
+/-- Valid original edge wiring, allowing loops and boundary ends. -/
+def map : TangleMap 1 2 where
+  edge := { toFun := edge, invFun := edge, left_inv := by decide, right_inv := by decide }
+  edge_involutive := by change ∀ d, edge (edge d) = d; decide
+  edge_no_fixed := by decide
+/-- Incoming-to-vertex arrows; incoming-to-disk boundary arrows are their negation. -/
+def incoming (d : TangleDart 1 2) : Bool :=
+  match d with
+  | .inl (v, p) => match v.val, p.val with
+    | 0, 0 => false
+    | 0, 1 => false
+    | 0, 2 => true
+    | 0, 3 => true
+    | _, _ => false
+  | .inr b => match b.val with
+    | 0 => false
+    | 1 => false
+    | 2 => true
+    | 3 => true
+    | _ => false
+/-- The oriented source, including its checked disk-admissibility certificate. -/
+def diagram : Tangle 1 2 where
+  toTangleMap := map
+  diskPlanar := by decide +kernel
+  «over» := fun _ => true
+  incoming := incoming
+  incoming_edge := by decide
+  incoming_opposite := by decide
+/-- The original source as an unsmoothed tangle trace. -/
+def original : TangleTrace diagram := TangleTrace.root diagram
+/-- First adjacent smoothing at the original crossing, preserving all source decorations. -/
+def smoothedA : TangleTrace diagram := original.smooth 0 .adjacentA rfl
+/-- Second adjacent smoothing at the original crossing, with collisions retained. -/
+def smoothedB : TangleTrace diagram := original.smooth 0 .adjacentB rfl
+end Crossing
+
+namespace Curl
+/-- Original edge table in interior-then-CCW-boundary dart order. -/
+def edge (d : TangleDart 1 1) : TangleDart 1 1 :=
+  match d with
+  | .inl (v, p) => match v.val, p.val with
+    | 0, 0 => (Sum.inr 0)
+    | 0, 1 => (Sum.inr 1)
+    | 0, 2 => (Sum.inl (0, 3))
+    | 0, 3 => (Sum.inl (0, 2))
+    | _, _ => .inl (v, p)
+  | .inr b => match b.val with
+    | 0 => (Sum.inl (0, 0))
+    | 1 => (Sum.inl (0, 1))
+    | _ => .inr b
+/-- Valid original edge wiring, allowing loops and boundary ends. -/
+def map : TangleMap 1 1 where
+  edge := { toFun := edge, invFun := edge, left_inv := by decide, right_inv := by decide }
+  edge_involutive := by change ∀ d, edge (edge d) = d; decide
+  edge_no_fixed := by decide
+/-- Incoming-to-vertex arrows; incoming-to-disk boundary arrows are their negation. -/
+def incoming (d : TangleDart 1 1) : Bool :=
+  match d with
+  | .inl (v, p) => match v.val, p.val with
+    | 0, 0 => false
+    | 0, 1 => true
+    | 0, 2 => true
+    | 0, 3 => false
+    | _, _ => false
+  | .inr b => match b.val with
+    | 0 => true
+    | 1 => false
+    | _ => false
+/-- The oriented source, including its checked disk-admissibility certificate. -/
+def diagram : Tangle 1 1 where
+  toTangleMap := map
+  diskPlanar := by decide +kernel
+  «over» := fun _ => false
+  incoming := incoming
+  incoming_edge := by decide
+  incoming_opposite := by decide
+/-- The original source as an unsmoothed tangle trace. -/
+def original : TangleTrace diagram := TangleTrace.root diagram
+/-- First adjacent smoothing at the original crossing, preserving all source decorations. -/
+def smoothedA : TangleTrace diagram := original.smooth 0 .adjacentA rfl
+/-- Second adjacent smoothing at the original crossing, with collisions retained. -/
+def smoothedB : TangleTrace diagram := original.smooth 0 .adjacentB rfl
+end Curl
+
+end Examples.Tangles

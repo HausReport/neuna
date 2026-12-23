@@ -1,0 +1,194 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
+module
+
+public import Examples.Tangles
+public import Tests.FiniteFixtures
+import all Examples.Tangles
+import all Tests.FiniteFixtures
+import all Mathlib.Data.List.Defs
+import all Mathlib.Data.List.Perm.Basic
+
+/-! Finite tangle regressions checked in the kernel against Python observations. -/
+public section
+attribute [local semireducible] Neuna.CombinatorialMaps.RotationMap.Search.close
+namespace Tests.Tangle
+open Neuna.CombinatorialMaps Neuna.Representations
+
+theorem arc_original_strand_component_count :
+    Examples.Tangles.Arc.original.strandComponentCount = 1 := by decide +kernel
+theorem arc_original_graph_component_count :
+    Examples.Tangles.Arc.original.graphComponentCount = 1 := by decide +kernel
+theorem arc_original_collision_count :
+    Examples.Tangles.Arc.original.collisionCount = 0 := by decide +kernel
+theorem arc_original_open_component_count :
+    Examples.Tangles.Arc.original.openComponentCount = 1 := by decide +kernel
+theorem arc_original_closed_component_count :
+    Examples.Tangles.Arc.original.closedComponentCount = 0 := by decide +kernel
+theorem arc_original_collision_multiset : Examples.Tangles.Arc.original.collisionMultiset =
+    (([0] : List Nat) : Multiset Nat) := by decide +kernel
+theorem arc_original_boundary_blocks : Examples.Tangles.Arc.original.boundaryBlocks =
+    ({{0, 1}} : Finset (Finset (Fin 2))) := by decide +kernel
+
+theorem crossing_original_strand_component_count :
+    Examples.Tangles.Crossing.original.strandComponentCount = 2 := by decide +kernel
+theorem crossing_original_graph_component_count :
+    Examples.Tangles.Crossing.original.graphComponentCount = 1 := by decide +kernel
+theorem crossing_original_collision_count :
+    Examples.Tangles.Crossing.original.collisionCount = 0 := by decide +kernel
+theorem crossing_original_open_component_count :
+    Examples.Tangles.Crossing.original.openComponentCount = 2 := by decide +kernel
+theorem crossing_original_closed_component_count :
+    Examples.Tangles.Crossing.original.closedComponentCount = 0 := by decide +kernel
+theorem crossing_original_collision_multiset :
+    Examples.Tangles.Crossing.original.collisionMultiset =
+    (([0, 0] : List Nat) : Multiset Nat) := by decide +kernel
+theorem crossing_original_boundary_blocks : Examples.Tangles.Crossing.original.boundaryBlocks =
+    ({{1, 3}, {0, 2}} : Finset (Finset (Fin 4))) := by decide +kernel
+
+theorem crossing_smoothed_a_strand_component_count :
+    Examples.Tangles.Crossing.smoothedA.strandComponentCount = 2 := by decide +kernel
+theorem crossing_smoothed_a_graph_component_count :
+    Examples.Tangles.Crossing.smoothedA.graphComponentCount = 2 := by decide +kernel
+theorem crossing_smoothed_a_collision_count :
+    Examples.Tangles.Crossing.smoothedA.collisionCount = 2 := by decide +kernel
+theorem crossing_smoothed_a_open_component_count :
+    Examples.Tangles.Crossing.smoothedA.openComponentCount = 2 := by decide +kernel
+theorem crossing_smoothed_a_closed_component_count :
+    Examples.Tangles.Crossing.smoothedA.closedComponentCount = 0 := by decide +kernel
+theorem crossing_smoothed_a_collision_multiset :
+    Examples.Tangles.Crossing.smoothedA.collisionMultiset =
+    (([1, 1] : List Nat) : Multiset Nat) := by decide +kernel
+theorem crossing_smoothed_a_boundary_blocks : Examples.Tangles.Crossing.smoothedA.boundaryBlocks =
+    ({{2, 3}, {0, 1}} : Finset (Finset (Fin 4))) := by decide +kernel
+
+theorem crossing_smoothed_b_strand_component_count :
+    Examples.Tangles.Crossing.smoothedB.strandComponentCount = 2 := by decide +kernel
+theorem crossing_smoothed_b_graph_component_count :
+    Examples.Tangles.Crossing.smoothedB.graphComponentCount = 2 := by decide +kernel
+theorem crossing_smoothed_b_collision_count :
+    Examples.Tangles.Crossing.smoothedB.collisionCount = 0 := by decide +kernel
+theorem crossing_smoothed_b_open_component_count :
+    Examples.Tangles.Crossing.smoothedB.openComponentCount = 2 := by decide +kernel
+theorem crossing_smoothed_b_closed_component_count :
+    Examples.Tangles.Crossing.smoothedB.closedComponentCount = 0 := by decide +kernel
+theorem crossing_smoothed_b_collision_multiset :
+    Examples.Tangles.Crossing.smoothedB.collisionMultiset =
+    (([0, 0] : List Nat) : Multiset Nat) := by decide +kernel
+theorem crossing_smoothed_b_boundary_blocks : Examples.Tangles.Crossing.smoothedB.boundaryBlocks =
+    ({{0, 3}, {1, 2}} : Finset (Finset (Fin 4))) := by decide +kernel
+
+theorem curl_original_strand_component_count :
+    Examples.Tangles.Curl.original.strandComponentCount = 1 := by decide +kernel
+theorem curl_original_graph_component_count :
+    Examples.Tangles.Curl.original.graphComponentCount = 1 := by decide +kernel
+theorem curl_original_collision_count :
+    Examples.Tangles.Curl.original.collisionCount = 0 := by decide +kernel
+theorem curl_original_open_component_count :
+    Examples.Tangles.Curl.original.openComponentCount = 1 := by decide +kernel
+theorem curl_original_closed_component_count :
+    Examples.Tangles.Curl.original.closedComponentCount = 0 := by decide +kernel
+theorem curl_original_collision_multiset : Examples.Tangles.Curl.original.collisionMultiset =
+    (([0] : List Nat) : Multiset Nat) := by decide +kernel
+theorem curl_original_boundary_blocks : Examples.Tangles.Curl.original.boundaryBlocks =
+    ({{0, 1}} : Finset (Finset (Fin 2))) := by decide +kernel
+
+theorem curl_smoothed_a_strand_component_count :
+    Examples.Tangles.Curl.smoothedA.strandComponentCount = 2 := by decide +kernel
+theorem curl_smoothed_a_graph_component_count :
+    Examples.Tangles.Curl.smoothedA.graphComponentCount = 2 := by decide +kernel
+theorem curl_smoothed_a_collision_count :
+    Examples.Tangles.Curl.smoothedA.collisionCount = 0 := by decide +kernel
+theorem curl_smoothed_a_open_component_count :
+    Examples.Tangles.Curl.smoothedA.openComponentCount = 1 := by decide +kernel
+theorem curl_smoothed_a_closed_component_count :
+    Examples.Tangles.Curl.smoothedA.closedComponentCount = 1 := by decide +kernel
+theorem curl_smoothed_a_collision_multiset : Examples.Tangles.Curl.smoothedA.collisionMultiset =
+    (([0, 0] : List Nat) : Multiset Nat) := by decide +kernel
+theorem curl_smoothed_a_boundary_blocks : Examples.Tangles.Curl.smoothedA.boundaryBlocks =
+    ({{0, 1}} : Finset (Finset (Fin 2))) := by decide +kernel
+
+theorem curl_smoothed_b_strand_component_count :
+    Examples.Tangles.Curl.smoothedB.strandComponentCount = 1 := by decide +kernel
+theorem curl_smoothed_b_graph_component_count :
+    Examples.Tangles.Curl.smoothedB.graphComponentCount = 1 := by decide +kernel
+theorem curl_smoothed_b_collision_count :
+    Examples.Tangles.Curl.smoothedB.collisionCount = 2 := by decide +kernel
+theorem curl_smoothed_b_open_component_count :
+    Examples.Tangles.Curl.smoothedB.openComponentCount = 1 := by decide +kernel
+theorem curl_smoothed_b_closed_component_count :
+    Examples.Tangles.Curl.smoothedB.closedComponentCount = 0 := by decide +kernel
+theorem curl_smoothed_b_collision_multiset : Examples.Tangles.Curl.smoothedB.collisionMultiset =
+    (([2] : List Nat) : Multiset Nat) := by decide +kernel
+theorem curl_smoothed_b_boundary_blocks : Examples.Tangles.Curl.smoothedB.boundaryBlocks =
+    ({{0, 1}} : Finset (Finset (Fin 2))) := by decide +kernel
+
+/-- Two opposite boundary arcs interlace in the prescribed cyclic order. -/
+def interlacedEdge : TangleDart 0 2 → TangleDart 0 2
+  | .inl d => Fin.elim0 d.1
+  | .inr b => match b.val with
+    | 0 => .inr 2
+    | 1 => .inr 3
+    | 2 => .inr 0
+    | _ => .inr 1
+
+/-- A valid raw involution can still fail the disk condition. -/
+def interlacedMap : TangleMap 0 2 where
+  edge := {
+    toFun := interlacedEdge
+    invFun := interlacedEdge
+    left_inv := by decide
+    right_inv := by decide }
+  edge_involutive := by change ∀ d, interlacedEdge (interlacedEdge d) = d; decide
+  edge_no_fixed := by decide
+
+theorem interlaced_not_disk_planar : ¬ interlacedMap.IsDiskPlanar := by decide +kernel
+
+theorem arc_walk_stops :
+    (Examples.Tangles.Arc.original.walkPrefix 4 (.inr 0)).endedAtBoundary = true := by decide
+
+theorem arc_walk_endpoints :
+    (Examples.Tangles.Arc.original.walkPrefix 4 (.inr 0)).darts = [.inr 0, .inr 1] := by
+  decide
+
+theorem crossing_boundary_incoming :
+    Examples.Tangles.Crossing.diagram.boundaryIncoming 0 = true := by decide
+
+/-- A known closed source with independently decorated original circles. -/
+def closedSource : TraceSource 1 where
+  map := Tests.FiniteFixtures.R1.map
+  incoming := Tests.FiniteFixtures.R1.incoming
+  consistent := Tests.FiniteFixtures.R1.orientation
+  «over» := some (fun _ => true)
+  freeCircles := 2
+  circles := fun i => if i.val = 0 then ⟨some "outer", some true⟩
+    else ⟨some "inner", some false⟩
+
+/-- The old source enters the new model only with an explicit disk certificate. -/
+def closedTangle : Tangle 1 0 :=
+  Tangle.ofTraceSource closedSource (fun _ => true) rfl (by decide +kernel)
+
+/-- An incompatible closed smoothing, retaining two conflict joints and source circles. -/
+def closedState : TangleTrace closedTangle := ⟨fun _ => some .adjacentB⟩
+
+theorem closed_circles_retained : closedTangle.toTraceSource.circles ⟨1, by decide⟩ =
+    ⟨some "inner", some false⟩ := by decide
+
+theorem closed_collision_count : closedState.collisionCount = 2 := by decide
+
+theorem closed_adapter_collision_count : closedState.toClosedTrace.collisionCount = 2 := by
+  decide
+
+theorem closed_component_count : closedState.closedComponentCount = 3 := by decide +kernel
+
+theorem closed_zero_boundary : closedState.openComponentCount = 0 := by decide +kernel
+
+theorem closed_collision_multiset : closedState.collisionMultiset =
+    (([0, 0, 2] : List Nat) : Multiset Nat) := by decide +kernel
+
+theorem curl_over_preserved : Examples.Tangles.Curl.diagram.over 0 = false := by decide
+
+end Tests.Tangle
