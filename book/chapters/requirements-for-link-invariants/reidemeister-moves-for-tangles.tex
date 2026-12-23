@@ -26,6 +26,65 @@ therefore stronger than the diagram-level one: it must hold before any
 closing is chosen.
 \end{remark}
 
+\subsection{Local equality in context}
+\label{subsec:local-equality-context}
+
+An equality of two tangles is not yet an equality of diagrams.  To use a
+tangle identity in a diagram, the tangle has to be glued into an
+\emph{exterior}: a diagram with a disk removed whose ports match the boundary
+data of the tangle.  Write \(D[T]\) for the result of gluing \(T\) into \(D\).
+
+\begin{definition}[Substitution property]
+\label{def:substitution}
+A functional \(F\) has the \emph{substitution property} for a tangle type if
+\(F(T)=F(T')\) implies \(F(D[T])=F(D[T'])\) for every exterior \(D\) compatible
+with that type.
+\end{definition}
+
+Without it, a move requirement proved for an isolated tangle says nothing
+about diagrams, and the reduction of \cref{sec:generating-sets} does not
+transfer: the generating moves are applied inside a disk whose exterior is
+fixed, so the whole point of the reduction is an in-context statement.
+
+Two remarks make the requirement concrete.
+
+\emph{Substitution is a property of \(F\), not of the moves.}  A leaf state sum
+whose weights depend only on the local smoothing data has it, because the
+exterior contributes a fixed factor.  A functional defined on whole trees need
+not: the exterior can change the scaffolding of the tree, and the paragraph on
+general tree functionals in \cref{sec:invariance-requirements} already warns
+that a tree-sensitive \(F\) can distinguish trees whose roots and
+collision-free leaves agree.
+
+\emph{Substitution is what a skein representation supplies for free.}  If
+\(F\) is computed by an algebra map out of the two-tangle skein, gluing is
+composition in the target, so equality of tangle values implies equality in
+every context.  This is the strongest available reason for treating the skein
+as the primary representation and the smoothing cube as its bookkeeping
+shadow, and it is taken up in \cref{sec:state-sum}.
+
+\begin{remark}[The same obstruction, read backwards]
+\label{rem:polyak-substitution}
+Polyak's non-generating proofs need functionals with exactly the opposite
+property.  To show that a set of moves does not generate, one exhibits a
+functional preserved by the set and not by the move in question; the
+functional must distinguish two tangles and must \emph{fail} to survive
+composition, or the argument collapses.  A substitutive functional can never
+serve as such a witness.  The two roles are complementary: substitution is
+what makes a local identity usable, and its absence is what makes an
+obstruction provable.
+\end{remark}
+
+\begin{problem}[Substitution for this book's functional]
+\label{prob:substitution}
+Does the collision-count functional of
+\cref{sec:r1-and-smoothing} and \cref{sec:r2-and-smoothing} have the
+substitution property?  It is defined on traces, and gluing changes which
+joints exist, so the question is not idle.  If it fails, the move lemmas
+remain true statements about isolated neighbourhoods, and the passage to
+diagrams must go through the skein instead.
+\end{problem}
+
 \subsection{R1 for tangles}
 \label{subsec:tangle-r1}
 
