@@ -134,6 +134,65 @@ the same link, because passing from a diagram to a closed braid uses moves
 outside the set.  A generating set for braids is not a generating set for
 diagrams.
 
+\subsection{Two economies}
+\label{subsec:two-economies}
+
+The reduction can be spent in two different ways, and they optimise different
+things.
+
+The first spends it on the statement.  Four moves, the cyclic triangle among
+them, and an invariant checked four times.  This is what
+\cref{thm:polyak-generating} offers, and it is the economy the book adopts
+when it states what an invariant must satisfy.
+
+The second spends it on the algebra.  Suppose that for a functional \(F\) we
+have established
+\begin{enumerate}
+  \item independence of representational choices, including the order in
+        which smoothings are made;
+  \item invariance under planar isotopy;
+  \item invariance under all four oriented first moves;
+  \item invariance under all four oriented second moves.
+\end{enumerate}
+Then the third move may be checked in a single configuration: the braid-like
+one, with the two words \(\sigma_1\sigma_2\sigma_1\) and
+\(\sigma_2\sigma_1\sigma_2\), all three strands directed downward and all
+three crossings positive.  The justification is \cref{thm:polyak-braid}.  The
+set
+\[
+  \{\Omega_{1a},\ \Omega_{1b},\ \Omega_{2c},\ \Omega_{2d},\ \Omega_{3b}\}
+\]
+generates all sixteen moves, and every one of its members is covered by the
+four hypotheses: both first moves are among ``all four'', both second moves
+are among ``all four'', and the third is the one configuration being checked.
+Nine checks replace sixteen, and only one third-move identity has to be
+discovered instead of eight.
+
+The two economies are compatible, and the book uses both.  R3 is stated
+cyclically, because that is what makes four moves enough.  The verification of
+a particular \(F\) may then be carried out on the braid-like configuration,
+because the nine-element hypothesis implies the four-element conclusion.  What
+the second economy cannot do is shrink the \emph{set}: \cref{thm:polyak-braid}
+rules out every four-element set containing \(\Omega_{3b}\), so the braid-like
+route always costs at least five moves and costs nine when all first and
+second moves are assumed anyway.
+
+There is one reason the second economy is usually the cheaper one to carry
+out, and it is worth naming.  The first and second moves are \emph{uniform}
+across orientations in the sense of the local analyses of
+\cref{sec:r1-and-smoothing} and \cref{sec:r2-and-smoothing}: the collision
+argument is made once, from the inherited orientation, and the over/under and
+orientation cases are then covered by inspection.  So ``all four'' is rarely
+four times the work.  The third move has no such uniformity — the eight
+triangles are genuinely different schemas — which is exactly why it pays to
+spend the reduction there.
+
+\sectiontodo[author=TJW]{None of the four hypotheses above is established for
+this book's functional.  Smoothing-order independence is the one with no
+argument at all; the collision lemmas cover single moves and single
+crossings, not compositions.  Decide whether the hypothesis list belongs here
+as requirements or in \cref{chap:requirements}'s chapter summary.}
+
 \subsection{What this asks of an invariant}
 \label{subsec:generating-consequence}
 
@@ -160,12 +219,12 @@ inherited orientation and a collision count, which is not one of the sixteen
 schemas.  The reduction applies once the requirement is stated for oriented
 moves; it does not by itself prune a collision-based formulation.
 
-\emph{The choice of generator has consequences for this book.}  Our third move
-is the braid-like one, so the minimal list available to us is the five-element
-list of \cref{thm:polyak-braid}, not the four-element list of
-\cref{thm:polyak-generating}.  If we want the four-element economy, the
-primary statement of R3 has to be restated in the cyclic form and the
-braid-like computation kept as the algebraic illustration it already is.
+\emph{The choice of generator has consequences for this book.}  R3 is stated
+cyclically, so the four-element list of \cref{thm:polyak-generating} is
+available and the eight triangles need no separate treatment.  A particular
+functional may still be verified on the braid-like configuration, by the
+licence of \cref{subsec:two-economies}, provided it satisfies the first and
+second move requirements in all four orientations.
 
 \missingfigure[author=TJW]{A figure with the four generators of
 \cref{thm:polyak-generating} in the book's diagram style, and a second panel
