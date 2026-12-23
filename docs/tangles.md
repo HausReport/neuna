@@ -38,8 +38,12 @@ An eventual adapter may supply that additional realization information.
 `Tangle` also requires known over bits, inherited incoming arrows, their edge
 and opposite-port laws, and optional labels/reference directions for each
 original crossing-free circle. Over=true selects ports 0/2, exactly as in
-`OrientedDiagram`. Incoming means into the incident vertex. At a boundary
-endpoint it therefore means *out of the disk*. `boundaryIncoming` reverses it.
+`OrientedDiagram`. `incoming d` is vertex-relative: the strand points toward `d`'s
+vertex. At an interior port the strand enters the crossing; a boundary pseudo-vertex
+sits on the rim, so the same rule makes the strand point *out of the disk*.
+`strandEntersDisk b` is the disk-relative reading — true when the strand leaves the
+rim toward the interior, so the word begins there — and differs from
+`incoming (.inr b)` by negation only.
 The model has loops, parallel edges, disconnected occupied components and
 separate source circles without special restrictions beyond the certificate.
 

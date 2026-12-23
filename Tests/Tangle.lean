@@ -154,8 +154,8 @@ theorem arc_walk_endpoints :
     (Examples.Tangles.Arc.original.walkPrefix 4 (.inr 0)).darts = [.inr 0, .inr 1] := by
   decide
 
-theorem crossing_boundary_incoming :
-    Examples.Tangles.Crossing.diagram.boundaryIncoming 0 = true := by decide
+theorem crossing_strand_enters_disk :
+    Examples.Tangles.Crossing.diagram.strandEntersDisk 0 = true := by decide
 
 /-- A known closed source with independently decorated original circles. -/
 def closedSource : TraceSource 1 where

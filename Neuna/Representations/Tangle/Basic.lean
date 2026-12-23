@@ -91,7 +91,9 @@ structure Tangle (n m : ℕ) extends TangleMap n m where
   diskPlanar : toTangleMap.IsDiskPlanar
   /-- True selects interior ports 0/2 over, as in OrientedDiagram. -/
   «over» : Fin n → Bool
-  /-- Incoming to the incident vertex; at a boundary end this means leaving the disk. -/
+  /-- The strand points toward the incident vertex. An interior port is entered by the
+  strand; a boundary pseudo-vertex sits on the rim, so the same rule makes the strand
+  point out of the disk. `strandEntersDisk` is the disk-relative reading. -/
   incoming : TangleDart n m → Bool
   /-- The two ends of each oriented source edge have opposite incoming values. -/
   incoming_edge : ∀ d, incoming (edge d) = !incoming d
@@ -105,12 +107,14 @@ structure Tangle (n m : ℕ) extends TangleMap n m where
 namespace Tangle
 variable {n m : ℕ}
 
-/-- Boundary orientation relative to the disk, the reverse of incoming-to-vertex. -/
-def boundaryIncoming (T : Tangle n m) (b : Fin (2 * m)) : Bool := !T.incoming (.inr b)
+/-- The strand enters the disk at this boundary end: true when it leaves the rim toward
+the interior, so the word starts here. `incoming` is vertex-relative everywhere; this is
+the disk-relative reading of the same datum, and the two differ by negation only. -/
+def strandEntersDisk (T : Tangle n m) (b : Fin (2 * m)) : Bool := !T.incoming (.inr b)
 
-/-- Vertex and disk orientation conventions disagree precisely by Boolean negation. -/
-@[simp] theorem not_boundary_incoming (T : Tangle n m) (b : Fin (2 * m)) :
-    !T.boundaryIncoming b = T.incoming (.inr b) := by simp [boundaryIncoming]
+/-- The vertex-relative and disk-relative readings differ by negation and nothing else. -/
+@[simp] theorem not_strandEntersDisk (T : Tangle n m) (b : Fin (2 * m)) :
+    !T.strandEntersDisk b = T.incoming (.inr b) := by simp [strandEntersDisk]
 
 end Tangle
 end Neuna.Representations
