@@ -1,25 +1,191 @@
 % !TeX root = ../../main.tex
-\section{The Kauffman Bracket}
+\section{An Example: The Kauffman Bracket Polynomial}
 \label{sec:kauffman-bracket}
 
-\sectiontodo[author=TJW]{Write the bracket as the worked instance of the three
-requirements: R2 and R3 hold, R1 fails by a framing factor, and the Jones
-polynomial is the normalised result.  Use the library's conventions
-(\(\delta=-A^2-A^{-2}\), unknot \(1\)) rather than restating them.}
+Every requirement in this chapter has a worked instance, and the instance is
+the Kauffman bracket.  The derivation below is deliberately small: two
+crossing-free tangles, three geometric identities that need no algebra to
+believe, two unspecified weights, and one equation.  The bracket is what
+happens when the equation is solved.
 
-Every requirement in this chapter has a worked example, and the example is the
-Kauffman bracket.  At an R2 pair the mixed terms cancel through the loop
-relation.  At an R3 trigon the difference between the two braid words vanishes
-through the same relation.  At an R1 curl the bracket is multiplied by a
-framing factor, which is exactly the failure that
-\cref{sec:framing-and-writhe} repairs.  The three moves therefore divide the
-bracket's behaviour into the part that is invariant and the part that is
-bookkeeping.
+\subsection{Two elementary tangles}
+\label{subsec:bracket-two-tangles}
 
-The section should also be explicit about what a computation can and cannot
-show.  A terminal state sum evaluates a particular expansion; it does not
-verify that the expansion came from a smoothing history, and it does not prove
-invariance for other functionals.
+Forget the polynomial weights for a moment and keep only the geometry.
+Smoothing a crossing leaves one of two crossing-free tangles: two parallel
+strands, written $I$, or a cup joined to a cap, written $E$.  On three strands
+let $E_1$ act on the first two strands and $E_2$ on the last two.  Juxtaposition
+is vertical composition.  Three identities then hold on the nose:
+\begin{equation}
+\label{eq:bracket-geometric-identities}
+    E_1E_2E_1 = E_1,
+    \qquad
+    E_2E_1E_2 = E_2,
+    \qquad
+    E_i^2 = E_i\sqcup\bigcirc .
+\end{equation}
+The first two say that a cup-cap squeezed between two others collapses to one;
+the third says that composing a cup-cap with itself closes a circle and leaves
+the cup-cap behind.  All three are statements about connectivity, and each is
+verified by drawing the two sides.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \foreach \x/\lab in {0/$I$, 3.0/$E$, 6.0/$E^2$, 9.0/$E_1E_2E_1$} {
+    \draw[auxiliary] (\x,0) rectangle ++(2.2,2.4);
+    \node at (\x+1.1,1.2) {\lab};
+  }
+\end{tikzpicture}
+\caption{The elementary tangles and the identities of
+\eqref{eq:bracket-geometric-identities}: two parallel strands, a cup-cap, the
+square of a cup-cap, and a cup-cap trapped between two others.}
+\label{fig:bracket-elementary-tangles}
+\end{figure}
+
+\missingfigure[author=TJW]{Draw the four panels of
+\cref{fig:bracket-elementary-tangles} properly, as pairs where the identity is
+not immediate: $E_i^2$ beside $E_i$ with one circle, and $E_1E_2E_1$ beside
+$E_1$.  Keep the cup-cap arcs symmetric so that the collapse reads at a
+glance.}
+
+One warning belongs here, because it is the hinge of the chapter.  The
+identities of \eqref{eq:bracket-geometric-identities} concern ordinary
+crossing-free \emph{connectivity}, with collision decorations suppressed.  Our
+traces carry arrows on original darts and joints where incoming values agree,
+and the identities say nothing about those.  Any functional that depends only
+on how the strands are joined --- in particular, on how many circles a
+smoothing produces --- is blind to exactly the data that the collision marker
+of \cref{sec:r1-and-smoothing} uses.  That is why the bracket fails at the
+first move and succeeds at the other two.
+
+\subsection{Weights}
+\label{subsec:bracket-weights}
+
+Now suppose, strictly as an experiment, that the two smoothings of a crossing
+carry formal weights $a$ and $b$,
+\begin{equation}
+\label{eq:bracket-crossing}
+    R_i = aI + bE_i ,
+\end{equation}
+and that a disjoint circle contributes a multiplicative factor $\delta$, so
+that the third identity of \eqref{eq:bracket-geometric-identities} reads
+$E_i^2 = \delta E_i$ in the algebra.
+
+Expanding both sides of the braid-like third move and collecting terms, the
+unit term and the mixed products cancel, and the three remaining groups each
+produce a multiple of $E_1-E_2$:
+\[
+\begin{aligned}
+R_1R_2R_1-R_2R_1R_2
+={}& \underbrace{a^2b(E_1-E_2)}_{\text{linear terms}}
++ \underbrace{ab^2(E_1^2-E_2^2)}_{\text{squares}}
++ \underbrace{b^3(E_1E_2E_1-E_2E_1E_2)}_{\text{triple products}}\\
+={}& \bigl(a^2b+ab^2\delta+b^3\bigr)(E_1-E_2)\\
+={}& b\bigl(a^2+ab\delta+b^2\bigr)(E_1-E_2).
+\end{aligned}
+\]
+
+So the third move is satisfied by this linear model precisely when
+\begin{equation}
+\label{eq:bracket-r3-condition}
+    \boxed{\,a^2+ab\delta+b^2=0\,.}
+\end{equation}
+
+The condition is not merely sufficient.  In the three-strand algebra the
+elements $E_1$ and $E_2$ are distinct --- its basis is $1$, $E_1$, $E_2$,
+$E_1E_2$, $E_2E_1$ --- so the factorisation makes
+\eqref{eq:bracket-r3-condition} equivalent to the vanishing of the difference,
+for $b\neq 0$.  What looked like a choice of weights is a constraint.
+
+\subsection{The circle factor}
+\label{subsec:bracket-circle-factor}
+
+Solving \eqref{eq:bracket-r3-condition} for the circle weight, and assuming the
+weights are invertible,
+\begin{equation}
+\label{eq:bracket-delta}
+    \delta=-\frac{a}{b}-\frac{b}{a}.
+\end{equation}
+Only the ratio $r=a/b$ enters: the condition reads $r^2+r\delta+1=0$, so
+$\delta=-(r+r^{-1})$.  The equation is symmetric in $r$ and $r^{-1}$, which is
+the algebraic shadow of mirror images, and it is homogeneous in $(a,b)$, so one
+normalisation is as good as another.
+
+The standard choice is
+\[
+    a=A,\qquad b=A^{-1},
+\]
+which sets $r=A^2$ and gives the familiar circle factor
+\begin{equation}
+\label{eq:bracket-kauffman-delta}
+    \boxed{\,\delta=-A^2-A^{-2}\,.}
+\end{equation}
+This is the value the book has been using since \cref{sec:r2-and-smoothing},
+and it has now been derived rather than assumed.
+
+Two consistency checks are worth recording.  The parametrised difference
+specialises to
+\[
+    b\bigl(a^2+ab\delta+b^2\bigr)\Big|_{a=A,\;b=A^{-1}}
+    = A+A^{-3}+A^{-1}\delta,
+\]
+which is the form the book's \texttt{r3\_smoothing\_check.py} verifies; the two
+computations are the same computation.  And \eqref{eq:bracket-delta} is not a
+second condition alongside the one R2 supplies: it \emph{is} that condition,
+as the next subsection shows.
+
+\subsection{The second move gives the same equation}
+\label{subsec:bracket-r2-same-equation}
+
+At a pair of crossings the two crossings have opposite signs, so if the
+positive one is $aI+bE_i$ then the negative one is $bI+aE_i$: the weights are
+crossed.  Composing,
+\[
+    (aI+bE_i)(bI+aE_i)
+    = ab\,I + \bigl(a^2+b^2+ab\delta\bigr)E_i ,
+\]
+using $E_i^2=\delta E_i$.  The coefficient of $E_i$ is
+\eqref{eq:bracket-r3-condition} again, word for word.  So one equation serves
+both moves, and at the normalisation $a=A$, $b=A^{-1}$ the pair collapses to
+\[
+    ab\,I + 0\cdot E_i = I ,
+\]
+since $ab=1$.  The two-crossing tangle's state sum is the identity operator,
+not merely something proportional to it.
+
+This is the precise sense in which R2 and R3 reduce to the same skein relation,
+as claimed in \cref{sec:r2-and-smoothing} and \cref{sec:r3-and-smoothing}.  The
+claim was structural there; here it is a computation, and the computation
+explains why only one free parameter $\delta$ appears: the two moves constrain
+the same coefficient.
+
+\subsection{What the example establishes}
+\label{subsec:bracket-what-it-shows}
+
+Three things, and they should be kept separate.
+
+\emph{The second and third moves hold for this model.}  R2 collapses to the
+identity, and R3 collapses to zero, on the same condition.  Both are statements
+about the state sum of a neighbourhood, and both are established by the algebra
+above rather than by inspection of finitely many diagrams.
+
+\emph{The first move does not.}  A curl multiplies the state sum by a framing
+factor, because the collision decoration that would detect it has been
+suppressed.  The repair is the normalisation of \cref{sec:framing-and-writhe},
+and the result after normalising by $(-A^3)^{-w}$ and substituting $t=A^{-4}$
+is the Jones polynomial.
+
+\emph{The verification is of the braid-like move.}  This is the concrete
+instance of the licence in \cref{subsec:two-economies}: the braid-like third
+move is checked, together with both second moves in the crossed-weight form,
+and the cyclic statement of R3 then follows from the generating-set theorem.
+No separate cyclic computation is needed.
+
+What the example does not do is prove invariance for an arbitrary functional,
+or verify that a supplied expansion came from a smoothing history.  It is a
+worked instance of the requirements, in the smallest algebra in which they can
+be met.
 
 \paragraph{Lean.}
 \leanref{Neuna.Metrics.kauffmanBracket?} computes the reference value and
@@ -27,3 +193,10 @@ invariance for other functionals.
 without verifying the history.  Polynomial regressions are kernel-checked in
 \texttt{Tests/Polynomials.lean}; the Jones conversion is in
 \texttt{Neuna/Metrics/JonesPolynomial.lean}.
+
+\paragraph{Check.}
+\texttt{book/code/r3\_smoothing\_check.py} expands the two braid words in the
+Temperley--Lieb algebra and verifies the factorisation above in the
+$A$-weighted form.  It compares closed braids, so it confirms the closed
+statement; the open family comparison is still outstanding, as
+\cref{subsec:r3-two-families} records.
