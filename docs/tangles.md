@@ -69,6 +69,14 @@ model, the Python fixtures and the book cannot drift apart.
   agrees, and no crossing permutation with `A`/`B` flips gives an isomorphism. The shift is a
   relabelling of the six ends, not a rotation of the disk, and it is not available for a
   tangle sitting inside a knot, where the ends are pinned by the external strands.
+- **A joint carries over/under.** The drawing loses the crossing when it is smoothed, but
+  `over` is a field of the source, so every node of the tree carries it, and every joint pairs
+  an over end with an under end (`joint_flips_over`, `IsOverDart`). A smoothed crossing is
+  therefore not featureless: its ghost is an over-to-under joint. State sums built on exactly
+  this data are standard — the Kauffman bracket is the sum over the smoothing tree with weight
+  `A` per `A`-smoothing, `A⁻¹` per `B`-smoothing and `d` per loop, so our tree is its index
+  set. Nothing in the model prevents carrying crossing type down the tree; only the picture
+  omits it.
 - **Holes come in pairs at a crossing.** A smoothed crossing has either no holes or exactly
   one black and one white, two ports apart (`white_hole_add_two`, `black_hole_iff_white_hole`).
   Its four ports are two arrows in and two out, and opposite ports disagree, so a joint that

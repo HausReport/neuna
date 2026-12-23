@@ -283,6 +283,12 @@ theorem r3a_high_kww_holes_paired :
       Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.WhiteHole (0, 2) :=
   fun h => Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.white_hole_add_two 0 0 h
 
+/-- Crossing 1 puts ports 0 and 2 over, so its black hole joins an over end to an under end. -/
+theorem r3a_high_kww_joint_over_under :
+    IsOverDart Examples.Tangles.R3aHigh.diagram (0, 0) = true ∧
+    IsOverDart Examples.Tangles.R3aHigh.diagram (0, 3) = false := by
+  decide
+
 /-- An unsmoothed crossing is never a collision site. -/
 theorem r3a_high_root_has_no_collisions :
     Examples.Tangles.R3aHigh.original.collisionCount = 0 := by

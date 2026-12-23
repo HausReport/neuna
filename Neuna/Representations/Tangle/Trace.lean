@@ -31,6 +31,19 @@ structure TangleTrace {n m : ℕ} (source : Tangle n m) where
   /-- None retains an original crossing; some selects an adjacent interior pairing. -/
   choice : Fin n → Option TraceSmoothing
 
+/-- A dart lies on the over passage of its crossing when its port has the parity the crossing's
+over bit selects. Ports 0 and 2 are over when the bit is set, 1 and 3 otherwise. -/
+def IsOverDart (S : Tangle n m) (d : Dart n) : Bool :=
+  (d.2.val % 2 == 0) == S.over d.1
+
+/-- Both smoothings pair an even port with an odd one. -/
+theorem over_flip_A : ∀ (ov : Bool) (p : ZMod 4),
+    (((1 - p).val % 2 == 0) == ov) = !((p.val % 2 == 0) == ov) := by decide
+
+/-- Both smoothings pair an even port with an odd one. -/
+theorem over_flip_B : ∀ (ov : Bool) (p : ZMod 4),
+    (((3 - p).val % 2 == 0) == ov) = !((p.val % 2 == 0) == ov) := by decide
+
 namespace TangleTrace
 variable {n m : ℕ} {S : Tangle n m}
 
@@ -230,6 +243,22 @@ theorem zmod4_one_sub_add_two (p : ZMod 4) : (1 : ZMod 4) - (p + 2) = (1 - p) + 
 /-- Adjacent-B arithmetic on ports: two ports past `3 - p` is `3 - (p + 2)`. -/
 theorem zmod4_three_sub_add_two (p : ZMod 4) : (3 : ZMod 4) - (p + 2) = (3 - p) + 2 := by
   revert p; decide
+
+/-- A joint always pairs an over dart with an under dart.
+
+The diagram loses the crossing when it is smoothed, but the over/under distinction survives: each
+joint has one over end and one under end, so it can be carried down the smoothing tree. -/
+theorem joint_flips_over (T : TangleTrace S) (d : Dart n) (h : T.choice d.1 ≠ none) :
+    IsOverDart S (T.localInterior d) = !IsOverDart S d := by
+  obtain ⟨v, p⟩ := d
+  cases hc : T.choice v with
+  | none => exact absurd hc h
+  | some s =>
+    cases s with
+    | adjacentA =>
+      simpa [IsOverDart, localInterior, hc, adjacentA] using over_flip_A (S.over v) p
+    | adjacentB =>
+      simpa [IsOverDart, localInterior, hc, adjacentB] using over_flip_B (S.over v) p
 
 /-- A crossing cannot host a single hole: two ports away from a black hole sits a white one.
 
