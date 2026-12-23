@@ -183,5 +183,7 @@ the thread of life.
 
 Copyright (c) 2026 T. J. Willis.
 
-Released under the [MIT License](LICENSE).
+The software is released under the [MIT License](LICENSE). The companion
+book is licensed under [CC BY 4.0](book/LICENSE.md), except where otherwise
+credited. Software code listings retain the MIT License.
 Dependencies retain their respective licenses.
