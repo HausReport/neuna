@@ -9,6 +9,9 @@
 \makeindex[title=Subject Index]
 \makeindex[name=notation,title=Index of Notation]
 \makeindex[name=declarations,title=Index of Lean Declarations,columns=1]
+% csquotes must precede biblatex: both define \@quotelevel, and biblatex
+% only defers to csquotes if csquotes is already loaded.
+\usepackage{csquotes}
 \usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
 \addbibresource{references.bib}
 \AtBeginBibliography{\raggedright}
