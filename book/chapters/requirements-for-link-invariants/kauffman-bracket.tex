@@ -4,9 +4,14 @@
 
 Every requirement in this chapter has a worked instance, and the instance is
 the Kauffman bracket.  The derivation below is deliberately small: two
-crossing-free tangles, three geometric identities that need no algebra to
-believe, two unspecified weights, and one equation.  The bracket is what
-happens when the equation is solved.
+crossing-free tangles, three geometric identities that need no algebra to believe,
+two unspecified weights, and one equation.  The bracket is what happens when
+the equation is solved.
+
+The algebra is elementary, but it is easy to lose one's place in it.  So this
+section goes slowly, and it writes out every product rather than summarising
+the work in a single line.  Nothing below needs more than multiplying out
+parentheses and substituting three identities.
 
 \subsection{Two elementary tangles}
 \label{subsec:bracket-two-tangles}
@@ -70,53 +75,211 @@ carry formal weights $a$ and $b$,
 \end{equation}
 and that a disjoint circle contributes a multiplicative factor $\delta$, so
 that the third identity of \eqref{eq:bracket-geometric-identities} reads
-$E_i^2 = \delta E_i$ in the algebra.
+$E_i^2 = \delta E_i$ in the algebra.  Read $R_i$ as a bookkeeping device: it
+records that crossing $i$ has two resolutions and that we intend to keep both,
+with weights.
 
-Expanding both sides of the braid-like third move and collecting terms, the
-unit term and the mixed products cancel, and the three remaining groups each
-produce a multiple of $E_1-E_2$:
+Three conventions have to be fixed before any multiplication, and each of them
+is a place where readers lose their footing.
+
+\emph{The strands.}  From here on everything lives on three strands, so a
+tangle has three points at the top and three at the bottom.  In this setting
+$I$ means the identity tangle, three strands running straight down, and it is
+the unit: $IX=XI=X$ for every three-strand tangle $X$.  The two-strand picture
+of $I$ in \cref{subsec:bracket-two-tangles} is the same symbol used on the
+smaller object.
+
+\emph{The order of multiplication.}  The product $XY$ is the tangle obtained
+by stacking $X$ above $Y$ and joining the ends.  This is associative, and it
+is \emph{not} commutative: $E_1E_2\neq E_2E_1$, because the two cup-caps use
+overlapping pairs of strands.  The consequence matters: in the computation
+below we may not collect factors into powers, and we must form all eight
+products one at a time.
+
+\emph{What is being computed.}  The product $R_1R_2R_1$ is the state sum of
+the three-crossing tangle $\sigma_1\sigma_2\sigma_1$.  It carries one product
+per choice of smoothing at each crossing, and since there are three crossings
+and two choices at each, there are eight of them.  These eight products are
+the eight leaves the earlier sections counted.
+
+With the first two factors,
 \[
-\begin{aligned}
-R_1R_2R_1-R_2R_1R_2
-={}& \underbrace{a^2b(E_1-E_2)}_{\text{linear terms}}
-+ \underbrace{ab^2(E_1^2-E_2^2)}_{\text{squares}}
-+ \underbrace{b^3(E_1E_2E_1-E_2E_1E_2)}_{\text{triple products}}\\
-={}& \bigl(a^2b+ab^2\delta+b^3\bigr)(E_1-E_2)\\
-={}& b\bigl(a^2+ab\delta+b^2\bigr)(E_1-E_2).
-\end{aligned}
+    (aI+bE_1)(aI+bE_2)
+    = a^2I + abE_1 + abE_2 + b^2E_1E_2 ,
 \]
+where the four products are $(aI)(aI)$, $(aI)(bE_2)$, $(bE_1)(aI)$ and
+$(bE_1)(bE_2)$.  No identity of
+\eqref{eq:bracket-geometric-identities} applies yet, so $E_1E_2$ stays as
+written.
 
-So the third move is satisfied by this linear model precisely when
+Now multiply by the third factor.  Each of the four terms above meets both
+terms of $(aI+bE_1)$, giving eight products, grouped here by which term they
+start from:
+\begin{equation}
+\label{eq:bracket-left-expansion}
+\begin{aligned}
+(a^2I + abE_1 + abE_2 + b^2E_1E_2)(aI + bE_1)
+={}&
+   a^3I + a^2bE_1
+ && (a^2I\cdot aI,\ a^2I\cdot bE_1)\\
+&{}+ a^2bE_1 + ab^2E_1^2
+ && (abE_1\cdot aI,\ abE_1\cdot bE_1)\\
+&{}+ a^2bE_2 + ab^2E_2E_1
+ && (abE_2\cdot aI,\ abE_2\cdot bE_1)\\
+&{}+ ab^2E_1E_2 + b^3E_1E_2E_1
+ && (b^2E_1E_2\cdot aI,\ b^2E_1E_2\cdot bE_1).
+\end{aligned}
+\end{equation}
+Two of the products involve the same tangle $E_1$, so collecting them gives
+\begin{equation}
+\label{eq:bracket-left-collected}
+    R_1R_2R_1
+    = a^3I + 2a^2bE_1 + a^2bE_2 + ab^2E_1^2 + ab^2E_1E_2 + ab^2E_2E_1
+      + b^3E_1E_2E_1 .
+\end{equation}
+The other side is the same computation with the labels $1$ and $2$
+interchanged throughout:
+\begin{equation}
+\label{eq:bracket-right-collected}
+    R_2R_1R_2
+    = a^3I + 2a^2bE_2 + a^2bE_1 + ab^2E_2^2 + ab^2E_1E_2 + ab^2E_2E_1
+      + b^3E_2E_1E_2 .
+\end{equation}
+
+\subsection{Subtracting, term by term}
+\label{subsec:bracket-subtraction}
+
+Nothing is gained by subtracting these two displays in one gesture.  Put the
+basis words in a column and read off the coefficients instead;
+\cref{tab:bracket-expansion} does exactly that, and every entry in it can be
+checked against \eqref{eq:bracket-left-collected} and
+\eqref{eq:bracket-right-collected}.  A word missing from a row does not occur
+in that expansion, which is why those entries are zero.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+basis word & in $R_1R_2R_1$ & in $R_2R_1R_2$ & difference \\
+\midrule
+$I$          & $a^3$   & $a^3$   & $0$ \\
+$E_1$        & $2a^2b$ & $a^2b$  & $a^2b$ \\
+$E_2$        & $a^2b$  & $2a^2b$ & $-a^2b$ \\
+$E_1^2$      & $ab^2$  & $0$     & $ab^2$ \\
+$E_2^2$      & $0$     & $ab^2$  & $-ab^2$ \\
+$E_1E_2$     & $ab^2$  & $ab^2$  & $0$ \\
+$E_2E_1$     & $ab^2$  & $ab^2$  & $0$ \\
+$E_1E_2E_1$  & $b^3$   & $0$     & $b^3$ \\
+$E_2E_1E_2$  & $0$     & $b^3$   & $-b^3$ \\
+\bottomrule
+\end{tabular}
+\caption{The two state sums side by side, one row per basis word.  The third
+column is the only one that matters.}
+\label{tab:bracket-expansion}
+\end{table}
+
+Three things are visible in the last column, and each has a reason.
+
+The unit term cancels, because both state sums contain the all-$a$ state
+exactly once, with weight $a^3$.
+
+The two mixed words cancel, because each uses both crossings once: it is
+produced by one factor contributing $a$ and the other two contributing $b$,
+and that happens with the same weight $ab^2$ on both sides.
+
+What survives is the diagonal: the two single-cup-cap words $E_1$ and $E_2$,
+their squares, and the two triple products, each with opposite signs.  Writing
+the survivors out,
+\begin{equation}
+\label{eq:bracket-difference-raw}
+    R_1R_2R_1-R_2R_1R_2
+    = a^2b(E_1-E_2) + ab^2\bigl(E_1^2-E_2^2\bigr)
+      + b^3\bigl(E_1E_2E_1-E_2E_1E_2\bigr).
+\end{equation}
+
+\subsection{Using the three identities}
+\label{subsec:bracket-using-identities}
+
+Now substitute, one identity at a time.  Every group in
+\eqref{eq:bracket-difference-raw} has the shape (something)$\cdot(X_1-X_2)$,
+so each substitution produces the same bracket $E_1-E_2$:
+\begin{align}
+    E_1^2-E_2^2 &= \delta E_1-\delta E_2 = \delta(E_1-E_2),
+    \qquad\text{(squares)}\\
+    E_1E_2E_1-E_2E_1E_2 &= E_1-E_2.
+    \qquad\text{(triple products)}
+\end{align}
+The second line is the pair of identities $E_1E_2E_1=E_1$ and
+$E_2E_1E_2=E_2$ used separately on the two sides, which is why the
+difference of the two triples is again a difference of the same shape.
+Substituting both into \eqref{eq:bracket-difference-raw},
+\[
+    R_1R_2R_1-R_2R_1R_2
+    = \bigl(a^2b + ab^2\delta + b^3\bigr)(E_1-E_2),
+\]
+and factoring $b$ out of the bracket,
+\begin{equation}
+\label{eq:bracket-factored}
+    \boxed{\,R_1R_2R_1-R_2R_1R_2
+    = b\bigl(a^2+ab\delta+b^2\bigr)(E_1-E_2)\,.}
+\end{equation}
+
+The third move requires this difference to vanish.  Since $E_1\neq E_2$ and we
+take $b\neq 0$, that happens exactly when the bracket vanishes:
 \begin{equation}
 \label{eq:bracket-r3-condition}
     \boxed{\,a^2+ab\delta+b^2=0\,.}
 \end{equation}
 
-The condition is not merely sufficient.  In the three-strand algebra the
-elements $E_1$ and $E_2$ are distinct --- its basis is $1$, $E_1$, $E_2$,
-$E_1E_2$, $E_2E_1$ --- so the factorisation makes
-\eqref{eq:bracket-r3-condition} equivalent to the vanishing of the difference,
-for $b\neq 0$.  What looked like a choice of weights is a constraint.
+\begin{remark}[Why the condition is necessary, not just sufficient]
+\label{rem:bracket-condition-necessary}
+The two factors in \eqref{eq:bracket-factored} are not decorations.  A product
+of tangles vanishes only if one of its factors does, and $E_1-E_2$ does not:
+in the three-strand algebra the five words
+\[
+    1,\quad E_1,\quad E_2,\quad E_1E_2,\quad E_2E_1
+\]
+form a basis.  Every longer word reduces by
+\eqref{eq:bracket-geometric-identities} to one of these, and none of them is a
+combination of the others.  So $E_1$ and $E_2$ are genuinely different
+elements, and the weight factor has to carry the whole burden.  What looked
+like a free choice of weights is a constraint.
+\end{remark}
+
+\begin{remark}[A check you can do in your head]
+\label{rem:bracket-numeric-check}
+Put $A=1$, so that $a=b=1$ and $\delta=-2$.  The condition reads
+$1+(-2)+1=0$, and it holds.  Any candidate circle value can be tested this way
+before any algebra is trusted.
+\end{remark}
 
 \subsection{The circle factor}
 \label{subsec:bracket-circle-factor}
 
-Solving \eqref{eq:bracket-r3-condition} for the circle weight, and assuming the
-weights are invertible,
+Solving \eqref{eq:bracket-r3-condition} is now a two-line exercise.  Move the
+two terms that carry no $\delta$ across, then divide:
 \begin{equation}
 \label{eq:bracket-delta}
-    \delta=-\frac{a}{b}-\frac{b}{a}.
+\begin{aligned}
+a^2+ab\delta+b^2=0
+&\;\Longrightarrow\;
+ab\delta=-\bigl(a^2+b^2\bigr)
+&&\text{(move the two terms without $\delta$)}\\
+&\;\Longrightarrow\;
+\delta=-\frac{a^2+b^2}{ab}=-\frac{a}{b}-\frac{b}{a},
+&&\text{(divide by $ab$, then split the fraction)}
+\end{aligned}
 \end{equation}
-Only the ratio $r=a/b$ enters: the condition reads $r^2+r\delta+1=0$, so
-$\delta=-(r+r^{-1})$.  The equation is symmetric in $r$ and $r^{-1}$, which is
-the algebraic shadow of mirror images, and it is homogeneous in $(a,b)$, so one
-normalisation is as good as another.
+with $a,b$ invertible.  Only the ratio $r=a/b$ enters, since the condition
+reads $r^2+r\delta+1=0$ and gives $\delta=-(r+r^{-1})$.  That equation is
+symmetric in $r$ and $r^{-1}$, the algebraic shadow of mirror images, and it
+is homogeneous in $(a,b)$, so one normalisation is as good as another.
 
 The standard choice is
 \[
     a=A,\qquad b=A^{-1},
 \]
-which sets $r=A^2$ and gives the familiar circle factor
+which sets $r=A^2$ and gives
 \begin{equation}
 \label{eq:bracket-kauffman-delta}
     \boxed{\,\delta=-A^2-A^{-2}\,.}
@@ -138,21 +301,40 @@ as the next subsection shows.
 \subsection{The second move gives the same equation}
 \label{subsec:bracket-r2-same-equation}
 
-At a pair of crossings the two crossings have opposite signs, so if the
-positive one is $aI+bE_i$ then the negative one is $bI+aE_i$: the weights are
-crossed.  Composing,
+One convention is needed first.  At a single crossing the two smoothings get
+the weights $a$ and $b$, and which gets which depends on the sign of the
+crossing: at a positive crossing the parallel smoothing takes $a$ and the
+cup-cap takes $b$, while at a negative crossing the roles are exchanged.  The
+reason is that reflecting a crossing exchanges its two smoothings and reverses
+its sign at the same time, so a mirror image swaps $a$ and $b$.
+
+At a pair of crossings the two crossings have opposite signs, so their weights
+are crossed: if the upper one is $aI+bE_i$, the lower one is $bI+aE_i$.  Now
+multiply out, again in full, with the four products named:
 \[
     (aI+bE_i)(bI+aE_i)
-    = ab\,I + \bigl(a^2+b^2+ab\delta\bigr)E_i ,
+    = \underbrace{ab\,I}_{(aI)(bI)}
+    + \underbrace{a^2E_i}_{(bE_i)(aI)}
+    + \underbrace{b^2E_i}_{(aI)(aE_i)}
+    + \underbrace{ab\,E_i^2}_{(bE_i)(aE_i)} .
 \]
-using $E_i^2=\delta E_i$.  The coefficient of $E_i$ is
-\eqref{eq:bracket-r3-condition} again, word for word.  So one equation serves
-both moves, and at the normalisation $a=A$, $b=A^{-1}$ the pair collapses to
+The last term is $ab\,\delta E_i$ by the third identity, so the three
+$E_i$ terms combine into one:
+\begin{equation}
+\label{eq:bracket-r2-product}
+    (aI+bE_i)(bI+aE_i)
+    = ab\,I + \bigl(a^2+b^2+ab\delta\bigr)E_i ,
+\end{equation}
+and the coefficient of $E_i$ is \eqref{eq:bracket-r3-condition} again, word for
+word --- the same three terms, in the same order.
+
+So one equation serves both moves.  At the normalisation $a=A$, $b=A^{-1}$ the
+pair collapses to
 \[
     ab\,I + 0\cdot E_i = I ,
 \]
-since $ab=1$.  The two-crossing tangle's state sum is the identity operator,
-not merely something proportional to it.
+since $ab=1$ and the condition holds.  The two-crossing tangle's state sum is
+the identity operator, not merely something proportional to it.
 
 This is the precise sense in which R2 and R3 reduce to the same skein relation,
 as claimed in \cref{sec:r2-and-smoothing} and \cref{sec:r3-and-smoothing}.  The
@@ -166,7 +348,7 @@ the same coefficient.
 Three things, and they should be kept separate.
 
 \emph{The second and third moves hold for this model.}  R2 collapses to the
-identity, and R3 collapses to zero, on the same condition.  Both are statements
+identity and R3 collapses to zero, on the same condition.  Both are statements
 about the state sum of a neighbourhood, and both are established by the algebra
 above rather than by inspection of finitely many diagrams.
 
@@ -196,7 +378,7 @@ without verifying the history.  Polynomial regressions are kernel-checked in
 
 \paragraph{Check.}
 \texttt{book/code/r3\_smoothing\_check.py} expands the two braid words in the
-Temperley--Lieb algebra and verifies the factorisation above in the
-$A$-weighted form.  It compares closed braids, so it confirms the closed
-statement; the open family comparison is still outstanding, as
-\cref{subsec:r3-two-families} records.
+Temperley--Lieb algebra and verifies the factorisation of
+\eqref{eq:bracket-factored} in the $A$-weighted form.  It compares closed
+braids, so it confirms the closed statement; the open family comparison is
+still outstanding, as \cref{subsec:r3-two-families} records.
