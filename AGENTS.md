@@ -17,6 +17,11 @@ Read this file before making changes and revisit it when the task scope changes.
 - The default build checks the Neuna library, Examples, Tests, and the verify-expansion launcher. Example theorems and runtime `#guard` checks are part of this validation.
 - The project is now under git control, on github.
 
+## Commits and authorship
+
+- Author and commit as `T.J. Willis` with no email address (`T.J. Willis <>`). Set both `GIT_AUTHOR_*` and `GIT_COMMITTER_*`; do not fall back to a tool's default identity and do not add a personal address.
+- Keep a `Co-authored-by` trailer naming the agent when an agent wrote the change; the author and committer names stay as above.
+
 ## Layout and namespaces
 
 - `Neuna/` owns the library. Topic modules use nested namespaces under `Neuna`: `GraphTheory`, `Representations`, `Bracket`, `Metrics`, `Algebra`, `CombinatorialMaps`, `KnotUniverses`, and `Topology`; diagnostics live under `Neuna`. The named-knot catalog remains under `Neuna.Knots`.
