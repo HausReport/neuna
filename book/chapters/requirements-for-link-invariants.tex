@@ -1,0 +1,53 @@
+% !TeX root = ../main.tex
+
+\chapter{Requirements for Link Invariants}
+\label{chap:requirements}
+
+An invariant is a function that does not change when the diagram does.  The
+earlier chapters built the objects that such a function is applied to:
+diagrams as four-valent plane maps with crossing data, smoothings as states,
+traces as the intermediate objects that still carry collisions, and the
+smoothing tree as a record of the order in which crossings are erased.  What
+they did not do is say what a function must satisfy in order to be an
+invariant, or why the three Reidemeister moves make three different demands
+on it.
+
+That is the subject of this chapter.  The question is deliberately stated as a
+question about requirements rather than about theorems: given a function $F$
+on smoothing trees, whose range may be a number, a polynomial, a vector or a
+metric, which equalities must $F$ satisfy at a Reidemeister-one curl, at a
+Reidemeister-two pair, and at a Reidemeister-three trigon?  Each move turns
+out to demand something of a different shape.  R1 selects a child of a
+two-leaf tree.  R2 selects one leaf among four.  R3 selects nothing at all:
+it is a cancellation between two families of states, and no leaf of a single
+tree carries the statement.
+
+The chapter proceeds in the order the moves themselves suggest.  Tangles and
+tangle traces are introduced first, because a Reidemeister move is a local
+move and the natural home of a local move is a disk with fixed boundary.  The
+three move sections follow, each stated first for a diagram neighbourhood and
+then re-read for a tangle.  The dictionary between the moves and the
+operations on a Tait graph comes next, followed by the bookkeeping that a
+framed invariant needs, and by the two representations that have carried the
+argument so far: the two-tangle skein, and the Kauffman bracket as its
+worked example.
+
+One warning belongs at the front.  The statements in this chapter are local.
+They identify the equality that a move requires; they do not prove that a
+particular $F$ satisfies it, and they do not prove that a $F$ which satisfies
+all three is a knot invariant unless the framing bookkeeping is also in
+place.  The last section of the chapter says plainly which parts are proved,
+which are checked on finite examples, and which remain requirements.
+
+\input{chapters/requirements-for-link-invariants/what-an-invariant-must-satisfy}%
+\input{chapters/requirements-for-link-invariants/tangles}%
+\input{chapters/requirements-for-link-invariants/r1-and-smoothing}%
+\input{chapters/requirements-for-link-invariants/r2-and-smoothing}%
+\input{chapters/requirements-for-link-invariants/r3-and-smoothing}%
+\input{chapters/requirements-for-link-invariants/reidemeister-moves-for-tangles}%
+\input{chapters/requirements-for-link-invariants/linking-number}%
+\input{chapters/requirements-for-link-invariants/tait-graph-dictionary}%
+\input{chapters/requirements-for-link-invariants/framing-writhe-and-normalization}%
+\input{chapters/requirements-for-link-invariants/the-state-sum}%
+\input{chapters/requirements-for-link-invariants/kauffman-bracket}%
+\input{chapters/requirements-for-link-invariants/what-the-checks-establish}%

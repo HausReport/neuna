@@ -1,0 +1,34 @@
+% !TeX root = ../../main.tex
+\section{Linking Number}
+\label{sec:linking-number}
+
+\sectiontodo[author=TJW]{Write this section as the first complete example: a
+function of oriented diagrams that meets all three move requirements without
+any smoothing-tree machinery.  Keep it short.  The point is contrast, not
+computation.}
+
+Before the three move requirements are met by anything algebraic, they are met
+by a number.  For an oriented two-component link, count the crossings at which
+the two components meet, with the sign of the crossing, and halve the total.
+The result is the linking number of the two components.  It is unchanged by
+all three Reidemeister moves, and the reason in each case is visible at the
+crossing: R1 contributes no crossing between the two components, R2 contributes
+two crossings of opposite sign, and R3 permutes three crossings without
+changing their signed total.
+
+This is worth stating early for two reasons.  It shows that the requirements
+of \cref{sec:invariance-requirements} are not vacuous, and it shows that a
+function can meet them without being computed from a state sum.  The linking
+number is an endpoint functional in the sense of that section: it never looks
+inside a tree.
+
+The invariance of the linking number under the three moves is classical.  The
+library computes the number and proves its parity, but does not formalise the
+move invariance. \classicalresult
+
+\paragraph{Lean.}
+\leanref{Neuna.Metrics.linkingNumber} is the half signed sum over the
+crossings shared by two components, with
+\leanref{Neuna.Metrics.twice_linkingNumber} and
+\leanref{Neuna.Metrics.signedCrossingSum_even} recording the integrality that
+makes the halving legitimate.

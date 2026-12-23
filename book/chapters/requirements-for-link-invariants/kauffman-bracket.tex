@@ -1,0 +1,29 @@
+% !TeX root = ../../main.tex
+\section{The Kauffman Bracket}
+\label{sec:kauffman-bracket}
+
+\sectiontodo[author=TJW]{Write the bracket as the worked instance of the three
+requirements: R2 and R3 hold, R1 fails by a framing factor, and the Jones
+polynomial is the normalised result.  Use the library's conventions
+(\(\delta=-A^2-A^{-2}\), unknot \(1\)) rather than restating them.}
+
+Every requirement in this chapter has a worked example, and the example is the
+Kauffman bracket.  At an R2 pair the mixed terms cancel through the loop
+relation.  At an R3 trigon the difference between the two braid words vanishes
+through the same relation.  At an R1 curl the bracket is multiplied by a
+framing factor, which is exactly the failure that
+\cref{sec:framing-and-writhe} repairs.  The three moves therefore divide the
+bracket's behaviour into the part that is invariant and the part that is
+bookkeeping.
+
+The section should also be explicit about what a computation can and cannot
+show.  A terminal state sum evaluates a particular expansion; it does not
+verify that the expansion came from a smoothing history, and it does not prove
+invariance for other functionals.
+
+\paragraph{Lean.}
+\leanref{Neuna.Metrics.kauffmanBracket?} computes the reference value and
+\leanref{Neuna.Metrics.bracketOfExpansion?} evaluates supplied terminal data
+without verifying the history.  Polynomial regressions are kernel-checked in
+\texttt{Tests/Polynomials.lean}; the Jones conversion is in
+\texttt{Neuna/Metrics/JonesPolynomial.lean}.

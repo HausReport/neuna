@@ -1,0 +1,24 @@
+% !TeX root = ../../main.tex
+\section{Framing, Writhe and Normalization}
+\label{sec:framing-and-writhe}
+
+\sectiontodo[author=TJW]{Write this section before the bracket section.  It
+carries the one piece of bookkeeping that the three move sections deliberately
+postpone, and without it the chapter cannot state a link invariant at all.}
+
+A curl changes the writhe.  Add a positive curl to a diagram and the signed
+crossing count goes up by one; add a negative curl and it goes down by one.
+R2 and R3 leave the writhe alone.  So a function that is invariant under R2 and
+R3 but not under R1 is not yet a link invariant, and the standard repair is to
+normalise by a power of a framing variable whose exponent is the writhe.
+
+The section has to do three things.  It must define the writhe carefully, since
+the count is once per crossing and not once per encounter.  It must show which
+moves preserve it and which do not.  And it must present the normalisation as a
+bookkeeping device rather than a geometric one: the correction does not explain
+why R1 holds, it records what R1 costs.
+
+\paragraph{Lean.}
+\leanref{Neuna.Metrics.writhe} is the raw signed total, and
+\leanref{Neuna.Metrics.writhe?} rejects malformed input.  The library does not
+formalise the move-by-move writhe behaviour.

@@ -1,0 +1,32 @@
+% !TeX root = ../../main.tex
+\section{What the Checks Establish}
+\label{sec:what-the-checks-establish}
+
+\sectiontodo[author=TJW]{Keep this section short and blunt.  It is the
+chapter's honesty clause, and it should be easy to update as obligations are
+discharged.  Consider a small table: claim, status, where checked.}
+
+The chapter mixes three kinds of evidence, and it is worth separating them
+before anyone quotes a result out of context.
+
+\emph{Kernel-checked finite statements} are exact.  When a polynomial value or
+a collision count is checked by \lean{decide}, the statement holds for the
+object named and for nothing else.  It is a regression, not a theorem about all
+diagrams.
+
+\emph{Runtime checks} are weaker still.  A \lean{guard} or a Python script
+confirms that a computation returns what the author expected on the examples
+chosen.  It is evidence about the implementation, and it is silent about the
+mathematics.
+
+\emph{General statements} are the ones the chapter argues for: the collision
+lemma, the R2 identity leaf, the R3 family cancellation.  Each is stated with
+its hypotheses and its local scope.  None of them is a proof that a particular
+functional is a link invariant, and none of them covers geometric isotopy.
+
+The obligations still open at the time of writing are the trigon criterion of
+\cref{conj:trigon-criterion}, the tangle readings of the three moves in
+\cref{sec:reidemeister-for-tangles}, and the general tree-functional
+conditions that the move sections leave as definitions rather than theorems.
+A reader who needs a knot invariant today should treat the bracket and Jones
+sections as the working answers and the rest as the reason they work.
