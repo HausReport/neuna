@@ -1,0 +1,123 @@
+% !TeX root = ../../main.tex
+\section{The Three Reidemeister Moves}
+\label{sec:reidemeister-moves}
+
+\Cref{sec:spatial-realization-of-diagrams} showed that a diagram together
+with a choice of heights determines a link, and that deforming the heights
+within a fixed crossing assignment gives an ambient isotopy.  The converse
+direction is what makes diagrams a usable representation: two diagrams of
+isotopic links need not be related by an isotopy that preserves the crossing
+assignment, because a strand can be pulled over or under another without
+changing anything topological.  The diagrams themselves change, and the
+changes are of finitely many local kinds.
+
+Reidemeister's theorem says that the local kinds can be reduced to three.
+Before stating it, fix what a move is.
+
+\begin{definition}[Move]
+\label{def:reidemeister-move}
+Let $D$ and $D'$ be diagrams that agree outside an embedded closed disk
+$C\subset\mathbb{R}^2$.  We say that $D$ and $D'$ are related by \emph{a
+move in $C$} if $C\cap D$ and $C\cap D'$ are carried to one another by
+orientation-preserving homeomorphisms of $C$ that agree on $\partial C$.
+\end{definition}
+
+The three moves are named after the region the changed part encloses: a
+\emph{curl} enclosing a monogon, a \emph{pair of crossings} enclosing a bigon,
+and a \emph{triangle of crossings} enclosing a trigon.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \foreach \x/\lab in {0/R1, 3.4/R2, 6.8/R3} {
+    \draw[auxiliary] (\x,0) rectangle ++(2.4,2.4);
+    \node at (\x+1.2,1.2) {\lab};
+  }
+\end{tikzpicture}
+\caption{The three Reidemeister moves, drawn without orientations: a curl, a
+pair of crossings, and a triangle of crossings.  Each is a local change inside
+a disk whose boundary is fixed.}
+\label{fig:reidemeister-moves}
+\end{figure}
+
+\missingfigure[author=TJW]{Replace the placeholder boxes of
+\cref{fig:reidemeister-moves} with the three unoriented moves in the book's
+diagram style, changing disk marked and crossings numbered left to right.
+This is the figure the whole book refers back to, so build it once and reuse
+it: \texttt{styles/neuna-diagrams.sty} has the strand and crossing-gap
+styles.}
+
+\begin{theorem}[Reidemeister \cite{reidemeister1927knoten}]
+\label{thm:reidemeister}
+Two diagrams represent isotopic links if and only if one may be carried to the
+other by a planar isotopy and a finite sequence of moves of the three kinds of
+\cref{def:reidemeister-move}. \classicalresult
+\end{theorem}
+
+The forward direction is the useful one.  It replaces an arbitrary
+three-dimensional deformation by a list of local rewrites, and it is what makes
+it possible to ask whether a function of diagrams is an invariant: the
+function must be unchanged by each rewrite, and the list of rewrites is finite
+and explicit.  \Cref{chap:requirements} is devoted to that question, and its
+main observation is that the three rewrites make demands of three different
+shapes.
+
+\subsection{Orientations and a generating set}
+\label{subsec:moves-orientation-convention}
+
+The three moves of \cref{fig:reidemeister-moves} are drawn without
+orientations.  A link diagram is oriented whenever its components are, and an
+oriented move is a move whose two sides are drawn with consistent arrows.  Once
+arrows are recorded, each type splits: there are four oriented versions of
+\cref{def:reidemeister-move}'s curl, four of its pair, and eight of its
+triangle, sixteen in all.
+
+We will not treat sixteen moves.  Following Polyak
+\cite{polyak2010minimal}, the book works with the four moves
+$\Omega_{1a}$, $\Omega_{1b}$, $\Omega_{2a}$ and $\Omega_{3a}$: one curl of
+each handedness, one pair, and the \emph{cyclic} triangle, whose three strands
+run consistently around the trigon.  These four generate the other twelve, so
+invariance under the four implies invariance under all sixteen, and no smaller
+set does the job.  Polyak's theorems, the reason the braid-like triangle is a
+more expensive choice, and the limits of the reduction are recorded in
+\cref{sec:generating-sets}.
+
+Two conventions follow, and they hold for the rest of the book.
+\begin{itemize}
+  \item $R1$, $R2$, $R3$ name the three \emph{types}.  A statement about $R3$
+        is a statement about the triangle, not about one orientation of it.
+  \item $\Omega_{1a}$--$\Omega_{3h}$ name \emph{oriented schemas} in Polyak's
+        numbering.  When a proof depends on the arrows, the schema is named.
+\end{itemize}
+
+The distinction matters because the local analyses later in the book are
+stated with the inherited orientation, crossing by crossing.  They are
+therefore already statements about schemas rather than about unoriented types,
+which is the granularity \cref{sec:generating-sets} needs; the reduction to
+four moves applies to them without further qualification.
+
+\begin{remark}[Why the types are not equally hard]
+\label{rem:moves-three-difficulties}
+A curl involves one crossing, a pair involves two, and a triangle involves
+three.  On a diagram that difference is quantitative.  At the level of
+smoothings it is qualitative: the first move selects a child, the second
+selects a leaf, and the third selects nothing at all.  That observation is the
+subject of \cref{chap:requirements} and is stated there as
+\cref{rem:three-shapes}.
+\end{remark}
+
+\paragraph{Lean.}
+The library formalizes the deletion side of the first move on oriented
+Gauss-code diagrams: \leanref{Neuna.Representations.removeR1?} removes a
+combinatorial curl when \leanref{Neuna.Representations.R1Applicable} holds,
+and \leanref{Neuna.Representations.removeR1_wellFormed} and
+\leanref{Neuna.Representations.removeR1_component_count} record what the
+deletion preserves.  These are combinatorial statements about one crossing.
+The library has no relation corresponding to \cref{thm:reidemeister}, and no
+structural moves of the second and third types.
+
+\checkcitation[author=TJW]{Verify the volume, page range and DOI for
+\cite{reidemeister1927knoten} against the publisher; only author, title,
+journal and year have been checked.  Decide whether the book should also cite
+Reidemeister's 1932 \emph{Knotentheorie}, which is the reference many readers
+will know.}
