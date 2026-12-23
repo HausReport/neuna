@@ -238,6 +238,45 @@ theorem r3a_high_black_holes :
     Examples.Tangles.R3aHigh.blackAt1.WhiteHole (0, 1) := by
   decide
 
+/-! ### Black at 1, white at 2 and 3
+
+The strand `b → a` visits crossing 1 twice and holds both holes; the other two strands are
+short. This is the state where one strand owns every port of a crossing. -/
+
+/-- `b → 1 → 2 → 3 → 1 → a`: ten darts, two of them boundary ends. -/
+theorem r3a_high_kww_walk_b_to_a :
+    (Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.walkPrefix 5 (.inr 5)).darts =
+      [.inr 5, .inl (0, 3), .inl (0, 0), .inl (1, 2), .inl (1, 1),
+        .inl (2, 3), .inl (2, 2), .inl (0, 1), .inl (0, 2), .inr 0] := by
+  decide
+
+/-- `d → 2 → c`, a single white joint. -/
+theorem r3a_high_kww_walk_d_to_c :
+    (Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.walkPrefix 2 (.inr 3)).darts =
+      [.inr 3, .inl (1, 0), .inl (1, 3), .inr 4] := by
+  decide
+
+/-- `f → 3 → e`, a single white joint. -/
+theorem r3a_high_kww_walk_f_to_e :
+    (Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.walkPrefix 2 (.inr 1)).darts =
+      [.inr 1, .inl (2, 1), .inl (2, 0), .inr 2] := by
+  decide
+
+/-- The two holes at crossing 1 survive, one of each colour, both on the `b → a` strand. -/
+theorem r3a_high_kww_collisions :
+    Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.collisionCount = 2 ∧
+    Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.collisionJoints =
+      {{(0, 0), (0, 3)}, {(0, 1), (0, 2)}} ∧
+    Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.BlackHole (0, 0) ∧
+    Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.WhiteHole (0, 1) := by
+  decide
+
+/-- Every interior dart of the `b → a` strand is paired, so the strand is representable. -/
+theorem r3a_high_kww_b_to_a_pairs :
+    (Examples.Tangles.R3aHigh.blackAt1WhiteAt2WhiteAt3.walkPrefix 5 (.inr 5)).endedAtBoundary =
+      true := by
+  decide
+
 /-- An unsmoothed crossing is never a collision site. -/
 theorem r3a_high_root_has_no_collisions :
     Examples.Tangles.R3aHigh.original.collisionCount = 0 := by

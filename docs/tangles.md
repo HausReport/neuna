@@ -66,6 +66,17 @@ model, the Python fixtures and the book cannot drift apart.
   need not agree, and the correspondence is deferred until a worked example
   pins it.
 - **Planarity is not required** of the source for the code's purposes.
+- **In a complete state every visit is a turn.** Once a crossing is smoothed its joint
+  uses adjacent ports, never the opposite pair (`complete_state_turns`), so no strand
+  passes straight through a smoothed crossing. A leaf word therefore lists *joints*, not
+  over/under passages; a strand can visit one crossing twice and hold both of its joints.
+  `R3aHigh` with black at 1 and white at 2 and 3 shows this: the strand `b → a` is a chain
+  of four joints and owns all four ports of crossing 1.
+- **Dart parity of an open strand.** Interior darts pair up at joints, so a strand's dart
+  count has the parity of its number of boundary ends. Every open strand in all eight
+  states of `R3aHigh` has exactly two boundary ends and an even dart count, and its two
+  ends point the same way exactly when its hole count is odd. The parity of holes is easy;
+  the count of boundary ends is the unproved block-size-two invariant.
   `IsDiskPlanar` remains available as a certificate but is not a hypothesis.
 
 ## Source data and disk admissibility

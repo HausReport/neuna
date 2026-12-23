@@ -247,6 +247,14 @@ computed fact: with the face `a,1,b,a` taken as the black reference face, the bl
 smoothing at crossing 1 is `adjacentB`, the one that joins the two black faces. It splits
 `d,a,b,e` into the sink strand `d → b` and the source strand `a → e`. -/
 def blackAt1 : TangleTrace diagram := original.smooth 0 .adjacentB rfl
+/-- Black at crossing 1, then white at crossings 2 and 3.
+
+White at crossing 2 is `adjacentB` and white at crossing 3 is `adjacentA` under the same
+reference face, because `blackPairs` is `(B, A, B)`. The strand `b → a` then holds all four
+ports of crossing 1, so it turns there twice and carries both holes. -/
+def blackAt1WhiteAt2WhiteAt3 : TangleTrace diagram :=
+  ((original.smooth 0 .adjacentB rfl).smooth 1 .adjacentB (by decide)).smooth 2 .adjacentA
+    (by decide)
 end R3aHigh
 
 end Examples.Tangles

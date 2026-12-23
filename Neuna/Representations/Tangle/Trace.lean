@@ -200,6 +200,29 @@ theorem black_hole_partner (T : TangleTrace S) (d : Dart n) (h : T.BlackHole d) 
 theorem white_hole_partner (T : TangleTrace S) (d : Dart n) (h : T.WhiteHole d) :
     S.incoming (.inl (T.localInterior d)) = false := h.1.2.trans h.2
 
+/-- An adjacent pairing never uses the opposite port. -/
+theorem adjacentA_ne_opposite_port : ∀ q : ZMod 4, (1 - q : ZMod 4) ≠ q + 2 := by decide
+
+/-- An adjacent pairing never uses the opposite port. -/
+theorem adjacentB_ne_opposite_port : ∀ q : ZMod 4, (3 - q : ZMod 4) ≠ q + 2 := by decide
+
+/-- In a complete state no strand passes straight through a crossing: every visit is a turn.
+
+The strand still visits the crossing, but it leaves by an adjacent port, so the crossing is a
+joint rather than a passage. This is why a leaf word lists joints and not over/under
+passages. -/
+theorem complete_state_turns (T : TangleTrace S) (d : Dart n) (h : T.choice d.1 ≠ none) :
+    T.localInterior d ≠ opposite d := by
+  obtain ⟨v, p⟩ := d
+  unfold localInterior
+  cases hc : T.choice v with
+  | none => exact absurd hc h
+  | some s =>
+    intro he
+    cases s with
+    | adjacentA => exact adjacentA_ne_opposite_port p (congrArg Prod.snd he)
+    | adjacentB => exact adjacentB_ne_opposite_port p (congrArg Prod.snd he)
+
 /-- A crossing the trace has not smoothed cannot host a collision. -/
 theorem not_collision_at_unsmoothed (T : TangleTrace S) (d : Dart n)
     (h : T.choice d.1 = none) : ¬ T.CollisionAt d := fun hc => hc.1 h
