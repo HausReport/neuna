@@ -89,6 +89,18 @@ canonical start is the earlier end rather than a free choice. -/
 #guard (parseTangleCode "[[a'b']]").map printTangleCode = .ok "[[a'b']]"
 #guard (parseTangleCode "[[ab],[cd]]").map printTangleCode = .ok "[[ab],[cd]]"
 
+/-! ## The boundary index bridge
+
+Labels run clockwise from `a`, indices counterclockwise, so for `m = 3` the six labels
+sit at indices `a = 0`, `b = 5`, `c = 4`, `d = 3`, `e = 2`, `f = 1`. -/
+
+#guard TangleCodeIO.boundaryIndex 3 ⟨'a', 0⟩ = 0
+#guard TangleCodeIO.boundaryIndex 3 ⟨'b', 0⟩ = 5
+#guard TangleCodeIO.boundaryIndex 3 ⟨'c', 0⟩ = 4
+#guard TangleCodeIO.boundaryIndex 3 ⟨'d', 0⟩ = 3
+#guard TangleCodeIO.boundaryIndex 3 ⟨'e', 0⟩ = 2
+#guard TangleCodeIO.boundaryIndex 3 ⟨'f', 0⟩ = 1
+
 /-! ## The label order is positional, not lexicographic -/
 
 #guard TangleCodeIO.Label.position ⟨'a', 0⟩ = 0

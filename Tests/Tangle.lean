@@ -8,6 +8,7 @@ module
 public import Examples.Tangles
 public import Tests.FiniteFixtures
 public import Neuna.Representations.GaussDart.Basic
+public import Neuna.Representations.Tangle.Sign
 import all Examples.Tangles
 import all Tests.FiniteFixtures
 import all Mathlib.Data.List.Defs
@@ -404,5 +405,21 @@ theorem closed_collision_multiset : closedState.collisionMultiset =
     (([0, 0, 2] : List Nat) : Multiset Nat) := by decide +kernel
 
 theorem curl_over_preserved : Examples.Tangles.Curl.diagram.over 0 = false := by decide
+
+/-! ### Crossing signs computed from the local arrows
+
+`signOf` reads a crossing's sign off `over` and the inherited arrows.  These two
+theorems pin the convention: it reproduces the signs recorded as data in both Polyak
+drawings, `+ - +` and `+ + -`. -/
+
+theorem r3aHigh_computed_signs :
+    ∀ v : Fin 3,
+      Examples.Tangles.R3aHigh.signs v = signOf Examples.Tangles.R3aHigh.diagram v := by
+  decide +kernel
+
+theorem r3aLow_computed_signs :
+    ∀ v : Fin 3,
+      Examples.Tangles.R3aLow.signs v = signOf Examples.Tangles.R3aLow.diagram v := by
+  decide +kernel
 
 end Tests.Tangle

@@ -26,15 +26,22 @@ is deferred, not dropped.
 (`curl_contract`) but not for the whole diagram. Needs a lemma relating
 `encounters (D.set ci x)` to `encounters D ++ x`; with that, the result should be short.
 
-**The crossing-sign identity.** `sign v = f (over v, incoming v)` on the four ports of
-`v`, i.e. the sign is the orientation of the ordered pair (over-passage direction,
-under-passage direction) in the clockwise port frame. Holds in `R3aHigh`; not proved.
-Until it is, `signs` stays source data and the tangle code keeps its `+`/`-` per visit.
+**Crossing signs.** `signOf` in `Tangle/Sign.lean` computes the sign from `over` and
+`incoming`: port zero north, ports clockwise, entry port is the incoming dart, sign is
+the determinant of the ordered pair (over direction, under direction). `Tests/Tangle.lean`
+proves it reproduces the recorded signs of `R3aHigh` (`+ - +`) and `R3aLow` (`+ + -`).
+Since `Tangle` carries no sign field, the identity is now a definition rather than a
+conjecture. Still open: that the definition agrees with the standard oriented crossing
+sign of an underlying drawing, which needs the geometric realization the model does not
+claim.
 
 **Port assignment, and the round-trip theorem.** The convention is settled: at each
 crossing the first encountered passage takes ports 0 and 2, the second takes 1 and 3
 with its entry fixed by the crossing sign, and renumbering ports is a canonical
-labelling choice rather than geometry. What is outstanding is the proof. The statement
+labelling choice rather than geometry. One piece of the model has to be kept in view
+when building it: strands are the orbits of `d ↦ opposite (edge d)` on interior darts,
+terminating at boundary darts, so the reconstruction has to build `edge` such that those
+orbits are the code's strands. What is outstanding is the proof. The statement
 to prove: reconstructing a dart map from a code yields a map isomorphic to the original
 as a combinatorial map, up to an independent cyclic relabelling of the ports at each
 crossing. Not literal equality of labels. The case table relating sign to entry port is

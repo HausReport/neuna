@@ -200,9 +200,15 @@ reverses the sign.  So the second passage enters at the one of `1`, `3` for whic
 > the orientation of the ordered pair (over-passage direction, under-passage direction),
 > taken in the clockwise port frame, equals the crossing's recorded sign.
 
-Which case that is in a given example depends on which passage is over and on the sign
-convention, so the case table is an implementation detail rather than part of the
-specification; it must be pinned against `R3aHigh` before it is trusted.
+The case table is no longer open.  In the model a dart's `incoming` flag says the strand
+points toward the incident vertex, so **the entry port of a passage is the port whose
+dart is incoming**, and the exit is the opposite port.  Port zero is taken north and the
+ports run clockwise, matching `TangleMap.capRotation`, and the sign is the determinant of
+the ordered pair (over direction, under direction).  `Neuna/Representations/Tangle/Sign.lean`
+defines this as `signOf`, and `Tests/Tangle.lean` proves it reproduces the signs recorded
+as data in both Polyak drawings, `+ - +` for the high one and `+ + -` for the low one.
+Rotating the local frame moves port zero and leaves the sign unchanged, so the choice of
+zero is immaterial.
 
 This is a **canonical labelling convention, not a geometric placement decision**: port
 numbering is arbitrary up to a cyclic relabelling at each crossing.
@@ -229,6 +235,11 @@ As in `docs/tangles.md`, restated so this document stands alone. With `k = 2m`,
 (2m)` index order is counterclockwise from `a`, so `index 0..5 = a, f, e, d, c, b` on
 the disk; the Python sibling project starts at `d`. Compare through the bridge, never
 by assuming the two orders agree.
+
+The bridge is arithmetic: labels run clockwise and indices counterclockwise, so the label
+at position `p` is boundary index `2m − p`, with `a` at index zero.
+`TangleCodeIO.boundaryIndex` computes it, and for `m = 3` the labels `a, b, c, d, e, f`
+land on indices `0, 5, 4, 3, 2, 1`.
 
 ## 8. Tangle-trace code
 

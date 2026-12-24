@@ -55,6 +55,19 @@ namespace TangleCodeIO
 /-- Position of a label in the label order `a, b, …, z, a1, b1, …, z1, a2, …`. -/
 def Label.position (l : Label) : ℕ := l.suffix * 26 + (l.letter.toNat - 97)
 
+/-- The boundary index of a labelled end.
+
+Labels run clockwise from `a` while `Fin (2m)` indices run counterclockwise, so position
+`p` sits at index `2m - p`, with `a` at index zero.  This is the bridge `docs/tangles.md`
+warns about: the Python sibling project rotates its boundary array to start at the
+smallest non-negative angle, which puts a different label at index zero.
+-/
+def boundaryIndex (m : ℕ) (l : Label) : ℕ := (2 * m - Label.position l) % (2 * m)
+
+/-- A label among the first `2m` yields an index below `2m`. -/
+theorem boundaryIndex_lt {m : ℕ} (hm : 0 < m) (l : Label) : boundaryIndex m l < 2 * m :=
+  Nat.mod_lt _ (Nat.mul_pos (by decide) hm)
+
 /-- Read a maximal run of ASCII digits onto an accumulator. -/
 def readDigits (acc : ℕ) : List Char → ℕ × List Char
   | [] => (acc, [])
