@@ -1,0 +1,50 @@
+% !TeX root = ../../main.tex
+\section{Analysis of R1}
+\label{sec:analysis-of-r1}
+
+Consider the oriented R1 tangle
+\[
+  r = [a\,O_1^-\,U_1^-\,b] .
+\]
+One smoothing produces a single arc containing two orientation collisions,
+\[
+  [a\,\bullet\,\circ\,b] ,
+\]
+and the other produces a trivial arc together with an oriented circle,
+\[
+  [[a,b],[+]] .
+\]
+Working through the two oriented R1 generators by hand gives the following
+provisional identities, using our current child-ordering convention.
+\begin{align*}
+  \Omega_{1a}\colon &\quad
+    F([a\,\bullet\,\circ\,b]) \star F([[a,b],[+]]) = F([a,b]), \\[2pt]
+  \Omega_{1b}\colon &\quad
+    F([[a,b],[-]]) \star F([a\,\bullet\,\circ\,b]) = F([a,b]).
+\end{align*}
+Introduce the abbreviations
+\[
+  \begin{aligned}
+    I &:= F([a,b]), &
+    C &:= F([a\,\bullet\,\circ\,b]), \\
+    P &:= F([[a,b],[+]]), &
+    N &:= F([[a,b],[-]]).
+  \end{aligned}
+\]
+Then the two R1 requirements reduce to
+\[
+  \boxed{\, C \star P = I = N \star C \,} .
+\]
+This resembles the familiar left and right inverse pattern.
+
+One warning belongs here, because the resemblance is strong and the hypotheses
+are thin.  A left inverse and a right inverse are equal only where there is
+enough structure to compare them, and $(X,\star)$ at this point is a magma: with
+no associativity there is no licence to rebracket, and with no identity element
+there is nothing for $I$ to be an identity of.  The boxed pair is what R1
+yields at this stage, and it is all that R1 yields at this stage.
+
+The hand-derived identities assume that the two collision-bearing children
+represent the same decorated trace for evaluation purposes.  The precise
+embedding, smoothing conventions and operand ordering should be verified before
+formal publication.
