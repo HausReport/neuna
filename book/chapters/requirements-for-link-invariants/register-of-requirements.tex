@@ -1,0 +1,67 @@
+% !TeX root = ../../main.tex
+\section{A Register of Requirements}
+\label{sec:register}
+
+The chapter states one requirement at a time and the requirements are of
+several different kinds, so it is worth having them in one place before the
+arguments begin.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.21\textwidth}p{0.53\textwidth}p{0.17\textwidth}@{}}
+\toprule
+Requirement & What it asks of $F$ & Where \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Well-definedness: what the input is}}\\[2pt]
+Traces, not descriptions & A trace read from either end is one trace, so $F \circ \operatorname{rev} = F$. & \cref{sec:traversal-reversal} \\
+Planar isotopy & Moving the diagram without changing its crossings changes nothing. & \cref{sec:working-locally} \\
+Isolated circles & The two directions of a free circle take one value: $P = N$. & \cref{sec:orientation-of-an-isolated-circle} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{The three moves}}\\[2pt]
+$R1$ & One crossing.  Under the recursive hypothesis it reads $C \star P = I = N \star C$. & \cref{sec:analysis-of-r1} \\
+$R2$ & Two crossings.  An identity of connectivities among four leaves; the two orientations give two equations, whose right-hand sides need not agree. & \cref{sec:r2-and-smoothing} \\
+$R3$ & Three crossings.  No leaf is selected: the requirement is a cancellation between two families of states. & \cref{sec:r3-and-smoothing} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Hypotheses on the algebra, and what each one costs}}\\[2pt]
+Recursive evaluation & A fixed ordered operation folds each node: $F(\langle L,R\rangle) = F(L) \star F(R)$. & \cref{sec:recursive-hypothesis} \\
+Commutativity & Buys nothing here and costs the mirror: a commutative $\star$ cannot separate a knot from its mirror image. & \cref{sec:reflection-and-crossing-switches} \\
+Associativity and a two-sided identity & Forces $P = N$, so the two directions of an isolated circle cannot be told apart. & \cref{sec:principal-result} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The three blocks are not the same kind of statement, which is why they are
+separated.  The first is not really a requirement on $F$ at all but a
+condition on what counts as its input: it says which descriptions name the
+same trace, and a function that broke it would not be a function of traces.
+The second block is the topological content of the chapter and is not
+negotiable.  The third block is a set of choices, each buying something and
+each costing something, and every cost is stated as a theorem in the section
+named beside it.
+
+\Cref{rem:three-shapes} records a different fact about the same three moves:
+not what each one demands, but how many leaves of a tree the demand can reach.
+The two tables are complementary and neither replaces the other.
+
+\paragraph{Names for particular traces.}
+The sections that follow give short names to particular crossing-free
+decorated traces, so that an equality between their values reads as an
+equality between elements of $X$ rather than as a statement about pictures.
+The convention is deliberate.  The codomain is abstract, and a notation that
+named the topology at every turn would invite the reader to assume structure
+on $X$ that nothing has established; a short name keeps the equation honest
+about how little is known.  The four needed for the analysis of $R1$ are:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Name & Trace & Introduced \\
+\midrule
+$I$ & $[a,b]$ & \cref{sec:geometric-identity} \\
+$C$ & $[a\,\bullet\,\circ\,b]$ & \cref{sec:analysis-of-r1} \\
+$P$ & $[[a,b],[+]]$ & \cref{sec:analysis-of-r1} \\
+$N$ & $[[a,b],[-]]$ & \cref{sec:analysis-of-r1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Later sections extend the convention as they need further traces, and add
+their names here or there as the argument requires.
