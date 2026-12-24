@@ -15,10 +15,14 @@ Kauffman bracket is the worked example: it is assembled from the two choices
 at a crossing and from the loop count at a leaf.  Whether anything else is
 assembled the same way is the question.
 
-The section fixes notation and states the questions.  It does not answer
-them.  Two of the three candidate statements below are expected to be
-immediate once the setting is right; the third is expected to be false as
-stated and to need repair.  None is proved here.
+The section fixes notation, fixes the domain, and states the questions.  It
+does not answer the questions about the moves; those begin with
+Reidemeister one.  One convention and one derived property do need to be
+settled first, because every later statement depends on them: the domain is
+the tree labelled by smoothings rather than by channels
+(\cref{rem:ab-domain}), and the independence of a node's value from its
+position is a consequence of invariance under the smoothing order rather than
+an assumption (\cref{prop:interchange}).
 
 \subsection{The object}
 
@@ -57,30 +61,143 @@ $u_A$ and $u_B$ obtained by the $A$- and $B$-smoothing at $c$,
 
 The leaf value $\ell$ may depend on the whole leaf, and so may depend on its
 component count, its collision structure, its boundary pairing and its
-carried over/under data.  The combining map $\kappa_c$ is required to be the
-same at every node that resolves $c$, and is allowed to depend only on the
-crossing, not on the node's position in the tree or on how many crossings
-remain.  That requirement is what gives the definition content:
+carried over/under data.  The combining map $\kappa_c$ is indexed by the
+crossing and not by the node, so it is the same at every node that resolves
+$c$.
 
-\begin{remark}[Recursion without uniformity is vacuous]
-\label{rem:recursion-vacuous}
-If the combining map were allowed to depend on the node, every tree functional
-would be recursive: set $\kappa_u(a,b) = F(u)$ for each $u$ and ignore the
-arguments.  The constraint in \cref{def:recursive-functional} is therefore the
-\emph{uniformity} of $\kappa_c$, not the existence of a recursive description.
-Any statement below that omits the uniformity requirement holds for all $F$
-and says nothing.
+\begin{remark}[Why the index is the crossing]
+\label{rem:why-crossing-index}
+Indexing $\kappa$ by the crossing is what makes \cref{def:recursive-functional}
+a rule rather than a lookup.  If $\kappa$ were allowed to depend on the node,
+every tree functional would be recursive: set $\kappa_u(a,b) = F(u)$ for each
+$u$ and ignore the arguments.  Nothing about \emph{recursion} would then be
+being said, and the two sections that follow would have no hypothesis to work
+with.
+\end{remark}
+
+\subsection{Order of smoothing}
+
+A smoothing tree records an order as well as a set of smoothings.  For a
+trace with crossings $c_1,\dots,c_n$, an \emph{order} is a permutation
+$\sigma$ of them, and the tree of $\sigma$ smooths $c_{\sigma(1)}$ at its
+first step, $c_{\sigma(2)}$ at its second, and so on.  Two orders of the same
+trace produce different trees with the same leaves: the leaves are the
+complete states, which do not depend on the order.
+
+Nothing so far forces the value at the root to be the same for two orders.
+That equality is the first genuine condition on a recursive functional, and
+it is the condition that makes the recursion well defined rather than merely
+specified.
+
+\begin{definition}[Order invariant]
+\label{def:order-invariant}
+A recursive $F$ is \emph{order invariant} if for every trace and every two
+orders of its unsmoothed crossings, the trees of the two orders have equal
+images under $F$.
+\end{definition}
+
+\begin{proposition}[Interchange]
+\label{prop:interchange}
+A recursive $F$ is order invariant if and only if, for every two crossings
+$c,d$ and every quadruple of values $w,x,y,z$ occurring as the leaf values of
+a two-crossing square,
+\[
+  \kappa_c\bigl(\kappa_d(w,x),\,\kappa_d(y,z)\bigr)
+  \;=\;
+  \kappa_d\bigl(\kappa_c(w,y),\,\kappa_c(x,z)\bigr),
+\]
+where the four leaves are read as $c$ with $d$ in the orders $AA,AB,BA,BB$.
+\end{proposition}
+
+\begin{proof}
+Two orders differing by one adjacent transposition differ in exactly one
+square of the two trees: everything above the square, and every subtree below
+it, is the same in both.  The two computed values are therefore the two sides
+of the displayed identity, so order invariance at that pair of orders is that
+identity, which gives the forward implication.
+
+For the converse, any two orders are joined by a sequence of adjacent
+transpositions, and each step preserves the root value by the identity, so
+the root values agree pairwise and hence overall.
+\end{proof}
+
+\begin{corollary}[A node's value does not depend on its position]
+\label{cor:state-well-defined}
+Let $F$ be recursive and order invariant, let $u$ be a node, and let two
+trees both contain a node smoothing the same set of crossings to the same
+choices.  Then the two nodes have equal values.
+\end{corollary}
+
+\begin{proof}[Sketch]
+The value of a node is computed from the leaves below it, and below it the
+only thing that varies between the two trees is the order of the crossings
+still unsmoothed there.  Applying \cref{prop:interchange} to that order gives
+the equality.
+\end{proof}
+
+\begin{remark}[Position independence is derived, not assumed]
+\label{rem:no-uniformity-axiom}
+\Cref{cor:state-well-defined} is the statement that a node's value depends
+neither on where the node sits in the tree nor on how many crossings remain.
+It is not assumed in \cref{def:recursive-functional}; it follows from order
+invariance.  What a recursive functional is asked to satisfy is therefore the
+interchange identity, which relates different crossings to one another, and
+not a uniformity condition on $\kappa_c$ alone.  A condition on $\kappa_c$
+alone would be satisfied by any $\kappa$, since $\kappa_c$ is a single map.
+\end{remark}
+
+\subsection{The domain: smoothings, not channels}
+
+Each node of a smoothing tree resolves a crossing in one of two ways, and
+each way can be named twice.  It can be named by its smoothing, $A$ or $B$,
+or by the channel it follows, black or white, which is the same name only up
+to the checkerboard colouring of the crossing.  The two trees differ: the
+channel tree's labels depend on a colouring that the diagram does not carry,
+and the smoothing tree's do not.
+
+\begin{remark}[The domain is fixed]
+\label{rem:ab-domain}
+Throughout the sections that follow, the domain of $F$ is the smoothing tree:
+each node is labelled by the smoothing chosen at the crossing it resolves.
+The channel tree is not a domain, and no statement below refers to a
+colouring.
+\end{remark}
+
+Fixing the domain in this way settles one proposed condition by removing it.
+
+\begin{remark}[Colouring independence is discharged by the domain]
+\label{rem:colouring-discharged}
+For a functional on smoothing trees, exchanging the two colours changes no
+label, so there is nothing for the functional to be invariant under; the
+condition holds by construction.  A residual condition remains and is worth
+stating: the leaf value $\ell$ must not refer to a colouring either, since a
+leaf that carried checkerboard data would reintroduce the exchange through
+$\ell$ rather than through the labels.
+\end{remark}
+
+There is a second, less obvious reason for the choice.
+
+\begin{remark}[The channel domain would force commutativity]
+\label{rem:kw-forces-commutative}
+Suppose instead that the domain were the channel tree.  Exchanging the two
+colours leaves the diagram unchanged, so $F$ would have to agree on the two
+channel trees, and under that exchange the two children of every node swap.
+The recursion at a crossing would then read
+$\kappa_c(F(u_B), F(u_A)) = \kappa_c(F(u_A), F(u_B))$, that is,
+$\kappa_c$ would have to be commutative at every crossing.  Nothing in the
+Kauffman bracket or in the moves suggests that, and the smoothing domain
+leaves it free.
 \end{remark}
 
 \subsection{What is not assumed}
 
-The following are deliberately left out of \cref{def:recursive-functional};
-each could be added later, and each addition would have to be justified
-separately.
+The following are deliberately left out of \cref{def:recursive-functional}
+and of \cref{def:order-invariant}; each could be added later, and each
+addition would have to be justified separately.
 
 \begin{remark}[Properties not assumed]
 \label{rem:not-assumed}
-The section assumes no tree functional is
+The section assumes no recursive functional is
 \begin{enumerate}
   \item associative, in the sense that the bracketing of the combining maps
         is irrelevant;
@@ -91,12 +208,11 @@ The section assumes no tree functional is
 \end{enumerate}
 The last two are not assumptions but a refusal to assume: a result that needs
 $F$ to ignore some nodes and a result that needs $F$ to see them are both
-allowed to be interesting.
+allowed to be interesting.  Commutativity is kept out deliberately; see
+\cref{rem:kw-forces-commutative}.
 \end{remark}
 
 \subsection{The question}
-
-The scope of the section is one requirement, applied three times.
 
 \begin{remark}[Scope]
 \label{rem:scope-r123}
@@ -110,85 +226,92 @@ records what the alternative costs.
 \begin{definition}[Compatibility and preclusion]
 \label{def:compatibility}
 Let $Y$ be a property of tree functionals.  Say that $Y$ is \emph{compatible
-with invariance} if some recursive $F$ satisfies the R1, R2 and R3
-requirements and has $Y$.  Say that $Y$ is \emph{precluded} if no such $F$ has
-$Y$.
+with invariance} if some recursive, order-invariant $F$ satisfies the R1, R2
+and R3 requirements and has $Y$.  Say that $Y$ is \emph{precluded} if no such
+$F$ has $Y$.
 \end{definition}
 
-Fixing the setting in this way makes the guiding question of the section
-answerable in principle, one property at a time:
-\begin{quote}
-For a given $Y$, is $Y$ compatible with invariance, and does invariance
-preclude $Y$?
-\end{quote}
-Both halves matter.  A property that is precluded tells us what an invariant
-cannot be; a property that is compatible but unforced tells us what the
+The guiding question is then answerable one property at a time: for a given
+$Y$, is $Y$ compatible with invariance, and does invariance preclude $Y$?
+Both halves matter.  A property that is precluded says what an invariant
+cannot be; a property that is compatible but unforced says what the
 requirements leave open.
 
-\subsection{Three candidate statements}
+\subsection{Two candidate statements, and three counts}
 
-The three statements below were proposed from examples rather than derived.
-They are recorded here, in the order of increasing suspicion, so that the
-next pieces of the section have something to aim at.
+The statements below were proposed from examples rather than derived.  They
+are recorded in the order of increasing suspicion so that the next pieces
+have something to aim at.  A third candidate, invariance under the exchange
+of the two colours, is gone: \cref{rem:colouring-discharged} removes it.
 
-\begin{conjecture}[Colouring independence]
-\label{conj:colouring}
-Let $F$ be recursive and let two assignments of black and white to the
-regions of a diagram differ by the global exchange of the two colours.  Then
-the two trees induced by the two assignments have equal images under $F$.
-\end{conjecture}
+Three different quantities are at stake in the first statement, and the
+distinction is easy to lose.
 
-The statement is intended as a condition of well definedness rather than as a
-theorem about invariants: the colouring of a diagram is not part of the
-diagram, so a functional that changed under the exchange would be a
-functional of the colouring.  Two things must be checked before the
-conjecture can even be stated properly.  The colouring has to exist, which
-for a diagram in a disk is a question about the region adjacency graph rather
-than about the crossings, and it has to be unique up to the global exchange,
-which can fail when that graph is disconnected, in which case each component
-may be exchanged independently and the claim is about every combination.
-Neither check is in place in this section.
+\begin{remark}[Three counts]
+\label{rem:three-counts}
+\leavevmode
+\begin{enumerate}
+  \item The \emph{crossing count} $n(D)$ of the presented diagram.  A
+        Reidemeister-one move changes it by one.
+  \item The \emph{crossing number} $c(L)$ of the link, the least crossing
+        count over all diagrams of $L$.  It is an invariant, and it is a
+        minimum rather than a count.
+  \item The \emph{linking number} $\operatorname{lk}(L)$ of a two-component
+        oriented link, half the sum of the signs of the crossings at which the
+        two components meet.  A Reidemeister-one move adds a self-crossing of
+        one component, and a Reidemeister-two move adds a cancelling pair, so
+        neither can change it.
+\end{enumerate}
+The first is invisible to an R1-invariant functional and the third is not,
+which is why a functional that encodes the linking number is compatible with
+invariance while a functional that reports the crossing count is not.  For a
+one-component link the place of the linking number is taken by the writhe,
+which is the sum of all signs, and which R1 does change; that is
+\cref{conj:writhe}.
+\end{remark}
 
 \begin{conjecture}[The crossing count is not seen]
 \label{conj:crossings}
-Let $F$ be recursive and R1-invariant, and let $D$ be a diagram.  Then for
-every natural number $k$ there is a diagram $D_k$ with $n(D_k) = n(D) + k$
-crossings and $F(D_k) = F(D)$.
+Let $F$ be recursive and order invariant, and R1-invariant.  Then for every
+diagram $D$ and every natural number $k$ there is a diagram $D_k$ of the same
+link with $n(D_k) = n(D) + k$ and $F(D_k) = F(D)$.
 \end{conjecture}
 
-If it holds, the crossing count of the presented diagram is not a function of
-$F$: the fibres of $F$ are infinite in the crossing direction.  The expected
-argument is a single observation, that R1 may be iterated, and the content of
-the conjecture is therefore entirely in the hypotheses, not in the proof.  A
-distinction is worth keeping: the conjecture denies that $F$ sees the
-crossing count \emph{of the diagram in hand}.  It does not deny that $F$ may
-equal the crossing number of the link, which is an invariant, and it is the
-crossing number rather than the crossing count that a classifying function
-would want.
+The expected argument is a single observation, that Reidemeister one may be
+iterated, so the content is entirely in the hypotheses.  Read through
+\cref{rem:three-counts} the conjecture denies that $F$ sees the crossing
+count of the diagram in hand.  It does not deny that $F$ may equal the
+crossing number $c(L)$, which is an invariant, and it does not deny that $F$
+may encode the linking number, which \cref{rem:three-counts} says R1 permits.
 
 \begin{conjecture}[The writhe is not seen]
 \label{conj:writhe}
-Let $F$ be recursive and R1-invariant.  Then $F$ does not determine the
-writhe of the diagram: there are diagrams of equal image and unequal writhe.
+Let $F$ be recursive, order invariant and R1-invariant.  Then $F$ does not
+determine the writhe: there are diagrams of one link, equal image under $F$,
+and unequal writhe.
 \end{conjecture}
 
-This one is expected to hold for the same reason as
-\cref{conj:crossings}, and it is recorded separately because the Kauffman
-bracket is often described as though it did the opposite.  The bracket is not
-R1-invariant; its change at a curl is a power of the variable, and that power
-is exactly the writhe.  So the honest statement is two-sided: R1-invariance
-is incompatible with seeing the writhe, and the bracket is the standard
-example of a quantity whose failure of R1-invariance is precisely a writhe
-factor.  Whether the factor can be carried rather than discarded is
-\cref{sec:framing-and-writhe}'s business, and the answer there is yes, at the
-cost of a framing variable.
+This is the one-component case of \cref{rem:three-counts}, and it is recorded
+separately because the Kauffman bracket is often described as though it did
+the opposite.  The bracket is not R1-invariant; its change at a curl is a
+power of the variable, and that power is exactly the writhe.  The honest
+statement is therefore two-sided: R1-invariance is incompatible with seeing
+the writhe, and the bracket is the standard example of a quantity whose
+failure of R1-invariance is precisely a writhe factor.  Whether the factor
+can be carried rather than discarded is \cref{sec:framing-and-writhe}'s
+business, and the answer there is yes, at the cost of a framing variable.
 
 \subsection{What this section does not do}
 
-It establishes no invariant and proves none of the three conjectures.  It
-fixes what a recursive tree functional is, records that recursion without
-uniformity is no constraint at all, and states the three candidate statements
-in a form that can be attacked one at a time.  The next piece has to decide
-what the R1 requirement demands of $\kappa_c$ at a curl, since that is the
-first place where recursion and invariance meet and the first place where a
-$\kappa$ can be forced rather than chosen.
+It proves one thing: that order invariance is equivalent to the interchange
+identity, and that position independence of a node's value follows from it
+(\cref{prop:interchange,cor:state-well-defined}).  It establishes no
+invariant and settles neither conjecture.  What it does settle is the shape
+of the hypothesis the next sections will use, and one convention: the domain
+is the smoothing tree.
+
+The next piece has to decide what the R1 requirement demands of
+$\kappa_c$ at a curl.  That is the first place where recursion and invariance
+meet, the first place where a $\kappa$ can be forced rather than chosen, and
+the first place where the interchange identity has anything to say about a
+move.
