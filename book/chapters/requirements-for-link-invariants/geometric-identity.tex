@@ -1,0 +1,37 @@
+% !TeX root = ../../main.tex
+\section{The Geometric Identity}
+\label{sec:geometric-identity}
+
+Let
+\[
+  I := F([a,b]) .
+\]
+Under compatible end-to-end geometric composition, the trivial arc acts as an
+identity up to isotopy:
+\[
+  T \circ [a,b] \cong T \cong [a,b] \circ T .
+\]
+The relation written $\cong$ is planar isotopy after the joined boundary
+points have been re-marked.  It is stronger than the Reidemeister equivalence
+of \cref{sec:orientation-of-an-isolated-circle}, and the difference matters
+later, when a value has to survive a move rather than a wiggle.
+
+Since the pattern at a boundary vertex is inherited rather than chosen, the
+trivial arc is determined by the diagram it is attached to.  The one written
+above is carried by a diagram whose ends agree with its traversal; a diagram
+whose ends disagree carries $[a',b']$ instead, and its value is $F([a',b'])$.
+
+Consequently, isotopy invariance requires
+\[
+  F(T \circ [a,b]) = F(T) = F([a,b] \circ T) .
+\]
+
+However, this establishes no identity law for an arbitrary operation on $X$.
+The equation is a statement about $F$ evaluated at three diagrams; it does not
+mention an operation on $X$, and it cannot until such an operation has been
+named.
+
+In particular, we must distinguish a possible operation induced by geometric
+composition from the operation used to evaluate smoothing trees.  A law for
+the first says nothing about the second, and the state sum of
+\cref{sec:state-sum} is built from the second.
