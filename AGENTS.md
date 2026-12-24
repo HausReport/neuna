@@ -127,3 +127,10 @@ Read this file before making changes and revisit it when the task scope changes.
 - Domain fixed: `F` acts on smoothing trees labelled A/B, not on channel (k/w) trees. On the channel domain the global colour exchange swaps children at every node, so κ would be forced to commute.
 - Recorded as open: three counts (crossing count of the diagram / crossing number of the link / linking number), and two conjectures — the crossing count is not seen, the writhe is not seen.
 - Next step: what the R1 requirement demands of κ at a curl. Nothing beyond it has been started.
+
+## State of play (2026-12-24)
+
+- Book §VI.2 `orientation-of-an-isolated-circle.tex`: Reidemeister equivalence named; figure-eight zig-zag proves CW and CCW circles are R1-equivalent (two moves, one adding and one removing, on the two different lobes); rotation number separates them so R1 is indispensable; corollary that no invariant sees an unknotted component's orientation. Book 320 pages.
+- Lean: `addR1?` (+ `addR1Positive?`/`addR1Negative?` for Ω1a/Ω1b) in `Neuna/Representations/ReidemeisterOne.lean`, with `nextLabel`, `curl`, `curl_contract`, `addR1_success_iff`, `addR1_none_iff`, plus round-trip examples. NOT proved: `WellFormed` preservation (needs a lemma relating `encounters (D.set ci x)` to `encounters D ++ x`).
+- Open model question: the book never marks an outer face, so the model is sphere-like, in which case the CW/CCW lemma needs no R1 at all. Settle before treating R1 as an independent postulate.
+- `FreeCircleDecoration.forward : Option Bool` has zero readers and zero writers; keep it optional.

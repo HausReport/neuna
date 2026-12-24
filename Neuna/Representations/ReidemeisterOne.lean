@@ -291,4 +291,133 @@ def removeR1Valid? (D : ValidDiagram) (k : ℕ) : Option ValidDiagram :=
   | none => none
   | some E => some ⟨E, removeR1_wellFormed D.property h⟩
 
+/-- Largest crossing label occurring in `D`, or zero when there is none. -/
+def maxLabel (D : Diagram) : ℕ :=
+  (encounters D).foldr (fun e m => max e.crossing m) 0
+
+/-- A crossing label occurring nowhere in `D`. -/
+def nextLabel (D : Diagram) : ℕ := maxLabel D + 1
+
+/-- Every label occurring in a list is at most its folded maximum. -/
+theorem maxLabel_ge_aux (l : List Encounter) :
+    ∀ e ∈ l, e.crossing ≤ l.foldr (fun e m => max e.crossing m) 0 := by
+  induction l with
+  | nil => simp
+  | cons a t ih =>
+    intro e he
+    simp only [List.foldr_cons]
+    rcases List.mem_cons.mp he with rfl | he
+    · exact le_max_left _ _
+    · exact le_trans (ih e he) (le_max_right _ _)
+
+/-- Every occurring label is below the fresh one. -/
+theorem lt_nextLabel {D : Diagram} {e : Encounter} (h : e ∈ encounters D) :
+    e.crossing < nextLabel D := by
+  have := maxLabel_ge_aux (encounters D) e h
+  simp only [nextLabel, maxLabel]
+  omega
+
+/-- The fresh label occurs nowhere. -/
+theorem nextLabel_fresh {D : Diagram} {e : Encounter} (h : e ∈ encounters D) :
+    e.crossing ≠ nextLabel D :=
+  Nat.ne_of_lt (lt_nextLabel h)
+
+/-- The two visits of a monogon on a fresh label, with the requested crossing sign. -/
+def curl (k : ℕ) (s : Sign) : Component :=
+  [⟨k, .over, s⟩, ⟨k, .under, s⟩]
+
+/--
+Insert a monogon into component `ci` at position `i`, using a label absent from `D`.
+
+The two inserted visits are adjacent in the traversal, carry opposite strands and a
+common sign, so the inserted crossing meets the crossing contract of `WellFormed`
+(`curl_contract`).  Preservation of `WellFormed` for the whole diagram is not proved
+here: it needs an ordering lemma relating `encounters (D.set ci x)` to
+`encounters D ++ x`, which this module does not yet supply.  Positions past the end of
+the component and absent component slots are refused.  No renumbering occurs, and no
+geometric Reidemeister equivalence is asserted.
+-/
+def addR1? (D : Diagram) (ci i : ℕ) (s : Sign) : Option Diagram :=
+  match D[ci]? with
+  | none => none
+  | some c =>
+    if i ≤ c.length then
+      some (D.set ci (c.take i ++ curl (nextLabel D) s ++ c.drop i))
+    else none
+
+/-- A freshly inserted monogon meets the crossing contract of `WellFormed`. -/
+theorem curl_contract {k : ℕ} (hk : 0 < k) (s : Sign) :
+    ∀ e ∈ curl k s,
+      0 < e.crossing ∧
+      (curl k s).countP (fun f => decide (f.crossing = e.crossing)) = 2 ∧
+      e.mate ∈ curl k s := by
+  intro e he
+  simp only [curl, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · refine ⟨hk, ?_, ?_⟩ <;> simp [curl, Encounter.mate, Strand.other]
+  · refine ⟨hk, ?_, ?_⟩ <;> simp [curl, Encounter.mate, Strand.other]
+
+/-- Ω1a: add a positively signed curl. -/
+def addR1Positive? (D : Diagram) (ci i : ℕ) : Option Diagram :=
+  addR1? D ci i .positive
+
+/-- Ω1b: add a negatively signed curl. -/
+def addR1Negative? (D : Diagram) (ci i : ℕ) : Option Diagram :=
+  addR1? D ci i .negative
+
+/-- Characterize success of curl insertion exactly, in both directions. -/
+theorem addR1_success_iff (D E : Diagram) (ci i : ℕ) (s : Sign) :
+    addR1? D ci i s = some E ↔
+      ∃ c, D[ci]? = some c ∧ i ≤ c.length ∧
+        E = D.set ci (c.take i ++ curl (nextLabel D) s ++ c.drop i) := by
+  rw [addR1?]
+  split
+  · rename_i hnone
+    simp [hnone]
+  · rename_i c hc
+    by_cases hi : i ≤ c.length
+    · simp only [hi, ↓reduceIte]
+      constructor
+      · intro h
+        exact ⟨c, hc, hi, (Option.some.inj h).symm⟩
+      · rintro ⟨c', hc', hi', rfl⟩
+        rw [hc] at hc'
+        obtain rfl := Option.some.inj hc'
+        simp
+    · simp only [hi, ↓reduceIte]
+      constructor
+      · intro h
+        exact absurd h (by simp)
+      · rintro ⟨c', hc', hi', _⟩
+        rw [hc] at hc'
+        obtain rfl := Option.some.inj hc'
+        omega
+
+/-- Curl insertion is refused exactly at an absent component or an out-of-range position. -/
+theorem addR1_none_iff (D : Diagram) (ci i : ℕ) (s : Sign) :
+    addR1? D ci i s = none ↔ ∀ c, D[ci]? = some c → c.length < i := by
+  rw [addR1?]
+  split
+  · rename_i hnone
+    constructor
+    · intro _ c hc
+      rw [hnone] at hc
+      exact absurd hc.symm (by simp)
+    · intro _; trivial
+  · rename_i c hc
+    by_cases hi : i ≤ c.length
+    · simp only [hi, ↓reduceIte]
+      constructor
+      · intro h; exact absurd h (by simp)
+      · intro hall
+        have := hall c hc
+        omega
+    · simp only [hi, ↓reduceIte]
+      constructor
+      · intro _ c' hc'
+        rw [hc] at hc'
+        obtain rfl := Option.some.inj hc'
+        omega
+      · intro _; trivial
+
 end Neuna.Representations
