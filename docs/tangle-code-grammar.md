@@ -22,7 +22,9 @@ port choice is derived (§6).
 
 ## 1. Lexical rules
 
-- **Boundary labels** are single lowercase letters, `a` to `z`. **[proposed]**
+- **Boundary labels** are one lowercase letter followed by optional decimal digits with
+  no leading zeros: `a`, `b`, …, `z`, `a1`, `b1`, …, `z1`, `a2`, ….  Unbounded in
+  number.  **[settled]**
 - **Crossing labels** are positive decimal integers, no leading zeros, and the
   alphabet is disjoint from the boundary alphabet. **[settled]**
 - **Crossing tokens** are `O`/`U`, then a crossing label, then `+`/`-`. Identical to
@@ -31,24 +33,41 @@ port choice is derived (§6).
 - Structural characters: `[` `]` `,`; prime `'`; a leading `+`/`-` inside a strand is a
   closure marker, never a sign.
 
-### Why labels are one letter, not `[a-z]+[0-9]*`
+### Why digits are safe here, and why there is no cap
 
-Dropping digits from boundary labels was right: with digits allowed, `[a1...]` cannot
-be read. But the multi-letter continuation `a…z, aa, ab, …` is **ambiguous without a
-separator**, because two end tokens may abut with no crossing token between them: a
-crossing-free strand from `a` to `bc` and one from `ab` to `c` would both print as
-`[abc]`. Either every label must be the same width, which the parser cannot know
-before it has counted the ends, or a separator is needed, which gives two spellings of
-everything.
+An earlier draft capped labels at one letter, on the grounds that `a…z, aa, ab, …` is
+ambiguous where two ends abut with no crossing token between them: an arc from `a` to
+`bc` and one from `ab` to `c` both print as `[abc]`.  The observation is correct but it
+was over-generalised twice.
 
-Recommendation: **single letters, `k = 2m ≤ 26`, so `m ≤ 13`**, and revisit
-multi-letter labels when a real tangle needs more than thirteen pairs. This is the one
-place where dropping digits and forbidding whitespace interact, and it is cheaper to
-cap than to design a separator now. **[proposed]**
+First, multi-letter runs are not needed.  A token starts with `[`, `]`, `,`, `O`/`U`
+(a crossing), a letter (an end), or `+`/`-` (a marker, only at the start of a strand);
+**digits never start a token**.  So digits following a letter belong to that letter's
+label and an `O` or `U` terminates it: `[a1b2]` is `a1` then `b2`, and
+`[a1O1+U2-b2']` is `a1`, `O1+`, `U2-`, `b2'`, with one reading each.  Note that `aa`
+is not a label in this scheme — it is the end `a` twice, which validity rejects — so
+the rejected multi-letter continuation does not come back.
 
-Single letters also make the grammar unambiguous everywhere else: after the first end
-token the next character is `'`, a crossing token (`O`/`U`), or `]`, and a letter can
-only be the second end.
+Second, prefix-freeness is sufficient for unique decodability but not necessary, so the
+earlier argument proved less than it claimed: `{a, ab}` is not prefix-free and is
+uniquely decodable, and so is the alphabet above.  What matters is that the first
+character of a token determines its kind.
+
+There is therefore no bound on `m`.  Capping at thirteen boundary pairs for lexical
+reasons would have imposed an incidental limit on the mathematics.
+
+### Labels, indices, and their order
+
+A label names a boundary vertex; an index gives its position in the cyclic order.
+These are different notions and the code keeps them apart, because their orders do not
+coincide.  The **label order** is
+
+    a, b, …, z, a1, b1, …, z1, a2, b2, …, z2, …
+
+that is, by digit suffix as a number with a bare letter counting as suffix zero, then
+by letter.  This is *not* lexicographic order: `a1` sorts before `b` as a string but
+stands at position 27, after `z`.  Wherever this document says "earlier end" it means
+earlier in the label order, never in string order.
 
 ## 2. Grammar
 
@@ -57,8 +76,9 @@ tangle   ::= '[' ( strand ( ',' strand )* )? ']'      -- [] is the empty tangle
 strand   ::= '[' end crossing* end ']'                 -- open: exactly two boundary ends
            | '[' marker crossing+ ']'                  -- closed, with crossings
            | '[' marker? ']'                           -- crossing-free circle, maybe undirected
-end      ::= letter prime?
+end      ::= label prime?
 prime    ::= '\''
+label    ::= [a-z] [0-9]*          -- one letter, optional digit suffix
 crossing ::= ( 'O' | 'U' ) number sign
 marker   ::= '+' | '-'
 ```
@@ -101,9 +121,10 @@ spellings, `[p … q] ≡ [q' … p']`.
    boundary ends, because an open strand's direction is already recorded by its
    primes and a closed strand has no ends to prime. `[+]` is the zero-crossing case of
    `[+O1+U1+]`. **[settled]**
-2. **Canonical start, open strands:** begin at the alphabetically smaller end. Every
-   boundary label occurs once in the code, so no two open strands share a start and
-   this is never a tie. **[settled]**
+2. **Canonical start, open strands:** begin at the end that is earlier in the label
+   order of §1, which is not the lexicographically smaller one.  Every boundary label
+   occurs once in the code, so no two open strands share a start and this is never a
+   tie. **[settled]**
 3. **Canonical start, closed strands:** the crossing sequence is cyclic, so take its
    lexicographically least rotation. **Rotation only, no reversal:** the marker is
    absolute orientation data, so reversing a closed strand gives a different object,
@@ -114,11 +135,13 @@ spellings, `[p … q] ≡ [q' … p']`.
    The asymmetry with open strands is real: an open strand can be read from either
    end, and the primes absorb the reversal, which is exactly why rule 2 is legitimate
    there.
-4. **Sort order:** by kind rank, then by canonical string. Kind rank is open strand,
-   then closed strand with crossings, then crossing-free circle. **[settled]**
+4. **Sort order:** by kind rank, then by position. Kind rank is open strand, then
+   closed strand with crossings, then crossing-free circle. Open strands sort by the
+   label order of their first end, so they come out in boundary order and read
+   correctly; closed strands sort by canonical string, which is the only key available
+   for them and only ever decides among themselves. **[settled]**
    This makes "the first `m` strands are the open ones" a one-line validity check and
-   keeps diffs against `r3_trace_codes.py` readable. Open strands cannot tie under
-   rule 2; the string comparison only ever decides among closed strands.
+   keeps diffs against `r3_trace_codes.py` readable.
 5. **Direction is optional syntax, mandatory under a predicate.** `[]` and, for a
    closed strand, an absent marker, mean "direction unrecorded". A plane model needs
    every circle directed, so the requirement belongs to a predicate such as
@@ -135,10 +158,14 @@ spellings, `[p … q] ≡ [q' … p']`.
 5. `n` is the largest crossing label; `m` is half the number of boundary ends.
 6. The number of open strands equals `m`; the number of ends is `2m`.
 7. A crossing-free circle and a closed strand are the only strands without ends.
-8. Strands are in canonical order, and each strand is in canonical form.
 
-Checks 1–6 are the analogue of `WellFormed`; 7–8 are canonicity. Realizability on the
-disk is not a validity condition of the code any more than it is for the knot code.
+Structural validity is 1–7, the analogue of `WellFormed`.  Realizability on the disk is
+not a validity condition of the code, any more than it is for the knot code.
+
+**Canonicity is a separate question.**  A canonical representation does not require the
+parser to accept only canonical representations.  The parser accepts both spellings of
+an open strand, `[p … q]` and `[q' … p']`, and normalises to §4; whether the input was
+already canonical is a separate predicate, not a precondition for parsing.
 
 ## 6. What is derived, and what is not recorded
 
@@ -206,7 +233,8 @@ that disagrees with the model would be worse than none.
 
 ## 10. Open items
 
-- **[proposed]** single-letter labels with `m ≤ 13`; multi-letter needs a separator.
+- **[settled]** labels are `[a-z][0-9]*` with no bound on `m`, and the label order of §1
+  is positional, not lexicographic.
 - **[proposed]** port pairs per passage by strand order; entry port from the sign.
 - **[open]** trace code header and the binding to a source.
 - **[open]** the isomorphism statement: canonical port assignment yields a map
