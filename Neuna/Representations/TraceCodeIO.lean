@@ -6,6 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.GaussCode
+public import Neuna.Representations.GaussCodeIO
 
 /-!
 # Tangle-trace code: parsing and printing
@@ -125,19 +126,12 @@ def canonicalOrder (code : TraceCode) : TraceCode := code.foldr insertWord []
 
 namespace Internal
 
-/-- Read a maximal run of ASCII digits onto an accumulator. -/
-def readDigits (acc : Nat) : List Char → Nat × List Char
-  | [] => (acc, [])
-  | c :: cs =>
-    if 48 ≤ c.toNat && c.toNat ≤ 57 then readDigits (acc * 10 + (c.toNat - 48)) cs
-    else (acc, c :: cs)
-
 /-- Read a positive crossing label: ASCII digits with a non-zero first digit. -/
 def parseCrossingLabel : List Char → Except String (ℕ × List Char)
   | [] => .error "expected a positive crossing label"
   | c :: cs =>
     if 49 ≤ c.toNat && c.toNat ≤ 57 then
-      return readDigits (c.toNat - 48) cs
+      return Internal.readDigits cs (c.toNat - 48)
     else .error "expected a positive crossing label"
 
 /-- Read one port name. -/

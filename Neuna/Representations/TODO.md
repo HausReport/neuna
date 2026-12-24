@@ -16,13 +16,25 @@ passage, so the flip count is `2k + 1`, odd. So `[s … e]` and `[s' … e']` ar
 realizable spellings and the parser rejects `[s' … e]` and `[s … e']`. This corrects §3,
 which had listed four cases and named two of them holes.
 
-**The code of an example.** Reading `R3aHigh` by hand, walking `edge` then `opposite` and
-taking the primes from `incoming`, gives
-`[[a'O1+O2-d'],[bU1+O3+e],[c'U2-U3+f']]`. It is a regression in `Tests/TangleCode.lean`
-but the walk itself is not implemented in Lean. One loose end: the prose in
-`Examples/Tangles.lean` describes the same three strands — same boundary pairs, same over
-and under patterns — but with the crossing labels shifted by one cyclically. The `edge`
-table is authoritative; either the prose or the drawing's label mapping needs a look.
+**Reading a code off a tangle.** Done: `Tangle/ToCode.lean` walks the strands (`edge`
+from a boundary end, then `opposite` and `edge` from an interior dart), takes primes from
+`incoming`, over and under from port parity against `over`, signs from `signOf`. The two
+examples give `[[a'O1+O2-d'],[bU1+O3+e],[c'U2-U3+f']]` for `R3aHigh` and
+`[[a'O3-O2+d'],[bO1+U2+e],[c'U1+U3-f']]` for `R3aLow`, both derived and both parsing
+again. The parity argument is a theorem there, not an argument on paper.
+
+Two limits. Closed strands are not reported: they need a canonical port relabelling and a
+rotation, and no example has one yet. And the ports reported are the source's own, not
+canonical in the §6 sense.
+
+One loose end resolved: `R3aLow`'s prose in `Examples/Tangles.lean` matches the derived
+code exactly, crossing numbers included, so it is `R3aHigh`'s prose that is displaced —
+same boundary pairs and over/under patterns, crossing numbers shifted by one cyclically.
+The `edge` table is authoritative and the `R3aHigh` docstring needs a look.
+
+A caveat for future tests: `decide +kernel` does not get through the printing pipeline on
+these examples, so `Tests/TangleToCode.lean` uses `#guard`, which the interpreter
+evaluates. The kernel-checked content is the general theorem in `ToCode.lean`.
 
 **Knot and link code.** Implemented and covers the `[+]`/`[-]`/`[]` circle markers, but
 nothing there knows about boundary ends, primes, or strands: see the deferred surgery

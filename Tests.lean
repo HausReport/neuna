@@ -24,3 +24,6 @@ public import Tests.RotationMap
 public import Tests.Tait
 public import Tests.DecoratedTrace
 public import Tests.Tangle
+public import Tests.TangleCode
+public import Tests.TangleToCode
+public import Tests.TraceCode

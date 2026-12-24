@@ -124,6 +124,9 @@ because opposite ports carry opposite arrows (`Tangle.incoming_opposite`).  A st
 which is odd, and the darts at the two ends always point opposite ways.  So the last two
 rows never occur, and the parser rejects them.
 
+The parity step is proved in Lean: `openWord_primes_agree` in
+`Neuna/Representations/Tangle/ToCode.lean`.
+
 The primes therefore carry one bit, not two.  Read `s` to `e`, the prime at `s` is
 `incoming` at `s`, and the prime at `e` is its negation; since those arrows are opposite,
 the two primes are equal.  Reversal flips both, so an open strand has exactly two
@@ -180,8 +183,11 @@ not a validity condition of the code, any more than it is for the knot code.
 
 **Implemented.**  `Neuna/Representations/TangleCodeIO.lean` provides `parseTangleCode`
 and `printTangleCode`, which check 1–8 and normalise to §4, with regressions in
-`Tests/TangleCode.lean`.  Port reconstruction is not implemented: §6 states the
-convention, but nothing builds a dart map from a code yet.
+`Tests/TangleCode.lean`.  The other direction, a code read off a tangle, is `toCode` in
+`Neuna/Representations/Tangle/ToCode.lean`, checked against both Polyak drawings in
+`Tests/TangleToCode.lean`; it reports open strands only, since a closed strand needs a
+canonical port relabelling.  Port reconstruction — a dart map built *from* a code — is
+still missing.
 
 **Canonicity is a separate question.**  A canonical representation does not require the
 parser to accept only canonical representations.  The parser accepts both spellings of
