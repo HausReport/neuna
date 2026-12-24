@@ -1,8 +1,8 @@
 # Tangle and tangle-trace code
 
-Draft for review. **Nothing here is implemented**; no Lean parser, no tests, no book
-section. Tags: **[settled]** agreed in discussion, **[proposed]** my recommendation and
-needs a word from you, **[open]** unresolved.
+**Nothing here is implemented**; no Lean parser, no tests, no book section. Every
+lexical, structural and conventional decision is **[settled]**; only proof obligations
+and one binding remain, listed in §10.
 
 Companion documents: `docs/tangles.md` (conventions the model and the book share),
 `book/code/r3_trace_codes.py` (the trace notation, and 32 golden traces to test
@@ -17,8 +17,8 @@ The code records which strand each boundary end belongs to, the order of crossin
 visits along each strand, over/under per visit, the crossing signs, the direction of
 each closed component, and, through primes, whether the direction of travel at a
 boundary end agrees with that end's dart. It does not record where crossings sit, the
-angle of anything, or which port a passage uses. The first two are presentation; the
-port choice is derived (§6).
+angle of anything, or which port a passage uses. The first two are presentation; the port
+numbering is a canonical convention fixed in §6.
 
 ## 1. Lexical rules
 
@@ -167,33 +167,50 @@ parser to accept only canonical representations.  The parser accepts both spelli
 an open strand, `[p … q]` and `[q' … p']`, and normalises to §4; whether the input was
 already canonical is a separate predicate, not a precondition for parsing.
 
-## 6. What is derived, and what is not recorded
+## 6. Ports, and what is not recorded
 
 Not recorded, and deliberately so:
 
-- **Placement** of crossings and the local rotation at an untouched crossing:
-  presentation. Which strand goes over is recorded; where the crossing sits is not.
-- **Port choice.** At a crossing the two passages always use *opposite* ports, since a
-  passage runs straight through; opposition is the crossing and adjacency is the
-  smoothing. So the pairing is forced, and only two things are conventional: which
-  opposite pair each passage owns, and which port of that pair it enters.
+- **Placement** of crossings, and the local rotation at an untouched crossing:
+  presentation.  Which strand goes over is recorded; where the crossing sits is not.
+- **Port numbers.**  At a crossing the two passages always use *opposite* ports, since a
+  passage runs straight through: opposition is the crossing, adjacency is the
+  smoothing.  The pairing is therefore forced, and only two things are conventional.
+  Both are settled here.
 
-Derivation, for a strand visiting a crossing:
+**The convention. [settled]**  At each crossing, order its two passages by when they are
+encountered: strand order first, then position within the strand's string.  The first
+passage enters at port `0` and leaves at port `2`.  The second passage uses ports `1`
+and `3`.
 
-- **Which pair a passage owns** is fixed by strand order: the first incident passage
-  takes `{0,2}`, the next takes `{1,3}`. **[proposed]** — your rule; I recommend
-  stating it per *passage*, not per strand, because a closed strand can use all four
-  ports of one crossing. **[proposed]**
-- **Which port it enters** is fixed by the crossing sign. This is the point where the
-  other agent was right and I had it backwards: the string gives the direction each
-  passage travels along its strand but not which port it enters, so the sign is the
-  one local bit the crossing supplies beyond strand data. It is **data, not a
-  derived quantity**. Two port choices with a fixed over/under assignment and fixed
-  strand directions have opposite signs, so they are distinguishable only by the sign.
+The second passage's *entry* is not a convention.  Let the first passage be `0 → 2` and
+let the second use `{1,3}`, entering at `1` or at `3`.  Exactly one of those two choices
+reproduces the sign the code records for the crossing, because reversing one passage
+reverses the sign.  So the second passage enters at the one of `1`, `3` for which
 
-The source-level statement `sign v = f (over v, incoming v)` is a different claim at a
-different layer: it is about darts, which the code does not carry. Both can be true.
-`Neuna/Representations/TODO.md` records it as unproved.
+> the orientation of the ordered pair (over-passage direction, under-passage direction),
+> taken in the clockwise port frame, equals the crossing's recorded sign.
+
+Which case that is in a given example depends on which passage is over and on the sign
+convention, so the case table is an implementation detail rather than part of the
+specification; it must be pinned against `R3aHigh` before it is trusted.
+
+This is a **canonical labelling convention, not a geometric placement decision**: port
+numbering is arbitrary up to a cyclic relabelling at each crossing.
+
+**Round-trip property. [settled]**  Reconstructing a dart map from a code with the
+canonical labelling yields a map **isomorphic to the original as a combinatorial map, up
+to an independent cyclic relabelling of the ports at each crossing** — not literal
+equality of port labels.  Consequently `print` then `parse` is the identity on codes,
+while `parse` then `print` preserves the isomorphism class only and may return the port
+numbers shifted.  A test that compares port labels literally is testing the wrong thing.
+
+**Why the sign is data here.**  The string gives each passage's direction *along its
+strand* but not which port it enters, so the sign is the one local bit the crossing
+supplies beyond strand data.  It is data in the code, not a quantity derived from an
+arbitrary port convention.  The source-level statement `sign v = f (over v, incoming v)`
+is a different claim at a different layer, about darts the code does not carry.  Both
+can be true; `Neuna/Representations/TODO.md` records the source-level one as unproved.
 
 ## 7. Boundary layout
 
@@ -233,10 +250,15 @@ that disagrees with the model would be worse than none.
 
 ## 10. Open items
 
+Everything lexical and structural is now settled.  What remains is proof and one
+binding.
+
 - **[settled]** labels are `[a-z][0-9]*` with no bound on `m`, and the label order of §1
   is positional, not lexicographic.
-- **[proposed]** port pairs per passage by strand order; entry port from the sign.
-- **[open]** trace code header and the binding to a source.
-- **[open]** the isomorphism statement: canonical port assignment yields a map
-  isomorphic to the original up to independent cyclic relabelling of ports at each
-  crossing. Needs a proper read of `TangleMap` and `IsDiskPlanar` before it is stated.
+- **[settled]** ports: the first encountered passage takes `0 → 2`, the second takes
+  `{1,3}` with its entry fixed by the sign; the round trip preserves the combinatorial
+  map up to an independent cyclic relabelling at each crossing.
+- **[open]** the trace code header, and how a trace code is bound to its source.
+- **[open]** the proof of the round-trip property, which needs a proper read of
+  `TangleMap` and `IsDiskPlanar`, together with the source-level identity
+  `sign v = f (over v, incoming v)`.

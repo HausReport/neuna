@@ -1,9 +1,10 @@
 Outstanding work in this area, newest first.
 
-**Tangle and tangle-trace code.** Not implemented. The specification is
-`docs/tangle-code-grammar.md`; no Lean parser, no tests, no book section yet. The knot
-and link code (`GaussCodeIO.lean`) is implemented and covers the `[+]`/`[-]`/`[]`
-circle markers, but nothing there knows about boundary ends, primes, or strands.
+**Tangle and tangle-trace code.** Not implemented. The specification is final:
+`docs/tangle-code-grammar.md`, every lexical, structural and conventional decision
+settled. No Lean parser, no tests, no book section yet. The knot and link code
+(`GaussCodeIO.lean`) is implemented and covers the `[+]`/`[-]`/`[]` circle markers, but
+nothing there knows about boundary ends, primes, or strands.
 
 **Knot Gauss code surgery, direction discipline.** `Diagram` records the direction of
 every component that has encounters, in visit order, and of none that has no
@@ -22,9 +23,12 @@ is deferred, not dropped.
 under-passage direction) in the clockwise port frame. Holds in `R3aHigh`; not proved.
 Until it is, `signs` stays source data and the tangle code keeps its `+`/`-` per visit.
 
-**Port assignment from the sign.** The tangle code reconstructs port pairs from strand
-order and derives which port a passage enters from the crossing sign. That is a
-conjecture about `TangleMap` until checked, and it needs the isomorphism statement
-first: canonical port assignment gives a map isomorphic to the original up to an
-independent cyclic relabelling of ports at each crossing. `TangleMap` and
-`IsDiskPlanar` have not been read closely enough to state it.
+**Port assignment, and the round-trip theorem.** The convention is settled: at each
+crossing the first encountered passage takes ports 0 and 2, the second takes 1 and 3
+with its entry fixed by the crossing sign, and renumbering ports is a canonical
+labelling choice rather than geometry. What is outstanding is the proof. The statement
+to prove: reconstructing a dart map from a code yields a map isomorphic to the original
+as a combinatorial map, up to an independent cyclic relabelling of the ports at each
+crossing. Not literal equality of labels. The case table relating sign to entry port is
+an implementation detail and has to be pinned against `R3aHigh`. `TangleMap` and
+`IsDiskPlanar` have not been read closely enough to start.
