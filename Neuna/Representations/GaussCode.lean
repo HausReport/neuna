@@ -342,4 +342,57 @@ empty components remain admissible.
 theorem empty_not_wellFormed : ¬ WellFormed [] := by
   simp [WellFormed]
 
+/--
+Direction of a crossing-free circle, which has no darts to carry one.
+
+Counterclockwise and clockwise are the two planar directions relative to a marked outer
+face.  They are not crossing signs and must not be confused with `Sign`.
+-/
+inductive CircleDir where
+  /-- Counterclockwise traversal. -/
+  | ccw
+  /-- Clockwise traversal. -/
+  | cw
+  deriving Repr, DecidableEq
+
+/-- Number of crossing-free components, each represented by an empty component. -/
+def freeCircleCount (D : Diagram) : ℕ := (D.filter (·.isEmpty)).length
+
+/--
+A diagram together with a direction for each of its crossing-free components.
+
+`Component` is a list of encounters, so an isolated circle is an empty component and has
+nowhere to record a direction.  The direction is metadata about the component, as free
+circle metadata is in `TraceSource.circles`, and is kept in a list indexed by the
+crossing-free components in order of appearance.  Raw `Diagram` data therefore cannot
+distinguish a clockwise circle from a counterclockwise one; only this wrapper can.
+-/
+structure DirectedDiagram where
+  /-- The underlying Gauss data. -/
+  diagram : Diagram
+  /-- One entry per crossing-free component, in order; `none` means undirected. -/
+  dirs : List (Option CircleDir) := []
+  deriving Repr, DecidableEq
+
+/-- Forget all circle directions. -/
+def DirectedDiagram.forget (D : DirectedDiagram) : Diagram := D.diagram
+
+/-- The direction list has one entry per crossing-free component. -/
+def DirectedDiagram.Consistent (D : DirectedDiagram) : Prop :=
+  D.dirs.length = freeCircleCount D.diagram
+
+/-- Every crossing-free component carries a direction. -/
+def DirectedDiagram.Directed (D : DirectedDiagram) : Prop :=
+  ∀ d ∈ D.dirs, d.isSome
+
+/-- Forgetting directions identifies the two directions of an isolated circle. -/
+theorem forget_ignores_circle_dir :
+    DirectedDiagram.forget ⟨[], [some .ccw]⟩ = DirectedDiagram.forget ⟨[], [some .cw]⟩ :=
+  rfl
+
+/-- The directed data does distinguish them. -/
+theorem circle_dir_distinguishes :
+    (⟨[], [some .ccw]⟩ : DirectedDiagram) ≠ ⟨[], [some .cw]⟩ := by
+  simp
+
 end Neuna.Representations

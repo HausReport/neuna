@@ -134,3 +134,17 @@ Read this file before making changes and revisit it when the task scope changes.
 - Lean: `addR1?` (+ `addR1Positive?`/`addR1Negative?` for Ω1a/Ω1b) in `Neuna/Representations/ReidemeisterOne.lean`, with `nextLabel`, `curl`, `curl_contract`, `addR1_success_iff`, `addR1_none_iff`, plus round-trip examples. NOT proved: `WellFormed` preservation (needs a lemma relating `encounters (D.set ci x)` to `encounters D ++ x`).
 - Open model question: the book never marks an outer face, so the model is sphere-like, in which case the CW/CCW lemma needs no R1 at all. Settle before treating R1 as an independent postulate.
 - `FreeCircleDecoration.forward : Option Bool` has zero readers and zero writers; keep it optional.
+
+## Plane model: directed crossing-free circles (2026-12-24)
+
+Decision: move to the plane.  `[+]` = counterclockwise circle, `[-]` = clockwise, `[]` = unrecorded.
+
+- `CircleDir` (ccw|cw) and `freeCircleCount` in `Neuna/Representations/GaussCode.lean`.
+- `DirectedDiagram` = `{diagram : Diagram, dirs : List (Option CircleDir)}` — a wrapper, NOT a change to
+  `Component`, following the `DiagramState`/`TraceSource` house style.  `Consistent`, `Directed`, `forget`,
+  `forget_ignores_circle_dir` (rfl), `circle_dir_distinguishes`.
+- `parseDirectedCode` / `printDirectedCode` in `GaussCodeIO.lean`.  The old `parseCode` still REJECTS `[+]`
+  rather than silently dropping the marker.  Tests in `Tests/DirectedCircles.lean`.
+- Tangle side: `FreeCircleDecoration.IsDirected` in `DecoratedTrace.lean` (storage already existed).
+- Correction recorded in the book: R1 stays independent in BOTH models via writhe; the sphere only removes the
+  rotation-number argument, since rho is defined only mod 2 there.  Kinked vs plain unknot is the sphere-safe witness.

@@ -107,10 +107,38 @@ the marked face and is not a planar isotopy; the reconstruction by R1 in
 \cref{lem:circle-orientations} is what remains.
 
 The earlier chapters do not single out an outer face, so the model as it stands
-is closer to the sphere than to the plane with a marked face.  That choice is
-not cosmetic: it decides whether \cref{lem:circle-orientations} is a move
-requirement or an isotopy triviality, and therefore whether R1 can be used as
-an independent postulate at all.  It is left open here.
+is closer to the sphere than to the plane with a marked face.  That choice
+decides what \cref{lem:circle-orientations} is worth, but it decides less than it
+looks.  On the sphere the lemma is an isotopy triviality, and the rotation
+number of \cref{def:rotation-number} is no longer available: the tangent bundle
+of the sphere is not trivial, so only $\rho \bmod 2$ is meaningful, and modulo
+two the two circles agree.
+
+What the sphere does \emph{not} remove is the independence of R1.  Writhe is
+unchanged by planar isotopy, R2 and R3 and changes under R1, so no combination of
+the other three moves relates a kinked circle, of writhe $\pm1$, to a plain one,
+of writhe $0$, in either model.  The two circles of
+\cref{lem:circle-orientations} are therefore a \emph{rotation-number} witness to
+the independence of R1 and not its only witness; the kinked unknot against the
+plain unknot is the witness that survives on the sphere.
+
+\subsection*{Recording a direction in the code}
+
+An oriented diagram orients every component, whether or not it carries a
+crossing, so an isolated circle in the plane is an oriented circle and its
+direction is part of the diagram, not a refinement of it.  A code that lists each
+component as a sequence of encounters records the direction of every component
+that has encounters, in the order of its visits, and records none for a component
+that has none: a crossing-free component is the empty list and there is no order
+to read.  Its direction is metadata about that component rather than part of a
+traversal.
+
+The syntax therefore writes $[+]$ for a counterclockwise circle and $[-]$ for a
+clockwise one, next to $[]$ for a circle whose direction is unrecorded.  The same
+markers apply to tangle codes, whose crossing-free components are the free
+circles carried alongside the boundary.  Forgetting the marker sends both $[+]$ and
+$[-]$ to $[]$, and that collapse is exactly what
+\cref{lem:circle-orientations} shows to be invisible to an invariant.
 \end{remark}
 
 \begin{corollary}[No invariant sees an unknotted component's orientation]

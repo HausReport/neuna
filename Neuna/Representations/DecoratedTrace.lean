@@ -258,4 +258,12 @@ theorem local_collision_count (v : Fin n) (s : TraceSmoothing) :
   s.collisionPorts_card _ (fun p => S.consistent.2 (v, p))
 
 end DecoratedTrace
+/-- The decoration records a direction for its free circle. -/
+def FreeCircleDecoration.IsDirected (d : FreeCircleDecoration) : Prop := d.forward.isSome
+
+/-- An undecorated free circle is not directed. -/
+theorem freeCircleDecoration_default_not_directed :
+    ¬ FreeCircleDecoration.IsDirected {} := by
+  simp [FreeCircleDecoration.IsDirected]
+
 end Neuna.Representations

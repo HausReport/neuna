@@ -242,4 +242,96 @@ function performs no filesystem operations.
 -/
 def stateToJsonString (S : DiagramState) : Except String String := do
   return (← stateToJson S).compress
+/--
+Parse a component through its closing bracket, also reporting a crossing-free
+component's direction.  `[+]` is counterclockwise, `[-]` clockwise, `[]` undirected.
+Encounter syntax is as in `Internal.component`; the two parsers share it in spirit but
+are kept separate so that the undirected entry point keeps rejecting direction markers
+it could not represent.
+-/
+def Internal.componentD :
+    Nat → List Char → Except String (Component × List (Option CircleDir) × List Char)
+  | 0, _ => .error "component parser exhausted input bound"
+  | _+1, [] => .error "unterminated component"
+  | _+1, ']' :: cs => .ok ([], [none], cs)
+  | _+1, '+' :: ']' :: cs => .ok ([], [some .ccw], cs)
+  | _+1, '-' :: ']' :: cs => .ok ([], [some .cw], cs)
+  | fuel+1, p :: cs => do
+    let strand ← if p == 'O' then pure Strand.over else if p == 'U' then pure Strand.under
+      else throw "expected O or U encounter"
+    let first ← match cs with | c :: _ => pure c | [] => throw "missing crossing label"
+    unless '1' ≤ first && first ≤ '9' do
+      throw "expected positive ASCII label without leading zeros"
+    let (n, rest) := Internal.readDigits cs 0
+    let (sign, tail) ← match rest with
+      | '+' :: tail => pure (Sign.positive, tail)
+      | '-' :: tail => pure (Sign.negative, tail)
+      | _ => throw "expected crossing sign"
+    let (others, dirs, remaining) ← Internal.componentD fuel tail
+    return (⟨n,strand,sign⟩ :: others, dirs, remaining)
+
+/-- Parse a bracketed component list, collecting circle directions in order. -/
+def Internal.componentsD :
+    Nat → List Char → Except String (List Component × List (Option CircleDir))
+  | 0, _ => .error "diagram parser exhausted input bound"
+  | fuel+1, '[' :: cs => do
+    let (c, ds, rest) ← Internal.componentD (cs.length+1) cs
+    match rest with
+    | [']'] => return ([c], ds)
+    | ',' :: tail => do
+      let (cs', dirs) ← Internal.componentsD fuel tail
+      return (c :: cs', ds ++ dirs)
+    | _ => throw "expected component separator or outer closing bracket"
+  | _, _ => .error "expected bracketed component"
+
+/--
+Parse a compact signed Gauss code together with the directions of its crossing-free
+components.  Accepts everything `parseCode` accepts, and additionally `[+]` and `[-]`
+as directed isolated circles.  Structural validity is checked as in `parseCode`;
+planar realization is not.
+-/
+def parseDirectedCode (text : String) : Except String DirectedDiagram := do
+  let chars := text.toList
+  let (D, dirs) ← match chars with
+    | '[' :: '[' :: rest => Internal.componentsD (chars.length+1) ('[' :: rest)
+    | '[' :: rest => do
+      let (c, ds, tail) ← Internal.componentD (chars.length+1) rest
+      unless tail.isEmpty do throw "unexpected trailing code text"
+      pure ([c], ds)
+    | _ => throw "expected bracketed code"
+  unless wellFormedCheck D do throw "invalid crossing multiplicity, passage, sign or label"
+  return ⟨normalize D, dirs⟩
+
+/-- Render components, consuming one direction entry per crossing-free component. -/
+def Internal.renderComponents :
+    List Component → List (Option CircleDir) → Except String (List String)
+  | [], [] => .ok []
+  | [], _ :: _ => throw "circle directions exceed crossing-free components"
+  | c :: cs, ds =>
+    if c.isEmpty then
+      match ds with
+      | [] => throw "missing circle direction"
+      | d :: ds' =>
+        let txt := match d with
+          | some .ccw => "[+]"
+          | some .cw => "[-]"
+          | none => "[]"
+        return txt :: (← Internal.renderComponents cs ds')
+    else
+      return ("[" ++ String.join (c.map Internal.encounterText) ++ "]") ::
+        (← Internal.renderComponents cs ds)
+
+/--
+Validate and print a directed diagram, writing `[+]` and `[-]` for directed isolated
+circles and `[]` for undirected ones.  A direction count that does not match the number
+of crossing-free components is refused.
+-/
+def printDirectedCode (D : DirectedDiagram) : Except String String := do
+  unless wellFormedCheck D.diagram do throw "cannot print malformed diagram"
+  unless D.dirs.length == freeCircleCount D.diagram do
+    throw "circle direction count does not match crossing-free components"
+  let parts ← Internal.renderComponents (normalize D.diagram) D.dirs
+  return if parts.length == 1 then String.join parts
+    else "[" ++ String.intercalate "," parts ++ "]"
+
 end Neuna.Representations
