@@ -1,0 +1,48 @@
+% !TeX root = ../../main.tex
+\section{Working Locally}
+\label{sec:working-locally}
+
+A Reidemeister move changes a diagram inside a small disk and leaves the rest
+of it alone.  So the requirement that a move places on $F$ is a statement
+about a tangle, not about a finished link, and the chapter works locally for
+that reason: the smaller the object, the fewer the cases, and every case that
+can be avoided is a case that does not have to be checked twice.
+
+The three moves ask for tangles of increasing size, and the size is fixed by
+the move.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Move & Boundary points & Crossings involved \\
+\midrule
+R1 & 2 & 1 \\
+R2 & 4 & 2 \\
+R3 & 6 & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The boundary data are not incidental.  An R1 requirement is a statement about
+a two-tangle, so its left and right ends each carry two possible directions,
+and the two ends are the reason a curl has four oriented versions rather than
+two.  \Cref{sec:tangles} fixes the type of these tangles and their traces;
+\Cref{sec:reidemeister-for-tangles} splits each move into the cases its own
+ports allow.
+
+Polyak's theorem reduces the work again, this time by generating the oriented
+moves from a few of them.  In particular an appropriate generating set needs
+only one oriented R3 move, so the six-boundary-point case is met once rather
+than eight times.  The counts are in \cref{tab:oriented-move-counts} and the
+sense in which the moves generate is \cref{sec:generating-sets}; nothing here
+depends on the choice of generator, only on the number of independent checks
+that it leaves.
+
+One obligation survives all of this reduction and is the reason the local
+work is not the end of the story.  A local identity holds inside a disk with
+fixed boundary, and it has to remain true when that disk is inserted into an
+arbitrary compatible exterior diagram.  Whether it is enough to evaluate $F$
+on the isolated tangle, and to leave the exterior out of the calculation,
+depends on properties of $F$ that have not been assumed: it is a question
+about the compatibility of the three compositions listed in
+\cref{sec:three-spaces}, and not a question the moves can settle on their own.
