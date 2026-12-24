@@ -119,3 +119,11 @@ Read this file before making changes and revisit it when the task scope changes.
 - **Holes come in pairs**: a smoothed crossing has no holes or exactly one black and one white, two ports apart (`white_hole_add_two`, `black_hole_iff_white_hole`). A lone hole at a crossing is impossible.
 - **The R3aHigh and R3aLow trees correspond only up to relabelling the boundary**: `High(x1,x2,x3)` matches `Low(x1,x2,¬x3)` after shifting every boundary label one step counterclockwise (`a→f→e→d→c→b→a`), at all 27 nodes. With the labels pinned there is no correspondence at all (1/27 nodes agree, no crossing permutation works), so this is a relabelling statement, not a disk symmetry. Both collision-count distributions are `{0,2,2,2,4,4,4,6}`; each tree has six decoration-preserving symmetries.
 - **Over/under survives smoothing**: `over` is on the source so every tree node has it, and every joint pairs an over end with an under end (`joint_flips_over`). The Kauffman bracket is the state sum over this tree (A per A-smoothing, A⁻¹ per B, d per loop), so carrying crossing type down the tree is the standard construction, not a new idea.
+
+## State of play (2026-12-23, branch `tangle/code`)
+
+- Book: new section `chapters/requirements-for-link-invariants/recursive-tree-functionals.tex` (VI.2), "Recursive Tree Functionals". Book builds 319 pages, no undefined refs.
+- Proved there: order invariance ⟺ interchange identity on κ (Prop VI.2.1), and position independence of a node's value is a corollary, not an axiom.
+- Domain fixed: `F` acts on smoothing trees labelled A/B, not on channel (k/w) trees. On the channel domain the global colour exchange swaps children at every node, so κ would be forced to commute.
+- Recorded as open: three counts (crossing count of the diagram / crossing number of the link / linking number), and two conjectures — the crossing count is not seen, the writhe is not seen.
+- Next step: what the R1 requirement demands of κ at a curl. Nothing beyond it has been started.
