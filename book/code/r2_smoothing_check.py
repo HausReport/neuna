@@ -1,101 +1,100 @@
-"""Exhaustive local check for the R2 identity-leaf theorem.
+"""Check R2 collisions AND boundary connectivity in a geometric braid frame.
 
-At a crossing, the two parity-reversing smoothings are ``s_L`` and
-``s_U``.  Exactly one of them preserves traversal: it pairs ports with
-opposite inherited orientation and therefore creates no collision.  The
-other reverses traversal and creates two collisions.  Call them ``P`` and
-``R``.
-
-An R2 smoothing tree smooths two crossings, so its four leaves are
-``(P,P)``, ``(P,R)``, ``(R,P)`` and ``(R,R)``.  The script checks that
-the collision counts are ``0, 2, 2, 4`` and that ``(P,P)`` is the unique
-collision-free leaf, for both local orientation patterns and for both
-assignments of those patterns to the two crossings.
-
-Run with:
-
-    python3 r2_smoothing_check.py
+Local ports run clockwise NW=0, NE=1, SE=2, SW=3.  This is a frame
+for this standalone calculation, not an adapter for Lean/Python port zero.
+I pairs the left and right vertical ends; E pairs the upper and lower ends.
+Source strands use opposite ports.  Original edges join the two levels.
+All four source strand orientations are checked.  Over/under is irrelevant
+to both traversals; the geometric source is an R2 pair when the same physical
+strand is over at both crossings.
 """
 
 from itertools import product
 
-
-def opposite(i: int) -> int:
-    return (i + 2) % 4
-
-
-def smoothings() -> dict[str, dict[int, int]]:
-    """The two parity-reversing involutions on four ports."""
-    return {
-        "s_L": {0: 1, 1: 0, 2: 3, 3: 2},
-        "s_U": {0: 3, 1: 2, 2: 1, 3: 0},
-    }
+PAIRINGS = {"I": (3, 2, 1, 0), "E": (1, 0, 3, 2)}
+# First crossing 0..3; second crossing 4..7; boundary a,b,c,d = 8..11.
+EDGES = ((8, 0), (9, 1), (2, 5), (3, 4), (6, 10), (7, 11))
+EXPECTED = {
+    "II": (frozenset({(8, 11), (9, 10)}), 0),
+    "IE": (frozenset({(8, 9), (10, 11)}), 0),
+    "EI": (frozenset({(8, 9), (10, 11)}), 0),
+    "EE": (frozenset({(8, 9), (10, 11)}), 1),
+}
 
 
-def orientation(pattern: str) -> dict[int, int]:
-    """Return a compatible local orientation assignment.
+def components(state: str) -> tuple[frozenset[tuple[int, int]], int]:
+    """Trace edges and joints, keeping every closed component."""
+    adjacency: dict[int, list[int]] = {i: [] for i in range(12)}
+    edges = list(EDGES)
+    for level, choice in enumerate(state):
+        pairing = PAIRINGS[choice]
+        edges.extend((4 * level + a, 4 * level + b)
+                     for a, b in enumerate(pairing) if a < b)
+    for a, b in edges:
+        adjacency[a].append(b)
+        adjacency[b].append(a)
+    assert all(len(adjacency[i]) == (2 if i < 8 else 1) for i in adjacency)
+    unseen = set(adjacency)
+    pairs, circles = set(), 0
+    while unseen:
+        todo, visited = [min(unseen)], set()
+        while todo:
+            current = todo.pop()
+            if current in visited:
+                continue
+            visited.add(current)
+            todo.extend(adjacency[current])
+        unseen -= visited
+        boundary = tuple(sorted(i for i in visited if i >= 8))
+        if boundary:
+            assert len(boundary) == 2
+            pairs.add(boundary)
+        else:
+            circles += 1
+    return frozenset(pairs), circles
 
-    Opposite ports have opposite signs.  The two patterns are the two
-    distinct ways to orient a crossing, up to relabelling.
-    """
-    if pattern == "parallel":
-        eps = {0: 1, 1: -1, 2: -1, 3: 1}
-    elif pattern == "antiparallel":
-        eps = {0: 1, 1: 1, 2: -1, 3: -1}
-    else:
-        raise ValueError(f"unknown orientation pattern: {pattern}")
-    assert all(eps[opposite(i)] == -eps[i] for i in range(4))
+
+def orientations(reverse_left: bool, reverse_right: bool) -> list[int]:
+    """Incoming +1, outgoing -1, for the two complete source strands."""
+    eps = [1, 1, -1, -1, 1, 1, -1, -1, -1, -1, 1, 1]
+    for reverse, strand in ((reverse_left, (8, 0, 2, 5, 7, 11)),
+                            (reverse_right, (9, 1, 3, 4, 6, 10))):
+        if reverse:
+            for dart in strand:
+                eps[dart] *= -1
+    assert all(eps[a] == -eps[b] for a, b in EDGES)
+    assert all(eps[4 * v + i] == -eps[4 * v + (i + 2) % 4]
+               for v in range(2) for i in range(4))
     return eps
 
 
-def collisions(s: dict[int, int], eps: dict[int, int]) -> int:
-    """Count orientation collisions at the two smoothing joints."""
-    return sum(1 for i in range(4) if eps[i] == eps[s[i]]) // 2
-
-
-def classify(eps: dict[int, int]) -> dict[str, tuple[dict[int, int], int]]:
-    """Label the two local smoothings P (preserving) and R (reversing)."""
-    labelled = {name: (s, collisions(s, eps)) for name, s in smoothings().items()}
-    preserving = [name for name, (_, c) in labelled.items() if c == 0]
-    reversing = [name for name, (_, c) in labelled.items() if c == 2]
-    assert len(preserving) == 1 and len(reversing) == 1
-    p_name, r_name = preserving[0], reversing[0]
-    return {
-        "P": labelled[p_name],
-        "R": labelled[r_name],
-    }
+def collision_count(state: str, eps: list[int]) -> int:
+    """Count unordered equal-orientation joints once."""
+    return sum(eps[4 * v + a] == eps[4 * v + b]
+               for v, choice in enumerate(state)
+               for a, b in enumerate(PAIRINGS[choice]) if a < b)
 
 
 def main() -> None:
-    print("Local crossing data")
-    print(f"{'pattern':>13} | {'P':>7} | {'R':>7}")
-    print("-" * 34)
-    local: dict[str, dict[str, tuple[dict[int, int], int]]] = {}
-    for pattern in ("parallel", "antiparallel"):
-        local[pattern] = classify(orientation(pattern))
-        _, p_c = local[pattern]["P"]
-        _, r_c = local[pattern]["R"]
-        print(f"{pattern:>13} | {'P':>4} ({p_c}) | {'R':>4} ({r_c})")
-
-    print()
-    print("R2 leaves, for the two local patterns")
-    print(f"{'pattern pair':>25} | {'leaf':>6} | {'collisions':>10}")
-    print("-" * 52)
-    all_ok = True
-    for left, right in product(("parallel", "antiparallel"), repeat=2):
-        totals = {}
-        for choice in product(("P", "R"), repeat=2):
-            c = local[left][choice[0]][1] + local[right][choice[1]][1]
-            totals[choice] = c
-            print(f"{left + ' / ' + right:>25} | {''.join(choice):>6} | {c:>10}")
-        zero_leaves = [leaf for leaf, c in totals.items() if c == 0]
-        ok = zero_leaves == [("P", "P")] and sorted(totals.values()) == [0, 2, 2, 4]
-        all_ok = all_ok and ok
-        print()
-
-    print("identity leaf is the unique collision-free leaf:", all_ok)
-    print("collision pattern (sorted):", [0, 2, 2, 4])
-    assert all_ok
+    for state in EXPECTED:
+        assert components(state) == EXPECTED[state], state
+    for left, right in product((False, True), repeat=2):
+        eps = orientations(left, right)
+        parallel = left == right
+        totals = {state: collision_count(state, eps) for state in EXPECTED}
+        assert list(totals.values()) == ([0, 2, 2, 4] if parallel else [4, 2, 2, 0])
+        compatible = "II" if parallel else "EE"
+        assert [s for s, count in totals.items() if count == 0] == [compatible]
+        # Located joints have one black hole and one white hole per incompatible crossing.
+        for state in EXPECTED:
+            holes = [eps[4 * v + a]
+                     for v, choice in enumerate(state)
+                     for a, b in enumerate(PAIRINGS[choice])
+                     if a < b and eps[4 * v + a] == eps[4 * v + b]]
+            assert holes.count(1) == holes.count(-1)
+        print(("parallel" if parallel else "antiparallel"),
+              f"(reverse left={left}, right={right}):", totals)
+    print("All connectivity, retained-circle and collision checks passed.")
 
 
 if __name__ == "__main__":
