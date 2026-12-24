@@ -1,0 +1,89 @@
+% !TeX root = ../../main.tex
+\section{The Question}
+\label{sec:the-question}
+
+Fix a function
+\[
+  F \colon \mathcal S \longrightarrow X ,
+\]
+where $\mathcal S$ is the collection of $A/B$-smoothing trees of oriented knot,
+link and tangle diagrams, and $X$ is a set about which nothing is assumed.  The
+question of the chapter is what Reidemeister invariance forces on the pair
+$(F, X)$: not which invariant to build, but which algebraic structure the
+demand of invariance leaves no room to avoid.
+
+The question is put this way because the usual answer is an answer to a
+different question.  The Kauffman bracket, the Jones polynomial and the
+Turaev skein are each presented with the structure they need already in
+place: a commutative ring, a module over a ring, a linear category.  That
+structure then appears to be part of the definition, and the reader is left to
+ask whether some of it was necessary.  Here the structure is a variable, and
+what is wanted is the argument that pins it down.
+
+We therefore begin by assuming none of the following:
+
+\begin{itemize}
+  \item commutativity of whatever operation combines values;
+  \item associativity of that operation;
+  \item distributivity, in either direction;
+  \item existence of identities or of inverses;
+  \item additivity or multiplicativity under disjoint union;
+  \item independence of the orientations of the link;
+  \item recursive evaluation of $F$ from its values at the leaves.
+\end{itemize}
+
+The last item is suspended shortly.  \Cref{sec:recursive-tree-functionals}
+narrows the trees to those assembled from their leaves, and the remaining
+sections work in that narrowing; the item is on this list because the
+narrowing is a decision and not a consequence, and the argument is easier to
+follow when the decision is visible.
+
+Two remarks belong here rather than later, because each one removes a
+temptation that the list above invites.
+
+\paragraph{Structure arrives before the moves do.}
+On its own a function from trees to a set makes no demand at all: the moves
+compare values, and nothing yet compares two values.  The first structural
+requirement on $X$ is not invariance but combination, in the sense of
+\cref{sec:state-sum}: a state sum needs a rule for folding the values at the
+circles of a state into one value, and that rule is an operation on $X$
+before any Reidemeister move has been consulted.  The moves then constrain the
+operation.  What follows is the study of that second step, and the discipline
+of the list above is what keeps it from borrowing the answer.
+
+\paragraph{The mirror image exchanges $A$ and $B$.}
+Reflection of the plane carries the $A$-smoothing at a crossing to the
+$B$-smoothing at the image crossing, at every crossing at once.  So the
+mirror image $\overline D$ has the same trees as $D$ with every label
+exchanged, and $F(\overline D)$ is read off the exchanged trees.  A function
+built from trees alone therefore detects a difference between a diagram and
+its mirror only by using the asymmetry between the two labels, an asymmetry
+that comes from the orientation of the plane.  This is the reason the goal at
+the end of this section is not reached for free: the labels are the only
+handle on handedness that a tree has, and reflection grips the other end of
+it.
+
+There are two ways through.  The first keeps the orientation of the link and
+lets R1 supply a writhe-dependent correction, which is the route of
+\cref{sec:framing-and-writhe} and of the Jones polynomial.  The second gives up
+the link orientation and looks for the asymmetry in the $A$/$B$ labelling
+itself, which is the route of the two-variable Kauffman polynomial.  The list
+above refuses the first route and does not refuse the second; which of the two
+survives the three moves is exactly the sort of question the chapter is for.
+
+\paragraph{Order, not commutativity.}
+The circles of a state are circles in a plane, so they are nested and
+disjoint, and a state carries an order on its own circles whether or not
+anybody writes one down.  Combining the circle values in that order needs no
+commutativity.  Refusing commutativity is therefore not a gesture towards
+generality: the plane has already supplied an order, and forgetting that order
+is what produces the commutative case.  \Cref{sec:orientation-of-an-isolated-circle}
+is the smallest instance, where the two directions of a single circle are at
+stake, and the sections on the three moves are where the order does its work.
+
+The chapter closes on a concrete target.  Among the links that a finished
+invariant should separate are the left-handed and the right-handed trefoil,
+which are mirror images of one another and not isotopic; by the remark above,
+separating them is a test of whether the structure forced by the moves still
+remembers the plane.
+
