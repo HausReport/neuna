@@ -160,7 +160,12 @@ spellings, `[p … q] ≡ [q' … p']`.
    This makes "the first `m` strands are the open ones" a one-line validity check and
    keeps diffs against `r3_trace_codes.py` readable.
 5. **Direction is optional syntax, mandatory under a predicate.** `[]` and, for a
-   closed strand, an absent marker, mean "direction unrecorded". A plane model needs
+   closed strand, an absent marker, mean "direction unrecorded".  `toCode` prints a free
+circle's marker from its `FreeCircleDecoration.forward`, and `kinkForward` computes that
+value for the circle a kink smooths to: counterclockwise is `true`, hence `+`.  The
+rotation comes from the kink edge's arrows alone, since the strand travels from the end
+pointing away from the crossing to the end pointing toward it and ports are numbered
+clockwise.  A plane model needs
    every circle directed, so the requirement belongs to a predicate such as
    `Directed` (as `DirectedDiagram.Directed` already does for the knot code) rather
    than to the grammar. **[settled]**

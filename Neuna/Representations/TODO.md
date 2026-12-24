@@ -36,6 +36,17 @@ A caveat for future tests: `decide +kernel` does not get through the printing pi
 these examples, so `Tests/TangleToCode.lean` uses `#guard`, which the interpreter
 evaluates. The kernel-checked content is the general theorem in `ToCode.lean`.
 
+**Circle rotation.** Done: `kinkForward` computes the direction of the circle a kink
+smooths to, `toCode` prints free circles with their recorded marker, and
+`Tests/TangleToCode.lean` builds `smoothedCurl` — `Curl` with the crossing removed — whose
+code is `[[a'b'],[+]]` with the `+` coming from the computation. Both example curls give
+counterclockwise, because both have the lower kink port pointing inward and that is the only
+datum the rotation depends on. Two open questions. The house convention for `adjacentA`
+(kink 2-3) against `adjacentB` (kink 1-2) puts `Curl`'s circle on A and `CurlB`'s on B,
+which is the opposite of the letters used in the hand check. And a circle's rotation is
+unaffected by `A`/`B`: whichever smoothing closes the kink gives the same arc, so only the
+kink's arrows matter.
+
 **Knot and link code.** Implemented and covers the `[+]`/`[-]`/`[]` circle markers, but
 nothing there knows about boundary ends, primes, or strands: see the deferred surgery
 above.

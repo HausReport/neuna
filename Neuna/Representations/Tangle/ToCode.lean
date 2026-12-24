@@ -126,8 +126,36 @@ def openWords {n m : ℕ} (T : Tangle n m) : List TangleStrand :=
       else none
     | .inl _ => none
 
-/-- The code of a tangle, up to closed strands and canonical port relabelling. -/
-def toCode {n m : ℕ} (T : Tangle n m) : TangleCode := openWords T
+/-- The rotation of the free circle a smoothed kink leaves behind.
+
+A kink is a loop edge joining two adjacent ports of one crossing.  The strand travels that
+edge from the end whose arrow points away from the crossing to the end whose arrow points
+toward it, then returns through the crossing along the smoothing arc.  Ports are numbered
+clockwise, so the round trip is clockwise exactly when the travel along the edge runs in the
+direction of increasing port number, that is when the lower port's arrow points inwards.
+-/
+def kinkRotation {n m : ℕ} (T : Tangle n m) (d : Dart n) : Option CircleDir :=
+  match T.edge (.inl d) with
+  | .inl d' =>
+    if d'.1 = d.1 ∧ d'.2 = d.2 + 1 then
+      some (if T.incoming (.inl d) then .ccw else .cw)
+    else none
+  | .inr _ => none
+
+/-- The `forward` a smoothed kink's free circle carries: counterclockwise is `true`,
+matching `+` in the code and `CircleDir.ccw` in the link code. -/
+def kinkForward {n m : ℕ} (T : Tangle n m) (d : Dart n) : Option Bool :=
+  (kinkRotation T d).map fun c => c == .ccw
+
+/-- The free circles of a tangle, carrying whatever direction they were given.  A circle
+with `forward = none` prints without a marker, which is the honest spelling of unknown. -/
+def freeCircleWords {n m : ℕ} (T : Tangle n m) : List TangleStrand :=
+  (List.finRange T.freeCircles).map fun i => .closed (T.circles i).forward []
+
+/-- The code of a tangle: its open strands and its free circles.  Ports are the source's
+own rather than canonical in the sense of §6, and closed strands with crossings are not
+reported. -/
+def toCode {n m : ℕ} (T : Tangle n m) : TangleCode := openWords T ++ freeCircleWords T
 
 /-- The two primes of an open word agree, which is the parity argument of §3. -/
 theorem openWord_primes_agree {n m : ℕ} (T : Tangle n m) (b b' : Fin (2 * m))
