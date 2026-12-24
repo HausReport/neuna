@@ -107,16 +107,26 @@ Examples, all over `m = 2` so labels are `a`–`d` except where a single strand 
 dart's arrow.** Unprimed means it agrees. Uniform at both ends, so there is one rule
 and no start/end asymmetry. **[settled]**
 
-With `s` the alphabetically smaller end, the four possibilities are:
+With `s` the alphabetically smaller end, the four spellings correspond to these darts:
 
-| dart at `s` | dart at `e` | canonical string | geometry |
-|---|---|---|---|
-| in | out | `[s … e]` | plain arc, with the flow |
-| out | in | `[s' … e']` | plain arc, against the flow |
-| in | in | `[s … e']` | black hole |
-| out | out | `[s' … e]` | white hole |
+| dart at `s` | dart at `e` | string |
+|---|---|---|
+| in | out | `[s … e]` |
+| out | in | `[s' … e']` |
+| in | in | `[s … e']` |
+| out | out | `[s' … e]` |
 
-Reversal flips both primes and swaps the ends, so an open strand has exactly two
+Only the first two rows are realizable.  The reason is parity, not planarity.  Reading the
+strand from `s` to `e`, the arrow flips at every step: across each edge, because the two
+ends of an edge carry opposite arrows (`Tangle.incoming_edge`), and across each passage,
+because opposite ports carry opposite arrows (`Tangle.incoming_opposite`).  A strand with
+`k` visits is traversed by `k + 1` edges and `k` passages, so there are `2k + 1` flips,
+which is odd, and the darts at the two ends always point opposite ways.  So the last two
+rows never occur, and the parser rejects them.
+
+The primes therefore carry one bit, not two.  Read `s` to `e`, the prime at `s` is
+`incoming` at `s`, and the prime at `e` is its negation; since those arrows are opposite,
+the two primes are equal.  Reversal flips both, so an open strand has exactly two
 spellings, `[p … q] ≡ [q' … p']`.
 
 ## 4. Canonical form
@@ -162,12 +172,14 @@ spellings, `[p … q] ≡ [q' … p']`.
 5. `n` is the largest crossing label; `m` is half the number of boundary ends.
 6. The number of open strands equals `m`; the number of ends is `2m`.
 7. A crossing-free circle and a closed strand are the only strands without ends.
+8. The primes at the two ends of an open strand agree, by the parity argument of §3.
+   This is not a disk condition: it follows from the arrow axioms alone.
 
-Structural validity is 1–7, the analogue of `WellFormed`.  Realizability on the disk is
+Structural validity is 1–8, the analogue of `WellFormed`.  Realizability on the disk is
 not a validity condition of the code, any more than it is for the knot code.
 
 **Implemented.**  `Neuna/Representations/TangleCodeIO.lean` provides `parseTangleCode`
-and `printTangleCode`, which check 1–7 and normalise to §4, with regressions in
+and `printTangleCode`, which check 1–8 and normalise to §4, with regressions in
 `Tests/TangleCode.lean`.  Port reconstruction is not implemented: §6 states the
 convention, but nothing builds a dart map from a code yet.
 

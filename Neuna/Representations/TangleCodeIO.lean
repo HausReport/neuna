@@ -325,6 +325,8 @@ def check (code : TangleCode) : Except String Unit := do
     | .open a b _ =>
       if a.label = b.label then
         throw "a strand's two ends are the same boundary vertex"
+      else if a.primed ≠ b.primed then
+        throw "the primes at the two ends of a strand must agree"
       else pure ()
     | .closed _ _ => pure ()
   let labels := (endsOf code).map End.label

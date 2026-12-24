@@ -29,27 +29,24 @@ open Neuna.Representations
 #guard (parseTangleCode "[[]]").map printTangleCode = .ok "[[]]"
 #guard (parseTangleCode "[[ab]]").map printTangleCode = .ok "[[ab]]"
 
-/-! ## The four prime cases -/
+/-! ## The two realizable prime cases
 
--- Plain arc, with the flow: both darts agree.
+The darts at the two ends of an open strand always point opposite ways, so only two of
+the four prime combinations occur and the other two are rejected. -/
+
+-- Plain arc with the flow.
 #guard (parseTangleCode "[[ab]]").map printTangleCode = .ok "[[ab]]"
 
--- Plain arc, against the flow.
+-- Plain arc against the flow.
 #guard (parseTangleCode "[[a'b']]").map printTangleCode = .ok "[[a'b']]"
-
--- Black hole: both darts point into the disk, so only the far end is primed.
-#guard (parseTangleCode "[[a'b]]").map printTangleCode = .ok "[[a'b]]"
-
--- White hole: both darts point out, so only the near end is primed.
-#guard (parseTangleCode "[[ab']]").map printTangleCode = .ok "[[ab']]"
 
 /-! ## Reversal of an open strand
 
 Reading from the other end flips both primes and reverses the visits, which is why the
-canonical start is the earlier end rather than a free choice. -/
+canonical start is the earlier end rather than a free choice.  Equal primes stay equal
+under the flip. -/
 
 #guard (parseTangleCode "[[ba]]").map printTangleCode = .ok "[[a'b']]"
-#guard (parseTangleCode "[[b'a]]").map printTangleCode = .ok "[[a'b]]"
 #guard (parseTangleCode "[[bO1+U1+a]]").map printTangleCode = .ok "[[a'U1+O1+b']]"
 
 /-! ## Closed strands -/
@@ -119,6 +116,11 @@ sit at indices `a = 0`, `b = 5`, `c = 4`, `d = 3`, `e = 2`, `f = 1`. -/
 -- A strand whose two ends are the same boundary vertex.
 #guard ((parseTangleCode "[[aa]]").isOk) = false
 
+-- The darts at the two ends would point the same way, which alternation forbids.
+#guard ((parseTangleCode "[[a'b]]").isOk) = false
+#guard ((parseTangleCode "[[ab']]").isOk) = false
+#guard ((parseTangleCode "[[b'a]]").isOk) = false
+
 -- Labels that are not the first ones in the label order.
 #guard ((parseTangleCode "[[ac]]").isOk) = false
 
@@ -149,5 +151,15 @@ sit at indices `a = 0`, `b = 5`, `c = 4`, `d = 3`, `e = 2`, `f = 1`. -/
 -- Crossing labels are positive, with no leading zeros.
 #guard ((parseTangleCode "[[aO0+U0+b]]").isOk) = false
 #guard ((parseTangleCode "[[aO01+U01+b]]").isOk) = false
+
+/-! ## A code derived from an example
+
+Walking the strands of `R3aHigh` by `edge` then `opposite`, and reading the primes off
+`incoming`, gives the code below.  The prose in `Examples/Tangles.lean` describes the
+same three strands up to reversal and a cyclic shift of crossing labels.  The walk was
+done by hand from the tables; it is not yet implemented in Lean. -/
+
+#guard (parseTangleCode "[[a'O1+O2-d'],[bU1+O3+e],[c'U2-U3+f']]").map printTangleCode =
+  .ok "[[a'O1+O2-d'],[bU1+O3+e],[c'U2-U3+f']]"
 
 end Tests.TangleCode

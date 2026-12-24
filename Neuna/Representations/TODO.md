@@ -10,6 +10,20 @@ tangle codes, with regressions in `Tests/TangleCode.lean`. Outstanding: port
 reconstruction from the code (the §6 convention), a round-trip theorem, and the book
 section. Nothing ties a code to a `Tangle` object yet.
 
+**Primes carry one bit, not two.** The darts at the two ends of an open strand always
+point opposite ways: reading along the strand the arrow flips at every edge and at every
+passage, so the flip count is `2k + 1`, odd. So `[s … e]` and `[s' … e']` are the only
+realizable spellings and the parser rejects `[s' … e]` and `[s … e']`. This corrects §3,
+which had listed four cases and named two of them holes.
+
+**The code of an example.** Reading `R3aHigh` by hand, walking `edge` then `opposite` and
+taking the primes from `incoming`, gives
+`[[a'O1+O2-d'],[bU1+O3+e],[c'U2-U3+f']]`. It is a regression in `Tests/TangleCode.lean`
+but the walk itself is not implemented in Lean. One loose end: the prose in
+`Examples/Tangles.lean` describes the same three strands — same boundary pairs, same over
+and under patterns — but with the crossing labels shifted by one cyclically. The `edge`
+table is authoritative; either the prose or the drawing's label mapping needs a look.
+
 **Knot and link code.** Implemented and covers the `[+]`/`[-]`/`[]` circle markers, but
 nothing there knows about boundary ends, primes, or strands: see the deferred surgery
 above.
