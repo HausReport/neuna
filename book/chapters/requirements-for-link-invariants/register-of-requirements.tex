@@ -50,18 +50,47 @@ equality between elements of $X$ rather than as a statement about pictures.
 The convention is deliberate.  The codomain is abstract, and a notation that
 named the topology at every turn would invite the reader to assume structure
 on $X$ that nothing has established; a short name keeps the equation honest
-about how little is known.  The four needed for the analysis of $R1$ are:
+about how little is known.
+
+The four traces needed for the analysis of $R1$ are:
 \begin{center}
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}llll@{}}
 \toprule
-Name & Trace & Introduced \\
+Name & Trace & Collisions & Introduced \\
 \midrule
-$I$ & $[a,b]$ & \cref{sec:geometric-identity} \\
-$C$ & $[a\,\bullet\,\circ\,b]$ & \cref{sec:analysis-of-r1} \\
-$P$ & $[[a,b],[+]]$ & \cref{sec:analysis-of-r1} \\
-$N$ & $[[a,b],[-]]$ & \cref{sec:analysis-of-r1} \\
+$I$ & $[a,b]$ & $0$ & \cref{sec:geometric-identity} \\
+$C$ & $[a\,\bullet\,\circ\,b]$ & $2$ & \cref{sec:analysis-of-r1} \\
+$P$ & $[[a,b],[+]]$ & $0$ & \cref{sec:analysis-of-r1} \\
+$N$ & $[[a,b],[-]]$ & $0$ & \cref{sec:analysis-of-r1} \\
 \bottomrule
 \end{tabular}
 \end{center}
-Later sections extend the convention as they need further traces, and add
-their names here or there as the argument requires.
+
+The four leaves at the bottom of the smoothing tree of the $R2$ pair
+$\Omega_{2a}$ carry names of the same kind, and the corresponding leaves of
+$\Omega_{2b}$ carry the primed names:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Name & Leaf of $\Omega_{2a}$ & Collisions & Primed form \\
+\midrule
+CAT & cup--cap, with a free circle & $4$ & CAT$'$ \\
+DOG & cup--cap, one crossing incompatible & $2$ & DOG$'$ \\
+BEAR & cup--cap, the other crossing incompatible & $2$ & BEAR$'$ \\
+SHARK & identity connectivity, $[[a,b],[d,c]]$ & $0$ & SHARK$'$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Cref{sec:r2-and-smoothing} names these same four leaves systematically, by
+the two independent choices that produce them: $I$ or $E$ for the
+connectivity, $P$ or $R$ for whether the smoothing is orientation-compatible
+at that crossing.  The two schemes answer different questions, and it is worth
+knowing which one is in play.  A systematic name says how a leaf was made.  A
+short name says only that the leaf is one particular trace, which is exactly
+what is wanted when its value rather than its construction is the subject.
+Thus $F(\mathrm{SHARK})$ is an element of $X$, and $\mathrm{SHARK}$ itself is
+the identity-connectivity leaf, the one that
+\cref{thm:r2-identity-leaf} calls $II$ for one strand-orientation type and
+$RR$ for the other.
+
