@@ -1,0 +1,34 @@
+% !TeX root = ../../main.tex
+\section{Endpoint Notation}
+\label{sec:endpoint-notation}
+
+Let $a$ and $b$ be boundary vertices.  An arc traversed from $a$ to $b$ has
+two ends, and at each end the direction of the traversal either agrees with
+the inherited orientation or opposes it.  That gives four patterns, written
+with a prime for the opposing case:
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Trace & At $a$ & At $b$ \\
+\midrule
+$[a,b]$ & with orientation & with orientation \\
+$[a',b']$ & against orientation & against orientation \\
+$[a',b]$ & against orientation & with orientation \\
+$[a,b']$ & with orientation & against orientation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A prime indicates traversal against the inherited orientation.
+
+The trivial arc $[a,b]$ has two boundary vertices, one edge and no crossings.
+Its smoothing tree consists of a single node: there is nothing to smooth, and
+the tree records exactly that.
+
+The notation is deliberately wider than the geometry it will be applied to.
+It names four patterns without asking yet which of them a single arc can
+carry; that is a question for the moves, and answering it before the moves
+have been stated would be answering it from the notation.  Accordingly no
+equality between the evaluations of these four patterns is initially assumed,
+and none is asserted here.
