@@ -1,0 +1,29 @@
+% !TeX root = ../../main.tex
+\section{The Recursive Hypothesis}
+\label{sec:recursive-hypothesis}
+
+For the remainder of this investigation we provisionally adopt the hypothesis
+that smoothing trees admit recursive evaluation through a fixed binary
+operation
+\[
+  \star \colon X \times X \longrightarrow X .
+\]
+If a tree has ordered children $L$ and $R$, then
+\[
+  F(\langle L,R \rangle) = F(L) \star F(R) .
+\]
+The ordering of the children is significant.  A tree is a plane object and
+its two branches are not interchangeable; the remark on order in
+\cref{sec:the-question} is the same remark, and it is why commutativity is not
+among the properties that could be assumed even if one wanted to.
+
+At this point $(X,\star)$ is merely a magma.  We make no further algebraic
+assumptions about $\star$: not associativity, not an identity, not inverses,
+not distributivity against anything.
+
+The hypothesis fixes the value at an interior node and says nothing about the
+leaves.  What a leaf contributes is left open here, deliberately: a leaf is a
+completed smoothing, and turning one into a value is the business of the
+circle count in \cref{sec:state-sum}, not of the recursion.  Everything below
+that uses the hypothesis uses it for the interior and inherits whatever the
+leaves are given.
