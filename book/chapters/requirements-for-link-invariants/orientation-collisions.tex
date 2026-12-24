@@ -1,0 +1,41 @@
+% !TeX root = ../../main.tex
+\subsection{Collision Notation}
+\label{subsec:collision-notation}
+
+\Cref{thm:local-smoothing-orientation-collisions} separated the two local
+smoothings at a crossing into the one that preserves agreement and the one
+that breaks it, the second introducing two collisions.  A collision therefore
+comes in one of two colours, according to which way its two darts point.
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Symbol & Name & Description \\
+\midrule
+$\bullet$ & black hole & two incoming darts \\
+$\circ$ & white hole & two outgoing darts \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every collision toggles whether traversal agrees with the inherited
+orientation: the two paired darts point the same way, so arriving in agreement
+means departing in opposition.  Consequently:
+
+\begin{itemize}
+  \item Black holes and white holes alternate along an arc.  For a closed
+    component this is \cref{thm:alternation-of-component-collisions}, stated
+    there in cyclic order; along an arc the same argument runs once from end
+    to end.
+  \item Matching endpoint agreements imply an even number of collisions.
+  \item Differing endpoint agreements imply an odd number of collisions.
+  \item A closed trace component contains equally many black holes and white
+    holes.  This is \cref{cor:equal-collision-types}.
+\end{itemize}
+
+In particular,
+\[
+  [a \,\bullet\, \circ\, b]
+\]
+denotes an arc traversed initially with its orientation, then against its
+orientation, and finally with its orientation again.
