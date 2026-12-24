@@ -1,0 +1,97 @@
+% !TeX root = ../../main.tex
+\section{Primitive Values}
+\label{sec:primitive-values}
+
+The hypothesis of \cref{sec:recursive-hypothesis} folds a tree at its interior
+nodes and says nothing about its leaves.  Two short statements close that gap,
+and they close it only apparently, so both are worth separating.
+
+\begin{proposition}
+\label{prop:crossing-free-singleton-tree}
+If $D$ is a crossing-free diagram, then $\mathcal T(D)$ consists of a single
+node, which is both its root and its unique leaf.
+\end{proposition}
+
+\begin{proof}
+A smoothing tree has one level for each crossing resolved, so a diagram with
+no crossings has a tree of height zero.
+\end{proof}
+
+No application of $\star$ occurs in this case, and the value of such a tree is
+whatever $F$ assigns to it.  It is tempting to call that value a
+\emph{constant}, and the temptation is worth resisting.  A constant would mean
+that every crossing-free diagram receives the same value, which is stronger
+than anything established here and is false for the Kauffman bracket, whose
+value on a crossing-free diagram depends on how many circles it contains.
+
+\begin{definition}
+\label{def:leaf-evaluation}
+Let $\mathcal D_0$ denote the collection of crossing-free decorated diagrams
+and define the \emph{leaf evaluation}
+\[
+  f \colon \mathcal D_0 \longrightarrow X, \qquad
+  f(D) := F(\mathcal T(D)) .
+\]
+\end{definition}
+
+With this name the hypothesis of \cref{sec:recursive-hypothesis} becomes a
+single recursion on the number of crossings of $D$:
+\[
+  F(\mathcal T(D))
+  =
+  \begin{cases}
+    f(D), & D \text{ crossing-free}, \\[2pt]
+    F(\mathcal T(D_A)) \star F(\mathcal T(D_B)), & \text{otherwise},
+  \end{cases}
+\]
+where $D_A$ and $D_B$ are the two smoothings at the selected crossing.
+
+\begin{remark}[The definition names a factor, it does not construct one]
+\label{rem:f-is-not-a-construction}
+\Cref{def:leaf-evaluation} defines $f$ in terms of $F$, so it cannot be the
+base of a construction of $F$.  Read the other way round it is stronger and
+more useful.  The hypothesis is that $F \circ \mathcal T$ is \emph{obtained by
+folding}; $f$ is the name of the factor that folding leaves free.  Spelled
+out: there is a fold, the fold is determined by $f$ and $\star$, and $f$ is
+the restriction of $F \circ \mathcal T$ to the crossing-free diagrams.  A
+reader who takes the definition for a construction will believe that $F$ has
+been specified, when all that has been specified is the shape of the
+specification.
+\end{remark}
+
+What is left free is genuinely free.  Nothing above constrains $f$: it may
+send two crossing-free diagrams to any two elements of $X$, including the same
+one.  Which equivalences on $\mathcal D_0$ a leaf evaluation should respect is
+therefore a further decision and not a consequence, and it is the decision
+that fixes whether the two orientations of an isolated circle are separated.
+\Cref{sec:principal-result} shows what that decision costs in algebra, and
+\cref{sec:orientation-of-an-isolated-circle} shows what the topology says
+about it.
+
+\subsection{The algebra of terms}
+\label{subsec:algebra-of-terms}
+
+The recursion has a standard reading.  Regard each crossing-free decorated
+diagram as supplying a nullary operation, that is to say a constant symbol,
+and $\star$ as supplying a binary operation.  A smoothing tree is then a
+\emph{term} in this language, and $F \circ \mathcal T$ is the value of that
+term in the algebra $\bigl(X, \star, \{f(D)\}_{D \in \mathcal D_0}\bigr)$.
+
+In that language
+\[
+  C \star P = I = N \star C
+\]
+is an equation involving four constant symbols and one binary operation, and
+the programme of this chapter can be put in a sentence: to discover the
+equational theory that Reidemeister invariance imposes on an algebra whose
+constants are supplied by crossing-free decorated traces.
+
+One caution belongs with the vocabulary.  An equational theory in the sense of
+universal algebra binds every substitution instance of its equations.  The
+requirements here bind only those pairs of terms that the topology realises:
+the two terms of a requirement must come from the two sides of a move, and no
+substitution instance of them need be a diagram at all.  So what is described
+is not a variety, and the difference is not pedantic.  It is the difference
+between an identity holding on the terms a diagram presents and an identity
+holding on every term, and every algebraic conclusion in this chapter has to
+say which of the two it is claiming.
