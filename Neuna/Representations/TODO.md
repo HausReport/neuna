@@ -5,11 +5,14 @@ checked against the 32 traces the harness emits. Outstanding above it: binding a
 code to a `TangleTrace` (the trace header is still an open question in the spec), and a
 round-trip theorem, since the tests are concrete cases only.
 
-**Tangle code.** Not implemented. The specification is final:
-`docs/tangle-code-grammar.md`, every lexical, structural and conventional decision
-settled. No Lean parser, no tests, no book section yet. The knot and link code
-(`GaussCodeIO.lean`) is implemented and covers the `[+]`/`[-]`/`[]` circle markers, but
-nothing there knows about boundary ends, primes, or strands.
+**Tangle code, syntax layer.** Done: `TangleCodeIO.lean` parses, validates and prints
+tangle codes, with regressions in `Tests/TangleCode.lean`. Outstanding: port
+reconstruction from the code (the §6 convention), a round-trip theorem, and the book
+section. Nothing ties a code to a `Tangle` object yet.
+
+**Knot and link code.** Implemented and covers the `[+]`/`[-]`/`[]` circle markers, but
+nothing there knows about boundary ends, primes, or strands: see the deferred surgery
+above.
 
 **Knot Gauss code surgery, direction discipline.** `Diagram` records the direction of
 every component that has encounters, in visit order, and of none that has no

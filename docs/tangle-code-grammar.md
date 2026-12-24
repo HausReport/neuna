@@ -74,8 +74,7 @@ earlier in the label order, never in string order.
 ```
 tangle   ::= '[' ( strand ( ',' strand )* )? ']'      -- [] is the empty tangle
 strand   ::= '[' end crossing* end ']'                 -- open: exactly two boundary ends
-           | '[' marker crossing+ ']'                  -- closed, with crossings
-           | '[' marker? ']'                           -- crossing-free circle, maybe undirected
+           | '[' marker? crossing* ']'                 -- closed: no boundary ends
 end      ::= label prime?
 prime    ::= '\''
 label    ::= [a-z] [0-9]*          -- one letter, optional digit suffix
@@ -83,7 +82,11 @@ crossing ::= ( 'O' | 'U' ) number sign
 marker   ::= '+' | '-'
 ```
 
-Examples, all over `m = 3` so labels are `a`–`f`:
+A closed strand with no visits is a crossing-free circle, so `[+]`, `[-]` and `[]` are
+degenerate cases of the closed form, and the marker is optional on any closed strand.
+`Directed` is what demands it, not the grammar.
+
+Examples, all over `m = 2` so labels are `a`–`d` except where a single strand is shown:
 
 | code | reading |
 |---|---|
@@ -93,7 +96,8 @@ Examples, all over `m = 3` so labels are `a`–`f`:
 | `[[]]` | one crossing-free circle, direction unrecorded |
 | `[[ab]]` | one crossing-free arc from `a` to `b` |
 | `[[ab']]` | the same arc, arriving at `b` against `b`'s dart |
-| `[[aO1+U2-b]]` | an arc from `a` to `b` visiting crossing 1 over then crossing 2 under |
+| `[[aO1+U2-b],[cU1+O2-d]]` | two arcs; crossing 1 is over on the first and under on
+  the second |
 | `[[+O1+U1+]]` | a counterclockwise closed strand with one crossing |
 | `[[ab],[cd],[ef]]` | three crossing-free arcs, `m = 3`, `n = 0` |
 
@@ -161,6 +165,11 @@ spellings, `[p … q] ≡ [q' … p']`.
 
 Structural validity is 1–7, the analogue of `WellFormed`.  Realizability on the disk is
 not a validity condition of the code, any more than it is for the knot code.
+
+**Implemented.**  `Neuna/Representations/TangleCodeIO.lean` provides `parseTangleCode`
+and `printTangleCode`, which check 1–7 and normalise to §4, with regressions in
+`Tests/TangleCode.lean`.  Port reconstruction is not implemented: §6 states the
+convention, but nothing builds a dart map from a code yet.
 
 **Canonicity is a separate question.**  A canonical representation does not require the
 parser to accept only canonical representations.  The parser accepts both spellings of
