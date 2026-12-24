@@ -1,0 +1,75 @@
+% !TeX root = ../../main.tex
+\section{Principal Result}
+\label{sec:principal-result}
+
+The two identities of \cref{sec:analysis-of-r1} are weak, but they are not
+empty: with three further facts about $\star$ they already force the two
+oriented circles to have the same value.  Nothing about commutativity or
+distributivity is needed for this, which is the point of making no assumptions
+in the first place.
+
+\begin{proposition}[R1 and uniqueness of inverses]
+\label{prop:r1-uniqueness-of-inverses}
+Suppose $F$ satisfies the two $R1$ identities
+\[
+  C \star P = I = N \star C .
+\]
+If $\star$ is associative and $I$ is a two-sided identity for $\star$, then
+$P = N$.
+\end{proposition}
+
+\begin{proof}
+\begin{align*}
+  N &= N \star I && \text{$I$ is a right identity} \\
+    &= N \star (C \star P) && \text{$C \star P = I$} \\
+    &= (N \star C) \star P && \text{associativity} \\
+    &= I \star P && \text{$N \star C = I$} \\
+    &= P . && \text{$I$ is a left identity}
+\end{align*}
+\end{proof}
+
+Equivalently, under the stated hypotheses,
+\[
+  \boxed{
+    F([[a,b],[+]]) = F([[a,b],[-]])
+  }
+\]
+Neither commutativity nor distributivity is required.
+
+\begin{corollary}[An obstruction to distinguishing circle orientations]
+\label{cor:obstruction-to-circle-orientations}
+Suppose $F$ is recursively evaluated through $\star$, satisfies the two $R1$
+identities, and distinguishes the two oriented-circle configurations,
+\[
+  F([[a,b],[+]]) \ne F([[a,b],[-]]) .
+\]
+Then at least one of the following must hold:
+\begin{enumerate}
+  \item $\star$ is nonassociative;
+  \item $F([a,b])$ is not a two-sided identity for $\star$.
+\end{enumerate}
+\end{corollary}
+
+\subsection{The local form}
+\label{subsec:principal-local}
+
+Global associativity and global identity laws are stronger than necessary.
+The proof of \cref{prop:r1-uniqueness-of-inverses} uses only
+\begin{align*}
+  N \star I &= N, \\
+  I \star P &= P, \\
+  N \star (C \star P) &= (N \star C) \star P .
+\end{align*}
+Consequently, if $P \ne N$ and the two displayed identity laws hold, we obtain
+an explicit witness to nonassociativity:
+\[
+  \boxed{
+    N \star (C \star P) \ne (N \star C) \star P .
+  }
+\]
+Indeed the two sides evaluate to $N$ and $P$ respectively.
+
+This is worth more than a sharpening, because a witness is a statement about
+three particular elements rather than about a class of functions.  If the two
+oriented circles are ever separated, the separation has a location: it is the
+triple $(N, C, P)$, and the failure of associativity is visible in it.
