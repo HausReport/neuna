@@ -228,7 +228,13 @@ Partly settled, and not a grammar of independent data.
 - The notation is fixed by `book/code/r3_trace_codes.py`: a trace is a **sorted list of
   words**; a word runs from one boundary pseudo-vertex to another and records the
   joints along that arc as `k:PS`, with `k` the crossing and `PS` the port pair, and a
-  leading `*` when the joint is a collision. Closed arcs start `(circle)`. **[settled]**
+  leading `*` when the joint is a collision. Closed arcs start `(circle)`. Tokens are
+  space-separated, unlike the tangle code, because the harness already emits them that
+  way. **[settled]**
+- **Implemented:** `Neuna/Representations/TraceCodeIO.lean` provides `parseTraceCode`
+  and `printTraceCode`, with the 32 harness traces as regressions in
+  `Tests/TraceCode.lean`. Only the syntax layer: nothing ties a parsed code to a
+  `TangleTrace` yet. **[settled]**
 - A trace is **over a source plus a state**: the source is a tangle code, the state is
   `A`, `B` or untouched at each crossing. `A` pairs the upper ports and the lower
   ports; `B` pairs upper to lower. **[settled]**

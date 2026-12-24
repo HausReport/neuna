@@ -1,6 +1,11 @@
 Outstanding work in this area, newest first.
 
-**Tangle and tangle-trace code.** Not implemented. The specification is final:
+**Trace code, syntax layer.** Done: `TraceCodeIO.lean` parses and prints trace codes,
+checked against the 32 traces the harness emits. Outstanding above it: binding a parsed
+code to a `TangleTrace` (the trace header is still an open question in the spec), and a
+round-trip theorem, since the tests are concrete cases only.
+
+**Tangle code.** Not implemented. The specification is final:
 `docs/tangle-code-grammar.md`, every lexical, structural and conventional decision
 settled. No Lean parser, no tests, no book section yet. The knot and link code
 (`GaussCodeIO.lean`) is implemented and covers the `[+]`/`[-]`/`[]` circle markers, but
