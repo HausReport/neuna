@@ -90,11 +90,14 @@ be as above.  In the smoothing tree of $D'$ at $v$:
           produces $D+\bigcirc$; its two new joints are
           orientation-compatible, and the new circle carries no collision;
     \item the smoothing $s_D$ pairs each loop port with an outward port,
-          traverses the loop, and produces the pre-image $D$ up to the
-          local planar isotopy that pulls the loop-shaped detour straight;
+          traverses the loop, and has underlying unmarked diagram $D$ up to
+          the local planar isotopy that pulls the detour straight;
           its two new joints are orientation collisions.
 \end{enumerate}
-Consequently the pre-image child is the collisional child: it carries two
+Here identification with $D$ or $D+\bigcirc$ refers to the underlying
+unmarked curves.  Both children retain their source and new joints; isotopy
+does not erase collision decorations.  Consequently the pre-image child is
+the collisional child: it carries two
 more collisions than $D$, while the other child carries the same
 collisions as $D$ and one additional collision-free circle.
 \end{theorem}
@@ -254,7 +257,7 @@ Kauffman normalization, not a consequence of the R1 collision count.
 After writhe normalization by
 $(-A^3)^{-1}$, the Jones polynomial is $1$, as it must be.  The
 annotation $O[2]$ is not the decorated unknot; it is the pre-image branch
-before the local isotopy that pulls the curl straight.  This is the same
+with its collision records retained even after the detour is pulled straight.  This is the same
 state distribution computed in \cref{sec:joint-state-distributions}.
 \end{example}
 
@@ -283,8 +286,10 @@ depend on which passage is above.
 
 The local collision theorem of this section is a finite case analysis on
 four ports.  It is the kind of statement that a short \lean{decide} proof
-can check, but the current library does not yet contain a dart-level
-formalization of the collision counts of the two smoothings.  The
+can check.  The decorated-trace library now proves the general local
+zero-or-two collision classification and excludes collisions at unsmoothed
+vertices.  This does not yet identify a geometric curl configuration and
+prove its deletion theorem for decorated tangles.  The
 code-level theorems establish structural preservation and exact visit
 counts, not geometric R1 equivalence; the distinction is the same one
 emphasized in \cref{sec:traces-and-smoothings}.

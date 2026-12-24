@@ -37,22 +37,44 @@ verified by drawing the two sides.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[font=\small]
-  \foreach \x/\lab in {0/$I$, 3.0/$E$, 6.0/$E^2$, 9.0/$E_1E_2E_1$} {
-    \draw[auxiliary] (\x,0) rectangle ++(2.2,2.4);
-    \node at (\x+1.1,1.2) {\lab};
-  }
+  % I and E on two strands.
+  \begin{scope}
+    \draw[auxiliary] (-.2,-.2) rectangle (1.2,2.6);
+    \draw[strand] (0,0)--(0,2.4) (1,0)--(1,2.4);
+    \node at (.5,-.55) {$I$};
+  \end{scope}
+  \begin{scope}[xshift=2.4cm]
+    \draw[auxiliary] (-.2,-.2) rectangle (1.2,2.6);
+    \draw[strand] (0,2.4) .. controls (0,1.55) and (1,1.55) .. (1,2.4);
+    \draw[strand] (0,0) .. controls (0,.85) and (1,.85) .. (1,0);
+    \node at (.5,-.55) {$E$};
+  \end{scope}
+  % The composed E tiles visibly enclose a circle.
+  \begin{scope}[xshift=4.8cm]
+    \draw[auxiliary] (-.2,-.2) rectangle (1.2,2.6);
+    \foreach \y in {0,1.2} {
+      \draw[strand] (0,\y+1.2) .. controls (0,\y+.65) and (1,\y+.65) .. (1,\y+1.2);
+      \draw[strand] (0,\y) .. controls (0,\y+.55) and (1,\y+.55) .. (1,\y);
+    }
+    \node at (.5,-.55) {$E^2=E\sqcup\bigcirc$};
+  \end{scope}
+  % E1, E2, E1 stacked from top to bottom on three strands.
+  \begin{scope}[xshift=7.8cm]
+    \draw[auxiliary] (-.2,-.2) rectangle (1.6,2.6);
+    \foreach \y/\a/\b/\c in {1.6/0/.7/1.4,.8/.7/1.4/0,0/0/.7/1.4} {
+      \draw[strand] (\a,\y+.8) .. controls (\a,\y+.45) and (\b,\y+.45) .. (\b,\y+.8);
+      \draw[strand] (\a,\y) .. controls (\a,\y+.35) and (\b,\y+.35) .. (\b,\y);
+      \draw[strand] (\c,\y)--(\c,\y+.8);
+    }
+    \node at (.7,-.55) {$E_1E_2E_1=E_1$};
+  \end{scope}
 \end{tikzpicture}
-\caption{The elementary tangles and the identities of
-\eqref{eq:bracket-geometric-identities}: two parallel strands, a cup-cap, the
-square of a cup-cap, and a cup-cap trapped between two others.}
+\caption{Actual crossing-free tangles underlying the relations.  In $E^2$
+the middle arcs close a circle.  In the three-strand product, following the
+arcs leaves a top cup and bottom cap on the first two strands and a through
+strand on the third.  Reflection gives $E_2E_1E_2=E_2$.}
 \label{fig:bracket-elementary-tangles}
 \end{figure}
-
-\missingfigure[author=TJW]{Draw the four panels of
-\cref{fig:bracket-elementary-tangles} properly, as pairs where the identity is
-not immediate: $E_i^2$ beside $E_i$ with one circle, and $E_1E_2E_1$ beside
-$E_1$.  Keep the cup-cap arcs symmetric so that the collapse reads at a
-glance.}
 
 One warning belongs here, because it is the hinge of the chapter.  The
 identities of \eqref{eq:bracket-geometric-identities} concern ordinary
@@ -61,8 +83,8 @@ traces carry arrows on original darts and joints where incoming values agree,
 and the identities say nothing about those.  Any functional that depends only
 on how the strands are joined --- in particular, on how many circles a
 smoothing produces --- is blind to exactly the data that the collision marker
-of \cref{sec:r1-and-smoothing} uses.  That is why the bracket fails at the
-first move and succeeds at the other two.
+of \cref{sec:r1-and-smoothing} uses.  The move behaviour of the bracket
+must then be checked from its weights and circle relation.
 
 \subsection{Weights}
 \label{subsec:bracket-weights}
@@ -224,8 +246,9 @@ and factoring $b$ out of the bracket,
     = b\bigl(a^2+ab\delta+b^2\bigr)(E_1-E_2)\,.}
 \end{equation}
 
-The third move requires this difference to vanish.  Since $E_1\neq E_2$ and we
-take $b\neq 0$, that happens exactly when the bracket vanishes:
+Work over a commutative coefficient ring, with $a,b$ units.  The third
+move requires this difference to vanish.  Since $E_1,E_2$ are distinct
+elements of the free matching basis and $b$ is a unit, this is equivalent to:
 \begin{equation}
 \label{eq:bracket-r3-condition}
     \boxed{\,a^2+ab\delta+b^2=0\,.}
@@ -233,17 +256,16 @@ take $b\neq 0$, that happens exactly when the bracket vanishes:
 
 \begin{remark}[Why the condition is necessary, not just sufficient]
 \label{rem:bracket-condition-necessary}
-The two factors in \eqref{eq:bracket-factored} are not decorations.  A product
-of tangles vanishes only if one of its factors does, and $E_1-E_2$ does not:
-in the three-strand algebra the five words
+The three-strand algebra is free as a module on the five matching diagrams
 \[
-    1,\quad E_1,\quad E_2,\quad E_1E_2,\quad E_2E_1
+  1,\quad E_1,\quad E_2,\quad E_1E_2,\quad E_2E_1.
 \]
-form a basis.  Every longer word reduces by
-\eqref{eq:bracket-geometric-identities} to one of these, and none of them is a
-combination of the others.  So $E_1$ and $E_2$ are genuinely different
-elements, and the weight factor has to carry the whole burden.  What looked
-like a free choice of weights is a constraint.
+Thus $q(E_1-E_2)=0$ forces the scalar coefficient $q$ to vanish, by comparing
+basis coefficients.  With $q=b(a^2+ab\delta+b^2)$ and $b$ a unit, the
+claimed condition follows.  This does not assert cancellation for arbitrary
+tangle products: zero divisors do occur, since $E(E-\delta I)=0$ follows
+from $E^2=\delta E$.  Over a general ring, merely assuming $b\ne0$ would
+not justify cancelling $b$.
 \end{remark}
 
 \begin{remark}[A check you can do in your head]
@@ -301,21 +323,17 @@ as the next subsection shows.
 \subsection{The second move gives the same equation}
 \label{subsec:bracket-r2-same-equation}
 
-One convention is needed first.  At a single crossing the two smoothings get
-the weights $a$ and $b$, and which gets which depends on the sign of the
-crossing: at a positive crossing the parallel smoothing takes $a$ and the
-cup-cap takes $b$, while at a negative crossing the roles are exchanged.  The
-reason is that reflecting a crossing exchanges its two smoothings and reverses
-its sign at the same time, so a mirror image swaps $a$ and $b$.
-
-At a pair of crossings the two crossings have opposite signs, so their weights
-are crossed: if the upper one is $aI+bE_i$, the lower one is $bI+aE_i$.  Now
+Use the downward braid convention for this calculation.  A crossing has
+expansion $aI+bE_i$ and its mirror has $bI+aE_i$.  These are geometric
+crossing types; the sign of an arbitrarily oriented crossing alone would
+not determine which matching has weight $a$.  The R2 pair consists of a
+crossing and its inverse, so the weights are exchanged.  Now
 multiply out, again in full, with the four products named:
 \[
     (aI+bE_i)(bI+aE_i)
     = \underbrace{ab\,I}_{(aI)(bI)}
-    + \underbrace{a^2E_i}_{(bE_i)(aI)}
-    + \underbrace{b^2E_i}_{(aI)(aE_i)}
+    + \underbrace{a^2E_i}_{(aI)(aE_i)}
+    + \underbrace{b^2E_i}_{(bE_i)(bI)}
     + \underbrace{ab\,E_i^2}_{(bE_i)(aE_i)} .
 \]
 The last term is $ab\,\delta E_i$ by the third identity, so the three
@@ -353,8 +371,8 @@ about the state sum of a neighbourhood, and both are established by the algebra
 above rather than by inspection of finitely many diagrams.
 
 \emph{The first move does not.}  A curl multiplies the state sum by a framing
-factor, because the collision decoration that would detect it has been
-suppressed.  The repair is the normalisation of \cref{sec:framing-and-writhe},
+factor determined by its smoothing weights and circle value.  Keeping or
+forgetting collision decorations does not by itself cancel that factor.  The repair is the normalisation of \cref{sec:framing-and-writhe},
 and the result after normalising by $(-A^3)^{-w}$ and substituting $t=A^{-4}$
 is the Jones polynomial.
 
@@ -383,6 +401,6 @@ Temperley--Lieb algebra and verifies the factorisation of
 sixteen leaves of \cref{tab:r3-leaves} and checks that each stratum's
 difference is a multiple of $E_1-E_2$.  The trace codes of
 \cref{subsec:r3-trace-codes} are produced by
-\texttt{book/\allowbreak code/\allowbreak r3\_trace\_codes.\allowbreak py}.  It compares closed
-braids, so it confirms the closed statement; the open family comparison is
-still outstanding, as \cref{subsec:r3-two-families} records.
+\texttt{book/\allowbreak code/\allowbreak r3\_trace\_codes.\allowbreak py}.  The algebraic comparison is already open, before closure; the
+displayed trace codes retain located joints.  Neither script establishes a
+general correspondence between the fixed-boundary decorated families.

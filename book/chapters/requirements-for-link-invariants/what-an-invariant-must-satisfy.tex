@@ -54,14 +54,12 @@ the domain is what makes this case visible, and it is the reason the
 smoothing tree is defined as a tree of traces rather than as a set of leaves.
 
 \paragraph{The framing caveat.}{\sloppy
-One move does not fit the pattern cleanly.  A Reidemeister-one curl changes
-the writhe of a diagram, so a function that ignores the framing cannot be
-invariant under R1 without a correction.  The usual remedy is to normalise by
-a power of the framing variable, and the correction is bookkeeping rather
-than geometry: it records how many curls were added and with which sign.  The
-chapter returns to this in \cref{sec:framing-and-writhe}; until then, the R1
-requirement is stated for the unframed local picture, where the collision
-marker does its work.\par}
+A Reidemeister-one curl changes writhe.  The raw Kauffman bracket is
+regular-isotopy invariant and acquires a known curl factor; a writhe
+normalization cancels it.  This is a property of that evaluation, not an
+obstruction to every unframed invariant: linking number already satisfies R1
+without a correction.  \Cref{sec:framing-and-writhe} states the hypotheses
+under which such a normalization works.\par}
 
 \begin{remark}[What the three moves ask for]
 \label{rem:three-shapes}
@@ -74,7 +72,7 @@ it is worth keeping in view while reading the individual sections.
 move & crossings & what it selects \\
 \midrule
 R1 & one & a child of a two-leaf tree \\
-R2 & two & one leaf among four, the unique collision-free one \\
+R2 & two & identity connectivity among four leaves \\
 R3 & three & no leaf; a cancellation between two families \\
 \bottomrule
 \end{tabular}

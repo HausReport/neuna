@@ -2,419 +2,216 @@
 \section{R2 and Smoothing}
 \label{sec:r2-and-smoothing}
 
-The R1 section studied a local move with one crossing.  The smoothing
-tree there had two children: the pre-image and the pre-image with an
-extra circle.  A Reidemeister-two move is different in kind.  It has two
-crossings, so its smoothing tree has four leaves, and the interesting
-question is not which child is the pre-image.  The interesting question
-is when the \emph{whole tree} is equivalent to the one-node tree of the
-R2-free neighbourhood.
-
-Throughout this section, \(F\) is a function whose domain is smoothing
-trees.  Its range is not fixed.  It may be a polynomial, a vector, a
-number, or some metric on a knot or link.  This level of generality is
-deliberate: the collision classification below does not depend on the
-range of \(F\).  The Kauffman bracket is one specialization, treated at
-the end.
-
-The main structural result is that the identity leaf of the R2 tree is
-the unique collision-free leaf.  This is the R2 analogue of the R1
-collision marker, with the roles reversed: in R1 the pre-image was the
-\emph{collisional} child, while in R2 the identity is the
-\emph{collision-free} leaf.  Once that leaf is identified, R2 invariance
-for a tree functional \(F\) is a single equality of two smoothing trees.
+An R2 neighbourhood has two crossings and four complete smoothing states.
+Its removal is compared with a crossing-free neighbourhood having the same
+four boundary endpoints.  The collision counts of its leaves are always
+$0,2,2,4$, but these counts alone do not identify the R2-free connectivity.
+The distinction between parallel and antiparallel strands is essential.
 
 \input{figures/r2-and-smoothing}
 
-\subsection{The local picture}
+\subsection{Local collisions and geometric connectivity}
 
-Let \(N\) be a local neighbourhood of a knot or link containing exactly
-two crossings \(v_0\) and \(v_1\), arranged as an R2 pair.  The two
-strands enter and leave through the same four boundary points before and
-after the move.  The root of the smoothing tree is the unsmoothed
-neighbourhood \(N\); the identity leaf is the same neighbourhood after
-the two crossings have been removed.  Both are collision-free link
-neighbourhoods.  The intermediate nodes of the tree are traces: they may
-carry orientation collisions, and they need not be links.
-
-At a single crossing, number the four ports cyclically and let
-\(\varepsilon\) be the inherited orientation.  Opposite ports have
-opposite \(\varepsilon\), so the four ports carry two \(+\) signs and
-two \(-\) signs.  The two local smoothings are the two ways to pair adjacent ports
-without fixed points.  They differ in whether the paired ports have the
-same or opposite inherited orientation.
+At each crossing, number the ports cyclically and retain an orientation
+assignment $\varepsilon$ that changes sign between opposite ports and across
+each original edge.  The two adjacent-port smoothings are
+$s_L=(0\;1)(2\;3)$ and $s_U=(0\;3)(1\;2)$.
 
 \begin{lemma}[Local collision lemma]
 \label{lem:r2-local-collision}
-At any crossing, exactly one of the two local smoothings pairs ports of
-opposite inherited orientation.  It creates no collisions.  The other
-smoothing pairs ports of the same orientation and creates exactly two
-collisions.
+Exactly one smoothing pairs opposite inherited orientations and creates no
+collisions.  The other creates two collisions, one black hole and one white
+hole.
 \end{lemma}
 \begin{proof}
-The two smoothings are \(s_L=(0\;1)(2\;3)\) and \(s_U=(0\;3)(1\;2)\),
-as in \cref{sec:local-smoothings}.  One of them pairs each \(+\) port
-with a \(-\) port, and the other pairs the two \(+\) ports and the two
-\(-\) ports.  The first choice gives \(0\) collisions, and the second
-gives \(2\).  The naming of the two choices depends on the port
-numbering; the collision counts do not.
+The two incoming ports are adjacent, as are the two outgoing ports, because
+opposite ports have opposite orientations.  One adjacent pairing joins those
+two equal-orientation pairs; the other pairs incoming with outgoing twice.
 \end{proof}
 
-Call the collision-free local smoothing \(P\) (for \emph{preserving}
-traversal) and the other one \(R\) (for \emph{reversing} traversal).
-At an R2 pair there are two crossings, so there are four complete
-smoothings:
+Write $P$ for the orientation-compatible smoothing and $R$ for the
+incompatible one.  These names concern arrows, not boundary connectivity.
+Independently, draw the R2 pair as a two-strand braid and call the two
+geometric smoothings $I$ (parallel strands) and $E$ (cup-cap).  These names
+refer to their position in that picture, not to a global port-zero convention.
+Composition gives
 \[
-    (P,P),\qquad (P,R),\qquad (R,P),\qquad (R,R).
+ II=I,\qquad IE=EI=E,\qquad EE=E\sqcup\bigcirc.
 \]
-This is the entire leaf classification.
+These equalities describe the underlying unmarked tangles: source darts,
+arrows and joints remain in the decorated states.
 
-\begin{theorem}[R2 identity leaf]
+\begin{theorem}[R2 leaves and identity connectivity]
 \label{thm:r2-identity-leaf}
-Let \(N\) be an R2 neighbourhood with two crossings, and let
-\(\mathcal T_{\mathrm{R2}}(N)\) be its smoothing tree.
-\begin{enumerate}
-    \item The four leaves of \(\mathcal T_{\mathrm{R2}}(N)\) are
-          \((P,P)\), \((P,R)\), \((R,P)\), and \((R,R)\).
-    \item The leaf \((P,P)\) is the identity leaf: it is the R2-free
-          neighbourhood obtained by removing both crossings.
-    \item The identity leaf is the unique collision-free leaf.  The
-          collision counts of the four leaves are \(0,2,2,4\).
-\end{enumerate}
+The four $P/R$ states have collision counts $0,2,2,4$ in the order
+$PP,PR,RP,RR$.  In the geometric braid picture their connectivities are:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+state & underlying tangle & parallel collisions & antiparallel collisions \\
+\midrule
+$II$ & $I$ & $0$ & $4$ \\
+$IE$ & $E$ & $2$ & $2$ \\
+$EI$ & $E$ & $2$ & $2$ \\
+$EE$ & $E\sqcup\bigcirc$ & $4$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $II$ is the unique state with identity connectivity and no added closed
+circle.  It is $PP$ for parallel strands and $RR$ for antiparallel strands.
+Either strand can be over at both crossings without changing this table.
 \end{theorem}
 \begin{proof}
-Apply \cref{lem:r2-local-collision} at each crossing.  The \(P\) choice
-contributes \(0\) collisions and the \(R\) choice contributes \(2\).  A
-leaf with no \(R\) choice is exactly \((P,P)\), and it has
-\(0+0=0\) collisions.  Every other leaf has at least one \(R\), hence at
-least two collisions; the leaf \((R,R)\) has four.  Preserving traversal
-at both crossings means the two strands pass through the neighbourhood
-without switching; pulling the neighbourhood straight removes the two
-crossings.  Thus \((P,P)\) is the identity leaf.
+Each $R$ contributes two collisions independently, proving the first claim.
+For parallel arrows the $I$ smoothing joins incoming to outgoing at each
+crossing, so it is $P$.  Reversing one strand makes those pairs equal in
+orientation, so for antiparallel arrows $I$ is $R$ and $E$ is $P$.
+The four geometric compositions displayed above give the second claim.
+Over/under information enters neither pairing traversal nor collision counting.
 \end{proof}
 
 \begin{remark}[The four cases]
 \label{rem:r2-four-cases}
-The four local R2 configurations are shown in
-\cref{fig:r2-four-cases}: the two strands may be parallel or
-antiparallel, and either strand may be the over-strand at both crossings.
-The two crossings then have opposite signs, as an R2 pair requires.  The
-alternating over/under choice would be a full twist, not an R2 pair.
-These choices permute the names \(P\) and \(R\) at the individual
-crossings, but they do not change the leaf classification or the
-collision pattern \(0,2,2,4\).  The order in which the two crossings are
-smoothed changes only the intermediate tree; the four leaf labels are the
-same.  The theorem is therefore independent of the four cases, just as
-the R1 theorem was independent of over/under and chirality.
+The two strand-orientation types and the two choices of over-strand give
+\cref{fig:r2-four-cases}.  An R2 pair has the same strand over at both
+crossings and opposite crossing signs.  Changing that over-strand does not
+change the smoothing connectivities.  Reversing one strand does change which
+geometric states are orientation-compatible.  One must not infer $II=PP$
+from the local collision lemma alone.
 \end{remark}
 
 \input{figures/r2-smoothing-tree}
 
 \subsection{R2 invariance for a tree functional}
 
-The identity leaf has no crossings.  Consequently its own smoothing
-tree is a single node, which we write \(\mathcal T_{\mathrm{id}}(N)\).
-This is the point of keeping the whole tree in the definition: the
-identity leaf is not merely a leaf of the R2 tree, it is itself a
-smoothing tree.
+Let $N_{\mathrm{id}}$ be the actual R2-free neighbourhood and let
+$\mathcal T_{\mathrm{id}}(N)$ be its one-node smoothing tree.  This is a
+new source diagram, not literally the decorated $II$ leaf of the old source.
+The latter still remembers the two original crossings and its smoothing joints.
 
 \begin{definition}[R2 invariance]
 \label{def:r2-invariance}
-Let \(F\) be a function on smoothing trees.  We say that \(F\) is
-\emph{R2-invariant at \(N\)} if
+For a function $F$ on smoothing trees, R2 invariance at $N$ means
 \[
-    F\bigl(\mathcal T_{\mathrm{R2}}(N)\bigr)
-    =
-    F\bigl(\mathcal T_{\mathrm{id}}(N)\bigr).
+ F\bigl(\mathcal T_{\mathrm{R2}}(N)\bigr)
+ =F\bigl(\mathcal T_{\mathrm{id}}(N)\bigr).
 \]
 \end{definition}
 
-This is well-typed because both arguments are smoothing trees.  No
-leaf-sum assumption is hidden in the definition.  If \(F\) happens to be
-defined recursively from the children of a node, that is a special case
-of \(F\) taking the whole tree as its argument.  If \(F\) is defined only
-on collision-free link neighbourhoods, then the intermediate collisional
-nodes are scaffolding and the comparison is between the two endpoints;
-that is also a special case.
+This condition compares whole trees.  The collision table does not force it,
+and does not identify the target as the tree of the collision-free leaf.
+For a move applied within a larger diagram, the corresponding equality must
+hold with the exterior fixed.  A local tangle calculation supplies that
+conclusion only if its evaluation respects substitution.
 
-The theorem supplies a canonical way to recognize the right-hand tree:
-it is the tree of the unique collision-free leaf.  In this sense the
-collision count does for R2 what it did for R1, but the logical role is
-different.  In R1 the collision marker selected the pre-image among two
-children.  In R2 the collision marker selects the identity among four
-leaves, and the invariant statement is an equality of the whole tree
-with that leaf's one-node tree.
+\subsection{Leaf state sums}
 
-\subsection{What the equality asks of \(F\)}
-
-Different kinds of tree functionals make
-\cref{def:r2-invariance} into different mathematical obligations.
-
-\paragraph{Endpoint functionals.}
-If \(F\) depends only on the root and the identity leaf, then
-\cref{def:r2-invariance} is exactly
+For the ordinary bracket, explicitly forget inherited orientation collisions
+and source scaffolding and work in the two-strand skein.  Write $1$ for $I$
+and $e$ for $E$, with $e^2=\delta e$.  For a crossing and its mirror in this
+geometric picture, write
 \[
-    F(N)=F(N_{\mathrm{id}}),
+ F(\times_+)=a_+1+b_+e,\qquad F(\times_-)=a_-1+b_-e.
 \]
-where \(N_{\mathrm{id}}\) is the R2-free neighbourhood.  The intermediate
-collisions are invisible to \(F\).  This is the cleanest case: both
-sides are collision-free link neighbourhoods, and the equality says that
-the local move does not change the measured value.
-
-\paragraph{Leaf state sums.}
-If \(F\) is computed by summing over the four leaves with local weights,
-then \cref{def:r2-invariance} becomes a relation among diagrams.  It is
-cleanest to write the local computation first in the skein of
-two-tangles.  Suppose the two crossings have local weights
+Here the subscripts distinguish the displayed geometric crossing types.
+They agree with oriented crossing signs in the downward braid convention;
+oriented sign alone does not specify these coefficients for arbitrary arrows.
+Expansion gives
 \[
-    F(\times_+)=a_+\,1+b_+\,e,
-    \qquad
-    F(\times_-)=a_-\,1+b_-\,e,
+ F(\mathcal T_{\mathrm{R2}})
+ =a_+a_-1+(a_+b_-+b_+a_-)e+b_+b_-e^2.
 \]
-where \(1\) is the identity 2-tangle, \(e\) is the cup-cap tangle, and
-\(e^2=\delta e\).  Expanding the two crossings gives
-\[
-\begin{aligned}
-F(\mathcal T_{\mathrm{R2}})
-&=a_+a_-\,1+(a_+b_-+b_+a_-)e+b_+b_-\,e^2\\
-&=a_+a_-\,1+
-  \bigl[a_+b_-+b_+a_-+\delta b_+b_-\bigr]e.
-\end{aligned}
-\]
-Thus R2 invariance in the two-tangle skein is equivalent to the two
-coefficient identities
+Since $1,e$ are independent matching basis elements, the identity condition is
 \begin{equation}
 \label{eq:r2-state-sum}
-a_+a_-=1,\qquad
-a_+b_-+b_+a_-+\delta b_+b_-=0.
+ a_+a_-=1,\qquad a_+b_-+b_+a_-+\delta b_+b_-=0.
 \end{equation}
-This is a skein identity, not yet a statement about the closed diagram
-\(D\).
 
-To close it, let \(D_e\) be the diagram obtained by joining the cup-cap
-tangle \(e\) to the rest of \(D\).  The two mixed leaves become
-\(D_e\), not \(D\cup\bigcirc\), and the double-\(R\) leaf becomes
-\(D_e\cup\bigcirc\).  Hence the diagram-level expansion is
+Fix an exterior and let $D$ and $D_e$ be its closures of $I$ and $E$.
+After imposing $a_+a_-=1$, the closed expansion is
 \begin{equation}
 \label{eq:r2-D_e-sum}
-F(D')=F(D)+(a_+b_-+b_+a_-)F(D_e)
-      +b_+b_-F(D_e\cup\bigcirc).
+ F(D')=F(D)+(a_+b_-+b_+a_-)F(D_e)
+       +b_+b_-F(D_e\sqcup\bigcirc).
 \end{equation}
-The identity term is \(F(D)\) because the double-\(P\) leaf is the
-R2-free neighbourhood.  R2 invariance is therefore the linear condition
-\[
-(a_+b_-+b_+a_-)F(D_e)+b_+b_-F(D_e\cup\bigcirc)=0.
-\]
-For the ordinary Kauffman bracket, \(a_+=A\), \(b_+=A^{-1}\),
-\(a_-=A^{-1}\), \(b_-=A\), and \(\delta=-A^2-A^{-2}\).  Then
-\[
-    a_+a_-=1,\qquad
-    a_+b_-+b_+a_-=A^2+A^{-2}=-\delta,\qquad
-    b_+b_-=1,
-\]
-so the identity coefficient is \(1\), and the \(e\)-coefficient is
-\(-\delta+\delta=0\).  At the diagram level,
-\cref{eq:r2-D_e-sum} becomes
-\[
-F(D')=F(D)+(A^2+A^{-2})F(D_e)+F(D_e\cup\bigcirc),
-\]
-and the condition is
-\[
-(A^2+A^{-2})F(D_e)+F(D_e\cup\bigcirc)=0.
-\]
-It holds because \(F(D_e\cup\bigcirc)=\delta F(D_e)\) and
-\(\delta=-A^2-A^{-2}\).  The mixed and double-\(R\) terms cancel
-through the loop relation; there is no quadratic in \(F(D_e)\) and no
-term-by-term identification with \(D\cup\bigcirc\).  The tree language
-records how the terms arise; the invariant content is the skein relation
-on \(D_e\).
+The mixed geometric states are $D_e$; the $EE$ state adds a circle to $D_e$.
+They need not be copies of $D\sqcup\bigcirc$.
 
-\paragraph{General tree functionals.}
-If \(F\) sees the whole tree, the intermediate collisions are part of
-its argument.  The R2 tree and the one-node identity tree can then differ
-for reasons that have nothing to do with the two endpoints.  A
-sufficient condition for R2 invariance is that \(F\) factors through the
-equivalence of trees generated by replacing an R2 tree with its identity
-tree; equivalently, \(F\) is invariant under the tree rewrite
+For the bracket, $a_+=A$, $b_+=A^{-1}$, $a_-=A^{-1}$, $b_-=A$ and
+$\delta=-A^2-A^{-2}$.  Thus $a_+a_-=b_+b_-=1$ and the mixed coefficient
+is $A^2+A^{-2}=-\delta$.  The circle relation cancels the $E$ coefficient:
 \[
-    \mathcal T_{\mathrm{R2}}(N)\longleftrightarrow
-    \mathcal T_{\mathrm{id}}(N).
+ (A^2+A^{-2})F(D_e)+F(D_e\sqcup\bigcirc)=0.
 \]
-This is a design condition on \(F\), not a consequence of the endpoint
-collision count.  The structural theorem tells us which tree is the
-target; it does not force an arbitrary metric to be blind to the
-scaffolding.
-
-\subsection{Comparison with R1}
-
-The two local moves have the same local collision lemma but different
-global shapes.
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\toprule
-move & smoothing tree & invariant statement \\
-\midrule
-R1 & two leaves & the pre-image is the collisional leaf \\
-R2 & four leaves & the identity is the unique collision-free leaf \\
-\bottomrule
-\end{tabular}
-\end{center}
-In R1 the collision count selects one child: the pre-image carries two
-additional collisions, and the other child is the pre-image with a new
-circle.  In R2 the collision count selects the identity leaf, and the
-other three leaves are scaffolding.  For a leaf state sum, R1 produces a
-framing factor and R2 produces a cancellation identity.  Both statements
-are local and independent of the four over/under and orientation cases.
+This proves a skein equality preserved by every compatible exterior; it is
+not a leaf-by-leaf equality of decorated traces.
 
 \begin{example}[R2 on the two-component unlink]
 \label{ex:r2-unlink}
-Close the identity 2-tangle to the two-component unlink \(D\).  The
-identity tree is a single node with two circles, and its bracket is
-\(\delta^2\).  The R2 tree has four leaves: the identity leaf is
-\(D\), the two mixed leaves are copies of \(D_e\), and the
-double-\(R\) leaf is \(D_e\cup\bigcirc\).  In this example the
-cup-cap merges the two components, so \(D_e\) is one circle and
-\(F(D_e)=\delta\), while \(F(D_e\cup\bigcirc)=\delta^2\).  The
-diagram-level expansion \cref{eq:r2-D_e-sum} gives
+Close $I$ to two disjoint circles and $E$ to one circle.  With the book's
+normalization $\langle\bigcirc\rangle=1$, the respective bracket values are
+$\delta$ and $1$; the $EE$ closure has value $\delta$.  Consequently
 \[
-F(D')=\delta^2+(A^2+A^{-2})\delta+\delta^2=\delta^2,
+ F(D')=\delta+(A^2+A^{-2})\cdot1+\delta=\delta=F(D).
 \]
-because \(A^2+A^{-2}=-\delta\).  Thus the local R2 pair can be
-removed without changing the bracket of the closed diagram.  The
-collision theorem identifies the identity term in the sum; the loop
-relation cancels the mixed and double-\(R\) terms.  In particular, the
-mixed terms are not \(D\cup\bigcirc\): the cup-cap genuinely changes
-the component count.
+The first term is the $II$ state, irrespective of its collision count.
 \end{example}
+
+\subsection{Comparison with R1}
+
+For R1, the two-collision smoothing has the underlying connectivity of the
+curl-free strand, while the compatible smoothing adds a circle.  For R2,
+identity connectivity can have either zero or four collisions.  In neither
+case does a connectivity statement erase retained decorations.  For the
+bracket, R1 yields a curl factor and R2 a cancellation; for a general tree
+functional those are conditions to prove, not consequences of the counts.
 
 \subsection{The Tait-graph dictionary}
 \label{subsec:r2-tait-dictionary}
 
-For a connected plane diagram \(D\) (compare
-\cref{sec:tait-graphs-and-smoothing}), the underlying four-valent graph is
-the medial graph of either Tait graph \(G\).  A complete smoothing of
-\(D\) is the same thing as a spanning subgraph \(A\subseteq E(G)\):
-the edge is included when the black channel is opened.  The number of
-circles in the state is
-\[
-    c(A)=k(A)+\nu(A)=2k(A)-|V(G)|+|A|,
-\]
-where \(k(A)\) is the number of components of the spanning subgraph
-\((V(G),A)\) and \(\nu(A)=|A|-|V(G)|+k(A)\) is its cycle nullity.
-This is the spanning-subgraph state model.  It is not the set of Eulerian
-circuits of the medial graph; those circuits are a different
-construction.
-
-In this dictionary the local moves are graph-local:
-\begin{center}
-\begin{tabular}{@{}ll@{}}
-\toprule
-move & Tait-graph operation \\
-\midrule
-R1 & delete a loop (or, in the dual, a pendant edge) \\
-R2 & series or parallel reduction \\
-R3 & \(\Delta\)--\(Y\) exchange \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The dictionary explains why the three moves are local on the Tait graph.
-It does not make their state-level relations identical: R1 selects a
-child, R2 selects the identity leaf, while R3 is a family cancellation,
-as the next subsection shows.
-
-For a non-alternating diagram, the unsigned Tait graph is not enough.
-The same graph can carry different crossing signs, and the Kauffman
-weights depend on those signs.  The unsigned specialization sees only
-the component-count information, not the full orientation-sensitive
-polynomial.
+On a Tait graph, an R2 bigon gives a parallel-pair or degree-two reduction,
+depending on the checkerboard choice.  The spanning-subgraph circle formula
+and the crossing decorations needed for weighted evaluations are collected in
+\cref{sec:tait-dictionary}.  The graph reduction does not single out the
+collision-free state as the R2-free connectivity.
 
 \subsection{What must be recorded}
 
-For R1, the load-bearing data were the self-loop configuration and the
-collision count.  For R2, the tree itself is the data.
-\begin{enumerate}
-    \item \emph{The full tree, if \(F\) is a tree functional.}  The root,
-          the two intermediate branches, and the four leaves are all part
-          of the argument of \(F\).  Keeping the tree retains the
-          collision information on the scaffolding.
-    \item \emph{The identity leaf is marked by collisions.}  It is the
-          unique leaf with zero collisions.  This is a local,
-          convention-free marker, just as the R1 pre-image was marked by
-          two collisions.
-    \item \emph{The crossing sign is not needed for the structural
-          theorem.}  It enters the state-sum weights
-          \(a_\pm,b_\pm\), but it does not decide which leaf is the
-          identity.
-    \item \emph{The one-node tree is the target.}  Because the identity
-          leaf has no crossings, its smoothing tree is a single node.
-          The R2 condition is an equality between the full tree and that
-          one-node tree, not an equality between two leaves of the same
-          tree.
-\end{enumerate}
+Retain the source, its orientations, the two local smoothing choices and their
+joints.  Retain boundary pairing and closed components separately from
+collision count.  For a tree functional also retain the intermediate nodes;
+for a bracket evaluation specify the forgetting operation and its weights.
+These distinctions prevent replacing a decorated leaf by an unrelated new
+source merely because its underlying curve can be drawn straight.
 
 \begin{remark}[Caveats]
 \label{rem:r2-caveats}
-The theorem is local: it does not assert that an arbitrary four-leaf
-tree with collision counts \(0,2,2,4\) is an R2 tree.  It also does not
-prove R2 invariance for an arbitrary \(F\); it isolates the equality that
-R2 invariance requires.  If \(F\) is collision-sensitive over the whole
-tree, the intermediate collisions can obstruct the equality even though
-the root and identity leaf are collision-free.  Finally, R2 invariance
-alone is not a knot invariant: one also needs the R1 and R3 moves, and
-the usual framing and writhe bookkeeping.
+An arbitrary pair of crossings need not be removable by R2, even if its
+smoothing collision counts are $0,2,2,4$.  The bigon and over/under conditions
+must hold.  Nor does R2 invariance alone establish a link invariant: planar
+isotopy and the R1 and R3 requirements must also be met.  For the raw bracket,
+R1 requires the normalization of \cref{sec:framing-and-writhe}.
 \end{remark}
 
-\paragraph{Check.}
-The script \texttt{book/code/r2\_smoothing\_check.py} enumerates the two
-local orientation patterns and all four \(P/R\) choices.  In every case it
-finds collision counts \(0,2,2,4\), with \((P,P)\) the unique
-collision-free leaf.  The R3 script, and the open family comparison that it
-does not make, are described in \cref{sec:r3-and-smoothing}.
-
-\paragraph{Lean.}
-The executable smoothing API is \leanref{Neuna.Bracket.smooth?} and
-\leanref{Neuna.Bracket.smoothState?}; the two branches are
-\leanref{Neuna.Bracket.SmoothingChoice}, and
-\leanref{Neuna.Bracket.preservesTraversal} is the sign-dependent
-traversal rule.  A complete frontier is recorded by
-\leanref{Neuna.Bracket.SmoothingExpansion} and computed by
-\leanref{Neuna.Bracket.computeExpansion?}.  The structural theorem above
-is a finite local statement about two crossings; the current library has
-the R1 deletion API \leanref{Neuna.Representations.removeR1?} but no
-geometric R2 move or general tree-functional invariance theorem.  The
-section therefore states the structural result and the state-sum
-specialization, and leaves the general \(F\) condition as the definition
-of R2 invariance for the intended metric.
-
+\paragraph{Checks and Lean.}
+The script \texttt{book/code/r2\_smoothing\_check.py} checks both geometric
+connectivity and collision counts for parallel and antiparallel strands,
+including reversing either strand.  The executable Lean smoothing APIs
+\leanref{Neuna.Bracket.smooth?}, \leanref{Neuna.Bracket.smoothState?} and
+\leanref{Neuna.Bracket.computeExpansion?} supply computational expansions.
+These are not a general geometric R2 deletion or invariance theorem.
 
 \subsection{What R2 leaves to R3}
 
-R2 supplies the circle value and nothing more.  The remaining move, the one
-with three crossings, is not a statement about a single tree: it relates two
-families of states, and its difference vanishes only after the circle value
-supplied here is substituted.  That move is treated in
-\cref{sec:r3-and-smoothing}, where the family cancellation is stated and
-compared with the trigon that supports it.
+For the bracket weights, R2 forces the circle value
+$\delta=-(A^2+A^{-2})$.  The R3 difference in the next section vanishes
+at that same value.  The relation is between evaluations, not an
+identification of the decorated state families.
 
 \subsection{Summary}
 
-The R2 story is short enough to state in one breath.  At each of the two
-crossings there is a preserving smoothing \(P\) and a reversing smoothing
-\(R\).  The identity leaf is \((P,P)\), and it is the unique collision-free
-leaf.  For a tree functional \(F\), R2 invariance is the equality of the
-full R2 tree with the one-node tree of that leaf.  For a leaf state sum,
-the same equality becomes the \(D_e\) relation
-\[
-(A^2+A^{-2})F(D_e)+F(D_e\cup\bigcirc)=0,
-\]
-which is the \(D_e\) form of \(e^2=\delta e\).  The structural part is
-independent of the range of \(F\); the metric enters only when one asks
-whether the equality holds for a particular \(F\).
-
-R2 and R3 reduce to the same skein relation, as
-\cref{sec:r3-and-smoothing} shows: R2 gives the circle value
-\(d=-(A^2+A^{-2})\) by requiring the mixed cup-cap terms to cancel, and R3
-gives a difference that vanishes once that value is substituted.  In this
-sense the skein, or planar-algebra, representation is the primary one: the
-cube of smoothings is its bookkeeping shadow, not a separate state model.
+The four $P/R$ states have counts $0,2,2,4$.  The identity-connectivity
+state is $II$, which is $PP$ for parallel arrows and $RR$ for antiparallel
+arrows.  R2 invariance compares the full tree with the tree of the actual
+R2-free source.  The bracket satisfies this requirement through a skein
+cancellation after explicitly forgetting the extra trace decorations.

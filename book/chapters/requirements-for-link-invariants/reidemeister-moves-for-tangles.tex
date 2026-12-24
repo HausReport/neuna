@@ -48,78 +48,82 @@ fixed, so the whole point of the reduction is an in-context statement.
 
 Two remarks make the requirement concrete.
 
-\emph{Substitution is a property of \(F\), not of the moves.}  A leaf state sum
-whose weights depend only on the local smoothing data has it, because the
-exterior contributes a fixed factor.  A functional defined on whole trees need
-not: the exterior can change the scaffolding of the tree, and the paragraph on
-general tree functionals in \cref{sec:invariance-requirements} already warns
-that a tree-sensitive \(F\) can distinguish trees whose roots and
-collision-free leaves agree.
+\emph{Substitution is a property of $F$, not of local weights alone.}
+An exterior can create different numbers of circles from different boundary
+pairings.  For example, an exterior closing the identity two-tangle to two
+circles closes the cup-cap to one.  Local weights therefore do not make the
+exterior a fixed scalar factor.  Equality in a matching-valued skein does
+survive gluing, because gluing is a well-defined linear operation; an arbitrary
+scalar summary need not (\cref{sec:state-sum}).
 
-\emph{Substitution is what a skein representation supplies for free.}  If
-\(F\) is computed by an algebra map out of the two-tangle skein, gluing is
-composition in the target, so equality of tangle values implies equality in
-every context.  This is the strongest available reason for treating the skein
-as the primary representation and the smoothing cube as its bookkeeping
-shadow, and it is taken up in \cref{sec:state-sum}.
-
-\begin{remark}[The same obstruction, read backwards]
+\begin{remark}[Obstructions can respect substitution]
 \label{rem:polyak-substitution}
-Polyak's non-generating proofs need functionals with exactly the opposite
-property.  To show that a set of moves does not generate, one exhibits a
-functional preserved by the set and not by the move in question; the
-functional must distinguish two tangles and must \emph{fail} to survive
-composition, or the argument collapses.  A substitutive functional can never
-serve as such a witness.  The two roles are complementary: substitution is
-what makes a local identity usable, and its absence is what makes an
-obstruction provable.
+An obstruction to generation need only be preserved by the proposed
+generators and changed by the excluded move.  It need not fail substitution.
+For example, writhe is additive under compatible gluing: an exterior adds
+its own fixed signed crossing sum.  Equality of writhe therefore survives
+substitution, even though writhe detects R1 and is preserved by R2 and R3.
+Polyak's generating-set obstructions do not justify a general claim to the
+contrary.
 \end{remark}
 
-\begin{problem}[Substitution for this book's functional]
+\begin{proposition}[Collision counts under gluing]
 \label{prob:substitution}
-Does the collision-count functional of
-\cref{sec:r1-and-smoothing} and \cref{sec:r2-and-smoothing} have the
-substitution property?  It is defined on traces, and gluing changes which
-joints exist, so the question is not idle.  If it fails, the move lemmas
-remain true statements about isolated neighbourhoods, and the passage to
-diagrams must go through the skein instead.
-\end{problem}
+For orientation-compatible gluing of trace endpoints, with no new crossing or
+smoothing joint introduced at the seam, total collision count is additive.
+In particular, equality of total collision counts survives any fixed exterior.
+\end{proposition}
+\begin{proof}
+The seam joins opposite endpoint directions and is not a collision.  All
+collision joints are retained interior joints of one of the two pieces.
+Their disjoint union has the sum of the two counts.
+\end{proof}
+This does not establish substitution for every collision-sensitive functional:
+gluing can redistribute these joints among strand components, and a functional
+of the whole smoothing tree may use still more information.
 
 \subsection{R1 for tangles}
 \label{subsec:tangle-r1}
 
-A curl inside the disk consumes no ports.  Its two smoothing children are the
-trace with the curl removed and the trace with the curl removed together with
-a new circle.  The collision count still separates them, and the ports are
-untouched, so the R1 requirement for a tangle is the diagram-level statement
-with a fixed boundary attached.
+Let $\Delta$ be the tangle disk, with fixed marked endpoints.  An R1 move
+supported inside it takes place in a smaller disk $U\subset\operatorname{int}
+\Delta$ meeting the strand at two points $p,q$.  Before removal there is one
+arc from $p$ to $q$ with a curl; afterwards there is one arc from $p$ to $q$
+without it.  The exterior of $U$, including the entire boundary of $\Delta$,
+is unchanged.  Thus every boundary endpoint of $\Delta$ is connected to the
+same other endpoint before and after removal.  The directions and the closed
+strand components are preserved too.
 
-The case that does not appear at diagram level is a curl made with a boundary
-arc, where the strand leaves the disk and returns.  Such a curl uses two
-ports, and removing it changes which ports are joined by the strand.  Whether
-the collision marker still separates the two children in this case is the
-first question a tangle treatment has to answer.
+There is no additional port-changing R1 case.  If the apparent curl leaves
+$\Delta$ and returns, its removal is not supported in its interior.  One may
+choose a larger support disk for a move on the whole diagram, but then one
+is no longer making an interior move on the original fixed-boundary tangle.
+Changing a boundary pairing by reconnecting strands is a different operation.
 
-\sectiontodo[author=TJW]{Work both R1 cases for a general tangle type, with
-joints rather than collisions where the trace is partial.  Say explicitly
-whether the framing factor is still needed inside a disk: a curl adds writhe
-but leaves the boundary alone, so an invariant of traces may see it directly.}
+The two \emph{smoothings} of a genuine interior curl also keep its two outward
+ends paired.  One adds a circle and no collisions; the other follows the
+loop-shaped detour and has two collisions.  After forgetting the joints the
+latter has the curl-free underlying curve.  This is not literal equality of
+decorated traces, and smoothing is not R1 removal.  The raw bracket still has
+the factor $-A^{\pm3}$; fixing endpoints does not cancel it.
 
 \subsection{R2 for tangles}
 \label{subsec:tangle-r2}
 
-At an R2 pair the identity leaf is the trace with both crossings removed, and
-the requirement compares the four-leaf tree with the one-node tree of that
-trace.  The cup-cap leaf is the interesting one.  At diagram level the
-cup-cap can merge two components, and the corrected expansion in
-\cref{sec:r2-and-smoothing} accounts for that with the diagram $D_e$.  Inside
-a disk the same merging can happen, but the ports that survive are fixed, so
-the family of possible $D_e$ is smaller and can be enumerated.
+Draw a small supporting disk as the two-strand braid picture.  Its four
+smoothings have underlying tangles $II=I$, $IE=EI=E$ and
+$EE=E\sqcup\bigcirc$.  Both intermediate choices have cup-cap connectivity;
+the last also has a closed component.  All four are admissible traces with
+the same endpoint set, even when their inherited orientations conflict.
+For parallel strands their collision counts in this order are $0,2,2,4$;
+for antiparallel strands they are $4,2,2,0$
+(\cref{thm:r2-identity-leaf}).
 
-\sectiontodo[author=TJW]{Enumerate the four leaves for a general tangle type
-and decide which pairs are admissible when the ports are fixed.  The
-diagram-level theorem says the identity leaf is the unique collision-free
-leaf; check whether that survives when the ports force particular pairings.}
+The R2-free tangle has identity connectivity.  A general tree functional must
+compare its full four-leaf tree with the one-node tree of that new source.
+It cannot always select the collision-free leaf.  In a larger tangle the same
+local calculation is glued into a fixed exterior, which can change the
+component counts but not the local collision table.
 
 \subsection{R3 for tangles}
 \label{subsec:tangle-r3}
@@ -127,38 +131,43 @@ leaf; check whether that survives when the ports force particular pairings.}
 The trigon of \cref{sec:r3-and-smoothing} sits inside the disk, and the marked
 strand may run to the boundary.  The two families $e_1$ and $e_2$ are then
 families of traces of the same type, and the cancellation has to be read as an
-equality of open objects.  This is where the tangle language should pay off
-most: the closed check in the script cannot distinguish the two families,
-while the open traces can, and the fixed boundary removes the ambiguity about
-which closing was used.
+equality of evaluated open objects.  The script checks this in the ordinary
+Temperley--Lieb algebra before closure.  Decorated traces retain more data
+than that algebra: the cancellation does not identify their located joints
+or supply a correspondence with the endpoint labels fixed.
 
-\sectiontodo[author=TJW]{State the R3 requirement for a tangle type, then test
-whether the trigon criterion needs a boundary condition on the marked strand.
-The working conjecture is that the tangle statement is strictly stronger than
-the diagram statement, not merely a restatement of it.}
+\begin{problem}[Fixed-boundary decorated R3 comparison]
+For each oriented R3 configuration, keep the cyclic endpoint labels, endpoint
+directions and marked strand fixed.  Determine which relations between the
+two decorated state families hold before closure and before forgetting joints.
+The trigon criterion of \cref{conj:trigon-criterion} is not established by
+the scalar bracket cancellation or by a comparison that relabels endpoints.
+\end{problem}
 
 \subsection{Open questions}
 \label{subsec:tangle-open-questions}
 
-\begin{problem}[Framing inside a disk]
+\begin{remark}[Framing inside a disk]
 \label{prob:tangle-framing}
-Does the R1 requirement for tangles need the framing correction of
-\cref{sec:framing-and-writhe}, or does a fixed boundary absorb it?  A curl
-changes the writhe of a closed diagram, but inside a disk it changes no port,
-so the two answers are both defensible and only one is right.
-\end{problem}
+A fixed boundary does not absorb writhe or a bracket curl factor.  The
+normalization and its precise hypotheses are given in
+\cref{sec:framing-and-writhe}; the same local calculation applies to tangles.
+\end{remark}
 
-\begin{problem}[Distinguishing the R2 leaves]
+\begin{remark}[Distinguishing the R2 leaves]
 \label{prob:tangle-r2-leaves}
-With the ports fixed, are the four R2 leaves distinguished by their joint
-multisets alone, or do two of them agree on every tangle type?  If two agree,
-the collision marker is weaker than the diagram-level theorem suggests.
-\end{problem}
+The mixed states have the same total collision count, but smooth different
+vertices incompatibly.  Their retained joint locations therefore distinguish
+the decorated states of a fixed source.  Their underlying unmarked tangles
+can nevertheless agree: both have cup-cap connectivity.  A count, a multiset
+of located joints and an unmarked tangle are different summaries.
+\end{remark}
 
 \begin{problem}[Leaf-by-leaf R3]
 \label{prob:tangle-r3-leafwise}
 Does fixing the boundary turn the R3 cancellation into a leaf-by-leaf
 statement?  The diagram-level answer is no, and the reason given is that the
-closure can hide the difference.  If the closure is fixed by the tangle type,
-that reason disappears, and the statement may become stronger than expected.
+closure can hide the difference.  A tangle type does not fix a closure.  Equality after a chosen closure
+need not lift to equality of open decorated states, so any proposed
+leafwise correspondence must be checked with endpoint labels fixed.
 \end{problem}

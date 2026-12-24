@@ -28,14 +28,15 @@ an assumption (\cref{prop:interchange}).
 
 Throughout, a \emph{diagram} means a four-valent plane map with crossing
 data, as in the earlier chapters, and a \emph{smoothing tree} is the tree of
-\cref{sec:state-hypercube-and-seifert-state}: its root is the unsmoothed
-diagram, its nodes are traces, its leaves are complete smoothing states, and
+\cref{sec:state-hypercube-and-seifert-state}: its root may be an unsmoothed
+diagram or a decorated partial trace, its nodes are further traces, its leaves are complete smoothing states, and
 each internal node has exactly two children, one for each local smoothing at
 the crossing that node resolves.
 
 \begin{definition}[Tree functional]
 \label{def:tree-functional}
-Let $\mathcal{T}$ be the class of smoothing trees of diagrams and let $X$ be
+Let $\mathcal{T}$ be the class of smoothing trees rooted at decorated partial
+traces (including unsmoothed diagrams), and let $X$ be
 any set.  A \emph{tree functional} is a function $F \colon \mathcal{T} \to X$.
 The set $X$ is unconstrained: it may be a number, a polynomial, a vector, a
 metric, or a further tree.
@@ -47,12 +48,14 @@ assumption this section makes.
 
 \begin{definition}[Recursive tree functional]
 \label{def:recursive-functional}
-A tree functional $F$ is \emph{recursive} if there are
+A tree functional $F$ is \emph{recursive} if it is given by
 \begin{enumerate}
   \item a map $\ell$ assigning a value in $X$ to each leaf, and
-  \item for each crossing $c$ a map $\kappa_c \colon X \times X \to X$,
+  \item for each crossing $c$ a map $\kappa_c \colon X \times X \to X$.
 \end{enumerate}
-such that for every internal node $u$ resolving crossing $c$, with children
+Write $F(u)$ for the value of the subtree rooted at $u$.  At a leaf,
+$F(u)=\ell(u)$.  At every
+internal node $u$ resolving crossing $c$, with children
 $u_A$ and $u_B$ obtained by the $A$- and $B$-smoothing at $c$,
 \[
     F(u) \;=\; \kappa_c\bigl(F(u_A),\, F(u_B)\bigr).
@@ -99,26 +102,31 @@ images under $F$.
 \begin{proposition}[Interchange]
 \label{prop:interchange}
 A recursive $F$ is order invariant if and only if, for every two crossings
-$c,d$ and every quadruple of values $w,x,y,z$ occurring as the leaf values of
-a two-crossing square,
+$c,d$ and every quadruple $w,x,y,z$ obtained by evaluating the four
+residual subtrees of
+a two-crossing square, with a common continuation order after $c,d$,
 \[
   \kappa_c\bigl(\kappa_d(w,x),\,\kappa_d(y,z)\bigr)
   \;=\;
   \kappa_d\bigl(\kappa_c(w,y),\,\kappa_c(x,z)\bigr),
 \]
-where the four leaves are read as $c$ with $d$ in the orders $AA,AB,BA,BB$.
+where the four residual roots have choices $AA,AB,BA,BB$ at $c,d$.
+The square may be rooted at any decorated partial trace.  Its residual
+subtrees need not be leaves.
 \end{proposition}
 
 \begin{proof}
-Two orders differing by one adjacent transposition differ in exactly one
-square of the two trees: everything above the square, and every subtree below
-it, is the same in both.  The two computed values are therefore the two sides
-of the displayed identity, so order invariance at that pair of orders is that
-identity, which gives the forward implication.
+For necessity, root a tree at the partial trace of the square and compare the
+orders beginning $c,d$ and $d,c$, with the same remaining order.  Order
+invariance at this root is exactly the displayed identity.  This argument
+uses the trace-rooted domain; equality at an earlier root would not permit
+cancellation of arbitrary combining maps above the square.
 
-For the converse, any two orders are joined by a sequence of adjacent
-transpositions, and each step preserves the root value by the identity, so
-the root values agree pairwise and hence overall.
+For sufficiency, swap adjacent crossings in a complete order.  At every
+partial trace reached by their common prefix, the identity equates the two
+local values, including the evaluated residual subtrees.  Applying the same
+combining maps above those equal values preserves equality at the root.
+Every permutation is a sequence of adjacent transpositions, proving the claim.
 \end{proof}
 
 \begin{corollary}[A node's value does not depend on its position]
@@ -138,7 +146,9 @@ the equality.
 \begin{remark}[Position independence is derived, not assumed]
 \label{rem:no-uniformity-axiom}
 \Cref{cor:state-well-defined} is the statement that a node's value depends
-neither on where the node sits in the tree nor on how many crossings remain.
+only on its decorated trace, rather than its position in a chosen tree.
+It can depend on how many crossings remain: with $\ell=1$ and
+$\kappa_c(a,b)=a+b$, a trace with $r$ remaining crossings has value $2^r$.
 It is not assumed in \cref{def:recursive-functional}; it follows from order
 invariance.  What a recursive functional is asked to satisfy is therefore the
 interchange identity, which relates different crossings to one another, and
@@ -177,16 +187,14 @@ $\ell$ rather than through the labels.
 
 There is a second, less obvious reason for the choice.
 
-\begin{remark}[The channel domain would force commutativity]
+\begin{remark}[Colour exchange and the combining rule]
 \label{rem:kw-forces-commutative}
-Suppose instead that the domain were the channel tree.  Exchanging the two
-colours leaves the diagram unchanged, so $F$ would have to agree on the two
-channel trees, and under that exchange the two children of every node swap.
-The recursion at a crossing would then read
-$\kappa_c(F(u_B), F(u_A)) = \kappa_c(F(u_A), F(u_B))$, that is,
-$\kappa_c$ would have to be commutative at every crossing.  Nothing in the
-Kauffman bracket or in the moves suggests that, and the smoothing domain
-leaves it free.
+If a channel-labelled rule uses the same $\kappa_c$ after exchanging colours,
+and corresponding child values are unchanged, the exchange requires symmetry
+on those attained child values.  A global colour exchange by itself does not
+prove commutativity on all of $X$: the subtree values and the interpretation
+of the crossing weights may also transform.  Using fixed $A/B$ smoothing
+labels avoids imposing an unintended symmetry on the bracket recursion.
 \end{remark}
 
 \subsection{What is not assumed}
@@ -239,9 +247,9 @@ requirements leave open.
 
 \subsection{Two candidate statements, and three counts}
 
-The statements below were proposed from examples rather than derived.  They
-are recorded in the order of increasing suspicion so that the next pieces
-have something to aim at.  A third candidate, invariance under the exchange
+The following elementary consequences follow by inserting curls.  They
+require no assumption about the algebra of the combining maps.  A third
+candidate, invariance under the exchange
 of the two colours, is gone: \cref{rem:colouring-discharged} removes it.
 
 Three different quantities are at stake in the first statement, and the
@@ -264,49 +272,49 @@ distinction is easy to lose.
 \end{enumerate}
 The first is invisible to an R1-invariant functional and the third is not,
 which is why a functional that encodes the linking number is compatible with
-invariance while a functional that reports the crossing count is not.  For a
-one-component link the place of the linking number is taken by the writhe,
-which is the sum of all signs, and which R1 does change; that is
+invariance while a functional that reports the crossing count is not.  Writhe is a different quantity, defined even for one component,
+and R1 does change it; that is
 \cref{conj:writhe}.
 \end{remark}
 
-\begin{conjecture}[The crossing count is not seen]
+\begin{proposition}[The crossing count is not seen]
 \label{conj:crossings}
 Let $F$ be recursive and order invariant, and R1-invariant.  Then for every
-diagram $D$ and every natural number $k$ there is a diagram $D_k$ of the same
+diagram $D$ with at least one strand and every natural number $k$ there is a
+diagram $D_k$ of the same
 link with $n(D_k) = n(D) + k$ and $F(D_k) = F(D)$.
-\end{conjecture}
+\end{proposition}
 
-The expected argument is a single observation, that Reidemeister one may be
-iterated, so the content is entirely in the hypotheses.  Read through
-\cref{rem:three-counts} the conjecture denies that $F$ sees the crossing
-count of the diagram in hand.  It does not deny that $F$ may equal the
-crossing number $c(L)$, which is an invariant, and it does not deny that $F$
-may encode the linking number, which \cref{rem:three-counts} says R1 permits.
+\begin{proof}
+Insert $k$ small curls along a strand in pairwise disjoint interior disks.
+Each adds one crossing, preserves the link and preserves $F$ by R1 invariance.
+\end{proof}
 
-\begin{conjecture}[The writhe is not seen]
+This rules out recovering the displayed crossing count from $F$, not the
+minimum crossing number of the link or its linking number.
+
+\begin{proposition}[The writhe is not seen]
 \label{conj:writhe}
 Let $F$ be recursive, order invariant and R1-invariant.  Then $F$ does not
 determine the writhe: there are diagrams of one link, equal image under $F$,
 and unequal writhe.
-\end{conjecture}
+\end{proposition}
 
-This is the one-component case of \cref{rem:three-counts}, and it is recorded
-separately because the Kauffman bracket is often described as though it did
-the opposite.  The bracket is not R1-invariant; its change at a curl is a
-power of the variable, and that power is exactly the writhe.  The honest
-statement is therefore two-sided: R1-invariance is incompatible with seeing
-the writhe, and the bracket is the standard example of a quantity whose
-failure of R1-invariance is precisely a writhe factor.  Whether the factor
-can be carried rather than discarded is \cref{sec:framing-and-writhe}'s
-business, and the answer there is yes, at the cost of a framing variable.
+\begin{proof}
+Choose a diagram with a strand and insert one positive curl.  R1 invariance
+preserves its image under $F$, while the writhe increases by one.
+\end{proof}
+
+The bracket has a curl factor rather than R1 invariance.  The normalization in
+\cref{sec:framing-and-writhe} cancels that factor.
 
 \subsection{What this section does not do}
 
-It proves one thing: that order invariance is equivalent to the interchange
+It proves that order invariance is equivalent to the interchange
 identity, and that position independence of a node's value follows from it
 (\cref{prop:interchange,cor:state-well-defined}).  It establishes no
-invariant and settles neither conjecture.  What it does settle is the shape
+invariant.  The two crossing-count and writhe observations use R1 invariance
+as a hypothesis, rather than establishing it.  What it does settle is the shape
 of the hypothesis the next sections will use, and one convention: the domain
 is the smoothing tree.
 

@@ -2,20 +2,41 @@
 \section{The Tait-Graph Dictionary}
 \label{sec:tait-dictionary}
 
-\sectiontodo[author=TJW]{Consolidate the two dictionary passages currently
-buried in the move sections (\cref{subsec:r2-tait-dictionary} and
-\cref{subsec:r3-tait-view}) into this section, then extend it with the
-non-alternating case, where the unsigned graph is not enough.}
+For a connected plane universe, choose a checkerboard colouring and its black
+Tait graph $G$.  Including an edge when its black channel is opened identifies
+complete smoothing states with spanning subgraphs $(V(G),A)$.  As established
+in \cref{sec:tait-graphs-and-smoothing}, their circle count is
+\[
+ c(A)=k(A)+\nu(A)=2k(A)-|V(G)|+|A|,
+\]
+where $k(A)$ is the component count of the spanning subgraph, including
+isolated vertices, and $\nu(A)=|A|-|V(G)|+k(A)$ is its cycle nullity.
+This is a spanning-subgraph model, not a model by Eulerian circuits.
 
-Each of the three moves has a name on the Tait graph.  A curl is a loop, or a
-pendant edge in the dual.  An R2 pair is a series or parallel reduction.  An
-R3 trigon is a \(\Delta\)--\(Y\) exchange.  The dictionary is worth a section
-of its own because it explains why the moves are local on the graph as well as
-on the diagram, and because it gives a second, algebraic way to see the
-cancellation that R3 requires.
+\begin{center}
+\begin{tabular}{@{}p{.18\linewidth}p{.74\linewidth}@{}}
+\toprule
+local diagram move & Tait-graph operation \\
+\midrule
+R1 & loop deletion or pendant-edge contraction \\
+R2 & removal of a parallel pair or suppression of a degree-two vertex \\
+R3 & $\Delta$--$Y$ exchange \\
+\bottomrule
+\end{tabular}
+\end{center}
+The two checkerboard choices exchange the dual descriptions.  These are local
+operations at the indicated curl, bigon or trigon; the graph pattern alone
+does not verify that the over/under data support a Reidemeister move.
 
-The dictionary has a limit.  For a non-alternating diagram the unsigned Tait
-graph does not determine the crossing signs, and the Kauffman weights depend on
-those signs.  The graph therefore sees the component-count information and not
-the orientation-sensitive polynomial, and any claim read off the graph alone
-should be checked against a diagram where the two Tait graphs differ.
+For bracket weights, record at each edge which channel is the $A$-smoothing
+and which is the $B$-smoothing.  An unsigned Tait graph alone does not supply
+this crossing information.  This edge type is distinct from the sign of an
+oriented crossing: reversing one strand can change that sign without changing
+the unoriented bracket crossing.  Writhe normalization additionally uses the
+oriented signs.  The undecorated graph already supplies the circle counts,
+but a weighted bracket calculation must retain the extra edge types.
+
+The dictionary makes locality visible on a second representation.  It does
+not identify decorated smoothing leaves or prove invariance for an arbitrary
+tree functional.  The local R2 and R3 passages
+(\cref{subsec:r2-tait-dictionary,subsec:r3-tait-view}) use this same dictionary.

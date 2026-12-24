@@ -48,7 +48,7 @@
     \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
     \draw[r2 arrow] ($(TL)!0.25!(BL)$) -- ($(TL)!0.47!(BL)$);
     \draw[r2 arrow] ($(TR)!0.25!(BR)$) -- ($(TR)!0.47!(BR)$);
-    \node[r2 side label] at (0,1.38) {identity leaf};
+    \node[r2 side label] at (0,1.38) {after removal};
     \node[r2 side label] at (0,-1.32) {$0$ collisions};
   \end{scope}
 
@@ -85,7 +85,7 @@
     \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
     \draw[r2 arrow] ($(TL)!0.25!(BL)$) -- ($(TL)!0.47!(BL)$);
     \draw[r2 arrow] ($(TR)!0.25!(BR)$) -- ($(TR)!0.47!(BR)$);
-    \node[r2 side label] at (0,1.38) {identity leaf};
+    \node[r2 side label] at (0,1.38) {after removal};
     \node[r2 side label] at (0,-1.32) {$0$ collisions};
   \end{scope}
 
@@ -122,7 +122,7 @@
     \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
     \draw[r2 arrow] ($(TL)!0.25!(BL)$) -- ($(TL)!0.47!(BL)$);
     \draw[r2 arrow] ($(TR)!0.47!(BR)$) -- ($(TR)!0.25!(BR)$);
-    \node[r2 side label] at (0,1.38) {identity leaf};
+    \node[r2 side label] at (0,1.38) {after removal};
     \node[r2 side label] at (0,-1.32) {$0$ collisions};
   \end{scope}
 
@@ -159,7 +159,7 @@
     \foreach \p in {TL,TR,BL,BR} \node[boundary point] at (\p) {};
     \draw[r2 arrow] ($(TL)!0.25!(BL)$) -- ($(TL)!0.47!(BL)$);
     \draw[r2 arrow] ($(TR)!0.47!(BR)$) -- ($(TR)!0.25!(BR)$);
-    \node[r2 side label] at (0,1.38) {identity leaf};
+    \node[r2 side label] at (0,1.38) {after removal};
     \node[r2 side label] at (0,-1.32) {$0$ collisions};
   \end{scope}
 
@@ -169,14 +169,16 @@
 \end{scope}
 \end{tikzpicture}
 \caption{The four local R2 configurations.  Each root is a two-crossing
-neighbourhood; the identity leaf is the same neighbourhood after the two
+neighbourhood; the right-hand diagram is the neighbourhood after the two
 crossings have been removed.  Arrows record the inherited orientation.
 The labels \(A\) and \(B\) name the two strands.  The two crossings have
 opposite signs, as an R2 pair requires: the same
 physical strand is over at both crossings.  The alternating over/under
 choice would be a full twist, not an R2 pair.  In every case the root and
-the identity leaf are collision-free link neighbourhoods; the collision
+the right-hand diagram are collision-free link neighbourhoods; the collision
 information lives on the intermediate branches of the smoothing tree, not
-on these two endpoints.}
+on these two endpoints.  A decorated smoothing leaf with the same
+underlying identity connectivity instead has zero collisions for parallel
+strands and four for antiparallel strands.}
 \label{fig:r2-four-cases}
 \end{figure}

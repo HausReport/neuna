@@ -188,11 +188,13 @@ four times the work.  The third move has no such uniformity — the eight
 triangles are genuinely different schemas — which is exactly why it pays to
 spend the reduction there.
 
-\sectiontodo[author=TJW]{None of the four hypotheses above is established for
-this book's functional.  Smoothing-order independence is the one with no
-argument at all; the collision lemmas cover single moves and single
-crossings, not compositions.  Decide whether the hypothesis list belongs here
-as requirements or in \cref{chap:requirements}'s chapter summary.}
+These hypotheses are requirements on the candidate $F$, not consequences of
+the collision counts.  For recursive functionals,
+\cref{prop:interchange} gives the precise criterion for smoothing-order
+independence.  The R2 collision lemma is uniform, but identification of the
+identity-connectivity leaf must still distinguish parallel and antiparallel
+strands, as in \cref{thm:r2-identity-leaf}.  Local identities must also survive
+substitution into an exterior (\cref{def:substitution}).
 
 \subsection{What this asks of an invariant}
 \label{subsec:generating-consequence}
@@ -227,14 +229,12 @@ functional may still be verified on the braid-like configuration, by the
 licence of \cref{subsec:two-economies}, provided it satisfies the first and
 second move requirements in all four orientations.
 
-\missingfigure[author=TJW]{A figure with the four generators of
-\cref{thm:polyak-generating} in the book's diagram style, and a second panel
-with the eight third moves of Polyak's Figure~4, marking which are cyclic and
-which are braid-like.  Build the arrow conventions from
-\texttt{styles/neuna-diagrams.sty} and check each sign against the paper
-rather than from memory.}
+The generator names here follow Polyak's figures: the four first moves are
+in Figure~2, the four second moves in Figure~3, and the eight third moves in
+Figure~4 of \cite{polyak2010minimal}.  Those labelled oriented diagrams,
+rather than an unlabelled symmetry of a braid picture, specify which schemas
+occur in the two generating-set theorems.
 
-\checkcitation[author=TJW]{Fill in the volume, pages and DOI of
-\cite{polyak2010minimal}.  The arXiv version is v3 (2010); the published
-version is Quantum Topology 1 (2010), and the page range has not been checked
-against the publisher.}
+The published reference is Michael Polyak, \emph{Minimal generating sets of
+Reidemeister moves}, \emph{Quantum Topology} \textbf{1} (2010), no.~4,
+399--411, DOI \texttt{10.4171/QT/10} \cite{polyak2010minimal}.

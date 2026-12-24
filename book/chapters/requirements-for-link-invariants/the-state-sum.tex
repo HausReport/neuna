@@ -2,23 +2,36 @@
 \section{The State Sum}
 \label{sec:state-sum}
 
-\sectiontodo[author=TJW]{This is the section that has to say plainly that the
-skein, or planar-algebra, representation is the primary one and that the
-smoothing cube is its bookkeeping shadow.  The material is already asserted at
-the end of \cref{sec:r2-and-smoothing}; here it needs to be built rather than
-summarised.}
+For the ordinary bracket we now explicitly forget inherited arrows, collision
+joints and the retained source scaffolding.  This is an evaluation of decorated
+traces, not an assertion that those decorations have disappeared by isotopy.
+Fix a commutative coefficient ring $R$ and a circle value $\delta\in R$.
+For $2m$ fixed boundary endpoints, take the free $R$-module on their
+crossing-free noncrossing matchings.  An additional disjoint circle acts by
+multiplication by $\delta$, so a state with matching $M$ and $q$ circles
+represents $\delta^q M$.  For a nonempty closed diagram we use instead the
+normalization $\langle\bigcirc\rangle=1$, giving $\delta^{q-1}$ for $q$ circles.
 
-The three move sections each ended with a relation among diagrams obtained by
-cutting a neighbourhood and rejoining its strands.  Those relations are not
-accidents of the Kauffman bracket.  They are the defining relations of a
-two-tangle skein, and once the skein is taken as the object of study, the
-smoothing tree becomes a way of writing a computation in it rather than a
-separate state model.
+Expand each crossing into its two smoothings with their prescribed weights.
+A complete choice contributes the product of its local weights times its
+crossing-free matching and circle factor.  Summing over all choices gives the
+state sum.  Successive distributivity yields exactly the same terms in any
+crossing order, so the smoothing tree organizes this calculation without
+changing its value.  For arbitrary recursive functionals, order independence
+still requires \cref{prop:interchange}.
 
-The section should establish the dictionary in one direction and then the
-other: a smoothing expansion is a sum in the skein, and a skein relation is a
-statement that two expansions agree.  \Cref{sec:kauffman-bracket} carries the
-calculation out in the smallest case, where the three skein relations reduce to
-one quadratic equation for the circle value.  The circle value \(d=-A^2-A^{-2}\) is the
-one free parameter that makes R2 and R3 compatible, and it is the reason the
-two moves were always going to reduce to the same equation.
+Gluing matchings is bilinear.  It can create circles, and the number created
+depends on the matching and the exterior.  Equality in this module therefore
+survives every compatible gluing; equality of an arbitrary scalar summary of
+open states need not.  This is the substitution mechanism of
+\cref{def:substitution}, rather than a claim that an exterior supplies one
+fixed scalar factor to every smoothing.
+
+In the two-strand algebra, the identity matching $1$ and cup-cap matching $e$
+satisfy $e^2=\delta e$.  In the three-strand algebra the additional relations
+$E_1E_2E_1=E_1$ and $E_2E_1E_2=E_2$ express the corresponding compositions.
+\Cref{sec:kauffman-bracket} computes their consequences: for the usual
+invertible weights $A,A^{-1}$, both R2 and R3 require
+$\delta=-A^2-A^{-2}$.  R1 supplies a curl factor, handled by
+\cref{sec:framing-and-writhe}.  None of these scalar calculations identifies
+distinct decorated leaves before the stated forgetting operation.

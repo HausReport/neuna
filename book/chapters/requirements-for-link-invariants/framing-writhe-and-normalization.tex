@@ -2,23 +2,48 @@
 \section{Framing, Writhe and Normalization}
 \label{sec:framing-and-writhe}
 
-\sectiontodo[author=TJW]{Write this section before the bracket section.  It
-carries the one piece of bookkeeping that the three move sections deliberately
-postpone, and without it the chapter cannot state a link invariant at all.}
+The \emph{writhe} of an oriented diagram is
+\[
+ w(D)=\sum_{c\text{ a crossing of }D}\operatorname{sgn}(c),
+\]
+counting each crossing once, not each encounter along a strand.  A positive
+R1 insertion increases $w$ by one and a negative insertion decreases it by
+one.  An R2 pair has opposite signs, and R3 preserves the three crossing
+signs, so both moves preserve writhe.
 
-A curl changes the writhe.  Add a positive curl to a diagram and the signed
-crossing count goes up by one; add a negative curl and it goes down by one.
-R2 and R3 leave the writhe alone.  So a function that is invariant under R2 and
-R3 but not under R1 is not yet a link invariant, and the standard repair is to
-normalise by a power of a framing variable whose exponent is the writhe.
+Invariance under planar isotopy, R2 and R3 is called \emph{regular-isotopy
+invariance}.  It does not include R1.  A fixed tangle boundary does not change
+this distinction: a curl supported away from that boundary still changes
+writhe by one while preserving the boundary pairing.
 
-The section has to do three things.  It must define the writhe carefully, since
-the count is once per crossing and not once per encounter.  It must show which
-moves preserve it and which do not.  And it must present the normalisation as a
-bookkeeping device rather than a geometric one: the correction does not explain
-why R1 holds, it records what R1 costs.
+There is a conditional normalization, not a universal repair for an arbitrary
+functional.  Suppose $G$ is regular-isotopy invariant and a positive curl
+multiplies its value by a fixed unit $r$, while a negative curl multiplies it
+by $r^{-1}$.  Then
+\[
+ \widehat G(D)=r^{-w(D)}G(D)
+\]
+is unchanged by either curl and by R2 and R3.  The factors cancel locally;
+for a tangle-valued $G$ the same calculation applies whenever the curl acts by
+these scalars.  A functional with a more complicated R1 defect need not admit
+this normalization.  Recording a framing instead retains information that
+ordinary ambient isotopy forgets.
+
+For the bracket, put $\delta=-A^2-A^{-2}$ and normalize the unknot to one.
+The positive and negative curl factors are, respectively,
+\[
+ A\delta+A^{-1}=-A^3,\qquad
+ A+A^{-1}\delta=-A^{-3}.
+\]
+They are inverses.  Thus $(-A^3)^{-w(D)}\langle D\rangle$ is the
+writhe-normalized bracket; rewriting in $t=A^{-4}$ gives the Jones
+normalization used by the library.  Fixing boundary endpoints does not absorb
+the factor $-A^{\pm3}$.  Nor does retaining collision decorations by itself
+cancel a scalar factor in a chosen evaluation.
 
 \paragraph{Lean.}{\sloppy
-\leanref{Neuna.Metrics.writhe} is the raw signed total, and
-\leanref{Neuna.Metrics.writhe?} rejects malformed input.  The library does not
-formalise the move-by-move writhe behaviour.\par}
+\leanref{Neuna.Metrics.writhe} is the raw signed total and
+\leanref{Neuna.Metrics.writhe?} rejects malformed input.  The Jones calculator
+implements the normalization and exact change of variable.  These arithmetic
+operations and their proofs do not constitute a formal proof of general
+geometric Reidemeister invariance.\par}

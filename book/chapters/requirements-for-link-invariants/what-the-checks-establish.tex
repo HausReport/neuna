@@ -2,31 +2,40 @@
 \section{What the Checks Establish}
 \label{sec:what-the-checks-establish}
 
-\sectiontodo[author=TJW]{Keep this section short and blunt.  It is the
-chapter's honesty clause, and it should be easy to update as obligations are
-discharged.  Consider a small table: claim, status, where checked.}
+A proof about all represented objects, a kernel check of one finite object,
+and an executable experiment have different scopes.  None should silently
+stand in for another.
 
-The chapter mixes three kinds of evidence, and it is worth separating them
-before anyone quotes a result out of context.
+\begin{center}
+\begin{tabular}{@{}p{.25\linewidth}p{.31\linewidth}p{.34\linewidth}@{}}
+\toprule
+claim & status & evidence \\
+\midrule
+Retained trace data and local collision properties & General Lean results
+for the stated combinatorial hypotheses & Trace APIs cited in
+\cref{sec:tangles} \\
+Concrete polynomial and trace values & Kernel-checked finite regressions;
+not universal move theorems & \texttt{Tests/} suites \\
+Local R2 cases and R3 algebra & Executable finite checks &
+\texttt{book/code/} scripts \\
+Linking-number move invariance and the generating-set theorem & Classical
+mathematics; not formalised here & \cref{sec:linking-number,sec:generating-sets}
+and \cite{polyak2010minimal} \\
+A general tree functional is an invariant & Requirements, not an established
+conclusion & \cref{sec:recursive-tree-functionals,sec:invariance-requirements} \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\emph{Kernel-checked finite statements} are exact.  When a polynomial value or
-a collision count is checked by \lean{decide}, the statement holds for the
-object named and for nothing else.  It is a regression, not a theorem about all
-diagrams.
+The R2 collision count is $0,2,2,4$ in every orientation case; which leaf has
+identity connectivity depends on the strand orientations.  The corrected
+statement in \cref{thm:r2-identity-leaf} separates these facts.  The R3
+coefficient cancellation is an algebraic calculation after forgetting the
+extra trace decorations.  It is not a fixed-boundary bijection of decorated
+leaves.
 
-\emph{Runtime checks} are weaker still.  A \lean{guard} or a Python script
-confirms that a computation returns what the author expected on the examples
-chosen.  It is evidence about the implementation, and it is silent about the
-mathematics.
-
-\emph{General statements} are the ones the chapter argues for: the collision
-lemma, the R2 identity leaf, the R3 family cancellation.  Each is stated with
-its hypotheses and its local scope.  None of them is a proof that a particular
-functional is a link invariant, and none of them covers geometric isotopy.
-
-The obligations still open at the time of writing are the trigon criterion of
-\cref{conj:trigon-criterion}, the tangle readings of the three moves in
-\cref{sec:reidemeister-for-tangles}, and the general tree-functional
-conditions that the move sections leave as definitions rather than theorems.
-A reader who needs a knot invariant today should treat the bracket and Jones
-sections as the working answers and the rest as the reason they work.
+The trigon criterion of \cref{conj:trigon-criterion} and the general
+fixed-boundary decorated R3 comparison remain open.  The bracket calculations
+explain the classical invariant, while the current Lean results establish
+the arithmetic and structural statements they actually state.  They do not
+supply a general geometric Reidemeister-invariance theorem.

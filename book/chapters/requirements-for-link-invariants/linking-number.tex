@@ -2,33 +2,38 @@
 \section{Linking Number}
 \label{sec:linking-number}
 
-\sectiontodo[author=TJW]{Write this section as the first complete example: a
-function of oriented diagrams that meets all three move requirements without
-any smoothing-tree machinery.  Keep it short.  The point is contrast, not
-computation.}
+For two distinct components $K_1,K_2$ of an oriented link diagram $D$, define
+\[
+ \operatorname{lk}(K_1,K_2)=\frac12
+ \sum_{\substack{c\text{ a crossing}\\\text{between }K_1\text{ and }K_2}}
+ \operatorname{sgn}(c).
+\]
+Each crossing is counted once.  The sum is even: two closed curves in the
+plane have an even number of transverse intersections, and reducing the signed
+sum modulo two gives that same parity.  Thus the definition is integer-valued.
+A crossing-free component contributes zero.
 
-Before the three move requirements are met by anything algebraic, they are met
-by a number.  For an oriented two-component link, count the crossings at which
-the two components meet, with the sign of the crossing, and halve the total.
-The result is the linking number of the two components.  It is unchanged by
-all three Reidemeister moves, and the reason in each case is visible at the
-crossing: R1 contributes no crossing between the two components, R2 contributes
-two crossings of opposite sign, and R3 permutes three crossings without
-changing their signed total.
+This is a first example meeting all three move requirements without a
+smoothing tree.  R1 adds only a self-crossing, so contributes nothing to a
+mixed sum.  R2 either concerns one component or adds two mixed crossings of
+opposite sign.  R3 preserves each pair of participating strands and the sign
+of their crossing; consequently every mixed signed sum is preserved.  Planar
+isotopy preserves the same data.  These classical arguments establish an
+oriented link invariant. \classicalresult
 
-This is worth stating early for two reasons.  It shows that the requirements
-of \cref{sec:invariance-requirements} are not vacuous, and it shows that a
-function can meet them without being computed from a state sum.  The linking
-number is an endpoint functional in the sense of that section: it never looks
-inside a tree.
-
-The invariance of the linking number under the three moves is classical.  The
-library computes the number and proves its parity, but does not formalise the
-move invariance. \classicalresult
+The two-component unlink has linking number zero.  A Hopf diagram with two
+positive mixed crossings has linking number one; its negative counterpart has
+linking number minus one.  Reversing exactly one component reverses every
+mixed sign, hence negates the linking number.  An isolated circle has no such
+mixed crossings, which is why reversing it is a different situation from
+reversing an arbitrary unknotted component linked with another component.
 
 \paragraph{Lean.}
-\leanref{Neuna.Metrics.linkingNumber} is the half signed sum over the
-crossings shared by two components, with
-\leanref{Neuna.Metrics.twice_linkingNumber} and
-\leanref{Neuna.Metrics.signedCrossingSum_even} recording the integrality that
-makes the halving legitimate.
+\leanref{Neuna.Metrics.linkingNumber} computes the integer half signed sum
+for components specified by darts.  The general results
+\leanref{Neuna.Metrics.signedCrossingSum_even} and
+\leanref{Neuna.Metrics.twice_linkingNumber} require planarity and distinct
+dart-bearing components; these hypotheses justify the halving.  The raw total
+function does not itself validate them.  Crossing-free components have no dart
+representative in that interface.  The library does not yet formalise the
+geometric move-invariance argument above.

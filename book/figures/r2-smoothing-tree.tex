@@ -18,7 +18,7 @@
     {$R$ at the first crossing\\[1pt] $2$ collisions};
 
   \node[r2node,fill=black!8,very thick] (pp) at (-4.05,-2.95)
-    {$(P,P)$\\[1pt] identity leaf\\[1pt] $0$ collisions};
+    {$(P,P)$\\[1pt] compatible leaf\\[1pt] $0$ collisions};
   \node[r2node] (pr) at (-1.45,-2.95)
     {$(P,R)$\\[1pt] $2$ collisions};
   \node[r2node] (rp) at ( 1.45,-2.95)
@@ -34,21 +34,21 @@
   \draw[r2edge] (r) -- (rr) node[r2label,midway,above right] {$R$};
 
   \node[r2node,dashed] (id) at (0,-4.90)
-    {the identity skein has no crossings,\\
+    {the actual R2-free source has no crossings,\\
      so its whole smoothing tree is one node: $\mathcal T_{\mathrm{id}}$};
-  \draw[r2edge,dashed,->] (pp.south) to[out=-90,in=180] (id.west);
+
 
   \node[font=\footnotesize,text=black!65,align=center] at (0,-6.05)
-    {Only the $(P,P)$ leaf is collision-free.  The other three leaves are\\
-     intermediate scaffolding; they need not agree with the identity.};
+    {Only $(P,P)$ is collision-free.  Identity connectivity is $PP$ for parallel\\
+     strands and $RR$ for antiparallel strands; retained joints are not erased.};
 \end{tikzpicture}
 \caption{The R2 smoothing tree.  Each crossing contributes a
 traversal-preserving branch $P$ (zero collisions) and a
 traversal-reversing branch $R$ (two collisions).  The four leaves are
 therefore $(P,P)$, $(P,R)$, $(R,P)$, $(R,R)$, with collision counts
-$0,2,2,4$.  The identity leaf $(P,P)$ is the unique collision-free leaf.
-Because it has no crossings, its own smoothing tree is the single node
-$\mathcal T_{\mathrm{id}}$.  The R2 invariance condition compares the
-whole tree $\mathcal T_{\mathrm{R2}}$ with that one-node tree.}
+$0,2,2,4$.  Only $PP$ is collision-free.  Identity connectivity is $PP$ for parallel
+strands and $RR$ for antiparallel strands.  R2 invariance compares the full
+tree with the one-node tree of the actual R2-free source, retaining the
+distinction between that source and a decorated leaf.}
 \label{fig:r2-tree}
 \end{figure}
