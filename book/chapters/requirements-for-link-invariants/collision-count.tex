@@ -1,0 +1,88 @@
+% !TeX root = ../../main.tex
+\subsection{The Collision Count}
+\label{subsec:collision-count}
+
+Because black holes and white holes alternate, the joint data of a trace is
+very nearly determined by how many of each there are.  A closed component
+carries equally many, by \cref{cor:equal-collision-types}, so it is determined
+by a single number together with the direction of travel when that number is
+zero:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Component & Black holes & White holes \\
+\midrule
+closed & $k$ & $k$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A component with two ends behaves differently, because the parity of the
+collision count is fixed by how the two ends sit in the orientation.  Write
+$n_\bullet$ and $n_\circ$ for the numbers of black and white holes.
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Ends & $n_\bullet$ & $n_\circ$ & Total \\
+\midrule
+$[a,b]$ & $k$ & $k$ & $2k$ \\
+$[a',b']$ & $k$ & $k$ & $2k$ \\
+$[a,b']$ & $k+1$ & $k$ & $2k+1$ \\
+$[a',b]$ & $k$ & $k+1$ & $2k+1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So the smaller of the two counts, which is $k$ in every row, carries the
+information that the total does not.  We adopt the notation $[a,b]_k$ for a
+trace whose two end names are as written and whose smaller collision count is
+$k$:
+\begin{align*}
+  [a,b]_0 &= [a,b], &
+  [a,b]_1 &= [a\,\bullet\,\circ\,b], &
+  [a,b]_2 &= [a\,\bullet\,\circ\,\bullet\,\circ\,b], \\
+  [a,b']_0 &= [a\,\bullet\,b'], &
+  [a',b]_0 &= [a'\,\circ\,b]. &&
+\end{align*}
+
+\begin{proposition}
+\label{prop:collision-count-sufficient}
+The ordered decorated ends of a component, together with $k$, determine its
+complete collision sequence.
+\end{proposition}
+
+\begin{proof}
+The first end determines the colour of the first collision if there is one: an
+unprimed end begins with a black hole and a primed end with a white one.
+Successive collisions alternate.  The second end fixes the parity of the total,
+and $k$ fixes the number of complete pairs.
+\end{proof}
+
+Nothing was assumed about $F$ to obtain this, which is the point of the
+notation: it is a lossless description of the joint data of a trace, not a
+hypothesis about evaluation.  A description that lost the collision sequence
+would have forced a choice about which collisions a function is allowed to
+see, and no such choice is needed.
+
+The count also does not disturb the earlier notation.  In the abbreviations of
+\cref{sec:analysis-of-r1} the two $R1$ identities read
+\[
+  f([a,b]_1) \star f\bigl([[a,b]_0,[+]]\bigr)
+  =
+  f([a,b]_0)
+  =
+  f\bigl([[a,b]_0,[-]]\bigr) \star f([a,b]_1),
+\]
+so the subscripts merely record what the symbols $C$, $I$, $P$ and $N$ were
+already saying.  Where the notation earns its keep is in diagrams that arrive
+with collisions already present, and there the $k$ of a component is the
+parameter the statements have to be phrased in.
+
+\Cref{thm:depth-collision-distribution} fixes how many collisions a leaf of a
+diagram with $n$ crossings can carry: each smoothing contributes either none
+or two, so the totals run over $0,2,\dots,2n$ with $\binom{n}{j}$ leaves
+carrying $2j$ of them.  That statement is about a whole leaf.  How the
+collisions are then distributed among the components of that leaf is extra
+information, and $k$ is what records it one component at a time.
