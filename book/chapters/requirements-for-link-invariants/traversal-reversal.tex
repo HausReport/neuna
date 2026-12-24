@@ -1,0 +1,47 @@
+% !TeX root = ../../main.tex
+\section{Traversal Reversal}
+\label{sec:traversal-reversal}
+
+Reversing the direction in which we describe a trace exchanges the endpoints
+and complements their prime status.  Write $\operatorname{rev}$ for the
+operation, so that
+\[
+  \operatorname{rev}([a,b]) = [b',a'] .
+\]
+More generally:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Trace & Reversed traversal \\
+\midrule
+$[a,b]$ & $[b',a']$ \\
+$[a',b']$ & $[b,a]$ \\
+$[a',b]$ & $[b',a]$ \\
+$[a,b']$ & $[b,a']$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Clearly $\operatorname{rev}^2 = \mathrm{id}$, so traversal reversal is an
+involution.
+
+If traversal is merely a choice of representation, we require
+\[
+  F \circ \operatorname{rev} = F .
+\]
+In particular $F([a,b]) = F([b',a'])$.  Read as a requirement of that kind,
+this is not one of the move requirements: it is what makes $F$ a function of
+the trace rather than of the description of the trace.
+
+This does not immediately imply
+\[
+  F([a,b]) = F([a',b']) .
+\]
+The latter reverses the inherited orientation while retaining the endpoint
+order.  That is a different operation on the trace, and not a change of
+description, so nothing above reaches it.
+
+Should a compatible composition operation be introduced, traversal reversal
+is a natural candidate for an anti-involution: a composite should go to the
+composite of the reversed factors, taken in the opposite order.
