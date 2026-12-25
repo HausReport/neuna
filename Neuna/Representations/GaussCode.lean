@@ -38,6 +38,13 @@ visits exactly once. Both preserve structural validity. Neither identifies a cod
 the mirror image or reversed knot, which needs Reidemeister equivalence; and mirroring
 does not commute with `normalize`, because normalization starts a component at its
 minimum-label overpass.
+
+`DirectedDiagram.mirror` and `DirectedDiagram.reverse` also reverse each isolated
+circle's sense, since reflection and retraversal both do; a circle recorded as collided
+(`none`) stays collided, because a collision is not a sense to reverse. `renumber` names
+crossings by first appearance and `sameUpToRotation` decides whether two components agree
+after some start position and renaming -- a decision about signed words, not about knots,
+and no claim about planar realization.
 -/
 
 set_option linter.missingDocs true
@@ -591,6 +598,107 @@ theorem reverseComponent_wellFormed {D : Diagram} (i : ℕ) (hD : WellFormed D) 
   exact flipDiagram_wellFormed _
     (wellFormed_of_encounters_perm (encounters_reverseAt_perm i D) hne hD)
 
+/-! ## Canonical naming for comparing codes -/
+
+/--
+Relabel crossings by order of first appearance: the first distinct label met becomes `1`,
+the next `2`, and so on. Strands, signs and traversal order are untouched.
+
+First-appearance numbering is what makes two spellings of one component comparable: the
+names then carry no information beyond the pattern of coincidences between visits.
+-/
+def renumber (c : Component) : Component :=
+  let seen := (c.map Encounter.crossing).eraseDups
+  c.map fun e => { e with crossing := seen.idxOf e.crossing + 1 }
+
+/-- Position of a value in a list of labels is preserved by an injective relabelling. -/
+private lemma idxOf_map (g : ℕ → ℕ) (hinj : Function.Injective g) (a : ℕ) (l : List ℕ) :
+    (l.map g).idxOf (g a) = l.idxOf a := by
+  induction l with
+  | nil => rfl
+  | cons b rest ih => simp only [List.map_cons, List.idxOf_cons, beq_iff_eq, hinj.eq_iff, ih]
+
+/-- Deduplication commutes with an injective relabelling. -/
+private lemma eraseDups_map (g : ℕ → ℕ) (hinj : Function.Injective g) (l : List ℕ) :
+    (l.map g).eraseDups = (l.eraseDups).map g := by
+  suffices h : ∀ n, ∀ l : List ℕ, l.length = n → (l.map g).eraseDups = (l.eraseDups).map g from
+    h l.length l rfl
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro l hl
+    match l with
+    | [] => rfl
+    | a :: rest =>
+      simp only [List.map_cons, List.eraseDups_cons]
+      congr 1
+      rw [List.filter_map]
+      have hp : ((fun b : ℕ => !b == g a) ∘ g) = fun b : ℕ => !b == a := by
+        funext x
+        by_cases h : x = a
+        · simp [h]
+        · have h2 : g x ≠ g a := fun hg => h (hinj hg)
+          simp [h, h2]
+      rw [hp]
+      exact ih _ (by
+        have := List.length_filter_le (fun b : ℕ => !b == a) rest
+        simp at hl ⊢
+        omega) _ rfl
+
+/--
+`renumber` ignores what the crossings are called: renaming them injectively first gives
+the same result. This is the sense in which a code's labels are bookkeeping.
+
+Injective is the right hypothesis: a collapse of two labels changes the word, and with it
+the component it spells.
+-/
+theorem renumber_relabel (f : ℕ → ℕ) (hinj : Function.Injective f) (c : Component) :
+    renumber (c.map (relabelEncounter f)) = renumber c := by
+  unfold renumber
+  set A := ((c.map (relabelEncounter f)).map Encounter.crossing).eraseDups with hA
+  set B := (c.map Encounter.crossing).eraseDups with hB
+  have hmaps : (c.map (relabelEncounter f)).map Encounter.crossing
+      = (c.map Encounter.crossing).map f := by
+    rw [List.map_map, List.map_map]
+    congr 1
+  have hAB : A = B.map f := by
+    rw [hA, hB, hmaps, eraseDups_map f hinj]
+  rw [hAB, List.map_map]
+  congr 1
+  funext e
+  simp only [Function.comp_apply, relabelEncounter, idxOf_map f hinj]
+
+/-- The cyclic starts of a component, one per position, plus one for the empty component so
+that the list is never empty. -/
+def rotations (c : Component) : List Component :=
+  (List.range (c.length + 1)).map fun k => c.rotate k
+
+/--
+Decide whether two components differ only in where the traversal starts and what the
+crossings are called.
+
+`sameUpToRotation_iff` states exactly what is decided: some enumerated rotation of the
+first has the same `renumber`ed form as the second. That is sameness of signed Gauss
+words. It is not sameness of knots, and it says nothing about planar realization; a `false`
+answer means the words differ, not that the links do.
+-/
+def sameUpToRotation (c d : Component) : Bool :=
+  (rotations c).any fun r => renumber r == renumber d
+
+/-- `sameUpToRotation` answers true exactly when some rotation of the first component has
+the same renumbered form as the second. -/
+theorem sameUpToRotation_iff (c d : Component) :
+    sameUpToRotation c d = true ↔ ∃ k, k < c.length + 1 ∧ renumber (c.rotate k) = renumber d := by
+  unfold sameUpToRotation rotations
+  rw [List.any_eq_true]
+  constructor
+  · rintro ⟨r, hr, hbeq⟩
+    obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hr
+    exact ⟨k, List.mem_range.mp hk, by simpa [beq_iff_eq] using hbeq⟩
+  · rintro ⟨k, hk, heq⟩
+    exact ⟨c.rotate k, List.mem_map.mpr ⟨k, List.mem_range.mpr hk, rfl⟩, by
+      simpa [beq_iff_eq] using heq⟩
+
 /--
 Exclude the empty collection of components from the structural model.
 This distinguishes no components from one crossing-free circle; individual
@@ -641,6 +749,125 @@ def DirectedDiagram.Consistent (D : DirectedDiagram) : Prop :=
 /-- Every crossing-free component carries a direction. -/
 def DirectedDiagram.Directed (D : DirectedDiagram) : Prop :=
   ∀ d ∈ D.dirs, d.isSome
+
+/-- Reverse the sense of a directed circle. Reflection and retraversal act the same way
+on a circle, so this serves both operations. -/
+def CircleDir.flip : CircleDir → CircleDir
+  | .ccw => .cw
+  | .cw => .ccw
+
+/-- Flipping a direction twice recovers it. -/
+@[simp] theorem CircleDir.flip_flip (d : CircleDir) : d.flip.flip = d := by
+  cases d <;> rfl
+
+/--
+Reverse a circle direction when one is recorded, and leave `none` alone.
+
+`none` is not an answer still to be found: it records that the circle's traversal carries
+an orientation collision, and reflecting the plane does not resolve a collision. Promoting
+`none` to a direction here would invent orientation the diagram does not have.
+-/
+def flipDirOption : Option CircleDir → Option CircleDir
+  | some d => some d.flip
+  | none => none
+
+/-- Flipping an optional direction twice recovers it, collisions included. -/
+@[simp] theorem flipDirOption_flipDirOption (d : Option CircleDir) :
+    flipDirOption (flipDirOption d) = d := by
+  cases d with
+  | none => rfl
+  | some d => cases d <;> rfl
+
+/--
+Mirror the underlying code and reverse the sense of every directed circle.
+
+A reflection reverses a circle's orientation, so the crossing half alone would be wrong
+here even though it is right for diagrams without free circles. Collisions stay collisions.
+-/
+def DirectedDiagram.mirror (X : DirectedDiagram) : DirectedDiagram :=
+  ⟨Neuna.Representations.mirror X.diagram, X.dirs.map flipDirOption⟩
+
+/--
+Reverse every component and reverse the sense of every directed circle.
+
+Traversing a crossing-free circle the other way exchanges clockwise and counterclockwise,
+so the direction list moves with the code.
+-/
+def DirectedDiagram.reverse (X : DirectedDiagram) : DirectedDiagram :=
+  ⟨Neuna.Representations.reversed X.diagram, X.dirs.map flipDirOption⟩
+
+/-- Forgetting directions commutes with mirroring: the two operations touch disjoint parts
+of the wrapper. -/
+@[simp] theorem DirectedDiagram.forget_mirror (X : DirectedDiagram) :
+    X.mirror.forget = Neuna.Representations.mirror X.forget := rfl
+
+/-- Forgetting directions commutes with reversal. -/
+@[simp] theorem DirectedDiagram.forget_reverse (X : DirectedDiagram) :
+    X.reverse.forget = Neuna.Representations.reversed X.forget := rfl
+
+/-- Mirroring a directed diagram is an involution. -/
+@[simp] theorem DirectedDiagram.mirror_mirror (X : DirectedDiagram) :
+    X.mirror.mirror = X := by
+  cases X with
+  | mk diagram dirs => simp [DirectedDiagram.mirror, List.map_map, Function.comp_def]
+
+/-- Reversing a directed diagram is an involution. -/
+@[simp] theorem DirectedDiagram.reverse_reverse (X : DirectedDiagram) :
+    X.reverse.reverse = X := by
+  cases X with
+  | mk diagram dirs => simp [DirectedDiagram.reverse, List.map_map, Function.comp_def]
+
+/-- Mirroring changes no crossing and removes no circle, so it preserves the direction
+count that `Consistent` asserts. -/
+theorem DirectedDiagram.mirror_consistent {X : DirectedDiagram} (h : X.Consistent) :
+    X.mirror.Consistent := by
+  have hempty : ∀ c : Component, (c.map Encounter.mirror).isEmpty = c.isEmpty := by
+    intro c
+    rw [Bool.eq_iff_iff]
+    simp [List.isEmpty_iff]
+  have key : ∀ D : Diagram,
+      freeCircleCount (D.map (List.map Encounter.mirror)) = freeCircleCount D := by
+    intro D
+    unfold freeCircleCount
+    induction D with
+    | nil => rfl
+    | cons c rest ih =>
+      simp only [List.map_cons, List.filter_cons, hempty c]
+      by_cases h : c.isEmpty <;> simp [h, ih]
+  have hfc : freeCircleCount X.mirror.diagram = freeCircleCount X.diagram := key X.diagram
+  unfold DirectedDiagram.Consistent at h ⊢
+  simp only [DirectedDiagram.mirror, List.length_map]
+  exact h.trans hfc.symm
+
+/-- Reversal preserves the direction count that `Consistent` asserts. -/
+theorem DirectedDiagram.reverse_consistent {X : DirectedDiagram} (h : X.Consistent) :
+    X.reverse.Consistent := by
+  have hempty : ∀ c : Component, c.reverse.isEmpty = c.isEmpty := by
+    intro c
+    rw [Bool.eq_iff_iff]
+    simp [List.isEmpty_iff]
+  have key : ∀ D : Diagram, freeCircleCount (D.map List.reverse) = freeCircleCount D := by
+    intro D
+    unfold freeCircleCount
+    induction D with
+    | nil => rfl
+    | cons c rest ih =>
+      simp only [List.map_cons, List.filter_cons, hempty c]
+      by_cases h : c.isEmpty <;> simp [h, ih]
+  have hfc : freeCircleCount X.reverse.diagram = freeCircleCount X.diagram := key X.diagram
+  unfold DirectedDiagram.Consistent at h ⊢
+  simp only [DirectedDiagram.reverse, List.length_map]
+  exact h.trans hfc.symm
+
+/-- Mirroring preserves the underlying structural validity. -/
+theorem DirectedDiagram.mirror_wellFormed {X : DirectedDiagram} (h : WellFormed X.diagram) :
+    WellFormed X.mirror.diagram :=
+  Neuna.Representations.mirror_wellFormed h
+
+/-- Reversal preserves the underlying structural validity. -/
+theorem DirectedDiagram.reverse_wellFormed {X : DirectedDiagram} (h : WellFormed X.diagram) :
+    WellFormed X.reverse.diagram :=
+  reversed_wellFormed h
 
 /-- Forgetting directions identifies the two directions of an isolated circle. -/
 theorem forget_ignores_circle_dir :

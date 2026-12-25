@@ -89,4 +89,52 @@ An index past the last component is the identity.
 -/
 theorem reverseComponent_out_of_range : reverseComponent 9 hopf = hopf := by decide
 
+/--
+Renaming every crossing of the trefoil shifts all labels but not the first-appearance
+numbering, so the renumbered forms agree.
+-/
+theorem renumber_relabel_trefoil :
+    renumber ((relabel (fun k => k + 10) trefoilRight).getD 0 [])
+      = renumber (trefoilRight.getD 0 []) := by
+  decide
+
+/--
+A rotation of the trefoil is the same signed word up to where the traversal starts.
+-/
+theorem sameUpToRotation_trefoil_rotate :
+    sameUpToRotation (trefoilRight.getD 0 []) ((trefoilRight.getD 0 []).rotate 2) = true := by
+  decide
+
+/--
+The right and left trefoil codes are not the same signed word under any rotation. The
+failure is about signs, not starting points.
+-/
+theorem sameUpToRotation_trefoil_mirror :
+    sameUpToRotation (trefoilRight.getD 0 []) (trefoilLeft.getD 0 []) = false := by decide
+
+/--
+Mirroring a directed circle reverses its sense.
+-/
+theorem directed_mirror_circle :
+    (DirectedDiagram.mirror ⟨[], [some .ccw]⟩).dirs = [some .cw] := by decide
+
+/--
+A collided circle stays collided under mirroring: the collision is not quietly resolved
+into a sense that the diagram never had.
+-/
+theorem directed_mirror_collision :
+    (DirectedDiagram.mirror ⟨[], [none]⟩).dirs = [none] := by decide
+
+/--
+Reversing a directed diagram carries its circle sense along with the code.
+-/
+theorem directed_reverse_circle :
+    (DirectedDiagram.reverse ⟨[], [some .cw]⟩).dirs = [some .ccw] := by decide
+
+/--
+Forgetting directions gives the crossing-level mirror, whatever the circles said.
+-/
+theorem directed_forget_mirror_circle :
+    (DirectedDiagram.mirror ⟨[], [some .ccw]⟩).forget = [] := rfl
+
 end Tests.Knots
