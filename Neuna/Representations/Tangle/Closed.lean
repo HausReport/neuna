@@ -15,7 +15,7 @@ adapters retain edge wiring, arrows, over bits, state choices and free circle
 decorations. Importing a closed source as a disk tangle requires an explicit
 capped Euler certificate and a known over assignment: arbitrary-surface maps
 and unknown crossing assignments are not silently declared plane diagrams.
-No existing closed diagram or decorated trace API is replaced.
+No existing closed diagram or link trace API is replaced.
 -/
 
 @[expose] public section
@@ -122,7 +122,7 @@ namespace TangleTrace
 variable {n : ℕ} {S : Tangle n 0}
 
 /-- View a zero-boundary tangle state through the established closed trace API. -/
-def toClosedTrace (T : TangleTrace S) : DecoratedTrace S.toTraceSource := ⟨T.choice⟩
+def toClosedTrace (T : TangleTrace S) : LinkTrace S.toTraceSource := ⟨T.choice⟩
 
 /-- Closed trace choices agree exactly, not just up to an equivalence relation. -/
 @[simp] theorem to_closed_trace_choice (T : TangleTrace S) :

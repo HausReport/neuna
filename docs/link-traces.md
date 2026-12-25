@@ -1,4 +1,4 @@
-# Decorated traces on persistent darts
+# Link traces on persistent darts
 
 `Neuna.Representations.TraceSource` retains the original `Map4`, its incoming
 arrow assignment and orientation proof, optional over bits (true means ports
@@ -7,7 +7,7 @@ labels and directions are optional metadata; an unknown direction stays unknown.
 `TraceSource.ofOrientedDiagram` adapts the existing representation without
 changing its APIs.
 
-A `DecoratedTrace source` assigns each original vertex either `none` (opposite
+A `LinkTrace source` assigns each original vertex either `none` (opposite
 ports, unsmoothed), `adjacentA`, or `adjacentB`. These are port pairings, not
 bracket weights or checkerboard color names. Every state retains the same
 source and original dart set, including complete states. `smooth` requires a
@@ -39,7 +39,7 @@ The root count agrees with the existing Map4 component count, plus source circle
 
 ## Python boundary and validation
 
-The companion `src/DecoratedTrace.py` uses immutable source/state records and
+The companion `src/LinkTrace.py` uses immutable source/state records and
 portable ID `4*v+p`. It validates edges and inherited arrows before admitting
 a source. `RoutedDiagram.trace` translates the renderer's B/W markers into
 explicit port pairings. Existing renderer methods remain available;

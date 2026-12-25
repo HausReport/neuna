@@ -145,6 +145,6 @@ Decision: move to the plane.  `[+]` = counterclockwise circle, `[-]` = clockwise
   `forget_ignores_circle_dir` (rfl), `circle_dir_distinguishes`.
 - `parseDirectedCode` / `printDirectedCode` in `GaussCodeIO.lean`.  The old `parseCode` still REJECTS `[+]`
   rather than silently dropping the marker.  Tests in `Tests/DirectedCircles.lean`.
-- Tangle side: `FreeCircleDecoration.IsDirected` in `DecoratedTrace.lean` (storage already existed).
+- Tangle side: `FreeCircleDecoration.IsDirected` in `LinkTrace.lean` (storage already existed).
 - Correction recorded in the book: R1 stays independent in BOTH models via writhe; the sphere only removes the
   rotation-number argument, since rho is defined only mod 2 there.  Kinked vs plain unknot is the sphere-safe witness.

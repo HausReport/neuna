@@ -5,13 +5,13 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Representations.DecoratedTrace
+public import Neuna.Representations.LinkTrace
 public import Neuna.Representations.StrandSense
 public import Neuna.CombinatorialMaps.RotationMapSearch
 public import Neuna.CombinatorialMaps.Map4Adapter
 
 /-!
-# Components of decorated traces
+# Components of link traces
 
 Strand connectivity uses only edge and local pairing steps. Underlying graph
 connectivity allows all ports at unsmoothed crossings, but only the prescribed
@@ -21,19 +21,19 @@ The component search is executable and proved against equivalence closure.
 -/
 
 @[expose] public section
-namespace Neuna.Representations.DecoratedTrace
+namespace Neuna.Representations.LinkTrace
 open Neuna.CombinatorialMaps
 variable {n : ℕ} {S : TraceSource n}
 
 /-- A pairing graph whose occupied components are the trace's strand components. -/
-def strandMap (T : DecoratedTrace S) : RotationMap (Dart n) where
+def strandMap (T : LinkTrace S) : RotationMap (Dart n) where
   edge := S.map.edge
   edge_involutive := S.map.edge_involutive
   edge_no_fixed := S.map.edge_no_fixed
   rotation := T.localPerm
 
 /-- Underlying graph rotation allows a full turn at unsmoothed crossings only. -/
-def graphRotation (T : DecoratedTrace S) : Equiv.Perm (Dart n) where
+def graphRotation (T : LinkTrace S) : Equiv.Perm (Dart n) where
   toFun := fun d => match T.choice d.1 with
     | none => rotate d
     | some .adjacentA => adjacentA d
@@ -54,48 +54,48 @@ def graphRotation (T : DecoratedTrace S) : Equiv.Perm (Dart n) where
     | some s => cases s <;> simp [h, adjacentA, adjacentB]
 
 /-- The occupied underlying graph; no new darts are inserted at smoothing joints. -/
-def graphMap (T : DecoratedTrace S) : RotationMap (Dart n) where
+def graphMap (T : LinkTrace S) : RotationMap (Dart n) where
   edge := S.map.edge
   edge_involutive := S.map.edge_involutive
   edge_no_fixed := S.map.edge_no_fixed
   rotation := T.graphRotation
 
 /-- Unoriented dart-bearing strand components computed by certified finite saturation. -/
-def strandDartComponents (T : DecoratedTrace S) : Finset (Finset (Dart n)) :=
+def strandDartComponents (T : LinkTrace S) : Finset (Finset (Dart n)) :=
   RotationMap.Search.components T.strandMap
 
 /-- Underlying occupied graph components; free circles are recorded separately. -/
-def graphDartComponents (T : DecoratedTrace S) : Finset (Finset (Dart n)) :=
+def graphDartComponents (T : LinkTrace S) : Finset (Finset (Dart n)) :=
   RotationMap.Search.components T.graphMap
 
 /-- Strand count includes every original dart-free circle exactly once. -/
-def strandComponentCount (T : DecoratedTrace S) : ℕ :=
+def strandComponentCount (T : LinkTrace S) : ℕ :=
   T.strandDartComponents.card + S.freeCircles
 
 /-- Graph count includes every original dart-free circle exactly once. -/
-def graphComponentCount (T : DecoratedTrace S) : ℕ :=
+def graphComponentCount (T : LinkTrace S) : ℕ :=
   T.graphDartComponents.card + S.freeCircles
 
 /-- Per-strand collision counts; zero entries for free circles are retained. -/
-def collisionMultiset (T : DecoratedTrace S) : Multiset ℕ :=
+def collisionMultiset (T : LinkTrace S) : Multiset ℕ :=
   T.strandDartComponents.val.map (fun component =>
     (T.collisionJoints.filter (fun joint => joint ⊆ component)).card) +
       Multiset.replicate S.freeCircles 0
 
 /-- A directed traversal orbit on the original dart set. -/
-def pathOf (T : DecoratedTrace S) (d : Dart n) : Finset (Dart n) :=
+def pathOf (T : LinkTrace S) (d : Dart n) : Finset (Dart n) :=
   Finset.univ.filter (T.traversal.SameCycle d)
 
 /-- The union of the two traversal directions of one dart-bearing strand. -/
-def componentOf (T : DecoratedTrace S) (d : Dart n) : Finset (Dart n) :=
+def componentOf (T : LinkTrace S) (d : Dart n) : Finset (Dart n) :=
   T.pathOf d ∪ T.pathOf (S.map.edge d)
 
 /-- Membership in a directed traversal is membership in its permutation orbit. -/
-@[simp] theorem mem_pathOf (T : DecoratedTrace S) (d e : Dart n) :
+@[simp] theorem mem_pathOf (T : LinkTrace S) (d e : Dart n) :
     e ∈ T.pathOf d ↔ T.traversal.SameCycle d e := by simp [pathOf]
 
 /-- Reversing an edge conjugates traversal to its inverse, even at collision joints. -/
-theorem edge_conj_traversal (T : DecoratedTrace S) :
+theorem edge_conj_traversal (T : LinkTrace S) :
     S.map.edge * T.traversal * S.map.edge⁻¹ = T.traversal⁻¹ := by
   ext d : 1
   apply T.traversal.injective
@@ -106,7 +106,7 @@ theorem edge_conj_traversal (T : DecoratedTrace S) :
     Equiv.Perm.inv_def, Equiv.apply_symm_apply]
 
 /-- Directed cycle membership is respected by reversal of original edge incidences. -/
-theorem sameCycle_edge (T : DecoratedTrace S) {d e : Dart n}
+theorem sameCycle_edge (T : LinkTrace S) {d e : Dart n}
     (h : T.traversal.SameCycle d e) : T.traversal.SameCycle (S.map.edge d) (S.map.edge e) := by
   have hr := h.conj (g := S.map.edge)
   rw [T.edge_conj_traversal] at hr
@@ -114,7 +114,7 @@ theorem sameCycle_edge (T : DecoratedTrace S) {d e : Dart n}
 
 /-- A directed cycle cannot contain both directions of the same original edge.
 Two fixed-point-free involutions rule out the midpoint of such a reversal. -/
-theorem not_sameCycle_edge (T : DecoratedTrace S) (d : Dart n) :
+theorem not_sameCycle_edge (T : LinkTrace S) (d : Dart n) :
     ¬ T.traversal.SameCycle d (S.map.edge d) := by
   intro h
   obtain ⟨k, hk⟩ := h.exists_nat_pow_eq
@@ -135,7 +135,7 @@ theorem not_sameCycle_edge (T : DecoratedTrace S) (d : Dart n) :
     exact ih _ hs
 
 /-- The two directed cycles of a strand are disjoint dart sets. -/
-theorem component_cycles_disjoint (T : DecoratedTrace S) (d : Dart n) :
+theorem component_cycles_disjoint (T : LinkTrace S) (d : Dart n) :
     Disjoint (T.pathOf d) (T.pathOf (S.map.edge d)) := by
   rw [Finset.disjoint_left]
   intro x hx hy
@@ -143,7 +143,7 @@ theorem component_cycles_disjoint (T : DecoratedTrace S) (d : Dart n) :
     ((T.mem_pathOf (S.map.edge d) x).mp hy).symm)
 
 /-- The two-cycle component is closed under original edge traversal. -/
-theorem componentOf_edge_closed (T : DecoratedTrace S) {d x : Dart n}
+theorem componentOf_edge_closed (T : LinkTrace S) {d x : Dart n}
     (h : x ∈ T.componentOf d) : S.map.edge x ∈ T.componentOf d := by
   rcases Finset.mem_union.mp h with hx | hx
   · exact Finset.mem_union_right _ ((T.mem_pathOf _ _).mpr
@@ -153,7 +153,7 @@ theorem componentOf_edge_closed (T : DecoratedTrace S) {d x : Dart n}
     exact Finset.mem_union_left _ ((T.mem_pathOf _ _).mpr hs)
 
 /-- The two-cycle component is closed under local strand pairing, regardless of collisions. -/
-theorem componentOf_local_closed (T : DecoratedTrace S) {d x : Dart n}
+theorem componentOf_local_closed (T : LinkTrace S) {d x : Dart n}
     (h : x ∈ T.componentOf d) : T.localPairing x ∈ T.componentOf d := by
   have he := T.componentOf_edge_closed h
   have step : T.traversal.SameCycle (S.map.edge x) (T.localPairing x) := by
@@ -169,7 +169,7 @@ theorem componentOf_local_closed (T : DecoratedTrace S) {d x : Dart n}
       (((T.mem_pathOf _ _).mp hx).trans step))
 
 /-- Directed traversal is a path in the strand pairing graph. -/
-theorem sameCycle_strand_connected (T : DecoratedTrace S) {d e : Dart n}
+theorem sameCycle_strand_connected (T : LinkTrace S) {d e : Dart n}
     (h : T.traversal.SameCycle d e) : T.strandMap.sameGraphComponent d e := by
   obtain ⟨k, rfl⟩ := h.exists_nat_pow_eq
   clear h
@@ -181,7 +181,7 @@ theorem sameCycle_strand_connected (T : DecoratedTrace S) {d e : Dart n}
       Relation.EqvGen.trans _ _ _ ih (step ((T.traversal ^ k) d))
 
 /-- Exact two-cycle decomposition of a strand's certified graph-search component. -/
-theorem strand_close_eq_componentOf (T : DecoratedTrace S) (d : Dart n) :
+theorem strand_close_eq_componentOf (T : LinkTrace S) (d : Dart n) :
     RotationMap.Search.close T.strandMap {d} = T.componentOf d := by
   ext e
   rw [RotationMap.Search.mem_close]
@@ -216,7 +216,7 @@ theorem strand_close_eq_componentOf (T : DecoratedTrace S) (d : Dart n) :
 
 /-- Each dart-bearing component is exactly two disjoint nonempty directed cycles.
 This is valid for partial traces too; completeness is not needed for strand traversal. -/
-theorem component_two_cycles (T : DecoratedTrace S) (d : Dart n) :
+theorem component_two_cycles (T : LinkTrace S) (d : Dart n) :
     RotationMap.Search.close T.strandMap {d} = T.pathOf d ∪ T.pathOf (S.map.edge d) ∧
       Disjoint (T.pathOf d) (T.pathOf (S.map.edge d)) ∧
       d ∈ T.pathOf d ∧ S.map.edge d ∈ T.pathOf (S.map.edge d) :=
@@ -224,7 +224,7 @@ theorem component_two_cycles (T : DecoratedTrace S) (d : Dart n) :
     (T.mem_pathOf d d).mpr (.refl _ _), (T.mem_pathOf _ _).mpr (.refl _ _)⟩
 
 /-- In complete traces graph and strand rotations coincide. -/
-theorem graphRotation_eq_localPerm_of_complete (T : DecoratedTrace S) (h : T.Complete) :
+theorem graphRotation_eq_localPerm_of_complete (T : LinkTrace S) (h : T.Complete) :
     T.graphRotation = T.localPerm := by
   apply Equiv.ext
   intro d
@@ -237,7 +237,7 @@ theorem graphRotation_eq_localPerm_of_complete (T : DecoratedTrace S) (h : T.Com
   | some s => cases s <;> simp [localPairing, hc]
 
 /-- Complete graph and strand counts coincide, including free circles. -/
-theorem counts_eq_of_complete (T : DecoratedTrace S) (h : T.Complete) :
+theorem counts_eq_of_complete (T : LinkTrace S) (h : T.Complete) :
     T.graphComponentCount = T.strandComponentCount := by
   have he : T.graphMap = T.strandMap := by
     unfold graphMap strandMap
@@ -274,17 +274,17 @@ sense to report, and the number of those joints is kept instead.
 This is a statement about one strand's agreement with the source's orientation. It does not
 claim the strand realizes a circle, and it does not decide anything about the plane.
 -/
-def strandSenseAt (T : DecoratedTrace S) (d : Dart n) : StrandSense :=
+def strandSenseAt (T : LinkTrace S) (d : Dart n) : StrandSense :=
   StrandSense.ofStrand T.collisionJoints (T.componentOf d) (!S.incoming d)
 
 /-- The strand through `d` is directed exactly when no collision joint lies on it. -/
-theorem strandSenseAt_isDirected_iff (T : DecoratedTrace S) (d : Dart n) :
+theorem strandSenseAt_isDirected_iff (T : LinkTrace S) (d : Dart n) :
     (T.strandSenseAt d).IsDirected ↔
       collisionCountOn T.collisionJoints (T.componentOf d) = 0 :=
   StrandSense.ofStrand_isDirected _ _ _
 
 /-- A collided strand reports the number of collision joints lying on it. -/
-theorem strandSenseAt_collisionCount (T : DecoratedTrace S) (d : Dart n) :
+theorem strandSenseAt_collisionCount (T : LinkTrace S) (d : Dart n) :
     (T.strandSenseAt d).collisionCount =
       if collisionCountOn T.collisionJoints (T.componentOf d) = 0 then 0
       else collisionCountOn T.collisionJoints (T.componentOf d) := by
@@ -300,7 +300,7 @@ opposite dart of the same crossing has the opposite arrow, so the traversal repo
 runs the other way. A collided strand stays collided with the same count, since reversing a
 traversal does not repair a conflict.
 -/
-theorem strandSenseAt_edge (T : DecoratedTrace S) (d : Dart n) :
+theorem strandSenseAt_edge (T : LinkTrace S) (d : Dart n) :
     T.strandSenseAt (S.map.edge d) = (T.strandSenseAt d).flip := by
   have hcomp : T.componentOf (S.map.edge d) = T.componentOf d := by
     unfold componentOf
@@ -320,7 +320,7 @@ multiset lists a count for every strand of the partition, and the sense of the s
 `d` reports the entry belonging to that strand. Reaching the same number two ways is what
 makes the count trustworthy as a record rather than a convention.
 -/
-theorem collisionCountOn_componentOf_mem_collisionMultiset (T : DecoratedTrace S) (d : Dart n) :
+theorem collisionCountOn_componentOf_mem_collisionMultiset (T : LinkTrace S) (d : Dart n) :
     collisionCountOn T.collisionJoints (T.componentOf d) ∈ T.collisionMultiset := by
   have hmem : T.componentOf d ∈ T.strandDartComponents.val := by
     rw [Finset.mem_val]
@@ -332,7 +332,7 @@ theorem collisionCountOn_componentOf_mem_collisionMultiset (T : DecoratedTrace S
 
 /-- What a strand reports for its count is one of the multiset's per-strand counts, whether
 or not the strand is collided. The zero branch is the multiset's own zero for that strand. -/
-theorem strandSenseAt_collisionCount_mem_collisionMultiset (T : DecoratedTrace S) (d : Dart n) :
+theorem strandSenseAt_collisionCount_mem_collisionMultiset (T : LinkTrace S) (d : Dart n) :
     (T.strandSenseAt d).collisionCount ∈ T.collisionMultiset := by
   have hc : (T.strandSenseAt d).collisionCount
       = collisionCountOn T.collisionJoints (T.componentOf d) := by
@@ -347,8 +347,8 @@ theorem strandSenseAt_collisionCount_mem_collisionMultiset (T : DecoratedTrace S
 
 /-- No strand of an oriented trace is reported as unoriented: that value belongs to sources
 that carry no arrows at all. -/
-theorem strandSenseAt_ne_unoriented (T : DecoratedTrace S) (d : Dart n) :
+theorem strandSenseAt_ne_unoriented (T : LinkTrace S) (d : Dart n) :
     T.strandSenseAt d ≠ .unoriented :=
   strandSenseOf_ne_unoriented _ _
 
-end Neuna.Representations.DecoratedTrace
+end Neuna.Representations.LinkTrace

@@ -80,7 +80,7 @@ or null (unknown) per free circle. Each state carries explicit local choices
 and expected local pairing, collision joint identities/arrows, strand and graph
 counts, per-strand collision multiset, and traversal cycles.
 
-`Tests/DecoratedTrace.lean` is generated alongside it and checks pairings, joint
+`Tests/LinkTrace.lean` is generated alongside it and checks pairings, joint
 membership/counts, both component counts and collision multisets in the kernel.
 Traversal cycles are recorded for inspection; the general two-cycle theorem is
 in `Neuna/Representations/TraceComponents.lean`. Source labels and directions

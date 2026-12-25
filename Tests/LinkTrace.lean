@@ -15,7 +15,7 @@ import all Mathlib.Data.List.Perm.Basic
 public section
 -- Well-founded recursion is irreducible by default; permit kernel reduction in checks.
 attribute [local semireducible] Neuna.CombinatorialMaps.RotationMap.Search.close
-namespace Tests.DecoratedTrace
+namespace Tests.LinkTrace
 open Neuna.CombinatorialMaps Neuna.Representations
 
 namespace Trefoil
@@ -27,7 +27,7 @@ def source : TraceSource 3 where
   incoming := incoming
   consistent := orientation
   freeCircles := 0
-def state0 : DecoratedTrace source :=
+def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => none
@@ -50,7 +50,7 @@ theorem strands_0 : state0.strandComponentCount = 1 := by decide
 theorem graphs_0 : state0.graphComponentCount = 1 := by decide
 theorem collision_multiset_0 : state0.collisionMultiset =
     (([0] : List Nat) : Multiset Nat) := by decide
-def state1 : DecoratedTrace source :=
+def state1 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => none
@@ -75,7 +75,7 @@ theorem collision_multiset_1 : state1.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_1_8 : ({(2, 0), (2, 1)} : Finset (Dart 3)) ∈ state1.collisionJoints := by decide
 theorem joint_1_10 : ({(2, 2), (2, 3)} : Finset (Dart 3)) ∈ state1.collisionJoints := by decide
-def state2 : DecoratedTrace source :=
+def state2 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => none
@@ -98,7 +98,7 @@ theorem strands_2 : state2.strandComponentCount = 2 := by decide
 theorem graphs_2 : state2.graphComponentCount = 1 := by decide
 theorem collision_multiset_2 : state2.collisionMultiset =
     (([0, 0] : List Nat) : Multiset Nat) := by decide
-def state3 : DecoratedTrace source :=
+def state3 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => some .adjacentA
@@ -123,7 +123,7 @@ theorem collision_multiset_3 : state3.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_3_4 : ({(1, 0), (1, 1)} : Finset (Dart 3)) ∈ state3.collisionJoints := by decide
 theorem joint_3_6 : ({(1, 2), (1, 3)} : Finset (Dart 3)) ∈ state3.collisionJoints := by decide
-def state4 : DecoratedTrace source :=
+def state4 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => some .adjacentA
@@ -150,7 +150,7 @@ theorem joint_4_4 : ({(1, 0), (1, 1)} : Finset (Dart 3)) ∈ state4.collisionJoi
 theorem joint_4_6 : ({(1, 2), (1, 3)} : Finset (Dart 3)) ∈ state4.collisionJoints := by decide
 theorem joint_4_8 : ({(2, 0), (2, 1)} : Finset (Dart 3)) ∈ state4.collisionJoints := by decide
 theorem joint_4_10 : ({(2, 2), (2, 3)} : Finset (Dart 3)) ∈ state4.collisionJoints := by decide
-def state5 : DecoratedTrace source :=
+def state5 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => some .adjacentA
@@ -175,7 +175,7 @@ theorem collision_multiset_5 : state5.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_5_4 : ({(1, 0), (1, 1)} : Finset (Dart 3)) ∈ state5.collisionJoints := by decide
 theorem joint_5_6 : ({(1, 2), (1, 3)} : Finset (Dart 3)) ∈ state5.collisionJoints := by decide
-def state6 : DecoratedTrace source :=
+def state6 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => some .adjacentB
@@ -198,7 +198,7 @@ theorem strands_6 : state6.strandComponentCount = 2 := by decide
 theorem graphs_6 : state6.graphComponentCount = 1 := by decide
 theorem collision_multiset_6 : state6.collisionMultiset =
     (([0, 0] : List Nat) : Multiset Nat) := by decide
-def state7 : DecoratedTrace source :=
+def state7 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => some .adjacentB
@@ -223,7 +223,7 @@ theorem collision_multiset_7 : state7.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_7_8 : ({(2, 0), (2, 1)} : Finset (Dart 3)) ∈ state7.collisionJoints := by decide
 theorem joint_7_10 : ({(2, 2), (2, 3)} : Finset (Dart 3)) ∈ state7.collisionJoints := by decide
-def state8 : DecoratedTrace source :=
+def state8 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => some .adjacentB
@@ -246,7 +246,7 @@ theorem strands_8 : state8.strandComponentCount = 1 := by decide
 theorem graphs_8 : state8.graphComponentCount = 1 := by decide
 theorem collision_multiset_8 : state8.collisionMultiset =
     (([0] : List Nat) : Multiset Nat) := by decide
-def state9 : DecoratedTrace source :=
+def state9 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => none
@@ -271,7 +271,7 @@ theorem collision_multiset_9 : state9.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_9_0 : ({(0, 0), (0, 1)} : Finset (Dart 3)) ∈ state9.collisionJoints := by decide
 theorem joint_9_2 : ({(0, 2), (0, 3)} : Finset (Dart 3)) ∈ state9.collisionJoints := by decide
-def state10 : DecoratedTrace source :=
+def state10 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => none
@@ -298,7 +298,7 @@ theorem joint_10_0 : ({(0, 0), (0, 1)} : Finset (Dart 3)) ∈ state10.collisionJ
 theorem joint_10_2 : ({(0, 2), (0, 3)} : Finset (Dart 3)) ∈ state10.collisionJoints := by decide
 theorem joint_10_8 : ({(2, 0), (2, 1)} : Finset (Dart 3)) ∈ state10.collisionJoints := by decide
 theorem joint_10_10 : ({(2, 2), (2, 3)} : Finset (Dart 3)) ∈ state10.collisionJoints := by decide
-def state11 : DecoratedTrace source :=
+def state11 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => none
@@ -323,7 +323,7 @@ theorem collision_multiset_11 : state11.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_11_0 : ({(0, 0), (0, 1)} : Finset (Dart 3)) ∈ state11.collisionJoints := by decide
 theorem joint_11_2 : ({(0, 2), (0, 3)} : Finset (Dart 3)) ∈ state11.collisionJoints := by decide
-def state12 : DecoratedTrace source :=
+def state12 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => some .adjacentA
@@ -350,7 +350,7 @@ theorem joint_12_0 : ({(0, 0), (0, 1)} : Finset (Dart 3)) ∈ state12.collisionJ
 theorem joint_12_2 : ({(0, 2), (0, 3)} : Finset (Dart 3)) ∈ state12.collisionJoints := by decide
 theorem joint_12_4 : ({(1, 0), (1, 1)} : Finset (Dart 3)) ∈ state12.collisionJoints := by decide
 theorem joint_12_6 : ({(1, 2), (1, 3)} : Finset (Dart 3)) ∈ state12.collisionJoints := by decide
-def state13 : DecoratedTrace source :=
+def state13 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => some .adjacentA
@@ -379,7 +379,7 @@ theorem joint_13_4 : ({(1, 0), (1, 1)} : Finset (Dart 3)) ∈ state13.collisionJ
 theorem joint_13_6 : ({(1, 2), (1, 3)} : Finset (Dart 3)) ∈ state13.collisionJoints := by decide
 theorem joint_13_8 : ({(2, 0), (2, 1)} : Finset (Dart 3)) ∈ state13.collisionJoints := by decide
 theorem joint_13_10 : ({(2, 2), (2, 3)} : Finset (Dart 3)) ∈ state13.collisionJoints := by decide
-def state14 : DecoratedTrace source :=
+def state14 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => some .adjacentA
@@ -406,7 +406,7 @@ theorem joint_14_0 : ({(0, 0), (0, 1)} : Finset (Dart 3)) ∈ state14.collisionJ
 theorem joint_14_2 : ({(0, 2), (0, 3)} : Finset (Dart 3)) ∈ state14.collisionJoints := by decide
 theorem joint_14_4 : ({(1, 0), (1, 1)} : Finset (Dart 3)) ∈ state14.collisionJoints := by decide
 theorem joint_14_6 : ({(1, 2), (1, 3)} : Finset (Dart 3)) ∈ state14.collisionJoints := by decide
-def state15 : DecoratedTrace source :=
+def state15 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => some .adjacentB
@@ -431,7 +431,7 @@ theorem collision_multiset_15 : state15.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_15_0 : ({(0, 0), (0, 1)} : Finset (Dart 3)) ∈ state15.collisionJoints := by decide
 theorem joint_15_2 : ({(0, 2), (0, 3)} : Finset (Dart 3)) ∈ state15.collisionJoints := by decide
-def state16 : DecoratedTrace source :=
+def state16 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => some .adjacentB
@@ -458,7 +458,7 @@ theorem joint_16_0 : ({(0, 0), (0, 1)} : Finset (Dart 3)) ∈ state16.collisionJ
 theorem joint_16_2 : ({(0, 2), (0, 3)} : Finset (Dart 3)) ∈ state16.collisionJoints := by decide
 theorem joint_16_8 : ({(2, 0), (2, 1)} : Finset (Dart 3)) ∈ state16.collisionJoints := by decide
 theorem joint_16_10 : ({(2, 2), (2, 3)} : Finset (Dart 3)) ∈ state16.collisionJoints := by decide
-def state17 : DecoratedTrace source :=
+def state17 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => some .adjacentB
@@ -483,7 +483,7 @@ theorem collision_multiset_17 : state17.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_17_0 : ({(0, 0), (0, 1)} : Finset (Dart 3)) ∈ state17.collisionJoints := by decide
 theorem joint_17_2 : ({(0, 2), (0, 3)} : Finset (Dart 3)) ∈ state17.collisionJoints := by decide
-def state18 : DecoratedTrace source :=
+def state18 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => none
@@ -506,7 +506,7 @@ theorem strands_18 : state18.strandComponentCount = 2 := by decide
 theorem graphs_18 : state18.graphComponentCount = 1 := by decide
 theorem collision_multiset_18 : state18.collisionMultiset =
     (([0, 0] : List Nat) : Multiset Nat) := by decide
-def state19 : DecoratedTrace source :=
+def state19 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => none
@@ -531,7 +531,7 @@ theorem collision_multiset_19 : state19.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_19_8 : ({(2, 0), (2, 1)} : Finset (Dart 3)) ∈ state19.collisionJoints := by decide
 theorem joint_19_10 : ({(2, 2), (2, 3)} : Finset (Dart 3)) ∈ state19.collisionJoints := by decide
-def state20 : DecoratedTrace source :=
+def state20 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => none
@@ -554,7 +554,7 @@ theorem strands_20 : state20.strandComponentCount = 1 := by decide
 theorem graphs_20 : state20.graphComponentCount = 1 := by decide
 theorem collision_multiset_20 : state20.collisionMultiset =
     (([0] : List Nat) : Multiset Nat) := by decide
-def state21 : DecoratedTrace source :=
+def state21 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => some .adjacentA
@@ -579,7 +579,7 @@ theorem collision_multiset_21 : state21.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_21_4 : ({(1, 0), (1, 1)} : Finset (Dart 3)) ∈ state21.collisionJoints := by decide
 theorem joint_21_6 : ({(1, 2), (1, 3)} : Finset (Dart 3)) ∈ state21.collisionJoints := by decide
-def state22 : DecoratedTrace source :=
+def state22 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => some .adjacentA
@@ -606,7 +606,7 @@ theorem joint_22_4 : ({(1, 0), (1, 1)} : Finset (Dart 3)) ∈ state22.collisionJ
 theorem joint_22_6 : ({(1, 2), (1, 3)} : Finset (Dart 3)) ∈ state22.collisionJoints := by decide
 theorem joint_22_8 : ({(2, 0), (2, 1)} : Finset (Dart 3)) ∈ state22.collisionJoints := by decide
 theorem joint_22_10 : ({(2, 2), (2, 3)} : Finset (Dart 3)) ∈ state22.collisionJoints := by decide
-def state23 : DecoratedTrace source :=
+def state23 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => some .adjacentA
@@ -631,7 +631,7 @@ theorem collision_multiset_23 : state23.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_23_4 : ({(1, 0), (1, 1)} : Finset (Dart 3)) ∈ state23.collisionJoints := by decide
 theorem joint_23_6 : ({(1, 2), (1, 3)} : Finset (Dart 3)) ∈ state23.collisionJoints := by decide
-def state24 : DecoratedTrace source :=
+def state24 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => some .adjacentB
@@ -654,7 +654,7 @@ theorem strands_24 : state24.strandComponentCount = 1 := by decide
 theorem graphs_24 : state24.graphComponentCount = 1 := by decide
 theorem collision_multiset_24 : state24.collisionMultiset =
     (([0] : List Nat) : Multiset Nat) := by decide
-def state25 : DecoratedTrace source :=
+def state25 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => some .adjacentB
@@ -679,7 +679,7 @@ theorem collision_multiset_25 : state25.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_25_8 : ({(2, 0), (2, 1)} : Finset (Dart 3)) ∈ state25.collisionJoints := by decide
 theorem joint_25_10 : ({(2, 2), (2, 3)} : Finset (Dart 3)) ∈ state25.collisionJoints := by decide
-def state26 : DecoratedTrace source :=
+def state26 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => some .adjacentB
@@ -740,7 +740,7 @@ def source : TraceSource 1 where
   «over» := some (fun v => match v.val with
     | 0 => true
     | _ => false)
-def state0 : DecoratedTrace source :=
+def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | _ => none⟩
@@ -753,7 +753,7 @@ theorem strands_0 : state0.strandComponentCount = 1 := by decide
 theorem graphs_0 : state0.graphComponentCount = 1 := by decide
 theorem collision_multiset_0 : state0.collisionMultiset =
     (([0] : List Nat) : Multiset Nat) := by decide
-def state1 : DecoratedTrace source :=
+def state1 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | _ => none⟩
@@ -766,7 +766,7 @@ theorem strands_1 : state1.strandComponentCount = 2 := by decide
 theorem graphs_1 : state1.graphComponentCount = 2 := by decide
 theorem collision_multiset_1 : state1.collisionMultiset =
     (([0, 0] : List Nat) : Multiset Nat) := by decide
-def state2 : DecoratedTrace source :=
+def state2 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | _ => none⟩
@@ -796,7 +796,7 @@ def source : TraceSource 2 where
     | 0 => true
     | 1 => true
     | _ => false)
-def state0 : DecoratedTrace source :=
+def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => none
@@ -814,7 +814,7 @@ theorem strands_0 : state0.strandComponentCount = 2 := by decide
 theorem graphs_0 : state0.graphComponentCount = 1 := by decide
 theorem collision_multiset_0 : state0.collisionMultiset =
     (([0, 0] : List Nat) : Multiset Nat) := by decide
-def state1 : DecoratedTrace source :=
+def state1 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => some .adjacentA
@@ -834,7 +834,7 @@ theorem collision_multiset_1 : state1.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_1_4 : ({(1, 0), (1, 1)} : Finset (Dart 2)) ∈ state1.collisionJoints := by decide
 theorem joint_1_6 : ({(1, 2), (1, 3)} : Finset (Dart 2)) ∈ state1.collisionJoints := by decide
-def state2 : DecoratedTrace source :=
+def state2 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => some .adjacentB
@@ -852,7 +852,7 @@ theorem strands_2 : state2.strandComponentCount = 1 := by decide
 theorem graphs_2 : state2.graphComponentCount = 1 := by decide
 theorem collision_multiset_2 : state2.collisionMultiset =
     (([0] : List Nat) : Multiset Nat) := by decide
-def state3 : DecoratedTrace source :=
+def state3 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => none
@@ -872,7 +872,7 @@ theorem collision_multiset_3 : state3.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_3_0 : ({(0, 0), (0, 1)} : Finset (Dart 2)) ∈ state3.collisionJoints := by decide
 theorem joint_3_2 : ({(0, 2), (0, 3)} : Finset (Dart 2)) ∈ state3.collisionJoints := by decide
-def state4 : DecoratedTrace source :=
+def state4 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => some .adjacentA
@@ -894,7 +894,7 @@ theorem joint_4_0 : ({(0, 0), (0, 1)} : Finset (Dart 2)) ∈ state4.collisionJoi
 theorem joint_4_2 : ({(0, 2), (0, 3)} : Finset (Dart 2)) ∈ state4.collisionJoints := by decide
 theorem joint_4_4 : ({(1, 0), (1, 1)} : Finset (Dart 2)) ∈ state4.collisionJoints := by decide
 theorem joint_4_6 : ({(1, 2), (1, 3)} : Finset (Dart 2)) ∈ state4.collisionJoints := by decide
-def state5 : DecoratedTrace source :=
+def state5 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => some .adjacentB
@@ -914,7 +914,7 @@ theorem collision_multiset_5 : state5.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_5_0 : ({(0, 0), (0, 1)} : Finset (Dart 2)) ∈ state5.collisionJoints := by decide
 theorem joint_5_2 : ({(0, 2), (0, 3)} : Finset (Dart 2)) ∈ state5.collisionJoints := by decide
-def state6 : DecoratedTrace source :=
+def state6 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => none
@@ -932,7 +932,7 @@ theorem strands_6 : state6.strandComponentCount = 1 := by decide
 theorem graphs_6 : state6.graphComponentCount = 1 := by decide
 theorem collision_multiset_6 : state6.collisionMultiset =
     (([0] : List Nat) : Multiset Nat) := by decide
-def state7 : DecoratedTrace source :=
+def state7 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => some .adjacentA
@@ -952,7 +952,7 @@ theorem collision_multiset_7 : state7.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_7_4 : ({(1, 0), (1, 1)} : Finset (Dart 2)) ∈ state7.collisionJoints := by decide
 theorem joint_7_6 : ({(1, 2), (1, 3)} : Finset (Dart 2)) ∈ state7.collisionJoints := by decide
-def state8 : DecoratedTrace source :=
+def state8 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => some .adjacentB
@@ -1005,7 +1005,7 @@ def source : TraceSource 2 where
   incoming := incoming
   consistent := orientation
   freeCircles := 0
-def state0 : DecoratedTrace source :=
+def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => none
@@ -1023,7 +1023,7 @@ theorem strands_0 : state0.strandComponentCount = 1 := by decide
 theorem graphs_0 : state0.graphComponentCount = 1 := by decide
 theorem collision_multiset_0 : state0.collisionMultiset =
     (([0] : List Nat) : Multiset Nat) := by decide
-def state1 : DecoratedTrace source :=
+def state1 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => some .adjacentA
@@ -1041,7 +1041,7 @@ theorem strands_1 : state1.strandComponentCount = 2 := by decide
 theorem graphs_1 : state1.graphComponentCount = 2 := by decide
 theorem collision_multiset_1 : state1.collisionMultiset =
     (([0, 0] : List Nat) : Multiset Nat) := by decide
-def state2 : DecoratedTrace source :=
+def state2 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
     | 1 => some .adjacentB
@@ -1061,7 +1061,7 @@ theorem collision_multiset_2 : state2.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_2_4 : ({(1, 0), (1, 3)} : Finset (Dart 2)) ∈ state2.collisionJoints := by decide
 theorem joint_2_5 : ({(1, 1), (1, 2)} : Finset (Dart 2)) ∈ state2.collisionJoints := by decide
-def state3 : DecoratedTrace source :=
+def state3 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => none
@@ -1079,7 +1079,7 @@ theorem strands_3 : state3.strandComponentCount = 2 := by decide
 theorem graphs_3 : state3.graphComponentCount = 2 := by decide
 theorem collision_multiset_3 : state3.collisionMultiset =
     (([0, 0] : List Nat) : Multiset Nat) := by decide
-def state4 : DecoratedTrace source :=
+def state4 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => some .adjacentA
@@ -1097,7 +1097,7 @@ theorem strands_4 : state4.strandComponentCount = 3 := by decide
 theorem graphs_4 : state4.graphComponentCount = 3 := by decide
 theorem collision_multiset_4 : state4.collisionMultiset =
     (([0, 0, 0] : List Nat) : Multiset Nat) := by decide
-def state5 : DecoratedTrace source :=
+def state5 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentA
     | 1 => some .adjacentB
@@ -1117,7 +1117,7 @@ theorem collision_multiset_5 : state5.collisionMultiset =
     (([0, 2] : List Nat) : Multiset Nat) := by decide
 theorem joint_5_4 : ({(1, 0), (1, 3)} : Finset (Dart 2)) ∈ state5.collisionJoints := by decide
 theorem joint_5_5 : ({(1, 1), (1, 2)} : Finset (Dart 2)) ∈ state5.collisionJoints := by decide
-def state6 : DecoratedTrace source :=
+def state6 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => none
@@ -1137,7 +1137,7 @@ theorem collision_multiset_6 : state6.collisionMultiset =
     (([2] : List Nat) : Multiset Nat) := by decide
 theorem joint_6_0 : ({(0, 0), (0, 3)} : Finset (Dart 2)) ∈ state6.collisionJoints := by decide
 theorem joint_6_1 : ({(0, 1), (0, 2)} : Finset (Dart 2)) ∈ state6.collisionJoints := by decide
-def state7 : DecoratedTrace source :=
+def state7 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => some .adjacentA
@@ -1157,7 +1157,7 @@ theorem collision_multiset_7 : state7.collisionMultiset =
     (([0, 2] : List Nat) : Multiset Nat) := by decide
 theorem joint_7_0 : ({(0, 0), (0, 3)} : Finset (Dart 2)) ∈ state7.collisionJoints := by decide
 theorem joint_7_1 : ({(0, 1), (0, 2)} : Finset (Dart 2)) ∈ state7.collisionJoints := by decide
-def state8 : DecoratedTrace source :=
+def state8 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => some .adjacentB
     | 1 => some .adjacentB
@@ -1198,7 +1198,7 @@ def source : TraceSource 0 where
   incoming := incoming
   consistent := orientation
   freeCircles := 0
-def state0 : DecoratedTrace source :=
+def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | _ => none⟩
 theorem collisions_0 : state0.collisionCount = 0 := by decide
@@ -1229,7 +1229,7 @@ def source : TraceSource 0 where
     | 0 => { label := some "outer", sense := .directed true }
     | 1 => { label := some "inner", sense := .directed false }
     | _ => {}
-def state0 : DecoratedTrace source :=
+def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | _ => none⟩
 theorem collisions_0 : state0.collisionCount = 0 := by decide
@@ -1253,4 +1253,4 @@ theorem unoriented_and_collided_print_alike :
 
 end TwoFreeCircles
 
-end Tests.DecoratedTrace
+end Tests.LinkTrace

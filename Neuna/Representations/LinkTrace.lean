@@ -10,7 +10,7 @@ public import Neuna.CombinatorialMaps.RotationMap
 public import Neuna.Representations.StrandSense
 
 /-!
-# Decorated traces on original darts
+# Link traces on original darts
 
 A trace is relative to immutable original four-port data and its compatible
 incoming assignment. At each original vertex it retains either the opposite
@@ -72,32 +72,39 @@ def TraceSource.ofOrientedDiagram (D : OrientedDiagram n) : TraceSource n where
   «over» := some D.over
   freeCircles := D.freeCircles
 
-/-- A partial trace state over fixed original data. None means an unsmoothed crossing. -/
-structure DecoratedTrace {n : ℕ} (source : TraceSource n) where
+/--
+A partial trace state over fixed original data. None means an unsmoothed crossing.
+
+The name says which layer this trace belongs to: `TangleTrace` is the tangle-layer trace and
+this is the link-layer one, over a `TraceSource` that both layers build. `root` is the link
+itself -- no crossing smoothed -- so a link is a `LinkTrace` and every `LinkTrace` has one
+underneath.
+-/
+structure LinkTrace {n : ℕ} (source : TraceSource n) where
   /-- Local choices on original vertices; the original source remains fixed. -/
   choice : Fin n → Option TraceSmoothing
 
-namespace DecoratedTrace
+namespace LinkTrace
 variable {n : ℕ} {S : TraceSource n}
 
 /-- The original oriented universe as the trace with no smoothed vertices. -/
-def root (source : TraceSource n) : DecoratedTrace source := ⟨fun _ => none⟩
+def root (source : TraceSource n) : LinkTrace source := ⟨fun _ => none⟩
 
 /-- Local dart pairing retains original vertex associations and dart identities. -/
-def localPairing (T : DecoratedTrace S) (d : Dart n) : Dart n :=
+def localPairing (T : LinkTrace S) (d : Dart n) : Dart n :=
   match T.choice d.1 with
   | none => opposite d
   | some .adjacentA => adjacentA d
   | some .adjacentB => adjacentB d
 
 /-- Every local pairing stays at its original vertex. -/
-@[simp] theorem localPairing_fst (T : DecoratedTrace S) (d : Dart n) :
+@[simp] theorem localPairing_fst (T : LinkTrace S) (d : Dart n) :
     (T.localPairing d).1 = d.1 := by
   unfold localPairing
   split <;> rfl
 
 /-- Local pairings are involutions for partial as well as complete states. -/
-theorem localPairing_involutive (T : DecoratedTrace S) : Function.Involutive T.localPairing := by
+theorem localPairing_involutive (T : LinkTrace S) : Function.Involutive T.localPairing := by
   intro d
   cases h : T.choice d.1 with
   | none => simpa [localPairing, h, opposite, adjacentA, adjacentB] using opposite_involutive d
@@ -107,7 +114,7 @@ theorem localPairing_involutive (T : DecoratedTrace S) : Function.Involutive T.l
     | adjacentB => simp [localPairing, h, adjacentB]
 
 /-- No local pairing identifies a dart with itself. -/
-theorem localPairing_no_fixed (T : DecoratedTrace S) (d : Dart n) : T.localPairing d ≠ d := by
+theorem localPairing_no_fixed (T : LinkTrace S) (d : Dart n) : T.localPairing d ≠ d := by
   unfold localPairing
   split
   · exact opposite_no_fixed d
@@ -115,61 +122,61 @@ theorem localPairing_no_fixed (T : DecoratedTrace S) (d : Dart n) : T.localPairi
   · exact adjacentB_no_fixed d
 
 /-- The permutation pairing local strand incidences, without deleting original crossings. -/
-def localPerm (T : DecoratedTrace S) : Equiv.Perm (Dart n) where
+def localPerm (T : LinkTrace S) : Equiv.Perm (Dart n) where
   toFun := T.localPairing
   invFun := T.localPairing
   left_inv := T.localPairing_involutive
   right_inv := T.localPairing_involutive
 
 /-- Directed traversal on original darts, even when no unsmoothed crossing remains. -/
-def traversal (T : DecoratedTrace S) : Equiv.Perm (Dart n) := S.map.edge.trans T.localPerm
+def traversal (T : LinkTrace S) : Equiv.Perm (Dart n) := S.map.edge.trans T.localPerm
 
 /-- A complete trace has an adjacent choice at every original crossing. -/
-def Complete (T : DecoratedTrace S) : Prop := ∀ v, T.choice v ≠ none
+def Complete (T : LinkTrace S) : Prop := ∀ v, T.choice v ≠ none
 
 /-- Apply one smoothing to an unsmoothed original crossing.
-The precondition prevents silent overwriting of existing decorated joints. -/
-def smooth (T : DecoratedTrace S) (v : Fin n) (s : TraceSmoothing)
-    (_h : T.choice v = none) : DecoratedTrace S :=
+The precondition prevents silent overwriting of existing joints. -/
+def smooth (T : LinkTrace S) (v : Fin n) (s : TraceSmoothing)
+    (_h : T.choice v = none) : LinkTrace S :=
   ⟨Function.update T.choice v (some s)⟩
 
 /-- Smoothing leaves every other original vertex's choice unchanged. -/
-@[simp] theorem smooth_choice_of_ne (T : DecoratedTrace S) (v : Fin n) (s : TraceSmoothing)
+@[simp] theorem smooth_choice_of_ne (T : LinkTrace S) (v : Fin n) (s : TraceSmoothing)
     (h : T.choice v = none) (w : Fin n) (hw : w ≠ v) :
     (T.smooth v s h).choice w = T.choice w := Function.update_of_ne hw _ _
 
 /-- The selected crossing now carries exactly the requested local smoothing. -/
-@[simp] theorem smooth_choice_self (T : DecoratedTrace S) (v : Fin n) (s : TraceSmoothing)
+@[simp] theorem smooth_choice_self (T : LinkTrace S) (v : Fin n) (s : TraceSmoothing)
     (h : T.choice v = none) : (T.smooth v s h).choice v = some s := by
   simp [smooth]
 
 /-- An existing local strand pairing is unchanged at other original vertices. -/
-theorem smooth_localPairing_of_ne (T : DecoratedTrace S) (v : Fin n) (s : TraceSmoothing)
+theorem smooth_localPairing_of_ne (T : LinkTrace S) (v : Fin n) (s : TraceSmoothing)
     (h : T.choice v = none) (d : Dart n) (hd : d.1 ≠ v) :
     (T.smooth v s h).localPairing d = T.localPairing d := by
   simp only [localPairing, smooth_choice_of_ne T v s h d.1 hd]
 
 /-- A collision marks an actual adjacent joint whose inherited arrows agree. -/
-def CollisionAt (T : DecoratedTrace S) (d : Dart n) : Prop :=
+def CollisionAt (T : LinkTrace S) (d : Dart n) : Prop :=
   T.choice d.1 ≠ none ∧ S.incoming (T.localPairing d) = S.incoming d
 
 /-- Collision-at-dart is decidable from the retained original data. -/
-instance (T : DecoratedTrace S) (d : Dart n) : Decidable (T.CollisionAt d) :=
+instance (T : LinkTrace S) (d : Dart n) : Decidable (T.CollisionAt d) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Original dart incidences touching collision joints. -/
-def collisionDarts (T : DecoratedTrace S) : Finset (Dart n) :=
+def collisionDarts (T : LinkTrace S) : Finset (Dart n) :=
   Finset.univ.filter T.CollisionAt
 
 /-- Unordered collision joints, counted once despite their two dart incidences. -/
-def collisionJoints (T : DecoratedTrace S) : Finset (Finset (Dart n)) :=
+def collisionJoints (T : LinkTrace S) : Finset (Finset (Dart n)) :=
   T.collisionDarts.image (fun d => {d, T.localPairing d})
 
 /-- Total number of retained collision joints, not a quotient by collision cancellation. -/
-def collisionCount (T : DecoratedTrace S) : ℕ := T.collisionJoints.card
+def collisionCount (T : LinkTrace S) : ℕ := T.collisionJoints.card
 
 /-- A smoothing at a previously unsmoothed crossing preserves every earlier collision joint. -/
-theorem collisionJoints_subset_smooth (T : DecoratedTrace S) (v : Fin n)
+theorem collisionJoints_subset_smooth (T : LinkTrace S) (v : Fin n)
     (s : TraceSmoothing) (h : T.choice v = none) :
     T.collisionJoints ⊆ (T.smooth v s h).collisionJoints := by
   intro joint hj
@@ -186,28 +193,28 @@ theorem collisionJoints_subset_smooth (T : DecoratedTrace S) (v : Fin n)
   · rw [smooth_localPairing_of_ne T v s h d hn]
 
 /-- The inherited arrow law along original edges is preserved by every trace state. -/
-theorem incoming_edge (_T : DecoratedTrace S) (d : Dart n) :
+theorem incoming_edge (_T : LinkTrace S) (d : Dart n) :
     S.incoming (S.map.edge d) = !S.incoming d := S.consistent.1 d
 
 /-- Forgetting all smoothing choices restores the retained original oriented universe. -/
-def originalSource (_T : DecoratedTrace S) : TraceSource n := S
+def originalSource (_T : LinkTrace S) : TraceSource n := S
 
 /-- The root retains the existing opposite-port traversal exactly. -/
 theorem root_traversal (source : TraceSource n) :
     (root source).traversal = pathPerm source.map := rfl
 
 /-- Smoothings at distinct original crossings commute as decorated states over one source. -/
-theorem smooth_commute (T : DecoratedTrace S) (v w : Fin n) (s t : TraceSmoothing)
+theorem smooth_commute (T : LinkTrace S) (v w : Fin n) (s t : TraceSmoothing)
     (hv : T.choice v = none) (hw : T.choice w = none) (hne : v ≠ w) :
     (T.smooth v s hv).smooth w t (by simpa [smooth, hne.symm] using hw) =
       (T.smooth w t hw).smooth v s (by simpa [smooth, hne] using hv) := by
   change (⟨Function.update (Function.update T.choice v (some s)) w (some t)⟩ :
-    DecoratedTrace S) = ⟨Function.update (Function.update T.choice w (some t)) v (some s)⟩
+    LinkTrace S) = ⟨Function.update (Function.update T.choice w (some t)) v (some s)⟩
   congr 1
   funext u
   by_cases hu : u = v <;> by_cases hu' : u = w <;> simp_all
 
-end DecoratedTrace
+end LinkTrace
 
 namespace TraceSmoothing
 
@@ -251,11 +258,11 @@ theorem collisionPorts_card (incoming : ZMod 4 → Bool)
 
 end TraceSmoothing
 
-namespace DecoratedTrace
+namespace LinkTrace
 variable {n : ℕ} {S : TraceSource n}
 
 /-- A smoothed trace uses the existing adjacent pairings on its original darts. -/
-theorem localPairing_of_smoothed (T : DecoratedTrace S) (v : Fin n) (p : ZMod 4)
+theorem localPairing_of_smoothed (T : LinkTrace S) (v : Fin n) (p : ZMod 4)
     (s : TraceSmoothing) (h : T.choice v = some s) :
     T.localPairing (v, p) = (v, s.port p) := by
   cases s <;> simp [localPairing, h, TraceSmoothing.port, adjacentA, adjacentB]
@@ -266,7 +273,7 @@ theorem local_collision_count (v : Fin n) (s : TraceSmoothing) :
       if s = TraceSmoothing.compatibleChoice (fun p => S.incoming (v, p)) then 0 else 2 :=
   s.collisionPorts_card _ (fun p => S.consistent.2 (v, p))
 
-end DecoratedTrace
+end LinkTrace
 /-- The decoration records a direction for its free circle. -/
 def FreeCircleDecoration.IsDirected (d : FreeCircleDecoration) : Prop := d.sense.IsDirected
 
