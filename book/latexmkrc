@@ -1,3 +1,12 @@
+# Refresh the git version stamp before building, so the title page reports the
+# commit the PDF was built from.  scripts/write-version.pl rewrites
+# generated/version.tex only when the git state has changed, so this does not
+# force extra latexmk passes.  $^X is the perl that is running latexmk, which
+# keeps this working on Windows where perl need not be on PATH.
+if (-f 'scripts/write-version.pl') {
+    system($^X, 'scripts/write-version.pl');
+}
+
 $pdf_mode = 4;
 $lualatex = 'lualatex -no-shell-escape -synctex=1 -interaction=nonstopmode -halt-on-error %O %S';
 # latexmk detects all three index jobs in the engine log.

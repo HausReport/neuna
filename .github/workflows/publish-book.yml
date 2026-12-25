@@ -22,6 +22,16 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # The version stamp runs `git describe --tags --match 'book-v*'`, which
+          # needs the tags and enough history to reach them.  The default shallow
+          # clone has neither, so the stamp would fall back to a bare commit hash.
+          fetch-depth: 0
+
+      # latexmkrc stamps the version too; doing it here keeps the published PDF's
+      # stamp independent of how the build action invokes latexmk.  Idempotent.
+      - name: Stamp the book version
+        run: perl book/scripts/write-version.pl
 
       - name: Build book PDF
         uses: xu-cheng/latex-action@v4

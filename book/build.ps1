@@ -32,6 +32,19 @@ try {
     function Update-BookIndexes {
         foreach ($name in $indexes) { Invoke-BookTool 'makeindex' @("$name.idx") }
     }
+    # This script does not go through latexmk, so it stamps the version itself.
+    # The stamp is optional: the title page falls back to "Unversioned draft".
+    $versionScript = Join-Path $PSScriptRoot 'scripts/write-version.pl'
+    if (Test-Path -LiteralPath $versionScript) {
+        try {
+            & perl $versionScript
+            if ($LASTEXITCODE -ne 0) {
+                Write-Warning 'Version stamp failed; the title page keeps the previous stamp.'
+            }
+        } catch {
+            Write-Warning 'perl not found; skipping the version stamp.'
+        }
+    }
     Invoke-BookPass
     Invoke-BookTool 'biber' @('main')
     Invoke-BookPass

@@ -27,44 +27,15 @@ def runCommand (dir : System.FilePath) (cmd : String)
   if code != 0 then
     throw <| IO.userError s!"{cmd} failed with exit code {code}"
 
-/-- Generate the LaTeX version metadata for the book. -/
+/-- Build the book.
+The version stamp on the title page is not written here: `book/latexmkrc` runs
+`book/scripts/write-version.pl` at the start of every latexmk build, so the
+stamp has one implementation and every build path -- this one, a bare
+`latexmk`, and CI -- produces the same title page. -/
 def main : IO Unit := do
   let root ← git #["rev-parse", "--show-toplevel"]
 
-  let version ← git #[
-    "describe", "--tags", "--match", "book-v*", "--always"
-  ]
-
-  let commit ← git #["rev-parse", "--short", "HEAD"]
-
-  let commitDate ← git #[
-    "show", "-s", "--format=%cs", "HEAD"
-  ]
-
-  let status ← git #["status", "--porcelain"]
-
-  let version :=
-    if status.isEmpty then version
-    else version ++ "-dirty"
-
-  let dir : FilePath :=
-    FilePath.mk root / "book" / "generated"
-
-  let file := dir / "version.tex"
-
-  let contents :=
-    "% Automatically generated. Do not edit.\n" ++
-    "\\newcommand{\\BookVersion}{" ++ version ++ "}\n" ++
-    "\\newcommand{\\BookCommit}{" ++ commit ++ "}\n" ++
-    "\\newcommand{\\BookCommitDate}{" ++ commitDate ++ "}\n"
-
-  IO.FS.createDirAll dir
-  IO.FS.writeFile file contents
-
-  IO.println s!"Generated {file}"
-  IO.println s!"Book version: {version}"
-
-    let bookDir := System.FilePath.mk root / "book"
+  let bookDir : System.FilePath := System.FilePath.mk root / "book"
 
   IO.println "Building book..."
 
