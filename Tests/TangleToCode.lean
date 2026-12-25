@@ -76,10 +76,17 @@ def smoothedCurl : Tangle 0 1 where
   incoming_opposite := by decide
   freeCircles := 1
   circles := fun _ =>
-    { label := none, forward := kinkForward Examples.Tangles.Curl.diagram (0, 2) }
+    { label := none, sense := kinkSense Examples.Tangles.Curl.diagram (0, 2) }
 
 -- R1 at the level of codes: the smoothed curl is the arc it straightens to, plus a circle
 -- whose marker came from the computation above.
+-- The curl's kink closes at the smoothing that agrees with its arrows, so the circle is
+-- directed counterclockwise instead of collided: the `+` above comes from a sense the arrows
+-- support, not from a direction assumed in advance. The interpreter evaluates this, as with
+-- the printing checks; the kernel-checked content is `kinkSense` together with
+-- `TraceSmoothing.collisionPorts_card`.
+#guard kinkSense Examples.Tangles.Curl.diagram (0, 2) == .directed true
+
 #guard printTangleCode (toCode smoothedCurl) = "[[a'b'],[+]]"
 
 -- A free circle with no recorded direction prints with no marker, which is the honest

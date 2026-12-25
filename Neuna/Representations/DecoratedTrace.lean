@@ -7,6 +7,7 @@ module
 
 public import Neuna.Representations.OrientedDiagram
 public import Neuna.CombinatorialMaps.RotationMap
+public import Neuna.Representations.StrandSense
 
 /-!
 # Decorated traces on original darts
@@ -32,12 +33,20 @@ inductive TraceSmoothing where
   | adjacentB
   deriving DecidableEq, Fintype
 
-/-- Optional decoration relative to an free circle's supplied reference path. -/
+/-- Optional decoration relative to a free circle's supplied reference path. -/
 structure FreeCircleDecoration where
   /-- A label, when known; the free circle index remains its identity. -/
   label : Option String := none
-  /-- Direction relative to a retained reference path; unknown is explicit. -/
-  forward : Option Bool := none
+  /--
+  The sense the circle carries, relative to a retained reference path.
+
+  `unoriented` is what an absent sense is when nothing supplied one. `collided n` is a
+  different answer: an orientation was supplied and the circles's arrows conflict with it at
+  `n` joints, so there is no sense to write and the count is kept instead. Reading the two
+  as one value would lose the reason, which is why the decoration carries a `StrandSense`
+  rather than an optional bool.
+  -/
+  sense : StrandSense := .unoriented
   deriving DecidableEq
 
 /-- Immutable original oriented universe data; crossing assignments are optional. -/
@@ -259,11 +268,15 @@ theorem local_collision_count (v : Fin n) (s : TraceSmoothing) :
 
 end DecoratedTrace
 /-- The decoration records a direction for its free circle. -/
-def FreeCircleDecoration.IsDirected (d : FreeCircleDecoration) : Prop := d.forward.isSome
+def FreeCircleDecoration.IsDirected (d : FreeCircleDecoration) : Prop := d.sense.IsDirected
+
+/-- A decorated circle's direction is decidable from its recorded sense. -/
+instance (d : FreeCircleDecoration) : Decidable d.IsDirected :=
+  inferInstanceAs (Decidable d.sense.IsDirected)
 
 /-- An undecorated free circle is not directed. -/
 theorem freeCircleDecoration_default_not_directed :
     ¬ FreeCircleDecoration.IsDirected {} := by
-  simp [FreeCircleDecoration.IsDirected]
+  simp [FreeCircleDecoration.IsDirected, StrandSense.IsDirected]
 
 end Neuna.Representations

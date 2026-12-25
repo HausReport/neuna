@@ -379,8 +379,8 @@ def closedSource : TraceSource 1 where
   consistent := Tests.FiniteFixtures.R1.orientation
   «over» := some (fun _ => true)
   freeCircles := 2
-  circles := fun i => if i.val = 0 then ⟨some "outer", some true⟩
-    else ⟨some "inner", some false⟩
+  circles := fun i => if i.val = 0 then ⟨some "outer", .directed true⟩
+    else ⟨some "inner", .directed false⟩
 
 /-- The old source enters the new model only with an explicit disk certificate. -/
 def closedTangle : Tangle 1 0 :=
@@ -390,7 +390,7 @@ def closedTangle : Tangle 1 0 :=
 def closedState : TangleTrace closedTangle := ⟨fun _ => some .adjacentB⟩
 
 theorem closed_circles_retained : closedTangle.toTraceSource.circles ⟨1, by decide⟩ =
-    ⟨some "inner", some false⟩ := by decide
+    ⟨some "inner", .directed false⟩ := by decide
 
 theorem closed_collision_count : closedState.collisionCount = 2 := by decide
 

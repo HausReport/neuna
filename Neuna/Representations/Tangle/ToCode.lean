@@ -142,15 +142,40 @@ def kinkRotation {n m : ℕ} (T : Tangle n m) (d : Dart n) : Option CircleDir :=
     else none
   | .inr _ => none
 
-/-- The `forward` a smoothed kink's free circle carries: counterclockwise is `true`,
-matching `+` in the code and `CircleDir.ccw` in the link code. -/
-def kinkForward {n m : ℕ} (T : Tangle n m) (d : Dart n) : Option Bool :=
-  (kinkRotation T d).map fun c => c == .ccw
+/--
+The sense a smoothed kink's free circle carries.
 
-/-- The free circles of a tangle, carrying whatever direction they were given.  A circle
-with `forward = none` prints without a marker, which is the honest spelling of unknown. -/
+A kink whose loop edge joins ports `q` and `q + 1` is closed by the smoothing that pairs the
+other two ports: `adjacentA` when `q` is even, `adjacentB` when it is odd. That closing joint
+is the only joint on the resulting circle, so the circle is directed exactly when the
+smoothing agrees with the arrows there, and otherwise it carries exactly one conflict.
+
+Counterclockwise is `true`, matching `+` in the code and `CircleDir.ccw` in the link code. An
+edge that is not a kink is not a circle at all and supplies no sense, which is `unoriented`
+rather than `collided`: nothing was measured for it to disagree with.
+
+The incompatible branch is not exercised by any fixture in `Tests`; both example curls close
+at a compatible smoothing, so they stay directed.
+-/
+def kinkSense {n m : ℕ} (T : Tangle n m) (d : Dart n) : StrandSense :=
+  match kinkRotation T d with
+  | none => .unoriented
+  | some c =>
+    let s : TraceSmoothing := if d.2.val % 2 = 0 then .adjacentA else .adjacentB
+    if (s.collisionPorts fun p => T.incoming (.inl (d.1, p))).card = 0 then
+      .directed (c == .ccw)
+    else .collided 1
+
+/-- The direction a code writes for a smoothed kink: counterclockwise is `true`. A kink that
+closes at a conflicting smoothing writes no direction, since it has none to write. -/
+def kinkForward {n m : ℕ} (T : Tangle n m) (d : Dart n) : Option Bool :=
+  (kinkSense T d).toOption
+
+/-- The free circles of a tangle, carrying whatever sense they were given.  A circle with no
+sense prints without a marker: `unoriented` and `collided` both write nothing, and the
+decoration's `sense` is what says which of the two it is. -/
 def freeCircleWords {n m : ℕ} (T : Tangle n m) : List TangleStrand :=
-  (List.finRange T.freeCircles).map fun i => .closed (T.circles i).forward []
+  (List.finRange T.freeCircles).map fun i => .closed (T.circles i).sense.toOption []
 
 /-- The code of a tangle: its open strands and its free circles.  Ports are the source's
 own rather than canonical in the sense of §6, and closed strands with crossings are not

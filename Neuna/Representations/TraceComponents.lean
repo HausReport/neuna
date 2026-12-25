@@ -311,6 +311,40 @@ theorem strandSenseAt_edge (T : DecoratedTrace S) (d : Dart n) :
   simpa [Bool.not_not] using
     strandSenseOf_flip (collisionCountOn T.collisionJoints (T.componentOf d)) (!S.incoming d)
 
+/--
+The count a strand reports is one of the per-strand counts the trace keeps in
+`collisionMultiset`.
+
+So the strand sense and the multiset cannot disagree about whether a strand is damaged: the
+multiset lists a count for every strand of the partition, and the sense of the strand through
+`d` reports the entry belonging to that strand. Reaching the same number two ways is what
+makes the count trustworthy as a record rather than a convention.
+-/
+theorem collisionCountOn_componentOf_mem_collisionMultiset (T : DecoratedTrace S) (d : Dart n) :
+    collisionCountOn T.collisionJoints (T.componentOf d) ∈ T.collisionMultiset := by
+  have hmem : T.componentOf d ∈ T.strandDartComponents.val := by
+    rw [Finset.mem_val]
+    unfold strandDartComponents RotationMap.Search.components
+    exact Finset.mem_image.mpr ⟨d, Finset.mem_univ _, T.strand_close_eq_componentOf d⟩
+  unfold collisionMultiset collisionCountOn
+  refine Multiset.mem_add.mpr (Or.inl ?_)
+  exact Multiset.mem_map.mpr ⟨T.componentOf d, hmem, rfl⟩
+
+/-- What a strand reports for its count is one of the multiset's per-strand counts, whether
+or not the strand is collided. The zero branch is the multiset's own zero for that strand. -/
+theorem strandSenseAt_collisionCount_mem_collisionMultiset (T : DecoratedTrace S) (d : Dart n) :
+    (T.strandSenseAt d).collisionCount ∈ T.collisionMultiset := by
+  have hc : (T.strandSenseAt d).collisionCount
+      = collisionCountOn T.collisionJoints (T.componentOf d) := by
+    unfold strandSenseAt StrandSense.ofStrand strandSenseOf
+    split
+    · next hk =>
+      change (0 : ℕ) = collisionCountOn T.collisionJoints (T.componentOf d)
+      rw [hk]
+    · rfl
+  rw [hc]
+  exact collisionCountOn_componentOf_mem_collisionMultiset T d
+
 /-- No strand of an oriented trace is reported as unoriented: that value belongs to sources
 that carry no arrows at all. -/
 theorem strandSenseAt_ne_unoriented (T : DecoratedTrace S) (d : Dart n) :

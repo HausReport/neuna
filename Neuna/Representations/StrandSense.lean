@@ -113,6 +113,24 @@ theorem toInt_flip (s : StrandSense) : s.flip.toInt = -s.toInt := by
 
 
 
+/--
+The plain direction, when there is one.
+
+A syntax with no marker for conflicts reads both `unoriented` and `collided` as `none`, so
+this is lossy in exactly the way `toInt` is: it answers "is there a direction to write", not
+"is there a reason there is none".
+-/
+def toOption : StrandSense → Option Bool
+  | directed p => some p
+  | _ => none
+
+/-- A strand writes no direction exactly when it has no sense. -/
+theorem toOption_eq_none_iff (s : StrandSense) : s.toOption = none ↔ ¬ s.IsDirected := by
+  cases s with
+  | unoriented => simp [toOption, IsDirected]
+  | collided n => simp [toOption, IsDirected]
+  | directed p => cases p <;> simp [toOption, IsDirected]
+
 /-- The numeric reading is always one of `-1`, `0`, `1`. -/
 theorem toInt_mem (s : StrandSense) : s.toInt = -1 ∨ s.toInt = 0 ∨ s.toInt = 1 := by
   cases s with

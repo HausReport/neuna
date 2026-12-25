@@ -1226,8 +1226,8 @@ def source : TraceSource 0 where
   consistent := orientation
   freeCircles := 2
   circles := fun i => match i.val with
-    | 0 => { label := some "outer", forward := some true }
-    | 1 => { label := some "inner", forward := some false }
+    | 0 => { label := some "outer", sense := .directed true }
+    | 1 => { label := some "inner", sense := .directed false }
     | _ => {}
 def state0 : DecoratedTrace source :=
   ⟨fun v => match v.val with
@@ -1237,6 +1237,20 @@ theorem strands_0 : state0.strandComponentCount = 2 := by decide
 theorem graphs_0 : state0.graphComponentCount = 2 := by decide
 theorem collision_multiset_0 : state0.collisionMultiset =
     (([0, 0] : List Nat) : Multiset Nat) := by decide
+
+/-- A circle recorded as collided carries no sense, so a code writes no marker for it. -/
+theorem collided_circle_writes_nothing :
+    ({ sense := .collided 3 } : FreeCircleDecoration).sense.toOption = none := by decide
+
+/-- A collided circle is not directed, so `IsDirected` is not what a bare print has to mean. -/
+theorem collided_circle_not_directed :
+    ¬ FreeCircleDecoration.IsDirected { sense := .collided 3 } := by decide
+
+/-- An unoriented circle and a collided one print the same and mean different things. -/
+theorem unoriented_and_collided_print_alike :
+    ({ sense := .unoriented } : FreeCircleDecoration).sense.toOption
+      = ({ sense := .collided 3 } : FreeCircleDecoration).sense.toOption := by decide
+
 end TwoFreeCircles
 
 end Tests.DecoratedTrace
