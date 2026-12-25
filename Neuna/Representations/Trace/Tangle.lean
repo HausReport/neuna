@@ -342,6 +342,19 @@ abbrev collisionJoints (T : TangleTrace S) : Finset (Finset (Dart n)) :=
 abbrev collisionCount (T : TangleTrace S) : ℕ :=
   TraceCore.collisionCount T.choice (fun d => S.incoming (.inl d))
 
+/-- R2 at the tangle layer, with the inherited arrow restricted to interior ports. -/
+theorem collisionFree_iff_eq_compatibleState (T : TangleTrace S) (h : T.Complete) :
+    (∀ d, ¬ T.CollisionAt d) ↔
+      T.choice = TraceCore.compatibleState (fun d => S.incoming (.inl d)) :=
+  TraceCore.collisionFree_iff_eq_compatibleState T.choice (fun d => S.incoming (.inl d))
+    (fun v p => by simpa [opposite] using S.incoming_opposite (v, p)) h
+
+/-- The collision count vanishes at exactly one leaf of a complete tangle smoothing tree. -/
+theorem collisionCount_eq_zero_iff_eq_compatibleState (T : TangleTrace S) (h : T.Complete) :
+    T.collisionCount = 0 ↔ T.choice = TraceCore.compatibleState (fun d => S.incoming (.inl d)) := by
+  rw [TraceCore.collisionCount_eq_zero_iff, TraceCore.collisionDarts_eq_empty_iff]
+  exact collisionFree_iff_eq_compatibleState T h
+
 /-- Further smoothing preserves all previously introduced collision identities. -/
 theorem collision_joints_subset_smooth (T : TangleTrace S) (v : Fin n)
     (s : TraceSmoothing) (h : T.choice v = none) :

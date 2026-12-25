@@ -187,5 +187,105 @@ theorem collisionJoints_subset_smooth (c : Choice n) (incoming : Dart n → Bool
         smooth_pairing_of_ne c v s d hn] using hd'⟩
   · rw [smooth_pairing_of_ne c v s d hn]
 
+/-- Over `Bool`, differing from the negation is equality. -/
+theorem bool_eq_of_ne_not : ∀ a b : Bool, a ≠ !b → a = b := by decide
+
+/-- A resolved crossing names its smoothing. -/
+theorem exists_smoothing_of_ne_none {c : Choice n} {v : Fin n} (h : c v ≠ none) :
+    ∃ s, c v = some s := by
+  cases hh : c v with
+  | none => exact absurd hh h
+  | some s => exact ⟨s, rfl⟩
+
+/-- A resolved crossing's local pairing moves only the port, and moves it exactly as the
+selected smoothing's port map says. -/
+theorem pairing_snd_of_some (c : Choice n) (d : Dart n) (s : TraceSmoothing)
+    (h : c d.1 = some s) : (pairing c d).2 = s.port d.2 := by
+  cases s <;> simp [pairing, h, TraceSmoothing.port, adjacentA, adjacentB]
+
+/-- Collisions are a per-crossing matter: a state has no collision joint anywhere exactly
+when every crossing it has resolved carries the smoothing compatible with that crossing's
+own inherited arrows. Nothing about the crossing's neighbours enters. -/
+theorem collisionFree_iff_compatible (c : Choice n) (incoming : Dart n → Bool) :
+    (∀ d, ¬ CollisionAt c incoming d) ↔
+      ∀ (v : Fin n) (s : TraceSmoothing), c v = some s →
+        s.Compatible (fun p => incoming (v, p)) := by
+  constructor
+  · intro hfree v s hcv
+    by_contra hnot
+    obtain ⟨p, hp⟩ := not_forall.mp hnot
+    have hpp : incoming (v, s.port p) = incoming (v, p) := bool_eq_of_ne_not _ _ hp
+    have hpair : pairing c (v, p) = (v, s.port p) := by
+      apply Prod.ext
+      · exact pairing_fst c (v, p)
+      · exact pairing_snd_of_some c (v, p) s hcv
+    apply hfree (v, p)
+    refine ⟨?_, ?_⟩
+    · rw [hcv]; simp
+    · rw [hpair]; exact hpp
+  · intro hcomp d hcol
+    obtain ⟨hdl, har⟩ := hcol
+    obtain ⟨s, hs⟩ := exists_smoothing_of_ne_none hdl
+    have hnot := hcomp d.1 s hs d.2
+    have hpair : pairing c d = (d.1, s.port d.2) := by
+      apply Prod.ext
+      · exact pairing_fst c d
+      · exact pairing_snd_of_some c d s hs
+    rw [hpair] at har
+    have hnot' : incoming (d.1, s.port d.2) = !incoming (d.1, d.2) := hnot
+    rw [har] at hnot'
+    have hb : incoming (d.1, d.2) = !incoming (d.1, d.2) := hnot'
+    cases hval : incoming (d.1, d.2) <;> simp [hval] at hb
+
+/-- Resolving every crossing compatibly: the leaf R2 singles out. -/
+abbrev compatibleState (incoming : Dart n → Bool) : Choice n :=
+  fun v => some (TraceSmoothing.compatibleChoice (fun p => incoming (v, p)))
+
+/-- R2 in the trace language. A complete state is collision-free at exactly one leaf of the
+smoothing tree: the one that resolves every crossing compatibly. The bracket's rule "take
+the unique collision-free leaf" therefore has a single candidate, whatever the tree. -/
+theorem collisionFree_iff_eq_compatibleState (c : Choice n) (incoming : Dart n → Bool)
+    (halt : ∀ v p, incoming (v, p + 2) = !incoming (v, p)) (hc : Complete c) :
+    (∀ d, ¬ CollisionAt c incoming d) ↔ c = compatibleState incoming := by
+  rw [collisionFree_iff_compatible c incoming]
+  constructor
+  · intro h
+    funext v
+    obtain ⟨s, hs⟩ := exists_smoothing_of_ne_none (hc v)
+    rw [hs]
+    congr 1
+    exact (TraceSmoothing.compatible_iff _ (halt v) s).mp (h v s hs)
+  · intro h v s hs
+    have hcv : c v = some (TraceSmoothing.compatibleChoice (fun p => incoming (v, p))) := by
+      rw [h]
+    rw [hs] at hcv
+    have hcs : s = TraceSmoothing.compatibleChoice (fun p => incoming (v, p)) :=
+      Option.some.inj hcv
+    simpa [hcs] using (TraceSmoothing.compatible_iff _ (halt v) _).mpr rfl
+
+/-- The complete collision-free leaf exists and is unique: the four-leaf tree carries one. -/
+theorem existsUnique_collisionFree (incoming : Dart n → Bool)
+    (halt : ∀ v p, incoming (v, p + 2) = !incoming (v, p)) :
+    ∃! k : Choice n, Complete k ∧ ∀ d, ¬ CollisionAt k incoming d := by
+  refine ⟨compatibleState incoming, ⟨fun v => by simp [compatibleState], ?_⟩, ?_⟩
+  · rw [collisionFree_iff_compatible _ _]
+    intro v s hs
+    obtain hcs : TraceSmoothing.compatibleChoice (fun p => incoming (v, p)) = s :=
+      Option.some.inj hs
+    rw [← hcs]
+    exact (TraceSmoothing.compatible_iff _ (halt v) _).mpr rfl
+  · intro k hk
+    exact (collisionFree_iff_eq_compatibleState k incoming halt hk.1).mp hk.2
+
+/-- An empty set of collided incidences is the same as no collision anywhere. -/
+theorem collisionDarts_eq_empty_iff (c : Choice n) (incoming : Dart n → Bool) :
+    collisionDarts c incoming = ∅ ↔ ∀ d, ¬ CollisionAt c incoming d := by
+  simp [collisionDarts, Finset.eq_empty_iff_forall_notMem]
+
+/-- A collision count of zero is the same as no collided incidence. -/
+theorem collisionCount_eq_zero_iff (c : Choice n) (incoming : Dart n → Bool) :
+    collisionCount c incoming = 0 ↔ collisionDarts c incoming = ∅ := by
+  simp [collisionCount, collisionJoints]
+
 end TraceCore
 end Neuna.Representations

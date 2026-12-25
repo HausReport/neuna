@@ -153,6 +153,22 @@ abbrev collisionJoints (T : LinkTrace S) : Finset (Finset (Dart n)) :=
 /-- Total number of retained collision joints, not a quotient by collision cancellation. -/
 abbrev collisionCount (T : LinkTrace S) : ℕ := TraceCore.collisionCount T.choice S.incoming
 
+/-- R2 at the link layer. A complete state is collision-free at exactly one leaf of the
+smoothing tree, the one that smooths every crossing compatibly, so the bracket's "take the
+unique collision-free leaf" has a single candidate whatever the link. -/
+theorem collisionFree_iff_eq_compatibleState (T : LinkTrace S) (h : T.Complete) :
+    (∀ d, ¬ T.CollisionAt d) ↔
+      T.choice = TraceCore.compatibleState (fun d => S.incoming d) :=
+  TraceCore.collisionFree_iff_eq_compatibleState T.choice S.incoming
+    (fun v p => by simpa [opposite] using S.consistent.2 (v, p)) h
+
+/-- The same statement at the level the book counts with: the collision count vanishes at
+exactly one leaf. -/
+theorem collisionCount_eq_zero_iff_eq_compatibleState (T : LinkTrace S) (h : T.Complete) :
+    T.collisionCount = 0 ↔ T.choice = TraceCore.compatibleState (fun d => S.incoming d) := by
+  rw [TraceCore.collisionCount_eq_zero_iff, TraceCore.collisionDarts_eq_empty_iff]
+  exact collisionFree_iff_eq_compatibleState T h
+
 /-- A smoothing at a previously unsmoothed crossing preserves every earlier collision joint. -/
 theorem collisionJoints_subset_smooth (T : LinkTrace S) (v : Fin n)
     (s : TraceSmoothing) (h : T.choice v = none) :
