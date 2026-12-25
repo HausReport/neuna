@@ -28,6 +28,16 @@ Named knot codes and their code-specific results live in `Neuna.Knots`; concrete
 regressions live in `Tests.GaussCode`. This module does not supply
 general cyclic-invariance or idempotence theorems, a geometric isotopy model, or
 a classification of knots.
+
+`mirror` and `reversed` are code operations on visits, not planar constructions.
+Mirroring exchanges over and under and negates the sign -- swapping strands alone
+would leave the sign inconsistent with the crossing convention. Reversal reverses
+each component's traversal and leaves signs alone, which is whole-link reversal;
+reversing a single component of a link instead negates the signs of the crossings it
+visits exactly once. Both preserve structural validity. Neither identifies a code with
+the mirror image or reversed knot, which needs Reidemeister equivalence; and mirroring
+does not commute with `normalize`, because normalization starts a component at its
+minimum-label overpass.
 -/
 
 set_option linter.missingDocs true
@@ -333,6 +343,122 @@ a proof that the output is a unique representative of a knot or link.
 -/
 def normalizeValid (D : ValidDiagram) : ValidDiagram :=
   ⟨normalize D.val, normalize_wellFormed D.property⟩
+
+/--
+Negate an oriented crossing sign.
+
+A reflection exchanges which strand is above, and the sign is read from the ordered
+pair (over-direction, under-direction), so reflection reverses it. Negation is an
+involution: applying it twice returns the original sign.
+-/
+def Sign.neg : Sign → Sign
+  | .positive => .negative
+  | .negative => .positive
+
+/-- Negating a sign twice recovers it. -/
+@[simp] theorem Sign.neg_neg (s : Sign) : s.neg.neg = s := by
+  cases s <;> rfl
+
+/-- A sign is never its own negation, so mirroring changes every sign present. -/
+theorem Sign.neg_ne (s : Sign) : s.neg ≠ s := by
+  cases s <;> decide
+
+/--
+The mirrored visit to the same crossing: opposite strand and negated sign.
+
+Swapping the strand alone would leave the sign inconsistent with the crossing
+convention, since the sign is antisymmetric in the ordered pair (over, under). The
+record operation below changes both together and preserves the label. It neither
+searches a diagram nor proves that a mirror diagram realizes the mirrored knot.
+-/
+def Encounter.mirror (e : Encounter) : Encounter :=
+  { e with strand := e.strand.other, sign := e.sign.neg }
+
+/-- Mirroring a visit twice recovers it, since both component maps are involutions. -/
+@[simp] theorem Encounter.mirror_mirror (e : Encounter) : e.mirror.mirror = e := by
+  cases e with
+  | mk c s g => cases s <;> cases g <;> rfl
+
+/-- Mirroring a visit commutes with taking its mate. -/
+theorem Encounter.mirror_mate (e : Encounter) : e.mirror.mate = e.mate.mirror := rfl
+
+/--
+Mirror every visit in place: swap strand, negate sign, keep label, component order,
+and traversal order.
+
+This is the code-level mirror operation. It is not a planar construction, and it does
+not by itself identify a diagram with its mirror image: that needs Reidemeister
+equivalence of the two codes, which this module does not model. Apply `Sign.neg` to
+the crossing signs of a code together with `Strand.other`, not one without the other.
+-/
+def mirror (D : Diagram) : Diagram := D.map (List.map Encounter.mirror)
+
+/--
+Reverse the traversal direction of every component, leaving labels, strands, signs,
+component order, and component count untouched.
+
+This is whole-link reversal. Reversing the orientation reverses both strands at every
+crossing, and the sign is read from that ordered pair, so no sign changes. Reversing a
+single component of a link is a different operation: it negates the sign of every
+crossing that component visits exactly once, so it is not expressible this way.
+-/
+def reversed (D : Diagram) : Diagram := D.map List.reverse
+
+/--
+Flattening commutes with the pointwise mirror map, so mirroring preserves encounter
+multiplicity exactly. Raw malformed data is accepted.
+-/
+theorem encounters_mirror (D : Diagram) :
+    encounters (mirror D) = (encounters D).map Encounter.mirror := by
+  induction D with
+  | nil => rfl
+  | cons _c _D _ih => simp [encounters, mirror]
+
+/--
+Reversal permutes the flattened encounters, forgetting only linear order. Component
+grouping and the multiplicity of every encounter are retained.
+-/
+theorem encounters_reversed_perm (D : Diagram) :
+    (encounters (reversed D)).Perm (encounters D) := by
+  induction D with
+  | nil => simp [encounters, reversed]
+  | cons c D ih =>
+    simpa [encounters, reversed] using
+      (List.reverse_perm c).append ih
+
+/-- Mirroring is an involution on raw diagrams. -/
+@[simp] theorem mirror_mirror (D : Diagram) : mirror (mirror D) = D := by
+  simp [mirror, List.map_map, Function.comp_def, Encounter.mirror_mirror]
+
+/-- Reversing is an involution on raw diagrams. -/
+@[simp] theorem reversed_reversed (D : Diagram) : reversed (reversed D) = D := by
+  simp [reversed, List.map_map]
+
+/--
+Mirroring preserves structural admissibility. Opposite-strand pairing and sign
+agreement are both re-established in the mirrored visits, so a well-formed code stays
+well formed. This says nothing about planar realization or knot equivalence.
+-/
+theorem mirror_wellFormed {D : Diagram} (hD : WellFormed D) : WellFormed (mirror D) := by
+  refine ⟨?_, ?_⟩
+  · simpa [mirror] using hD.1
+  intro g hg
+  rw [encounters_mirror] at hg
+  obtain ⟨e, he, rfl⟩ := List.mem_map.mp hg
+  obtain ⟨hp, hc, hm⟩ := hD.2 e he
+  refine ⟨hp, ?_, ?_⟩
+  · rw [encounters_mirror, List.countP_map]
+    exact hc
+  · rw [encounters_mirror]
+    exact List.mem_map.mpr ⟨e.mate, hm, (Encounter.mirror_mate e).symm⟩
+
+/--
+Reversing preserves structural admissibility, because it only permutes encounters.
+This is a consequence of multiplicity, not of geometric isotopy.
+-/
+theorem reversed_wellFormed {D : Diagram} (hD : WellFormed D) : WellFormed (reversed D) := by
+  apply wellFormed_of_encounters_perm (encounters_reversed_perm D) _ hD
+  simpa [reversed] using hD.1
 
 /--
 Exclude the empty collection of components from the structural model.

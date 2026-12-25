@@ -86,4 +86,42 @@ theorem mismatched_signs_not_wellFormed :
     ¬ WellFormed [[⟨1, .over, .positive⟩, ⟨1, .under, .negative⟩]] := by
   simp [WellFormed, encounters, Encounter.mate, Strand.other]
 
+/--
+Mirroring twice returns the displayed fixture. This is a concrete instance of the
+general involution theorem, kept as a kernel-checked regression.
+-/
+theorem mirror_involution_test :
+    mirror (mirror [[⟨1, .over, .positive⟩, ⟨1, .under, .positive⟩]]) =
+      [[⟨1, .over, .positive⟩, ⟨1, .under, .positive⟩]] := by decide
+
+/--
+Reversing twice returns the displayed fixture.
+-/
+theorem reversed_involution_test :
+    reversed (reversed [[⟨1, .over, .positive⟩, ⟨2, .under, .positive⟩]]) =
+      [[⟨1, .over, .positive⟩, ⟨2, .under, .positive⟩]] := by decide
+
+/--
+Mirroring a well-formed fixture keeps it well formed, and the signed contribution is
+what the mirror flips rather than the strand alone.
+-/
+theorem mirror_wellFormed_test :
+    WellFormed (mirror [[⟨1, .over, .positive⟩, ⟨1, .under, .positive⟩]]) := by
+  rw [← wellFormedCheck_eq_true_iff]
+  decide
+
+/--
+Mirroring does not commute with normalization.
+
+`normalize` starts each component at its minimum-label overpass. Mirroring turns every
+overpass into an underpass, so the two orders choose different starting points for this
+fixture: normalizing first keeps the overpass at label 1 first, while mirroring first
+moves label 1 to an underpass and the rotated start to the next overpass. Anything that
+canonicalizes a code must therefore choose an order for these two operations rather
+than assume they agree.
+-/
+theorem normalize_mirror_not_commute :
+    normalize (mirror [[⟨2, .over, .positive⟩, ⟨1, .under, .positive⟩]]) ≠
+      mirror (normalize [[⟨2, .over, .positive⟩, ⟨1, .under, .positive⟩]]) := by decide
+
 end Tests.GaussCode
