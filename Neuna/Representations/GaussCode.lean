@@ -8,6 +8,7 @@ module
 public import Mathlib.Data.List.Count
 public import Mathlib.Data.List.Rotate
 public import Neuna.Representations.CodePayload
+public import Neuna.Representations.CodeWord
 public import Neuna.Representations.StrandSense
 
 /-!
@@ -68,6 +69,39 @@ Raw diagrams may be empty or malformed. Component order is significant, and
 `WellFormed` is structural: the type does not assert classical realizability.
 -/
 abbrev Diagram := List Component
+
+/--
+A component as a word of the shared envelope: closed, marker-free, payload unchanged.
+
+This is the whole difference between a link code and a tangle code at the level of types.
+A link component has no boundary ends and no sense marker, so it embeds in `Code Encounter`
+as a bare closed word; a tangle code allows arcs, which is the boundary, and markers on words
+that carry crossings.
+-/
+def Component.toWord (c : Component) : CodeWord Encounter := .closed .bare c
+
+/-- The embedding does not touch the payload. -/
+@[simp] theorem Component.toWord_payload (c : Component) : c.toWord.payload = c := rfl
+
+/-- A diagram as a `Code`: the link code written in the shared envelope. -/
+def Diagram.toCode (D : Diagram) : Code Encounter := D.map Component.toWord
+
+/-- Reading the words back gives the diagram. -/
+@[simp] theorem Diagram.toCode_payload (D : Diagram) : D.toCode.map CodeWord.payload = D := by
+  rw [Diagram.toCode, List.map_map]
+  have h : (CodeWord.payload ∘ Component.toWord) = id := by
+    funext c
+    rfl
+  rw [h, List.map_id]
+
+/-- Every word of a link code is closed and carries no marker.  A tangle code is the same
+grammar with those two restrictions lifted. -/
+theorem Diagram.toCode_words (D : Diagram) :
+    ∀ w ∈ D.toCode, w.isClosed = true ∧ w.marker = .bare := by
+  intro w hw
+  obtain ⟨c, -, rfl⟩ := List.mem_map.mp hw
+  exact ⟨rfl, rfl⟩
+
 
 /-- Exchange overpass and underpass without changing any crossing label or sign. -/
 def Strand.other : Strand → Strand

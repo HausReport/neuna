@@ -5,9 +5,10 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Representations.GaussCode
 public import Neuna.Representations.CodeCore
 public import Neuna.Representations.CodePayload
+public import Neuna.Representations.CodeWord
+public import Neuna.Representations.GaussCode
 public import Neuna.Representations.StrandSense
 
 /-!
@@ -49,14 +50,6 @@ is recorded as unproved.
 
 namespace Neuna.Representations
 
-/-- A boundary label: one lowercase letter and an optional digit suffix. -/
-structure Label where
-  /-- The letter. -/
-  letter : Char
-  /-- The digit suffix, zero when absent. -/
-  suffix : ℕ
-  deriving Repr, DecidableEq
-
 namespace TangleCodeIO
 
 /-- Position of a label in the label order `a, b, …, z, a1, b1, …, z1, a2, …`. -/
@@ -77,66 +70,33 @@ theorem boundaryIndex_lt {m : ℕ} (hm : 0 < m) (l : Label) : boundaryIndex m l 
 
 end TangleCodeIO
 
-/-- One end of an open strand: a boundary label, and whether travel opposes its dart. -/
-structure End where
-  /-- Boundary label. -/
-  label : Label
-  /-- Whether travel at this end is against the dart. -/
-  primed : Bool
-  deriving Repr, DecidableEq
-
-/-- One strand of a tangle code.
-
-A crossing-free circle is a closed strand with no visits.  Its marker says what sense it
-carries: `+` or `-` for a sense, nothing at all when none was supplied, and `?` when its
-arrows conflict.  The decoration's `StrandSense` is what says which, and `Marker` is the
-shared spelling both layers write.
--/
-inductive TangleStrand where
-  /-- An open strand between two boundary ends. -/
-  | open (start finish : End) (visits : List Encounter)
-  /-- A closed strand: no boundary ends, so its sense is written by a marker. -/
-  | closed (marker : Marker) (visits : List Encounter)
-  deriving Repr, DecidableEq
+/-- One strand of a tangle code: the shared word envelope over crossing visits. -/
+abbrev TangleStrand := CodeWord Encounter
 
 /-- A tangle code: the strands of one tangle. -/
-abbrev TangleCode := List TangleStrand
+abbrev TangleCode := Code Encounter
 
 namespace TangleCodeIO
-
-/-- Spelling of a boundary label. -/
-def Label.render (l : Label) : String :=
-  if l.suffix = 0 then String.ofList [l.letter]
-  else String.ofList [l.letter] ++ toString l.suffix
-
-/-- Spelling of a strand end. -/
-def End.render (e : End) : String :=
-  Label.render e.label ++ (if e.primed then "'" else "")
 
 /-- Spelling of a list of visits. -/
 def renderVisits (vs : List Encounter) : String := String.join (vs.map Encounter.render)
 
 /-- Spelling of a strand, using its stored order. -/
-def TangleStrand.render : TangleStrand → String
-  | .open a b vs => End.render a ++ renderVisits vs ++ End.render b
-  | .closed m vs => Marker.text m ++ renderVisits vs
+def TangleStrand.render (w : TangleStrand) : String := CodeWord.renderWith Encounter.render w
 
 /-- Number of boundary ends of a strand. -/
 def TangleStrand.endCount : TangleStrand → ℕ
-  | .open _ _ _ => 2
+  | .arc _ _ _ => 2
   | .closed _ _ => 0
 
 /-- The boundary ends of a code. -/
 def endsOf (code : TangleCode) : List End :=
   code.flatMap fun s => match s with
-    | .open a b _ => [a, b]
+    | .arc a b _ => [a, b]
     | .closed _ _ => []
 
 /-- Every crossing visit of a code. -/
-def visitsOf (code : TangleCode) : List Encounter :=
-  code.flatMap fun s => match s with
-    | .open _ _ vs => vs
-    | .closed _ vs => vs
+def visitsOf (code : TangleCode) : List Encounter := code.flatMap CodeWord.payload
 
 /-- Rotate a list left by `n`, keeping its length. -/
 def rotate (n : ℕ) (l : List Encounter) : List Encounter := l.drop n ++ l.take n
@@ -154,15 +114,15 @@ def leastRotation (vs : List Encounter) : List Encounter :=
 
 /-- Canonical form of one strand. -/
 def canonicalStrand : TangleStrand → TangleStrand
-  | .open a b vs =>
+  | .arc a b vs =>
     if Label.position b.label < Label.position a.label then
-      .open ⟨b.label, !b.primed⟩ ⟨a.label, !a.primed⟩ vs.reverse
-    else .open a b vs
+      .arc ⟨b.label, !b.primed⟩ ⟨a.label, !a.primed⟩ vs.reverse
+    else .arc a b vs
   | .closed m vs => .closed m (leastRotation vs)
 
 /-- Kind rank used for sorting: open, then closed with visits, then crossing-free. -/
 def kindRank : TangleStrand → ℕ
-  | .open _ _ _ => 0
+  | .arc _ _ _ => 0
   | .closed _ vs => if vs.isEmpty then 2 else 1
 
 /-- Comparison of strands in canonical order. -/
@@ -170,7 +130,7 @@ def strandLt (a b : TangleStrand) : Bool :=
   if kindRank a ≠ kindRank b then kindRank a < kindRank b
   else
     match a, b with
-    | .open s _ _, .open t _ _ => Label.position s.label < Label.position t.label
+    | .arc s _ _, .arc t _ _ => Label.position s.label < Label.position t.label
     | _, _ => stringLt (TangleStrand.render a) (TangleStrand.render b)
 
 /-- Insert a strand into a list already sorted by `strandLt`. -/
@@ -269,7 +229,7 @@ def parseStrand (cs : List Char) : Except String (TangleStrand × List Char) :=
       let (vs, r') ← parseVisits r
       let (b, r'') ← parseEnd r'
       match r'' with
-      | ']' :: r''' => return (.open a b vs, r''')
+      | ']' :: r''' => return (.arc a b vs, r''')
       | _ => .error "expected ']' after a strand"
     else .error "unexpected character at the start of a strand"
 
@@ -301,7 +261,7 @@ not checked, and is not a condition on a code.
 -/
 def check (code : TangleCode) : Except String Unit := do
   code.forM fun s => match s with
-    | .open a b _ =>
+    | .arc a b _ =>
       if a.label = b.label then
         throw "a strand's two ends are the same boundary vertex"
       else if a.primed ≠ b.primed then

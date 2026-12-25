@@ -121,7 +121,7 @@ def openWords {n m : ℕ} (T : Tangle n m) : List TangleStrand :=
     match (walk T (4 * n + 2 * m + 1) (.inr b)).2 with
     | .inr b' =>
       if b.val < b'.val then
-        some (.open (startEnd T b) (finishEnd T b')
+        some (.arc (startEnd T b) (finishEnd T b')
           ((walk T (4 * n + 2 * m + 1) (.inr b)).1.map (visitAt T)))
       else none
     | .inl _ => none

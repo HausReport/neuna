@@ -169,6 +169,15 @@ identically: `digit`, `readDigits`, `charsLt`, `stringLt`.  Two traps there:
   `@[expose] public section` is needed when importers interpret or unfold them (`#guard` on a
   printer, `rfl` on an ordering).
 
+`Neuna/Representations/CodeWord.lean` is the envelope: `CodeWord α` is `arc` (two `End`s, i.e. the
+boundary pseudo-vertices) or `closed` (a `Marker`), and `Code α := List (CodeWord α)`.  So
+`TangleStrand := CodeWord Encounter` and `TangleCode := Code Encounter`; the constructor is `.arc`,
+not `.open`.  The link side keeps `Component := List Encounter` for now, embedded by
+`Component.toWord`/`Diagram.toCode`, with `Diagram.toCode_words` as the statement that a link code
+is a tangle code with no arcs and no markers.  The shared envelope is `CodeWord`, not `Word`,
+because `TraceCodeIO` still owns a line-oriented `Word`; that one becomes `CodeWord Joint` if its
+envelope is ever unified.
+
 Renaming a type is not a local edit: `git ls-files` first (module rename = every `public import`),
 and `book/*.tex` `\leanref` targets go stale.  `book/` may have uncommitted work: check
 `git status` before touching it, and never stage it as part of a Lean commit.
