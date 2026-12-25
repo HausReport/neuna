@@ -6,6 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.GaussCode
+public import Neuna.Representations.CodeCore
 public import Neuna.Representations.StrandSense
 
 /-!
@@ -72,26 +73,6 @@ def boundaryIndex (m : ℕ) (l : Label) : ℕ := (2 * m - Label.position l) % (2
 /-- A label among the first `2m` yields an index below `2m`. -/
 theorem boundaryIndex_lt {m : ℕ} (hm : 0 < m) (l : Label) : boundaryIndex m l < 2 * m :=
   Nat.mod_lt _ (Nat.mul_pos (by decide) hm)
-
-/-- Read a maximal run of ASCII digits onto an accumulator. -/
-def readDigits (acc : ℕ) : List Char → ℕ × List Char
-  | [] => (acc, [])
-  | c :: cs =>
-    if 48 ≤ c.toNat && c.toNat ≤ 57 then readDigits (acc * 10 + (c.toNat - 48)) cs
-    else (acc, c :: cs)
-
-/-- Byte-wise comparison of character lists, matching the ordering used elsewhere. -/
-def charsLt : List Char → List Char → Bool
-  | [], [] => false
-  | [], _ :: _ => true
-  | _ :: _, [] => false
-  | x :: xs, y :: ys =>
-    if x.toNat < y.toNat then true
-    else if x.toNat = y.toNat then charsLt xs ys
-    else false
-
-/-- Byte-wise comparison of strings. -/
-def stringLt (a b : String) : Bool := charsLt a.toList b.toList
 
 end TangleCodeIO
 

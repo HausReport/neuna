@@ -5,6 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
+public import Neuna.Representations.CodeCore
 public import Neuna.Representations.GaussCode
 public import Neuna.Representations.GaussCodeIO
 
@@ -101,19 +102,6 @@ def Word.render : Word → String
     if js.isEmpty then "(circle)"
     else "(circle)" ++ " " ++ String.intercalate " " (js.map Joint.render)
 
-/-- Byte-wise comparison of character lists, matching the ordering of the Python harness. -/
-def charsLt : List Char → List Char → Bool
-  | [], [] => false
-  | [], _ :: _ => true
-  | _ :: _, [] => false
-  | x :: xs, y :: ys =>
-    if x.toNat < y.toNat then true
-    else if x.toNat = y.toNat then charsLt xs ys
-    else false
-
-/-- Byte-wise comparison of strings. -/
-def stringLt (a b : String) : Bool := charsLt a.toList b.toList
-
 /-- Insert a word into a list already sorted by rendered form. -/
 def insertWord (w : Word) : List Word → List Word
   | [] => [w]
@@ -131,7 +119,7 @@ def parseCrossingLabel : List Char → Except String (ℕ × List Char)
   | [] => .error "expected a positive crossing label"
   | c :: cs =>
     if 49 ≤ c.toNat && c.toNat ≤ 57 then
-      return Internal.readDigits cs (c.toNat - 48)
+      return readDigits (c.toNat - 48) cs
     else .error "expected a positive crossing label"
 
 /-- Read one port name. -/

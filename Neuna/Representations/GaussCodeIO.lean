@@ -5,6 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
+public import Neuna.Representations.CodeCore
 public import Neuna.Representations.LabelHistory
 public import Lean.Data.Json
 public import Lean.Data.Json.Parser
@@ -37,17 +38,6 @@ set_option linter.missingDocs true
 namespace Neuna.Representations
 open Lean
 
-/-- Recognize ASCII decimal digits only. Unicode numeric characters do not qualify. -/
-def Internal.digit (c : Char) : Bool := '0' ≤ c && c ≤ '9'
-/--
-Consume the maximal ASCII digit prefix, extending the supplied accumulator
-in base ten, and return the unconsumed suffix. This helper accepts zero and
-leading zeros; the component parser enforces the positive-label spelling rule.
--/
-def Internal.readDigits : List Char → Nat → Nat × List Char
-  | c :: cs, n => if Internal.digit c then Internal.readDigits cs (10*n + c.toNat - '0'.toNat)
-      else (n,c::cs)
-  | [], n => (n,[])
 
 /--
 Parse encounters through a closing component bracket, returning the component
@@ -66,7 +56,7 @@ def Internal.component : Nat → List Char → Except String (Component × List 
       else throw "expected O or U encounter"
     let first ← match cs with | c :: _ => pure c | [] => throw "missing crossing label"
     unless '1' ≤ first && first ≤ '9' do throw "expected positive ASCII label without leading zeros"
-    let (n, rest) := Internal.readDigits cs 0
+    let (n, rest) := readDigits 0 cs
     let (sign, tail) ← match rest with
       | '+' :: tail => pure (Sign.positive, tail)
       | '-' :: tail => pure (Sign.negative, tail)
@@ -183,7 +173,7 @@ def Internal.integerTokens : List Char → Bool → Bool → Bool → Except Str
     else if c == '"' then Internal.integerTokens cs true false false
     else if numeric && (c == '.' || c == 'e' || c == 'E') then
       .error "fractional and exponent numeric tokens are prohibited"
-    else Internal.integerTokens cs false false (Internal.digit c || c == '-')
+    else Internal.integerTokens cs false false (digit c || c == '-')
 
 /--
 Reject fractional/exponent numeric spelling outside JSON strings, respecting
@@ -264,7 +254,7 @@ def Internal.componentD :
     let first ← match cs with | c :: _ => pure c | [] => throw "missing crossing label"
     unless '1' ≤ first && first ≤ '9' do
       throw "expected positive ASCII label without leading zeros"
-    let (n, rest) := Internal.readDigits cs 0
+    let (n, rest) := readDigits 0 cs
     let (sign, tail) ← match rest with
       | '+' :: tail => pure (Sign.positive, tail)
       | '-' :: tail => pure (Sign.negative, tail)

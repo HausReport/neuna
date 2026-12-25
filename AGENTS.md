@@ -148,3 +148,27 @@ Decision: move to the plane.  `[+]` = counterclockwise circle, `[-]` = clockwise
 - Tangle side: `FreeCircleDecoration.IsDirected` in `LinkTrace.lean` (storage already existed).
 - Correction recorded in the book: R1 stays independent in BOTH models via writhe; the sphere only removes the
   rotation-number argument, since rho is defined only mod 2 there.  Kinked vs plain unknot is the sphere-safe witness.
+
+## Code surfaces and the shared lexical layer (2026-12-25)
+
+`DecoratedTrace` is now `LinkTrace` (file `Neuna/Representations/LinkTrace.lean`): the link-layer
+sibling of `TangleTrace`, both a single `choice` field over a source.  `root_traversal` is the
+justification for the name: `root` is the link itself.
+
+There are three code surfaces, not four.  `TraceCodeIO`'s own header calls it "Tangle-trace code",
+so a separate tangle-trace code would be a duplicate; the genuinely missing one is a *closed*
+(link-trace) code, which needs no new syntax.
+
+`Neuna/Representations/CodeCore.lean` holds the lexemes the three code modules had each written
+identically: `digit`, `readDigits`, `charsLt`, `stringLt`.  Two traps there:
+
+- In a `module` file with **no imports**, `ℕ` is not in scope (it is not in `Init`), and Lean
+  silently auto-binds it as an anonymous implicit, producing nonsense errors like
+  `failed to synthesize HMul ℕ Nat (?m acc c cs)`.  CodeCore writes `Nat` for this reason.
+- Declarations in a `module` are invisible to importers unless they sit in a `public section`;
+  `@[expose] public section` is needed when importers interpret or unfold them (`#guard` on a
+  printer, `rfl` on an ordering).
+
+Renaming a type is not a local edit: `git ls-files` first (module rename = every `public import`),
+and `book/*.tex` `\leanref` targets go stale.  `book/` may have uncommitted work: check
+`git status` before touching it, and never stage it as part of a Lean commit.
