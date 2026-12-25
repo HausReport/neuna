@@ -22,6 +22,26 @@ Read this file before making changes and revisit it when the task scope changes.
 - Author and commit as `T.J. Willis` with no email address (`T.J. Willis <>`). Set both `GIT_AUTHOR_*` and `GIT_COMMITTER_*`; do not fall back to a tool's default identity and do not add a personal address.
 - Keep a `Co-authored-by` trailer naming the agent when an agent wrote the change; the author and committer names stay as above.
 
+## Git workflow: `main`, and only `main`
+
+GitHub is storage for one branch. There are no feature branches, no pull requests and no merges; work is committed onto `main` and found there. Branches are how work goes missing: a commit on a branch that nobody merges exists on one disk and one server ref, and nothing points at it later.
+
+- The whole workflow, every time:
+
+  ```
+  git add -A
+  git commit -m "..."
+  git push origin HEAD:main
+  ```
+
+  `git add -A` is not optional. Without it, deletions stay behind and a moved file is recorded as a copy of itself.
+
+- Never create a branch for a change. If one exists anyway, put its work on `main` first and then delete it: confirm `git merge-base --is-ancestor <branch> main` succeeds (or that its commits are ported), then `git branch -d <branch>` and `git push origin --delete <branch>`. Never delete a branch that holds commits `main` does not have.
+- Never force-push, never rewrite `main`, never `--amend` a commit that has been pushed. `main` moves forward by fast-forward only; if a push is rejected, stop and report rather than overriding.
+- Before pushing, `git status -sb` should read exactly `## main...origin/main`, and `lake build` should be green if Lean changed.
+- `publish-book-pages` is not a working branch: GitHub Pages serves the book from it. Do not delete it, rename it or repoint it.
+- Push early. An unpushed commit exists on one disk only.
+
 ## Layout and namespaces
 
 - `Neuna/` owns the library. Topic modules use nested namespaces under `Neuna`: `GraphTheory`, `Representations`, `Bracket`, `Metrics`, `Algebra`, `CombinatorialMaps`, `KnotUniverses`, and `Topology`; diagnostics live under `Neuna`. The named-knot catalog remains under `Neuna.Knots`.
@@ -120,7 +140,7 @@ Read this file before making changes and revisit it when the task scope changes.
 - **The R3aHigh and R3aLow trees correspond only up to relabelling the boundary**: `High(x1,x2,x3)` matches `Low(x1,x2,¬x3)` after shifting every boundary label one step counterclockwise (`a→f→e→d→c→b→a`), at all 27 nodes. With the labels pinned there is no correspondence at all (1/27 nodes agree, no crossing permutation works), so this is a relabelling statement, not a disk symmetry. Both collision-count distributions are `{0,2,2,2,4,4,4,6}`; each tree has six decoration-preserving symmetries.
 - **Over/under survives smoothing**: `over` is on the source so every tree node has it, and every joint pairs an over end with an under end (`joint_flips_over`). The Kauffman bracket is the state sum over this tree (A per A-smoothing, A⁻¹ per B, d per loop), so carrying crossing type down the tree is the standard construction, not a new idea.
 
-## State of play (2026-12-23, branch `tangle/code`)
+## State of play (2026-12-23)
 
 - Book: new section `chapters/requirements-for-link-invariants/recursive-tree-functionals.tex` (VI.2), "Recursive Tree Functionals". Book builds 319 pages, no undefined refs.
 - Proved there: order invariance ⟺ interchange identity on κ (Prop VI.2.1), and position independence of a node's value is a corollary, not an axiom.

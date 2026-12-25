@@ -35,12 +35,20 @@ inductive Strand where
 
 /--
 The oriented crossing sign, shared by both visits to a well-formed crossing.
-It is independent of whether a particular visit is an overpass or an underpass.
+It is independent of whether a particular visit is an overpass or an underpass,
+and independent of where a component's traversal starts.
+
+The convention: face along the oriented overpassing strand; the crossing is
+positive when the oriented underpassing strand points to the left and negative
+when it points to the right. Equivalently `det(over tangent, under tangent) > 0`
+for tangents in the direction of travel. `GaussDart.crossingSign_det` proves the
+port-level `crossingSign` agrees with that determinant, so this is a checked
+convention and not an arbitrary label. See `docs/gauss-code.md`.
 -/
 inductive Sign where
-  /-- Positive oriented crossing sign in the fixed Gauss-code convention. -/
+  /-- The oriented underpassing strand points to the left of the overpassing one. -/
   | positive
-  /-- Negative oriented crossing sign in the fixed Gauss-code convention. -/
+  /-- The oriented underpassing strand points to the right of the overpassing one. -/
   | negative
   deriving Repr, DecidableEq
 

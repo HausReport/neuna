@@ -26,6 +26,18 @@ realization. `normalize` rotates each component to its minimum-label overpass,
 falling back to its minimum-label underpass, without changing labels or component
 order. Relabeling is a separate operation and is not part of normalization.
 
+## Sign convention
+
+The sign stored at a visit is the sign of its crossing, not a traversal flag:
+face along the oriented overpassing strand, and the crossing is positive when the
+oriented underpassing strand points to the left, negative when it points to the
+right. Equivalently `det(over tangent, under tangent) > 0` for tangents taken in
+the direction of travel. `GaussDart.crossingSign_det` proves that this agrees
+with the port-level `crossingSign` on every oriented diagram, so the convention
+is checked rather than assumed. Both visits to a crossing carry the same sign;
+`WellFormed` enforces that through `Encounter.mate`. The prose statement is
+`docs/gauss-code.md`.
+
 The general theorems establish structural validity and encounter/count invariants.
 Named knot codes and their code-specific results live in `Neuna.Knots`; concrete
 regressions live in `Tests.GaussCode`. This module does not supply
@@ -153,6 +165,46 @@ every diagram. It does not extend either notion to a realizability test.
 theorem wellFormedCheck_eq_true_iff (D : Diagram) :
     wellFormedCheck D = true ↔ WellFormed D := by
   simp [wellFormedCheck, WellFormed, List.all_eq_true]
+
+/--
+Split a count by a strand predicate: every visit is either of strand `s` or of
+`Strand.other s`, and the two classes are complementary.
+-/
+private theorem countP_split_strand (l : List Encounter) (k : Nat) (s : Strand) :
+    l.countP (fun f => decide (f.crossing = k)) =
+      l.countP (fun f => decide (f.crossing = k ∧ f.strand = s)) +
+      l.countP (fun f => decide (f.crossing = k ∧ f.strand = s.other)) := by
+  induction l with
+  | nil => rfl
+  | cons e es ih =>
+    rw [List.countP_cons, List.countP_cons, List.countP_cons, ih]
+    cases e.strand <;> cases s <;> simp [Strand.other] <;> omega
+
+/--
+The Lean form of the contract sentence "each label occurs once as O and once as
+U": in a well-formed diagram the visits to a fixed crossing with a fixed strand
+number exactly one.
+
+`WellFormed` states this as "the label occurs twice and the mate occurs"; the
+mate has the opposite strand and the same label, so the two formulations agree.
+This is the direction that is not immediate from the definition.
+-/
+theorem wellFormed_visit_strand_count {D : Diagram} (hD : WellFormed D)
+    {e : Encounter} (he : e ∈ encounters D) :
+    (encounters D).countP
+      (fun f => decide (f.crossing = e.crossing ∧ f.strand = e.strand)) = 1 := by
+  obtain ⟨-, hcount, hmate⟩ := hD.2 e he
+  have hsplit := countP_split_strand (encounters D) e.crossing e.strand
+  have ha : 0 < (encounters D).countP
+      (fun f => decide (f.crossing = e.crossing ∧ f.strand = e.strand)) := by
+    rw [List.countP_eq_length_filter]
+    exact List.length_pos_of_mem (List.mem_filter.mpr ⟨he, by simp⟩)
+  have hb : 0 < (encounters D).countP
+      (fun f => decide (f.crossing = e.crossing ∧ f.strand = e.strand.other)) := by
+    rw [List.countP_eq_length_filter]
+    exact List.length_pos_of_mem
+      (List.mem_filter.mpr ⟨hmate, by simp [Encounter.mate]⟩)
+  omega
 
 /--
 Choose the zero-based index of the minimum-label overpass; if there is no
