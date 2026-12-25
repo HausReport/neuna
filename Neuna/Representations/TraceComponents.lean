@@ -6,6 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.DecoratedTrace
+public import Neuna.Representations.StrandSense
 public import Neuna.CombinatorialMaps.RotationMapSearch
 public import Neuna.CombinatorialMaps.Map4Adapter
 
@@ -254,5 +255,66 @@ theorem root_strandComponentCount (S : TraceSource n) :
     funext d
     exact (root S).strand_close_eq_componentOf d
   rw [strandComponentCount, he, card_components]
+
+/-
+## The orientation of one strand
+
+The count and the case analysis come from `StrandSense`; this layer supplies the two inputs
+it needs, the strand's dart set and the arrow at the dart its traversal is reported from.
+-/
+
+/--
+The orientation of the strand through `d`, reported from `d`.
+
+The traversal reported from `d` leaves `d` along its own original edge, so the strand's
+arrows run with that traversal exactly when the arrow at `d` points out of its crossing,
+that is when `S.incoming d` is false. If any collision joint lies on the strand there is no
+sense to report, and the number of those joints is kept instead.
+
+This is a statement about one strand's agreement with the source's orientation. It does not
+claim the strand realizes a circle, and it does not decide anything about the plane.
+-/
+def strandSenseAt (T : DecoratedTrace S) (d : Dart n) : StrandSense :=
+  StrandSense.ofStrand T.collisionJoints (T.componentOf d) (!S.incoming d)
+
+/-- The strand through `d` is directed exactly when no collision joint lies on it. -/
+theorem strandSenseAt_isDirected_iff (T : DecoratedTrace S) (d : Dart n) :
+    (T.strandSenseAt d).IsDirected ↔
+      collisionCountOn T.collisionJoints (T.componentOf d) = 0 :=
+  StrandSense.ofStrand_isDirected _ _ _
+
+/-- A collided strand reports the number of collision joints lying on it. -/
+theorem strandSenseAt_collisionCount (T : DecoratedTrace S) (d : Dart n) :
+    (T.strandSenseAt d).collisionCount =
+      if collisionCountOn T.collisionJoints (T.componentOf d) = 0 then 0
+      else collisionCountOn T.collisionJoints (T.componentOf d) := by
+  unfold strandSenseAt StrandSense.ofStrand strandSenseOf
+  split <;> simp_all
+
+/--
+Reporting the same strand from the dart at its other end flips the sense and changes nothing
+else.
+
+This is the check that the reporting dart, not the strand, is what a sense is relative to: the
+opposite dart of the same crossing has the opposite arrow, so the traversal reported from it
+runs the other way. A collided strand stays collided with the same count, since reversing a
+traversal does not repair a conflict.
+-/
+theorem strandSenseAt_edge (T : DecoratedTrace S) (d : Dart n) :
+    T.strandSenseAt (S.map.edge d) = (T.strandSenseAt d).flip := by
+  have hcomp : T.componentOf (S.map.edge d) = T.componentOf d := by
+    unfold componentOf
+    rw [S.map.edge_involutive]
+    exact Finset.union_comm _ _
+  rw [strandSenseAt, strandSenseAt, hcomp, T.incoming_edge d]
+  simp only [StrandSense.ofStrand]
+  simpa [Bool.not_not] using
+    strandSenseOf_flip (collisionCountOn T.collisionJoints (T.componentOf d)) (!S.incoming d)
+
+/-- No strand of an oriented trace is reported as unoriented: that value belongs to sources
+that carry no arrows at all. -/
+theorem strandSenseAt_ne_unoriented (T : DecoratedTrace S) (d : Dart n) :
+    T.strandSenseAt d ≠ .unoriented :=
+  strandSenseOf_ne_unoriented _ _
 
 end Neuna.Representations.DecoratedTrace
