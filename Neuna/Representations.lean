@@ -8,6 +8,7 @@ module
 public import Neuna.Representations.CodeCore
 public import Neuna.Representations.CodePayload
 public import Neuna.Representations.CodeWord
+public import Neuna.Representations.PortBridge
 public import Neuna.Representations.GaussCode
 public import Neuna.Representations.ReidemeisterOne
 public import Neuna.Representations.LabelHistory

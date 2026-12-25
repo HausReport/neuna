@@ -88,6 +88,11 @@ structure Joint where
   collision : Bool
   deriving Repr, DecidableEq
 
+/-- The joint a pair of ports makes, ordered as printing expects. -/
+def Joint.ofPorts (k : ℕ) (p q : PortName) (collision : Bool := false) : Joint :=
+  let (first, second) := if p.rank ≤ q.rank then (p, q) else (q, p)
+  ⟨k, first, second, collision⟩
+
 /-- The pair is adjacent, so the joint is a turn and not a passage. -/
 def Joint.adjacent (j : Joint) : Bool :=
   !((j.first.rank, j.second.rank) == (0, 3) || (j.first.rank, j.second.rank) == (1, 2))
@@ -175,8 +180,7 @@ def parseJoint (t : String) : Except String Joint := do
   let (p, cs) ← Internal.parsePort cs
   let (q, cs) ← Internal.parsePort cs
   unless cs.isEmpty do throw "trailing characters in a joint"
-  let (first, second) := if p.rank ≤ q.rank then (p, q) else (q, p)
-  let j : Joint := ⟨k, first, second, collision⟩
+  let j := Joint.ofPorts k p q collision
   if j.adjacent then return j
   else throw "port pair is opposite, so this is a passage and not a joint"
 

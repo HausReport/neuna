@@ -149,6 +149,18 @@ Decision: move to the plane.  `[+]` = counterclockwise circle, `[-]` = clockwise
 - Correction recorded in the book: R1 stays independent in BOTH models via writhe; the sphere only removes the
   rotation-number argument, since rho is defined only mod 2 there.  Kinked vs plain unknot is the sphere-safe witness.
 
+## The port bridge (2026-12-25)
+
+The code surfaces name ports `n0 n1 s0 s1`; the model's ports at a crossing are `ZMod 4` under
+the rotation `p ↦ p + 1`.  The two orders are **not** the same and must never be assumed to be:
+`PortName.rank` is the *printing* order (`n0 n1 s0 s1`), while the model's is the *cyclic* order
+read clockwise (`n0 n1 s1 s0`), so the two lower names swap.  `Neuna/Representations/PortBridge.lean`
+defines the bridge `PortName.toZMod4` (`n0↦0, n1↦1, s0↦3, s1↦2`) and proves against the model's
+own functions that a joint is `adjacentA` or `adjacentB` and a passage is `opposite`.  Using the
+printing order as the cyclic label instead would make `adjacentB` pair `n0` with `s1` — a diagonal,
+i.e. exactly what a code calls a passage — and would turn the joints a code writes (`n0s0`, `n1s1`)
+into the model's opposite pairs.
+
 ## Code surfaces and the shared lexical layer (2026-12-25)
 
 `DecoratedTrace` is now `LinkTrace` (file `Neuna/Representations/LinkTrace.lean`): the link-layer
