@@ -6,6 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.GaussCode
+public import Neuna.Representations.StrandSense
 
 /-!
 # Tangle code: parsing and printing
@@ -21,6 +22,10 @@ end      ::= label prime?
 label    ::= [a-z] [0-9]*
 crossing ::= ( 'O' | 'U' ) number sign
 ```
+
+A closed strand's marker is one of `+`, `-`, `?` or absent. The absent spelling says no sense
+was supplied; `?` says the circle's arrows conflict, so it has no sense to write. Both read
+as `StrandSense` values, and the two are not the same value.
 
 A prime means travel at that end opposes the dart's arrow, so an open strand can be read
 from either end and the primes absorb the reversal.  A closed strand has no ends to
@@ -110,14 +115,16 @@ structure Visit where
 
 /-- One strand of a tangle code.
 
-A crossing-free circle is a closed strand with no visits.  The marker is `some true` for
-`+`, `some false` for `-` and `none` when the direction is unrecorded.
+A crossing-free circle is a closed strand with no visits.  Its marker says what sense it
+carries: `+` or `-` for a sense, nothing at all when none was supplied, and `?` when its
+arrows conflict.  The decoration's `StrandSense` is what says which, and `Marker` is the
+shared spelling both layers write.
 -/
 inductive TangleStrand where
   /-- An open strand between two boundary ends. -/
   | open (start finish : End) (visits : List Visit)
-  /-- A closed strand: no boundary ends, so its direction needs a marker. -/
-  | closed (dir : Option Bool) (visits : List Visit)
+  /-- A closed strand: no boundary ends, so its sense is written by a marker. -/
+  | closed (marker : Marker) (visits : List Visit)
   deriving Repr, DecidableEq
 
 /-- A tangle code: the strands of one tangle. -/
@@ -144,8 +151,7 @@ def renderVisits (vs : List Visit) : String := String.join (vs.map Visit.render)
 /-- Spelling of a strand, using its stored order. -/
 def TangleStrand.render : TangleStrand → String
   | .open a b vs => End.render a ++ renderVisits vs ++ End.render b
-  | .closed d vs => (match d with | some true => "+" | some false => "-" | none => "") ++
-      renderVisits vs
+  | .closed m vs => Marker.text m ++ renderVisits vs
 
 /-- Number of boundary ends of a strand. -/
 def TangleStrand.endCount : TangleStrand → ℕ
@@ -184,7 +190,7 @@ def canonicalStrand : TangleStrand → TangleStrand
     if Label.position b.label < Label.position a.label then
       .open ⟨b.label, !b.primed⟩ ⟨a.label, !a.primed⟩ vs.reverse
     else .open a b vs
-  | .closed d vs => .closed d (leastRotation vs)
+  | .closed m vs => .closed m (leastRotation vs)
 
 /-- Kind rank used for sorting: open, then closed with visits, then crossing-free. -/
 def kindRank : TangleStrand → ℕ
@@ -268,21 +274,26 @@ def parseVisits (cs : List Char) : Except String (List Visit × List Char) :=
 def parseStrand (cs : List Char) : Except String (TangleStrand × List Char) :=
   match cs with
   | [] => .error "unexpected end of input inside a strand"
-  | ']' :: rest => return (.closed none [], rest)
+  | ']' :: rest => return (.closed .bare [], rest)
   | '+' :: rest => do
     let (vs, r) ← parseVisits rest
     match r with
-    | ']' :: r' => return (.closed (some true) vs, r')
+    | ']' :: r' => return (.closed .plus vs, r')
     | _ => .error "expected ']' after a strand"
   | '-' :: rest => do
     let (vs, r) ← parseVisits rest
     match r with
-    | ']' :: r' => return (.closed (some false) vs, r')
+    | ']' :: r' => return (.closed .minus vs, r')
+    | _ => .error "expected ']' after a strand"
+  | '?' :: rest => do
+    let (vs, r) ← parseVisits rest
+    match r with
+    | ']' :: r' => return (.closed .collided vs, r')
     | _ => .error "expected ']' after a strand"
   | 'O' :: _ | 'U' :: _ => do
     let (vs, r) ← parseVisits cs
     match r with
-    | ']' :: r' => return (.closed none vs, r')
+    | ']' :: r' => return (.closed .bare vs, r')
     | _ => .error "expected ']' after a strand"
   | c :: _ =>
     if 97 ≤ c.toNat && c.toNat ≤ 122 then do

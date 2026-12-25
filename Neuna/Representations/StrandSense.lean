@@ -165,6 +165,97 @@ theorem eq_unoriented_or_collided {s : StrandSense} (h : ¬ s.IsDirected) :
 
 end StrandSense
 
+/--
+The marker a code writes for a circle.
+
+There are four spellings and four meanings, but they are not in bijection: `+` and `-` name a
+sense, the bare spelling says none was supplied, and `?` says the arrows conflict with each
+other. A code cannot write how many conflicts there are, so `?` reads back as one of them and
+the count stays in the decoration. That asymmetry is the whole content of this type, and it is
+stated rather than left implicit in a printer.
+-/
+inductive Marker where
+  /-- `+`, counterclockwise. -/
+  | plus
+  /-- `-`, clockwise. -/
+  | minus
+  /-- Nothing at all: no sense was supplied. -/
+  | bare
+  /-- `?`: the circle's arrows conflict, so it has no sense. -/
+  | collided
+  deriving DecidableEq, Repr
+
+namespace Marker
+
+/-- Spelling of a marker. A bare marker writes nothing, which is why a bare circle has the
+shortest code. -/
+def text : Marker → String
+  | plus => "+"
+  | minus => "-"
+  | bare => ""
+  | collided => "?"
+
+/-- The marker a sense writes. -/
+def ofSense : StrandSense → Marker
+  | .directed true => plus
+  | .directed false => minus
+  | .unoriented => bare
+  | .collided _ => collided
+
+/--
+The sense a marker records.
+
+`?` records one conflict, because that is all the text can say. The decoration keeps the true
+count; a code cannot, so a parser must not pretend it can.
+-/
+def toSense : Marker → StrandSense
+  | plus => .directed true
+  | minus => .directed false
+  | bare => .unoriented
+  | collided => .collided 1
+
+/-- Reading a printed marker gives the marker back: the four spellings are distinct, so the
+text round-trips at the level of markers. -/
+theorem toSense_ofSense (m : Marker) : ofSense (toSense m) = m := by
+  cases m <;> rfl
+
+/-- A bare marker is written by exactly the unoriented sense, so `?` is not a bare circle in
+disguise. -/
+theorem ofSense_eq_bare_iff (s : StrandSense) : ofSense s = bare ↔ s = .unoriented := by
+  cases s with
+  | unoriented => simp [ofSense]
+  | collided n => simp [ofSense]
+  | directed p => cases p <;> simp [ofSense]
+
+/-- A collided sense writes `?`. -/
+@[simp] theorem ofSense_collided (n : ℕ) : ofSense (.collided n) = collided := rfl
+
+/-- A directed sense writes its sign. -/
+@[simp] theorem ofSense_directed (p : Bool) :
+    ofSense (.directed p) = (if p then plus else minus) := by cases p <;> rfl
+
+/-- The text does not carry the count: every collided sense writes the same marker. -/
+theorem ofSense_collided_ignores_count (m n : ℕ) :
+    ofSense (.collided m) = ofSense (.collided n) := rfl
+
+/-- Reading back a marker recovers a directed sense exactly. -/
+theorem toSense_ofSense_directed (p : Bool) : toSense (ofSense (.directed p)) = .directed p := by
+  cases p <;> rfl
+
+/-- Reading `?` back gives one conflict, whatever the decoration said. -/
+theorem toSense_ofSense_collided (n : ℕ) : toSense (ofSense (.collided n)) = .collided 1 := rfl
+
+/-- Reading a sense's marker recovers the sense unless it is collided, which is the only case
+the text cannot carry. -/
+theorem toSense_ofSense_of_ne_collided (s : StrandSense) (h : ∀ n, s ≠ .collided n) :
+    Marker.toSense (Marker.ofSense s) = s := by
+  cases s with
+  | unoriented => rfl
+  | collided n => exact absurd rfl (h n)
+  | directed p => exact toSense_ofSense_directed p
+
+end Marker
+
 open StrandSense
 
 /--

@@ -171,11 +171,10 @@ closes at a conflicting smoothing writes no direction, since it has none to writ
 def kinkForward {n m : ℕ} (T : Tangle n m) (d : Dart n) : Option Bool :=
   (kinkSense T d).toOption
 
-/-- The free circles of a tangle, carrying whatever sense they were given.  A circle with no
-sense prints without a marker: `unoriented` and `collided` both write nothing, and the
-decoration's `sense` is what says which of the two it is. -/
+/-- The free circles of a tangle, carrying whatever sense they were given.  A directed circle
+writes its sign, an unoriented one writes nothing, and one whose arrows conflict writes `?`. -/
 def freeCircleWords {n m : ℕ} (T : Tangle n m) : List TangleStrand :=
-  (List.finRange T.freeCircles).map fun i => .closed (T.circles i).sense.toOption []
+  (List.finRange T.freeCircles).map fun i => .closed (Marker.ofSense (T.circles i).sense) []
 
 /-- The code of a tangle: its open strands and its free circles.  Ports are the source's
 own rather than canonical in the sense of §6, and closed strands with crossings are not

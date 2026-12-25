@@ -89,8 +89,23 @@ def smoothedCurl : Tangle 0 1 where
 
 #guard printTangleCode (toCode smoothedCurl) = "[[a'b'],[+]]"
 
--- A free circle with no recorded direction prints with no marker, which is the honest
--- spelling of unknown rather than a guess.
-#guard printTangleCode [.closed none []] = "[[]]"
+-- A free circle with no sense supplied prints with no marker, which says that nothing was
+-- recorded rather than guessing a direction.
+#guard printTangleCode [.closed .bare []] = "[[]]"
+
+-- A circle whose arrows conflict writes `?`: it has no sense to write, and that is a
+-- different statement from having none supplied.
+#guard printTangleCode [.closed .collided []] = "[[?]]"
+
+-- The two spellings are not interchangeable, and the parser keeps them apart.
+#guard printTangleCode [.closed .bare [], .closed .collided []] = "[[],[?]]"
+#guard (match parseTangleCode "[[?]]" with
+        | .ok [.closed .collided []] => true
+        | _ => false)
+
+-- A decorated circle whose sense is collided with any count writes the same `?`: the text
+-- carries no count, so reading the code back cannot recover one.
+#guard printTangleCode [.closed (Marker.ofSense (.collided 2)) []] = "[[?]]"
+#guard Marker.text (Marker.ofSense (.collided 7)) = "?"
 
 end Tests.TangleToCode
