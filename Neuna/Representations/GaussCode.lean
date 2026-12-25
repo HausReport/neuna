@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.List.Count
 public import Mathlib.Data.List.Rotate
+public import Neuna.Representations.CodePayload
 public import Neuna.Representations.StrandSense
 
 /-!
@@ -53,42 +54,6 @@ set_option linter.missingDocs true
 @[expose] public section
 
 namespace Neuna.Representations
-
-/--
-The local overpass/underpass role of a visit to a crossing.
-This records which arc is above the other, independently of the crossing sign.
--/
-inductive Strand where
-  /-- The arc passes above the other arc at this visit. -/
-  | over
-  /-- The arc passes below the other arc at this visit. -/
-  | under
-  deriving Repr, DecidableEq
-
-/--
-The oriented crossing sign, shared by both visits to a well-formed crossing.
-It is independent of whether a particular visit is an overpass or an underpass.
--/
-inductive Sign where
-  /-- Positive oriented crossing sign in the fixed Gauss-code convention. -/
-  | positive
-  /-- Negative oriented crossing sign in the fixed Gauss-code convention. -/
-  | negative
-  deriving Repr, DecidableEq
-
-/--
-One visit along an oriented component to a labeled, signed crossing.
-The raw record permits zero labels and inconsistent mates; `WellFormed` supplies
-the global constraints rather than enforcing them in the constructor.
--/
-structure Encounter where
-  /-- Crossing identity; well-formed diagrams require a positive label. -/
-  crossing : ℕ
-  /-- Whether this visit passes over or under its mate. -/
-  strand : Strand
-  /-- Oriented crossing sign, equal at both visits in a well-formed diagram. -/
-  sign : Sign
-  deriving Repr, DecidableEq
 
 /--
 An oriented cyclic traversal represented by a linear list of encounters.

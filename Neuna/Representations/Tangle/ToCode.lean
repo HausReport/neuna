@@ -112,8 +112,8 @@ def finishEnd {n m : ℕ} (T : Tangle n m) (b : Fin (2 * m)) : End :=
   ⟨labelOfIndex m b, !T.incoming (.inr b)⟩
 
 /-- The crossing visit recorded at an interior dart. -/
-def visitAt {n m : ℕ} (T : Tangle n m) (d : Dart n) : Visit :=
-  ⟨(d.2.val % 2 == 0) == T.over d.1, d.1.val + 1, signOf T d.1⟩
+def visitAt {n m : ℕ} (T : Tangle n m) (d : Dart n) : Encounter :=
+  Encounter.ofOver ((d.2.val % 2 == 0) == T.over d.1) (d.1.val + 1) (signOf T d.1)
 
 /-- The open words of a tangle, one per strand, each reported from its lower endpoint. -/
 def openWords {n m : ℕ} (T : Tangle n m) : List TangleStrand :=

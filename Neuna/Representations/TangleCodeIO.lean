@@ -7,6 +7,7 @@ module
 
 public import Neuna.Representations.GaussCode
 public import Neuna.Representations.CodeCore
+public import Neuna.Representations.CodePayload
 public import Neuna.Representations.StrandSense
 
 /-!
@@ -84,16 +85,6 @@ structure End where
   primed : Bool
   deriving Repr, DecidableEq
 
-/-- One crossing visit: over or under, the crossing, and the crossing sign. -/
-structure Visit where
-  /-- Whether the strand passes over. -/
-  over : Bool
-  /-- Crossing label. -/
-  crossing : ℕ
-  /-- The crossing sign, `true` for `+`. -/
-  sign : Bool
-  deriving Repr, DecidableEq
-
 /-- One strand of a tangle code.
 
 A crossing-free circle is a closed strand with no visits.  Its marker says what sense it
@@ -103,9 +94,9 @@ shared spelling both layers write.
 -/
 inductive TangleStrand where
   /-- An open strand between two boundary ends. -/
-  | open (start finish : End) (visits : List Visit)
+  | open (start finish : End) (visits : List Encounter)
   /-- A closed strand: no boundary ends, so its sense is written by a marker. -/
-  | closed (marker : Marker) (visits : List Visit)
+  | closed (marker : Marker) (visits : List Encounter)
   deriving Repr, DecidableEq
 
 /-- A tangle code: the strands of one tangle. -/
@@ -122,12 +113,8 @@ def Label.render (l : Label) : String :=
 def End.render (e : End) : String :=
   Label.render e.label ++ (if e.primed then "'" else "")
 
-/-- Spelling of one crossing visit. -/
-def Visit.render (v : Visit) : String :=
-  (if v.over then "O" else "U") ++ toString v.crossing ++ (if v.sign then "+" else "-")
-
 /-- Spelling of a list of visits. -/
-def renderVisits (vs : List Visit) : String := String.join (vs.map Visit.render)
+def renderVisits (vs : List Encounter) : String := String.join (vs.map Encounter.render)
 
 /-- Spelling of a strand, using its stored order. -/
 def TangleStrand.render : TangleStrand → String
@@ -146,16 +133,16 @@ def endsOf (code : TangleCode) : List End :=
     | .closed _ _ => []
 
 /-- Every crossing visit of a code. -/
-def visitsOf (code : TangleCode) : List Visit :=
+def visitsOf (code : TangleCode) : List Encounter :=
   code.flatMap fun s => match s with
     | .open _ _ vs => vs
     | .closed _ vs => vs
 
 /-- Rotate a list left by `n`, keeping its length. -/
-def rotate (n : ℕ) (l : List Visit) : List Visit := l.drop n ++ l.take n
+def rotate (n : ℕ) (l : List Encounter) : List Encounter := l.drop n ++ l.take n
 
 /-- The lexicographically least rotation of a closed strand's crossing sequence. -/
-def leastRotation (vs : List Visit) : List Visit :=
+def leastRotation (vs : List Encounter) : List Encounter :=
   match vs with
   | [] => []
   | _ =>
@@ -215,7 +202,7 @@ def parseEnd (cs : List Char) : Except String (End × List Char) := do
     | _ => return (⟨l, false⟩, r)
 
 /-- Parse one crossing visit. -/
-def parseVisit : List Char → Except String (Visit × List Char)
+def parseVisit : List Char → Except String (Encounter × List Char)
   | [] => .error "expected a crossing visit"
   | c :: cs =>
     if c = 'O' || c = 'U' then
@@ -225,8 +212,8 @@ def parseVisit : List Char → Except String (Visit × List Char)
         if 49 ≤ d.toNat && d.toNat ≤ 57 then
           let (n, r) := readDigits (d.toNat - 48) ds
           match r with
-          | '+' :: r' => return (⟨c = 'O', n, true⟩, r')
-          | '-' :: r' => return (⟨c = 'O', n, false⟩, r')
+          | '+' :: r' => return (Encounter.ofOver (c == 'O') n true, r')
+          | '-' :: r' => return (Encounter.ofOver (c == 'O') n false, r')
           | _ => .error "expected a sign after a crossing label"
         else .error "crossing labels are positive with no leading zeros"
     else .error "expected a crossing visit"
@@ -237,7 +224,7 @@ Fuel is the input length, which is ample: every visit consumes at least three
 characters.
 -/
 def parseVisitsAux :
-    ℕ → List Char → List Visit → Except String (List Visit × List Char)
+    ℕ → List Char → List Encounter → Except String (List Encounter × List Char)
   | 0, _, _ => .error "unterminated crossing run"
   | n + 1, cs@(c :: _), acc =>
     if c = 'O' || c = 'U' then
@@ -248,7 +235,7 @@ def parseVisitsAux :
   | _ + 1, [], acc => .ok (acc.reverse, [])
 
 /-- Parse a run of zero or more crossing visits. -/
-def parseVisits (cs : List Char) : Except String (List Visit × List Char) :=
+def parseVisits (cs : List Char) : Except String (List Encounter × List Char) :=
   parseVisitsAux (cs.length + 1) cs []
 
 /-- Parse one strand, consuming its closing bracket. -/
@@ -330,13 +317,13 @@ def check (code : TangleCode) : Except String Unit := do
   labels.forM fun l =>
     if TangleCodeIO.Label.position l < k then pure ()
     else throw "boundary labels are not the first ones in the label order"
-  ((visitsOf code).map Visit.crossing).eraseDups.forM fun c => do
+  ((visitsOf code).map Encounter.crossing).eraseDups.forM fun c => do
     let g := (visitsOf code).filter (fun v => v.crossing = c)
     if g.length ≠ 2 then
       throw s!"crossing {c} occurs {g.length} times, expected twice"
     if (g.filter (fun v => v.over)).length ≠ 1 then
       throw s!"crossing {c} does not have one over and one under visit"
-    if (g.map Visit.sign).eraseDups.length ≠ 1 then
+    if (g.map Encounter.sign).eraseDups.length ≠ 1 then
       throw s!"crossing {c} has inconsistent signs"
 
 end TangleCodeIO
