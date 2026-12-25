@@ -1,7 +1,7 @@
 Outstanding work in this area, newest first.
 
 **Trace code, syntax layer.** Done: `TraceCodeIO.lean` parses and prints trace codes,
-checked against the 32 traces the harness emits. Outstanding above it: binding a parsed
+checked against the sixteen traces the harness emits. Outstanding above it: binding a parsed
 code to a `TangleTrace` (the trace header is still an open question in the spec), and a
 round-trip theorem, since the tests are concrete cases only.
 

@@ -251,15 +251,21 @@ other.  The two smoothings therefore have joints
     H:\ n_0n_1,\ s_0s_1 \ \text{(both collisions)} .
 \]
 
-\emph{Code.}  A trace is a sorted list of words, one per arc.  A word runs from
-one boundary pseudo-vertex to another and records the joints along it as
-\(k{:}PS\), starred when the joint is a collision.  A component that closes
-carries no boundary labels.
+\emph{Code.}  A trace is a sorted, bracketed list of words, one per arc, in the
+same envelope as the tangle code.  A word runs from one boundary pseudo-vertex
+to another and records the joints along it as \(k{:}PS\), starred when the
+joint is a collision.  A component that closes has no ends, so its word is bare:
+the bracket already says it is closed, and a trace has no sense to write.
+Tokens inside a word are separated by spaces, the one difference from the tangle
+code that the notation forces, since a boundary label takes a digit suffix and
+\(a\) followed by \(1{:}n_0s_0\) would read as the label \(a1\).
 
 The two \(E_1\) leaves of \(\sigma_1\sigma_2\sigma_1\) then read
 \begin{flushleft}\ttfamily
-H at crossing 1:\ \ a *1:n0n1 - b \ \ |\ \ c 2:n1s1 - d \ \ |\ \ e 3:n1s1 2:n0s0 *1:s0s1 3:n0s0 - f\\
-H at crossing 3:\ \ a 1:n0s0 *3:n0n1 2:n0s0 1:n1s1 - b \ \ |\ \ c 2:n1s1 - d \ \ |\ \ e *3:s0s1 - f
+H at crossing 1:\\
+[[a *1:n0n1 b],[c 2:n1s1 d],[e 3:n1s1 2:n0s0 *1:s0s1 3:n0s0 f]]\\[2pt]
+H at crossing 3:\\
+[[a 1:n0s0 *3:n0n1 2:n0s0 1:n1s1 b],[c 2:n1s1 d],[e *3:s0s1 f]]
 \end{flushleft}
 Both have three arcs, connectivity \(E_1\), and two collisions.  They differ in
 which crossing supplies the cup and the cap, and in how the cup arc is routed

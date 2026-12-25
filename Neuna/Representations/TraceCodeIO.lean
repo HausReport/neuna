@@ -12,11 +12,26 @@ public import Neuna.Representations.GaussCodeIO
 /-!
 # Tangle-trace code: parsing and printing
 
-A trace code is the rendering of a tangle trace: a sorted list of words, one per
-strand of the smoothed tangle.  An open word runs from one boundary pseudo-vertex to
-another and lists the joints along that arc; a closed word starts `(circle)`.  A joint
+A trace code is the rendering of a tangle trace: a bracketed, comma-separated list of
+words, one per strand of the smoothed tangle, in the same envelope as the tangle code.
+An open word runs from one boundary pseudo-vertex to another and names both ends; a
+closed word has no ends and so no marker, since a trace has no sense to write.  A joint
 is written `k:PS`, where `k` is the crossing and `PS` the pair of ports joined, with a
-leading `*` when the joint is a collision.  Tokens are separated by single spaces.
+leading `*` when the joint is a collision.
+
+```
+trace ::= '[' ( word ( ',' word )* )?
+word  ::= '[' joint* ']'                    -- closed: no boundary ends
+        | '[' end joint* end ']'            -- open: exactly two boundary ends
+joint ::= '*'? number ':' port port
+end   ::= label prime?
+```
+
+Tokens inside a word are separated by single spaces.  Unlike the tangle code the
+grammar cannot juxtapose them: a boundary label takes a digit suffix, so `a` followed by
+`1:n0s0` would read as the label `a1`.  That is the one difference from the tangle code
+that the notation forces, and it is why this layer keeps its own spelling while sharing
+`CodeWord`, `Code` and the `Encounter`-style payload slot.
 
 This is the syntax layer only.  A trace code is determined by a tangle code together
 with a state, `A`, `B` or untouched at each crossing, and nothing here ties a parsed
@@ -77,36 +92,31 @@ structure Joint where
 def Joint.adjacent (j : Joint) : Bool :=
   !((j.first.rank, j.second.rank) == (0, 3) || (j.first.rank, j.second.rank) == (1, 2))
 
-/-- One word of a trace code. -/
-inductive Word where
-  /-- An open strand: a start boundary label, the joints along it, and an end label. -/
-  | arc (start : String) (joints : List Joint) (finish : String)
-  /-- A closed strand, written `(circle)` followed by its joints. -/
-  | circle (joints : List Joint)
-  deriving Repr, DecidableEq
+/-- One word of a trace code: the shared envelope over joints. -/
+abbrev TraceWord := CodeWord Joint
 
 /-- A trace code: the words of one smoothed tangle. -/
-abbrev TraceCode := List Word
+abbrev TraceCode := Code Joint
 
 /-- Spelling of one joint, with `*` marking a collision. -/
 def Joint.render (j : Joint) : String :=
   (if j.collision then "*" else "") ++ toString j.crossing ++ ":" ++
     j.first.code ++ j.second.code
 
-/-- Spelling of one word. -/
-def Word.render : Word → String
-  | .arc s js f =>
-    if js.isEmpty then s ++ " - " ++ f
-    else s ++ " " ++ String.intercalate " " (js.map Joint.render) ++ " - " ++ f
-  | .circle js =>
-    if js.isEmpty then "(circle)"
-    else "(circle)" ++ " " ++ String.intercalate " " (js.map Joint.render)
+/-- Spelling of one word's content, tokens separated by single spaces.
+
+A closed word with no joints spells as the empty string, so the word is `[]`: the bracket
+is the envelope, exactly as in the tangle code, and no marker is needed to say the word is
+closed. -/
+def TraceWord.render : TraceWord → String
+  | .arc a b js => String.intercalate " " ([End.render a] ++ js.map Joint.render ++ [End.render b])
+  | .closed _ js => String.intercalate " " (js.map Joint.render)
 
 /-- Insert a word into a list already sorted by rendered form. -/
-def insertWord (w : Word) : List Word → List Word
+def insertWord (w : TraceWord) : List TraceWord → List TraceWord
   | [] => [w]
   | v :: vs =>
-    if stringLt (Word.render w) (Word.render v) then w :: v :: vs
+    if stringLt (TraceWord.render w) (TraceWord.render v) then w :: v :: vs
     else v :: insertWord w vs
 
 /-- Sort a trace code by rendered word, so that printing is canonical. -/
@@ -135,15 +145,22 @@ def parsePort : List Char → Except String (PortName × List Char)
 
 end Internal
 
-/-- Read a boundary label: a lowercase letter followed by optional digits. -/
-def parseLabel (s : String) : Except String String :=
-  match s.toList with
-  | [] => .error "empty boundary label"
-  | c :: rest =>
-    if 97 ≤ c.toNat && c.toNat ≤ 122 then
-      if rest.all (fun d => 48 ≤ d.toNat && d.toNat ≤ 57) then return s
-      else .error "boundary label must be a letter followed by digits"
-    else .error "boundary label must start with a lowercase letter"
+/-- Whitespace, as the trace code allows it between tokens. -/
+def isSpaceC (c : Char) : Bool := c = ' ' || c = '\n' || c = '\r' || c = '\t'
+
+/-- Take one atom: the characters up to the next space, bracket or comma. -/
+def takeAtom : List Char → String × List Char
+  | [] => ("", [])
+  | c :: cs =>
+    if isSpaceC c || c = '[' || c = ']' || c = ',' then ("", c :: cs)
+    else
+      let (a, rest) := takeAtom cs
+      (String.ofList [c] ++ a, rest)
+
+/-- Drop leading whitespace. -/
+def skipSpaces : List Char → List Char
+  | c :: cs => if isSpaceC c then skipSpaces cs else c :: cs
+  | [] => []
 
 /-- Parse one joint token, canonicalising the port pair and rejecting opposite pairs. -/
 def parseJoint (t : String) : Except String Joint := do
@@ -163,45 +180,106 @@ def parseJoint (t : String) : Except String Joint := do
   if j.adjacent then return j
   else throw "port pair is opposite, so this is a passage and not a joint"
 
-namespace Internal
+/-- Read a boundary end: a label with an optional prime.
 
-/-- Split a token list at the `-` separating joints from the closing label. -/
-def splitDash : List String → List String × List String
-  | [] => ([], [])
-  | "-" :: rest => ([], rest)
-  | x :: xs =>
-    let (a, b) := splitDash xs
-    (x :: a, b)
+A trace arc runs between two boundary pseudo-vertices, so it carries the same two bits as a
+tangle code's end: the label, and whether travel opposes the dart.  The harness emits no
+prime, but the grammar accepts one, because the datum exists.
+-/
+def parseEnd (t : String) : Except String End := do
+  let cs := t.toList
+  let (prime, cs) := match cs.reverse with
+    | '\'' :: r => (true, r.reverse)
+    | _ => (false, cs)
+  match cs with
+  | [] => throw "empty boundary label"
+  | c :: rest =>
+    if 97 ≤ c.toNat && c.toNat ≤ 122 then
+      let (n, r) := readDigits 0 rest
+      if r.isEmpty then return ⟨⟨c, n⟩, prime⟩
+      else throw "boundary label must be a letter followed by digits"
+    else throw "boundary label must start with a lowercase letter"
 
-end Internal
+/-- Whether a token starts with a lowercase letter, so spells a boundary end. -/
+def isEndToken (t : String) : Bool :=
+  match t.toList with
+  | c :: _ => 97 ≤ c.toNat && c.toNat ≤ 122
+  | [] => false
 
-/-- Parse one line of a trace code into a word. -/
-def parseWord (toks : List String) : Except String Word :=
+/-- Read the space-separated tokens of one word, up to its closing bracket.
+
+Fuel is the remaining input length, which is ample: every token consumes at least one
+character, and the closing bracket one more.
+-/
+def wordTokensAux : ℕ → List Char → Except String (List String × List Char)
+  | 0, _ => .error "unterminated word"
+  | _ + 1, [] => .error "unterminated word, expected ']'"
+  | _ + 1, ']' :: rest => return ([], rest)
+  | n + 1, c :: rest =>
+    if isSpaceC c then wordTokensAux n rest
+    else do
+      let (a, after) := takeAtom (c :: rest)
+      let (ts, r) ← wordTokensAux n after
+      return (a :: ts, r)
+
+/-- Read the tokens of one word. -/
+def wordTokens (cs : List Char) : Except String (List String × List Char) :=
+  wordTokensAux (cs.length + 1) cs
+
+/-- Parse the tokens of one word, without its brackets.
+
+A word opens with a boundary end or a joint; ends come in a pair around the joints, so a
+word whose first token is an end is an arc, and one whose tokens are all joints is closed.
+-/
+def parseWordTokens (toks : List String) : Except String TraceWord :=
   match toks with
-  | [] => .error "empty trace line"
-  | "(circle)" :: rest => return .circle (← rest.mapM parseJoint)
-  | s :: rest => do
-    let _ ← parseLabel s
-    match Internal.splitDash rest with
-    | (js, [f]) => do
-      let _ ← parseLabel f
-      return .arc s (← js.mapM parseJoint) f
-    | (_, []) => throw "missing end label after '-'"
-    | _ => throw "expected exactly one boundary label after '-'"
+  | [] => return .closed .bare []
+  | t :: _ =>
+    if isEndToken t then
+      match toks.drop 1 with
+      | [] => throw "an open word needs two boundary ends"
+      | _ =>
+        match toks.getLast? with
+        | none => throw "an open word needs two boundary ends"
+        | some finish => do
+          let a ← parseEnd t
+          let b ← parseEnd finish
+          return .arc a b (← (toks.drop 1).dropLast.mapM parseJoint)
+    else return .closed .bare (← toks.mapM parseJoint)
+
+/-- Parse the words of a code, with fuel one more than the input length. -/
+def parseWordsAux : ℕ → List Char → Except String (TraceCode × List Char)
+  | 0, _ => .error "unterminated trace code"
+  | _ + 1, [] => .error "unterminated trace code, expected ']'"
+  | _ + 1, ']' :: rest => return ([], rest)
+  | n + 1, '[' :: rest => do
+    let (toks, after) ← wordTokens rest
+    let w ← parseWordTokens toks
+    match after with
+    | ',' :: more => do
+      let (ws, r) ← parseWordsAux n more
+      return (w :: ws, r)
+    | ']' :: r => return ([w], r)
+    | _ => throw "expected ',' or ']' after a word"
+  | _ + 1, _ => .error "expected '[' to start a word"
 
 /--
-Parse a trace code: one word per line, whitespace-separated tokens, `-` before the
-closing boundary label of an open word.  Blank lines are ignored.  The result is
-normalised to canonical order; whether the input was already canonical is not reported.
+Parse a trace code: a bracketed, comma-separated list of bracketed words, tokens inside a
+word separated by spaces, no marker on a closed word.  The result is normalised to
+canonical order; whether the input was already canonical is not reported.
 -/
-def parseTraceCode (text : String) : Except String TraceCode := do
-  let lines := (text.splitOn "\n").filter (fun l => !l.isEmpty)
-  let words ← lines.mapM (fun l =>
-    parseWord ((l.splitOn " ").filter (fun t => !t.isEmpty)))
-  return canonicalOrder words
+def parseTraceCode (text : String) : Except String TraceCode :=
+  match skipSpaces text.toList with
+  | '[' :: rest => do
+    let (code, after) ← parseWordsAux (text.toList.length + 1) rest
+    unless (skipSpaces after).isEmpty do throw "trailing characters after the trace code"
+    return canonicalOrder code
+  | _ => throw "a trace code starts with '['"
 
-/-- Print a trace code, one word per line, in canonical order. -/
+/-- Print a trace code in canonical order: words bracketed and comma-separated. -/
 def printTraceCode (code : TraceCode) : String :=
-  String.intercalate "\n" ((canonicalOrder code).map Word.render)
+  let words := (canonicalOrder code).map (fun w => "[" ++ TraceWord.render w ++ "]")
+  "[" ++ String.intercalate "," words ++ "]"
 
 end Neuna.Representations
+

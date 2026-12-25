@@ -174,9 +174,12 @@ boundary pseudo-vertices) or `closed` (a `Marker`), and `Code α := List (CodeWo
 `TangleStrand := CodeWord Encounter` and `TangleCode := Code Encounter`; the constructor is `.arc`,
 not `.open`.  The link side keeps `Component := List Encounter` for now, embedded by
 `Component.toWord`/`Diagram.toCode`, with `Diagram.toCode_words` as the statement that a link code
-is a tangle code with no arcs and no markers.  The shared envelope is `CodeWord`, not `Word`,
-because `TraceCodeIO` still owns a line-oriented `Word`; that one becomes `CodeWord Joint` if its
-envelope is ever unified.
+is a tangle code with no arcs and no markers.  Both codes now share it: `TraceWord := CodeWord Joint`, `TraceCode := Code Joint`.  The trace
+code is bracketed and comma-separated like the tangle code, and a closed trace word is bare
+(`[]`); the one difference the notation forces is that a trace word's tokens are
+space-separated, because a boundary label takes a digit suffix (`a` next to `1:n0s0` would read
+as `a1`).  The line-oriented spelling with `(circle)` and ` - ` is gone: `r3_trace_codes.py` and
+the sixteen goldens were regenerated with it.
 
 Renaming a type is not a local edit: `git ls-files` first (module rename = every `public import`),
 and `book/*.tex` `\leanref` targets go stale.  `book/` may have uncommitted work: check

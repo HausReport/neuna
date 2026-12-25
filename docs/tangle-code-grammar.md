@@ -274,14 +274,19 @@ land on indices `0, 5, 4, 3, 2, 1`.
 
 Partly settled, and not a grammar of independent data.
 
-- The notation is fixed by `book/code/r3_trace_codes.py`: a trace is a **sorted list of
-  words**; a word runs from one boundary pseudo-vertex to another and records the
-  joints along that arc as `k:PS`, with `k` the crossing and `PS` the port pair, and a
-  leading `*` when the joint is a collision. Closed arcs start `(circle)`. Tokens are
-  space-separated, unlike the tangle code, because the harness already emits them that
-  way. **[settled]**
+- The trace envelope is the tangle code's: `[[w],[w],...]`, one bracketed word per
+  strand, and a closed word is **bare** (`[]`), since the bracket says it has no ends and
+  a trace has no sense to write. A word runs from one boundary pseudo-vertex to another
+  and records the joints along that arc as `k:PS`, with `k` the crossing and `PS` the
+  port pair, and a leading `*` when the joint is a collision. Tokens inside a word are
+  **space-separated** — the one difference from the tangle code that the notation
+  forces, because a boundary label takes a digit suffix and `a` next to `1:n0s0` would
+  read as the label `a1`. **[settled; revised]** The earlier line-oriented spelling
+  (`(circle) 1:n0s0`, `a 1:n0s0 - b`, one word per line) was replaced for consistency
+  with the tangle code, and `book/code/r3_trace_codes.py` plus the sixteen golden traces
+  were regenerated with this one.
 - **Implemented:** `Neuna/Representations/TraceCodeIO.lean` provides `parseTraceCode`
-  and `printTraceCode`, with the 32 harness traces as regressions in
+  and `printTraceCode`, with the sixteen harness traces as regressions in
   `Tests/TraceCode.lean`. Only the syntax layer: nothing ties a parsed code to a
   `TangleTrace` yet. **[settled]**
 - A trace is **over a source plus a state**: the source is a tangle code, the state is

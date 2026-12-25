@@ -29,10 +29,11 @@ downward picture only.
 
 The sign of the crossing plays no part; only co-orientation does.
 
-A trace is a sorted list of words.  A word runs from one boundary
-pseudo-vertex to another and records, in order, the joints along that arc.  A
-joint is written k:PS where k is the crossing and PS the pair of ports joined,
-marked * when the joint is a collision.
+A trace is a bracketed, comma-separated list of words, in the same envelope as
+the tangle code.  A word runs from one boundary pseudo-vertex to another and
+records, in order, the joints along that arc.  A joint is written k:PS where k
+is the crossing and PS the pair of ports joined, marked * when the joint is a
+collision.  Tokens inside a word are space-separated.
 
 Run with Python 3.9 or later:
     python3 r3_trace_codes.py
@@ -135,15 +136,23 @@ def trace(word, states):
 
 
 def render(arcs):
-    out = []
+    """One bracketed code, in the envelope the tangle code uses.
+
+    A word is bracketed; its tokens are space-separated, because a boundary label
+    takes a digit suffix and `a` next to `1:n0s0` would read as the label `a1`.  A
+    closed word carries no marker: the bracket already says it has no ends, and a
+    trace has no sense to write, so it is a bare word just like `[]` in a tangle
+    code.
+    """
+    words = []
     for start, tags, end in arcs:
-        parts = []
-        for (k, pair, collision) in tags:
-            parts.append(f"{CROSSING if collision else ''}{k}:{pair}")
-        body = " ".join(parts)
-        tail = f" - {end}" if end else ""
-        out.append(f"{start} {body}{tail}" if body else f"{start}{tail}")
-    return sorted(out)
+        parts = [f"{CROSSING if collision else ''}{k}:{pair}"
+                 for (k, pair, collision) in tags]
+        if end is None:
+            words.append("[" + " ".join(parts) + "]")
+        else:
+            words.append("[" + " ".join([start] + parts + [end]) + "]")
+    return "[" + ",".join(sorted(words)) + "]"
 
 
 def leaves():
@@ -165,8 +174,7 @@ def main():
             circles = sum(1 for (start, _, _) in arcs if start == "(circle)")
             print(f"  {''.join(states)}   arcs={len(arcs) - circles} circles={circles} "
                   f"collisions={collisions} collision-bearing arcs={carrying}")
-            for line in render(arcs):
-                print(f"      {line}")
+            print(f"      {render(arcs)}")
         print(f"  legend: {legend}")
         print()
     print("boundary angles:", {lab: angle(lab) for lab in "abcdef"})
