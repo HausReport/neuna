@@ -2,100 +2,64 @@
 \section{A Register of Requirements}
 \label{sec:register}
 
-The chapter states one requirement at a time and the requirements are of
-several different kinds, so it is worth having them in one place before the
-arguments begin.
+The move requirements, hypotheses on the algebra, and proposed distinguishing
+properties have different logical roles.  The following register keeps their
+hypotheses visible.
 
 \begin{center}
 \small
-\begin{tabular}{@{}p{0.21\textwidth}p{0.53\textwidth}p{0.17\textwidth}@{}}
+\begin{tabular}{@{}p{.20\textwidth}p{.53\textwidth}p{.18\textwidth}@{}}
 \toprule
-Requirement & What it asks of $F$ & Where \\
+Condition & Content and scope & Where \\
 \midrule
-\multicolumn{3}{@{}l}{\emph{Well-definedness: what the input is}}\\[2pt]
-Traces, not descriptions & A trace read from either end is one trace, so $F \circ \operatorname{rev} = F$. & \cref{sec:traversal-reversal} \\
-Planar isotopy & Moving the diagram without changing its crossings changes nothing. & \cref{sec:working-locally} \\
-Isolated circles & The two directions of a free circle take one value: $P = N$. & \cref{sec:orientation-of-an-isolated-circle} \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{The three moves}}\\[2pt]
-$R1$ & One crossing.  Under the recursive hypothesis it reads $C \star P = I = N \star C$. & \cref{sec:analysis-of-r1} \\
-$R2$ & Two crossings.  An identity of connectivities among four leaves; the two orientations give two equations, whose right-hand sides need not agree. & \cref{sec:r2-and-smoothing} \\
-$R3$ & Three crossings.  No leaf is selected: the requirement is a cancellation between two families of states. & \cref{sec:r3-and-smoothing} \\
-\midrule
-\multicolumn{3}{@{}l}{\emph{Hypotheses on the algebra, and what each one costs}}\\[2pt]
-Recursive evaluation & A fixed ordered operation folds each node: $F(\langle L,R\rangle) = F(L) \star F(R)$. & \cref{sec:recursive-hypothesis} \\
-Commutativity & Buys nothing here and costs the mirror: a commutative $\star$ cannot separate a knot from its mirror image. & \cref{sec:reflection-and-crossing-switches} \\
-Associativity and a two-sided identity & Forces $P = N$, so the two directions of an isolated circle cannot be told apart. & \cref{sec:principal-result} \\
+Traversal independence & Reading the same trace from either end changes no value. & \cref{sec:traversal-reversal} \\
+Planar isotopy & The value respects isotopy with the stipulated boundary data fixed. & \cref{sec:working-locally} \\
+Isolated circles & An ordinary ambient-isotopy invariant cannot separate the two directions of a split trivial circle; an unrestricted decorated leaf map has no such automatic identification. & \cref{subsec:root-versus-leaf-invariance} \\
+R1 & Compare whole curl and curl-free evaluations.  The shorthand $C\star P=I=N\star C$ needs the leaf-identification hypotheses stated with it. & \cref{sec:analysis-of-r1} \\
+R2 & Compare the four-leaf evaluation with the actual new target, in actual A/B order. & \cref{subsec:parenthesized-r2} \\
+R3 & Compare two full evaluations; the bracket satisfies a cancellation identity after its explicit forgetting step. & \cref{sec:r3-and-smoothing} \\
+Order independence & Interchange on realised residual quadruples; universal mediality is sufficient for a single-operation fold. & \cref{prop:interchange,subsec:mediality} \\
+Commutativity & Prevents mirror separation if complementary leaves have equal values and the same operation folds both trees. & \cref{prop:commutative-cannot-see-mirror} \\
+Associativity and identity & Together with the stated R1 equations imply $P=N$; geometric composition supplies no identity for $\star$ automatically. & \cref{sec:principal-result} \\
+Quasigroup division & Recovers either child when sibling and parent are known; stronger joint injectivity has different consequences. & \cref{subsec:quasigroups} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The three blocks are not the same kind of statement, which is why they are
-separated.  The first is not really a requirement on $F$ at all but a
-condition on what counts as its input: it says which descriptions name the
-same trace, and a function that broke it would not be a function of traces.
-The second block is the topological content of the chapter and is not
-negotiable.  The third block is a set of choices, each buying something and
-each costing something, and every cost is stated as a theorem in the section
-named beside it.
+\paragraph{Names for particular traces and values.}
+The R1 shorthand is
+\[
+ I=f([a,b]),\quad C=f([a\bullet\circ b]),\quad
+ P=f([[a,b],[+]]),\quad N=f([[a,b],[-]]).
+\]
+The drawings and retained-source conventions are part of these inputs, even
+where the shorthand does not display them.  The precise qualification on
+using one $C$ for two different curl sources is in \cref{sec:analysis-of-r1}.
 
-\Cref{rem:three-shapes} records a different fact about the same three moves:
-not what each one demands, but how many leaves of a tree the demand can reach.
-The two tables are complementary and neither replaces the other.
+For the two parallel-oriented R2 examples, CAT, DOG, BEAR and SHARK name
+full leaves in incompatible-first order $RR,RP,PR,PP$.  Their collision
+counts are $4,2,2,0$.  Primed names denote the second, globally reversed
+example.  CAT contains a smoothing-created edge circle.  DOG and BEAR have
+the same compressed colour-and-endpoint description, but different located
+joints.  SHARK has the target's unmarked connectivity but retains its own
+source.  The equalities of their values that a coarser evaluation might use
+are extra hypotheses, not equalities of decorated states.
 
-\paragraph{Names for particular traces.}
-The sections that follow give short names to particular crossing-free
-decorated traces, so that an equality between their values reads as an
-equality between elements of $X$ rather than as a statement about pictures.
-The convention is deliberate.  The codomain is abstract, and a notation that
-named the topology at every turn would invite the reader to assume structure
-on $X$ that nothing has established; a short name keeps the equation honest
-about how little is known.
+The $I/E$ connectivity notation in \cref{thm:r2-identity-leaf} and the $P/R$
+compatibility notation answer different questions from A/B branch order.
+None of these three pairs can be substituted for another without specifying
+the crossing convention.  The crossing-free target value is denoted $t$ in
+\cref{subsec:parenthesized-r2}, independently of any leaf value.
 
-The four traces needed for the analysis of $R1$ are:
-\begin{center}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Name & Trace & Collisions & Introduced \\
-\midrule
-$I$ & $[a,b]$ & $0$ & \cref{sec:geometric-identity} \\
-$C$ & $[a\,\bullet\,\circ\,b]$ & $2$ & \cref{sec:analysis-of-r1} \\
-$P$ & $[[a,b],[+]]$ & $0$ & \cref{sec:analysis-of-r1} \\
-$N$ & $[[a,b],[-]]$ & $0$ & \cref{sec:analysis-of-r1} \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The four leaves at the bottom of the smoothing tree of the $R2$ pair
-$\Omega_{2a}$ carry names of the same kind, and the corresponding leaves of
-$\Omega_{2b}$ carry the primed names:
-\begin{center}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Name & Leaf of $\Omega_{2a}$ & Collisions & Primed form \\
-\midrule
-CAT & cup--cap, with a free circle & $4$ & CAT$'$ \\
-DOG & cup--cap, one crossing incompatible & $2$ & DOG$'$ \\
-BEAR & the same trace as DOG & $2$ & BEAR$'$ \\
-SHARK & identity connectivity, $[[a,b],[d,c]]$ & $0$ & SHARK$'$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-DOG and BEAR are one decorated trace reached by two orders of resolution, which
-\cref{subsec:the-two-r2-trees} establishes leaf by leaf.  Both names are kept
-because the two paths through the tree are different even though the leaf they
-end at is not.
-
-\Cref{sec:r2-and-smoothing} names these same four leaves systematically, by
-the two independent choices that produce them: $I$ or $E$ for the
-connectivity, $P$ or $R$ for whether the smoothing is orientation-compatible
-at that crossing.  The two schemes answer different questions, and it is worth
-knowing which one is in play.  A systematic name says how a leaf was made.  A
-short name says only that the leaf is one particular trace, which is exactly
-what is wanted when its value rather than its construction is the subject.
-Thus $F(\mathrm{SHARK})$ is an element of $X$, and $\mathrm{SHARK}$ itself is
-the identity-connectivity leaf, the one that
-\cref{thm:r2-identity-leaf} calls $II$ for one strand-orientation type and
-$RR$ for the other.
-
+\paragraph{Information retained and answers reported.}
+A numerical leaf tree $\mathcal T_f$ is an explicit observation of the full
+decorated tree.  Its equal inputs constrain every subsequent evaluation
+(\cref{prop:numerical-tree-information-barrier}), even one that is not
+recursive.  The count record $f_0=2^c3^q$ retains enough information to recover
+writhe and a normalized bracket, yet is unchanged by the knot mutations of
+\cref{thm:mutation-numerical-tree}.  Deleting clean-circle information has the
+stronger trefoil obstruction of \cref{thm:deleting-clean-circles}.
+The richer record of \cref{subsec:augmented-arithmetic-record} retains nesting
+and circle statistics for testing; none is a prescribed neutrality or
+multiplicativity law.  R1-equivariance of a raw $G$ can instead be converted
+to invariance of its answer using \cref{prop:permutation-writhe-correction}.

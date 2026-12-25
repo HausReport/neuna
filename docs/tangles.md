@@ -32,6 +32,11 @@ model, the Python fixtures and the book cannot drift apart.
   older `H` / `V` letters in the book and in `r3_trace_codes.py` have been
   retired. Note the letters were crosswise: the old `H` is `A`, the old `V` is
   `B`.
+- **Geometric tiles are not branch instructions.** The standalone
+  `book/code/r3_trace_codes.py` now selects the through and cup-cap tiles
+  as `I` and `E`. Its located-joint trace words are unchanged. This avoids
+  conflating a global drawing frame with the signed Gauss smoother's A/B
+  convention; it does not settle the local port-zero adapter.
 - **Channel markers are not smoothings.** A black/white channel marker resolves
   to `A` or `B` depending on the crossing's checkerboard colour, so the same
   marker can mean different smoothings at different crossings. Channel markers

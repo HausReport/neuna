@@ -1,0 +1,96 @@
+% !TeX root = ../../main.tex
+\section{Numerical Trees and Writhe Correction}
+\label{sec:numerical-writhe-correction}
+
+\subsection{Curl and bigon equations for the count record}
+
+Consider a raw fold $G$ whose singleton value is $f_0$, and a permutation curl
+action as in \cref{prop:permutation-writhe-correction}.  Add a curl to an
+$r$-component unlink and put $x=2^r$, with $r\geq1$.  The compatible child
+has value $2x$ and the incompatible child $9x$.  In the signed A/B convention
+of \cref{thm:extreme-leaves-writhe}, positive and negative curls give
+\[
+ (2x)\star(9x)=T(x),\qquad
+ (9x)\star(2x)=T^{-1}(x).
+\]
+Strict R1 invariance sets $T(x)=x$ on attained values.  A raw calculation
+such as $4\star18$ must otherwise retain $T(2)$ until normalization.
+
+Close a parallel R2 pair by connecting each strand to itself, and add
+$r-1$ split circles.  The mixed states have value $9x$ each, the doubly
+incompatible state $162x$, and the compatible state $2x$.  Resolving its
+negative crossing before its positive one gives A/B leaf values
+$(9x,162x,2x,9x)$; reversing that order gives $(9x,2x,162x,9x)$.
+Thus R2 and order independence require
+\[
+ \begin{aligned}
+ ((9x)\star(162x))\star T(x)&=2x,\\
+ T^{-1}(x)\star((162x)\star(9x))&=2x.
+ \end{aligned}
+\]
+These are closed-diagram equations under the specified geometric convention;
+they do not settle the port adapter for the earlier hand-drawn R2 example.
+The target is unchanged because the two crossings have opposite signs.
+
+An ordinary oriented exterior cannot join two entering ends without an
+orientation conflict.  A partially smoothed exterior can carry such
+collisions, but imposing the same R2 equation independently on every
+decorated partial trace is an additional hypothesis.
+
+\subsection{Recovering a familiar invariant from $f_0$}
+\label{subsec:normalized-bracket-from-counts}
+
+The information in $f_0$ is sufficient for a familiar chirality-sensitive
+invariant despite the completeness obstructions below.  For a nonempty closed
+state, recover $c,q$ by prime factorisation and replace its numerical label by
+\[
+ (q/2,\delta^{c-1}),\qquad \delta=-A^2-A^{-2}.
+\]
+On $\Naturals\times\Integers[A,A^{-1}]$ define the ordered operation
+\[
+ (k,u)\star(j,v)=
+ \left(\min(k,j),(-A^3)^{k-j}(Au+A^{-1}v)\right).
+\]
+The powers are integral, so the operation is defined even away from attained
+sibling pairs.
+
+\begin{proposition}[A normalized bracket fold]
+\label{prop:count-tree-normalized-bracket}
+For a complete ordered smoothing tree of a nonempty oriented link diagram,
+this fold has root value
+\[
+ \left(0,(-A^3)^{-w(D)}\Kbracket{D}\right).
+\]
+\end{proposition}
+\begin{proof}
+At a node let $r$ count the incompatible choices already made.  Among its
+remaining complete states there is one choosing compatibility everywhere,
+so the minimum collision-pair count below it is $r$.  Induction therefore
+gives first coordinate $r$ at that node.  At a positive crossing the A/B
+child coordinates are $r,r+1$; at a negative one they are $r+1,r$.
+Thus $k-j$ is minus that crossing's sign.  The second coordinate combines
+the usual bracket weights and multiplies by exactly its inverse curl factor.
+Induction over the remaining crossings gives the normalized state sum;
+at the root $r=0$.
+\end{proof}
+
+For the positive trefoil the second coordinate is
+$A^{-4}+A^{-12}-A^{-16}$, and switching all crossings substitutes $A^{-1}$.
+This is reconstruction of the classical invariant from the chosen record,
+not a completeness result or a new geometric invariance proof.
+It asserts no universal medial identity for the operation on arbitrary pairs;
+order independence on the stated trees follows from its bracket interpretation.
+
+\subsection{Complex specializations}
+
+At a unit complex number $\zeta$, the operation
+$u\star v=\zeta u+\zeta^{-1}v$ gives a useful mirror test.  If corresponding
+mirror leaves have equal real values, exchanging A/B children at every node
+complex-conjugates the root, by induction.  A nonzero imaginary part then
+separates mirror values if the evaluation is an invariant and any subsequent
+normalization also respects conjugation.
+
+For the normalized bracket at $\zeta=\exp(\pi i/10)$, the positive trefoil
+has imaginary part $-2\sin(2\pi/5)+\sin(\pi/5)\ne0$.  Arbitrary real leaf
+values do not by themselves establish R2 or R3 invariance, so this criterion
+is a conditional numerical test rather than an invariant construction.

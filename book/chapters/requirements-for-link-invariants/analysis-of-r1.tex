@@ -14,14 +14,22 @@ and the other produces a trivial arc together with an oriented circle,
 \[
   [[a,b],[+]] .
 \]
-Working through the two oriented R1 generators by hand gives the following
-provisional identities, using our current child-ordering convention.
+The exploratory calculation pairs this negative curl with a positive curl
+whose clean child has the opposite circle direction.  In the signed A/B
+convention of \cref{thm:extreme-leaves-writhe}, the incompatible child is
+first for the negative curl and second for the positive one.  This gives
+the following provisional equations for those two illustrations:
 \begin{align*}
-  \Omega_{1a}\colon &\quad
+  r_-\colon &\quad
     F([a\,\bullet\,\circ\,b]) \star F([[a,b],[+]]) = F([a,b]), \\[2pt]
-  \Omega_{1b}\colon &\quad
+  r_+\colon &\quad
     F([[a,b],[-]]) \star F([a\,\bullet\,\circ\,b]) = F([a,b]).
 \end{align*}
+These are not labels for Polyak's pair $\Omega_{1a},\Omega_{1b}$: both
+of those additions are positive, as used in
+\cref{prop:permutation-writhe-correction}.  A generating-set argument must
+check those actual schemas in context, rather than substitute these two
+isolated pictures.
 Introduce the abbreviations
 \[
   \begin{aligned}
@@ -48,3 +56,12 @@ The hand-derived identities assume that the two collision-bearing children
 represent the same decorated trace for evaluation purposes.  The precise
 embedding, smoothing conventions and operand ordering should be verified before
 formal publication.
+
+These are conditional equations on the named values.  For a completely
+source-sensitive leaf map the collision-bearing children of the two curls
+must instead be denoted $C_a$ and $C_b$, giving
+$C_a\star P=I=N\star C_b$ in the stated branch convention.  The common-$C$
+form assumes their equality under the selected evaluation; the subsequent
+algebraic propositions explicitly use that form.  Invariance of the complete
+curl values neither proves $C_a=C_b$ nor independently makes every leaf
+value an invariant of ordinary tangles.

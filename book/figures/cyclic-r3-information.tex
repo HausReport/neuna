@@ -1,0 +1,29 @@
+% !TeX root = ../main.tex
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.84, line cap=round]
+\foreach \dx/\sg/\side in {0/1/Left,7/-1/Right}{
+\begin{scope}[shift={(\dx,0)},rotate=60]
+\draw[auxiliary,dashed] (0,0) circle (2.3);
+\foreach \ang/\name in {0/c,60/b,120/a,180/f,240/e,300/d}{
+  \node[boundary point] at (\ang:2.3) {};
+  \node at (\ang:2.57) {$\name$};}
+\foreach \ang in {240,120,0}{
+\begin{scope}[rotate=\ang]
+\draw[white,line width=5pt] (1.35,{-.42*\sg})--(-1.35,{-.42*\sg});
+\draw[strand] (2.3,0) .. controls (1.89,0) and (1.81,{-.42*\sg})
+ .. (1.35,{-.42*\sg}) -- (-1.35,{-.42*\sg})
+ .. controls (-1.81,{-.42*\sg}) and (-1.89,0) .. (-2.3,0);
+\draw[strand,->] (1.35,{-.42*\sg})--(1.04,{-.42*\sg});
+\end{scope}}
+\node at (0,{1.58*\sg}) {\small $1$};
+\node at ({1.42*\sg},{-.94*\sg}) {\small $2$};
+\node at ({-1.42*\sg},{-.94*\sg}) {\small $3$};
+
+\end{scope}}
+\node at (3.5,0) {$\longleftrightarrow$};
+\end{tikzpicture}
+\caption{The cyclic R3 fixture, left and right.  Labels are clockwise
+from $a$ at nine o'clock; the displayed middle strand is $a\to d$.}
+\label{fig:cyclic-r3-information}
+\end{figure}

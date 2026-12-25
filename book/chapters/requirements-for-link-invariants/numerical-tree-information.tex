@@ -1,0 +1,78 @@
+% !TeX root = ../../main.tex
+\section{What Does a Numerical Smoothing Tree Remember?}
+\label{sec:numerical-tree-information}
+
+Two losses of information must be distinguished.  A leaf map may already
+identify two inputs, or a later evaluation may identify different leaf values.
+Changing the binary operation cannot repair the first kind of loss.
+
+\begin{definition}[Numerical leaf tree]
+\label{def:numerical-leaf-tree}
+Fix a crossing order and put the $A$-child first at every node.  For a leaf
+map $f$, let $\mathcal T_f(D)$ retain only this ordered binary tree shape and
+the values $f(D_s)$ at its complete leaves.  Source diagrams, names of
+crossings and interior-node decorations are not included in this observation.
+For a complete state put
+\[
+ f_0(D_s)=2^{c(D_s)}3^{q(D_s)},
+\]
+where $c$ counts all components, each open arc once, and $q$ counts all black
+and white holes.  Unique prime factorisation recovers $(c,q)$.
+\end{definition}
+
+This is a new observation of the decorated smoothing tree, not a replacement
+for the source-retaining object of \cref{sec:tangles}.  A function using
+additional source data need not factor through it.
+
+\begin{proposition}[An information barrier]
+\label{prop:numerical-tree-information-barrier}
+If $\mathcal T_f(D)=\mathcal T_f(D')$, every function $H$ of this numerical
+tree alone assigns them the same value.  In particular every fold by a fixed
+binary operation does so, without any algebraic laws being assumed.
+\end{proposition}
+\begin{proof}
+The first assertion is substitution of equal inputs.  Alternatively, for a
+fold, induct from corresponding equal leaf values to their parents.
+\end{proof}
+
+Equality of final root values does not conversely imply equality of the
+numerical trees.  The distinction is relevant both to construction and to
+impossibility results.
+
+\subsection{Reading crossing count and writhe}
+\label{sec:wt-writhe}
+
+Use $P/R$ for the compatible/incompatible choices of
+\cref{lem:r2-local-collision}, keeping $A/B$ for the ordered smoothing
+instructions.  In the signed convention used here $A=P$ at a positive
+crossing and $A=R$ at a negative one.  This agrees with the traversal convention
+of the signed Gauss-code smoother; an adapter to any geometric port frame
+still has to respect its numbering.
+
+\begin{theorem}[The two extreme leaves]
+\label{thm:extreme-leaves-writhe}
+Let $N$ be the number of crossings of an oriented source diagram with no
+pre-existing collisions.  If $q_A,q_B$ count collisions in its all-$A$ and
+all-$B$ leaves, then
+\[
+ N=\frac{q_A+q_B}{2},\qquad
+ w(D)=\frac{q_B-q_A}{2}.
+\]
+\end{theorem}
+\begin{proof}
+Write $N_+$ and $N_-$ for its positive and negative crossing counts.
+A positive crossing contributes zero to $q_A$ and two to $q_B$; a negative
+one does the opposite.  Thus $q_A=2N_-$ and $q_B=2N_+$.
+\end{proof}
+
+For $f_0$ the collision count is the exponent of $3$.  Reversing the naming
+of the two smoothing instructions reverses the sign in the writhe formula.
+The full addressed collision-count function even identifies the sign of
+each individual crossing: changing just that coordinate from $A$ to $B$
+changes $q$ by twice its sign.  The unordered collision distribution instead
+has $\binom Nj$ leaves with $2j$ collisions, independently of those signs.
+
+There is no conflict with \cref{conj:crossings,conj:writhe}.  Those results
+concern an R1-invariant \emph{answer}; this theorem concerns information in
+an unquotiented numerical tree.  A final invariant may discard information
+that was available to its computation.

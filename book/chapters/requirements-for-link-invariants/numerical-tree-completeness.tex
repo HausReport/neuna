@@ -1,0 +1,114 @@
+% !TeX root = ../../main.tex
+\section{Two Obstructions to Completeness}
+\label{sec:wt-mutation}
+
+We now allow \emph{any} function of the ordered tree
+$\mathcal T_{f_0}$. Throughout this section we compare corresponding
+crossings. Any information supplied independently of the tree must
+be considered separately.
+
+\begin{proposition}[Reversal]
+\label{prop:numerical-tree-reversal}
+No invariant factoring through $\mathcal T_{f_0}$ is complete for
+oriented knots.
+\end{proposition}
+\begin{proof}
+Reverse the orientation of the entire knot. Every crossing keeps
+its sign and its two smoothing labels. Every black hole becomes
+a white hole and conversely. The component count and the total
+collision count agree at each address. Thus the ordered trees are
+equal. Noninvertible knots exist, for instance
+$8_{17}$ \cite{weissteinInvertibleKnot}.
+\end{proof}
+
+Reversal leaves open the question of completeness for unoriented
+knots. A four-ended tangle settles that question for $f_0$.
+
+\subsection{Conway mutation}
+Cut out a two-strand tangle. Rotate its ball through a half-turn about
+one of the three standard axes and replace it. Label the ports
+$1,2,3,4$ cyclically. The three mutations act by
+\[
+              (12)(34),\qquad(13)(24),\qquad(14)(23).
+\]
+Together with the identity they form the Klein four-group.
+
+\begin{lemma}[Four ports]
+\label{lem:four-port-matchings}
+Each of the three permutations fixes every perfect matching of the
+four ports as an unordered set of pairs.
+\end{lemma}
+\begin{proof}
+Represent a matching by the involution interchanging its partners.
+Relabelling conjugates this involution. All three involutions belong
+to the same abelian group, so conjugation fixes them.
+\end{proof}
+
+\begin{lemma}[Corresponding states]
+Each state of the original diagram corresponds to the state at the
+same $A/B$ address in the mutant, with identical collision count.
+\end{lemma}
+\begin{proof}
+A half-turn in the plane preserves the smoothing labels. A half-turn
+about an axis in the plane reflects the projection and switches all
+the crossings in the ball. Each of those two changes exchanges the
+labels, so their composition preserves them.
+
+For a knot the unsmoothed interior consists of two arcs and no separate
+closed component, so exactly two boundary ports enter the disk. A double transposition carries that
+pair either to itself or to its complement. In the latter case reverse
+both interior strands to match the fixed exterior.  No reversal of the
+exterior or change of its endpoint labels is made. This preserves
+crossing signs and exchanges sources and sinks. The same crossings
+contribute collision pairs in corresponding states.
+\end{proof}
+
+\begin{lemma}[Closing a four-ended state]
+The number of components agrees at each corresponding address.
+\end{lemma}
+\begin{proof}
+Smooth inside and outside the ball. Write $r_i,r_o$ for the numbers
+of closed components and $M_i,M_o$ for the two matchings. The closed trace
+has
+\[
+ c=r_i+r_o+1+\mathbf 1_{M_i=M_o}.
+\]
+The exterior is unchanged. Rotation preserves the number of interior
+closed components and the four-port lemma preserves $M_i$. This argument works
+for every exterior state.
+\end{proof}
+
+\begin{theorem}[Mutation of the numerical tree]
+\label{thm:mutation-numerical-tree}
+Let $D^\mu$ be obtained from a knot diagram $D$ by a visible Conway
+mutation. Transport the crossing order along the mutation. Then
+\[
+                 \boxed{\mathcal T_{f_0}(D)=\mathcal T_{f_0}(D^\mu).}
+\]
+\end{theorem}
+\begin{proof}
+The two trees have the same ordered shape. By the preceding lemmas
+the label $2^c3^q$ agrees at every leaf.
+\end{proof}
+
+\begin{corollary}
+For every set $Y$ and every function $H$ on these trees with values
+in $Y$,
+\[
+           H(\mathcal T_{f_0}(D))=H(\mathcal T_{f_0}(D^\mu)).
+\]
+No knot invariant depending solely on this numerical tree and
+independent of crossing order is complete, even for unoriented knots.
+\end{corollary}
+\begin{proof}
+The first assertion follows by substitution. The Conway and
+Kinoshita--Terasaka knots are mutants with Seifert genera three and
+two, respectively. See
+\cite[\S5]{dunfieldFriedlJackson2012twisted}. Hence they are distinct knots.
+\end{proof}
+
+There is no binary operation in this argument. Even an evaluation
+that inspects all the leaves simultaneously receives identical inputs.
+The contrast with the six ports of R3 is instructive. There a
+half-turn interchanged two matchings. Here every matching survives.
+

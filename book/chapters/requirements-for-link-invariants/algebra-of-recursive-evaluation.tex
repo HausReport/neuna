@@ -1,0 +1,263 @@
+% !TeX root = ../../main.tex
+\section{The Algebra of Recursive Evaluation}
+\label{sec:recursive-evaluation-algebra}
+
+The following consequences concern a fixed operation $\star$ and explicitly
+stated equations on values.  They require no identification of two decorated
+traces merely because their abbreviated component descriptions agree.
+
+\subsection{Identities: global, local and typed}
+
+\begin{proposition}[A left identity and a right identity coincide]
+\label{prop:one-sided-identities-coincide}
+In a magma, if $e_L\star x=x$ and $x\star e_R=x$ for every $x$, then
+$e_L=e_R$, and their common value is the unique two-sided identity.
+\end{proposition}
+\begin{proof}
+The right identity law gives $e_L\star e_R=e_L$ and the left identity law
+gives $e_L\star e_R=e_R$.  Any other two-sided identity can be compared
+with this one by the same calculation.
+\end{proof}
+
+Associativity is unnecessary.  Neither one-sided identity alone need be
+unique: for $x\star y=y$, every element is a left identity.  Thus two circle
+values cannot serve as distinct global left and right identities for one
+magma.  They could act as identities only on restricted subsets, for different
+operations, or for a partially defined composition with boundary types.
+In a category, identities at different objects need not be composable with
+one another, so the displayed comparison need not exist.  Adopting that
+setting changes the fixed total-operation hypothesis; geometric tangle
+composition does not silently supply an identity for the smoothing fold.
+
+\subsection{R2 as a fixed-point equation}
+\label{subsec:r2-fixed-point}
+
+For actual A/B leaf values $a,b,c,s$ and the value $t$ of the crossing-free
+\emph{target}, an R2 requirement has the form
+\[
+ (a\star b)\star(c\star s)=t.
+\]
+If an explicitly chosen leaf evaluation identifies the $BB$ leaf value with
+that target value, so that $t=s$, define
+\[
+ g(x)=(a\star b)\star(c\star x).
+\]
+The requirement is precisely $g(s)=s$.  Parenthesization comes from the tree;
+it is present even when no associativity law holds.  If the target matches a
+different leaf position, place the variable at that position instead.  Without
+such a leaf/target identification the equation is $g(s)=t$, not a fixed-point
+equation.
+
+If, in addition, $\star$ is associative, has a left identity $e$, and admits
+right cancellation, then the fixed-point equation implies
+\[
+ ((a\star b)\star c)\star s=e\star s,
+ \qquad (a\star b)\star c=e.
+\]
+Each additional hypothesis has a separate role: associativity moves the
+parentheses, the identity supplies the comparison, and cancellation removes
+the common right operand.  None follows merely from the R2 tree.
+
+\subsection{Mediality and the order of resolution}
+\label{subsec:mediality}
+
+For the common-operation case $\kappa_c=\star$ of
+\cref{prop:interchange}, the interchange identity is the \emph{medial law},
+also called the entropic law or bisymmetry:
+\begin{equation}
+\label{eq:medial-law}
+ (a\star b)\star(c\star d)=(a\star c)\star(b\star d).
+\end{equation}
+It exchanges the middle two subtrees while preserving the balanced tree
+shape.  Associativity instead changes that shape; commutativity exchanges
+siblings.  These are different laws.
+
+\begin{corollary}[Universal mediality suffices]
+\label{cor:medial-order-independence}
+If \cref{eq:medial-law} holds for every quadruple in $X^4$, a fold with a
+fixed leaf evaluation is independent of every fixed crossing resolution order.
+\end{corollary}
+\begin{proof}
+Apply \cref{prop:interchange}, or exchange adjacent crossings successively.
+\end{proof}
+
+Necessity concerns only quadruples of residual subtree values realised by the
+trace-rooted domain.  It does not extend to arbitrary elements of $X$ without
+a realisability or algebraic generation argument.  Even surjectivity of the
+leaf evaluation alone would not produce four prescribed values in one
+geometric square.  Whether the available squares force universal mediality
+on the attained subalgebra remains a question.
+
+\begin{proposition}[Mediality with an identity]
+\label{prop:medial-identity-commutative}
+A medial magma with a two-sided identity $e$ is commutative.
+\end{proposition}
+\begin{proof}
+\[
+ u\star v=(e\star u)\star(v\star e)
+          =(e\star v)\star(u\star e)=v\star u.
+\]
+\end{proof}
+
+Consequently, under the equal-mirror-leaf hypotheses of
+\cref{prop:commutative-cannot-see-mirror}, imposing both laws on a uniform
+uncorrected fold prevents it from separating mirror knots.  An identity for
+geometric arc composition is a separate operation and supplies no such
+identity for $\star$ automatically.
+
+\subsection{Division and recovery of children}
+\label{subsec:quasigroups}
+
+A \emph{quasigroup} is a nonempty magma in which $x\star y=z$ has a unique
+solution for either operand when the other operand and $z$ are given.  Write
+\[
+ x\backslash z=y,\qquad z/y=x.
+\]
+Equivalently, every left translation $y\mapsto x\star y$ and every right
+translation $x\mapsto x\star y$ is a bijection.  No associativity or identity
+is part of this definition.
+
+The conditional R1 equations $C\star P=I=N\star C$ then give
+\[
+ P=C\backslash I,\qquad N=I/C.
+\]
+For the R2 equation $(a\star b)\star(c\star s)=t$, division gives
+\[
+ a=\bigl(t/(c\star s)\bigr)/b,
+ \qquad
+ c=\bigl((a\star b)\backslash t\bigr)/s.
+\]
+Thus a leaf occurring once is recoverable from the root and the other three
+leaf values, with the original parentheses intact.  If a constant occurs
+more than once in a term, this argument does not automatically solve for all
+its occurrences simultaneously.
+
+\begin{proposition}[Joint injectivity is stronger than division]
+\label{prop:joint-injectivity-r1}
+If the map $(x,y)\mapsto x\star y$ is injective and
+$C\star P=I=N\star C$, then $C=P=N$.
+For finite $X$ with more than one element, no binary operation $X^2\to X$
+is injective.
+\end{proposition}
+\begin{proof}
+Injectivity gives $(C,P)=(N,C)$.  For the finite claim, injectivity would
+imply $|X|^2\leq |X|$, which fails when $|X|>1$.
+\end{proof}
+
+Division recovers one child given its sibling and parent.  Joint injectivity
+would recover both from the parent alone.  For an infinite set the latter is
+possible set-theoretically, for example by a pairing bijection on $\mathbb N$,
+but it is a distinct hypothesis.  In fact a quasigroup on more than one
+element cannot be jointly injective: each fixed left operand has a solution
+to $x\star y=z$ for the same chosen $z$.
+
+\subsection{A five-element experimental algebra}
+\label{subsec:five-element-algebra}
+
+Let $X=\mathbb Z/5\mathbb Z$ and $x\star y=2x+y$.  All entries below are
+read modulo five.
+\begin{center}
+\begin{tabular}{@{}c|ccccc@{}}
+$\star$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+\hline
+$0$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+$1$ & $2$ & $3$ & $4$ & $0$ & $1$ \\
+$2$ & $4$ & $0$ & $1$ & $2$ & $3$ \\
+$3$ & $1$ & $2$ & $3$ & $4$ & $0$ \\
+$4$ & $3$ & $4$ & $0$ & $1$ & $2$ \\
+\end{tabular}
+\end{center}
+
+It is noncommutative since $1\star2=4$ and $2\star1=0$, and
+nonassociative since $(1\star1)\star1=2$ while $1\star(1\star1)=0$.
+Nevertheless it is medial: both sides of \cref{eq:medial-law} equal
+$4a+2b+2c+d$.  It is a quasigroup, with divisions
+\[
+ x\backslash z=z-2x,\qquad z/y=3(z-y).
+\]
+Zero is a left identity.  A right identity $r$ would satisfy
+$2x+r=x$ for every $x$; setting $x=0$ forces $r=0$, which fails at $x=1$.
+
+The assignment $I=0$, $C=1$, $P=3$, $N=2$ satisfies
+$C\star P=I=N\star C$ while $P\ne N$.  It solves those two isolated
+algebraic equations.  It supplies neither a leaf evaluation on all traces nor
+an R2/R3-invariant functional, and it cannot be the leaf evaluation of an
+ordinary ambient-isotopy invariant that distinguishes the two directions of
+a split trivial circle.  The topology of
+\cref{sec:orientation-of-an-isolated-circle} already forbids that distinction.
+
+\subsection{The existing construction and the affine case}
+\label{subsec:bracket-magmas}
+
+Niebrzydowski and Przytycki's \emph{Kauffman bracket magmas}
+\cite[\S3]{niebrzydowskiPrzytycki2013entropic} give a direct precedent:
+a medial operation, unlink constants $a_n$, and R2 equations yield framed
+link invariants.  Their Theorem~3.1 uses adjacent exchanges to prove order
+independence; \S3.2 treats R1.  This chapter retains richer leaf data and asks
+which identities are necessary on realised inputs.  Neither extension is
+established by citing their construction.
+
+The Toyoda--Bruck classification, recalled in their Theorem~1.1, says that a
+medial quasigroup has an abelian group structure in which
+\[
+ x\star y=\varphi(x)+\psi(y)+c,
+\]
+with commuting automorphisms $\varphi,\psi$.  Conversely such a formula is
+medial and gives a quasigroup.  It classifies the combining operation, not
+its permissible leaf evaluations or the resulting link invariants.
+
+\begin{proposition}[Affine folds are state sums]
+\label{prop:affine-fold-state-sum}
+For a complete height-$n$ tree folded by this operation, let $f_s$ be the
+value of the leaf at $s\in\{A,B\}^n$.  Set $H=\varphi+\psi$ as an
+endomorphism of the abelian group.  Then
+\[
+ F(T)=\sum_{s\in\{A,B\}^n}
+       \varphi^{\#A(s)}\psi^{\#B(s)}(f_s)
+       +\sum_{j=0}^{n-1}H^j(c).
+\]
+The second sum is empty for $n=0$.
+\end{proposition}
+\begin{proof}
+At height zero there is one leaf and no constant contribution.  At the next
+height apply $\varphi$ to the left subtree sum, $\psi$ to the right subtree
+sum, and add $c$.  Commuting automorphisms give the stated leaf weights.
+If $b_n$ denotes the constant contribution, then
+$b_{n+1}=H(b_n)+c$ and $b_0=0$, giving the second sum by induction.
+\end{proof}
+
+For $c=0$ this is a linear state sum in affine coordinates.  The classification
+does not require $c=0$.  Nor can it always be removed by shifting the origin:
+with old coordinate $x=x'+u$, the new constant is
+$c+H(u)-u$, so this requires a solution of $(1-H)u=c$.
+An irregular tree instead has a sum over its leaf paths and internal-node
+paths; the uniform-depth formula above concerns complete smoothing trees.
+
+The leaf map may still use collisions, their locations and source associations,
+boundary data or planar arrangement.  An affine fold does not force it to
+factor through the number of circles.  Hence a state-sum formula alone does
+not make this evaluation the ordinary bracket or Jones polynomial.
+
+Alexander operations $x\star y=t(x)+(1-t)(y)$ on an abelian group are
+medial and idempotent when $t$ is an automorphism.  They are quasigroups
+when $1-t$ is also invertible, as is seen by solving for either operand.
+This algebraic connection does not identify quandle colourings with recursive
+smoothing evaluation or derive the Alexander polynomial from mediality.
+
+\subsection{Root invariance and intermediate information}
+\label{subsec:root-versus-leaf-invariance}
+
+R1 invariance requires the \emph{whole} curl evaluations to equal the
+curl-free value.  It cannot distinguish two curls removable to the same
+oriented arc.  That equality alone does not say that the two children of
+either tree agree, or that their leaf map is independently an invariant of
+ordinary tangles.
+
+If that independent ambient-isotopy invariance is imposed on a split trivial
+circle, its two directions must have equal values, giving $P=N$.  If source
+provenance is retained as extra structure instead, the ordinary isotopy
+argument does not by itself identify those decorated inputs.  A construction
+must specify which equivalence the leaf map respects, which data it forgets,
+and why the resulting root value respects every move in every exterior.
+The distinction permits investigation of rich intermediate evaluations; it
+does not yet construct a stronger invariant.

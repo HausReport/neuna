@@ -1,0 +1,31 @@
+% !TeX root = ../main.tex
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.78]
+\foreach \dx in {0,5,10}{
+\begin{scope}[shift={(\dx,0)}]
+\ifnum\dx=0
+\foreach \x/\y in {-.8/.55,.8/.55,0/-.82}
+  \draw[strand] (\x,\y) circle (.67);
+\draw[auxiliary] (0,-2.3)--(-1,-3.1) (0,-2.3)--(1,-3.1) (0,-2.3)--(0,-3.1);
+\foreach \x in {-1,0,1} \fill (\x,-3.1) circle (.085);
+\else
+\draw[strand] (0,0) circle (1.55);
+\draw[auxiliary] (0,-2.3)--(0,-3.1);
+\fill (0,-3.1) circle (.085);
+\ifnum\dx=5
+\draw[strand] (-.7,0) circle (.59) (.7,0) circle (.59);
+\foreach \x in {-.75,.75} {\draw[auxiliary] (0,-3.1)--(\x,-3.9);\fill (\x,-3.9) circle (.085);}
+\else
+\draw[strand] (0,0) circle (1) (0,0) circle (.45);
+\draw[auxiliary] (0,-3.1)--(0,-4.7);
+\foreach \y in {-3.9,-4.7} \fill (0,\y) circle (.085);
+\fi\fi
+\node[fill=white,inner sep=1pt] at (0,-2.3) {$\infty$};
+\end{scope}}
+\end{tikzpicture}
+\caption{Three planar arrangements of the three-component unlink, with
+containment trees rooted at the exterior.  Their strict containment-pair
+counts are $0$, $2$ and $3$.}
+\label{fig:trace-containment-examples}
+\end{figure}

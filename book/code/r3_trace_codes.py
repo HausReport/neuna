@@ -21,13 +21,15 @@ Both strands point downward, so both upper ports carry one inherited
 orientation and both lower ports the other.  The two smoothings and their
 joints are therefore:
 
-    B (vertical):   joints n0-s0 and n1-s1     both collision-free
-    A (horizontal): joints n0-n1 and s0-s1     both collisions
+    I (through):   joints n0-s0 and n1-s1     both collision-free
+    E (cup-cap): joints n0-n1 and s0-s1     both collisions
 
-`A` and `B` are the names; vertical and horizontal describe them in this
-downward picture only.
+I and E name geometric tiles in this fixed diagnostic frame. They are not
+additional A/B smoothing instructions. An adapter to signed A/B labels must
+account for the crossing convention and local port frame.
 
-The sign of the crossing plays no part; only co-orientation does.
+Collision counting for a fixed geometric pairing uses co-orientation.
+Its conversion to an A/B instruction is a separate convention.
 
 A trace is a bracketed, comma-separated list of words, in the same envelope as
 the tangle code.  A word runs from one boundary pseudo-vertex to another and
@@ -58,7 +60,7 @@ def angle(label):
 def build(word, states):
     """Return (edges, legend) for a tangle whose crossings are resolved by states.
 
-    states[level] is 'V', 'H', or None for a crossing that is still a crossing.
+    states[level] is 'I', 'E', or None for a crossing that is still a crossing.
     An edge tag is (crossing, port pair, is_collision) or None.
     """
     levels = [(w - 1, w) for w in word]
@@ -75,15 +77,17 @@ def build(word, states):
         if state is None:                       # untouched: the strands swap
             edges.append((("n", level, p), ("s", level, p1), None))
             edges.append((("n", level, p1), ("s", level, p), None))
-        elif state == "B":                      # n0-s0 and n1-s1
+        elif state == "I":                      # n0-s0 and n1-s1
             for q, side in ((p, 0), (p1, 1)):
                 pair = f"n{side}s{side}"
                 edges.append((("n", level, q), ("s", level, q), (k, pair, False)))
-            legend[k] = ("B", ["n0s0", "n1s1"])
-        else:                                   # A: n0-n1 and s0-s1, both collisions
+            legend[k] = ("I", ["n0s0", "n1s1"])
+        elif state == "E":                      # n0-n1 and s0-s1, both collisions
             edges.append((("n", level, p), ("n", level, p1), (k, "n0n1", True)))
             edges.append((("s", level, p), ("s", level, p1), (k, "s0s1", True)))
-            legend[k] = ("A", ["n0n1", "s0s1"])
+            legend[k] = ("E", ["n0n1", "s0s1"])
+        else:
+            raise ValueError(f"Expected geometric tile I, E or None, got {state!r}")
     for level in range(len(levels) - 1):
         for q in range(3):
             edges.append((("s", level, q), ("n", level + 1, q), None))
@@ -157,8 +161,8 @@ def render(arcs):
 
 def leaves():
     for count in range(4):
-        for hs in combinations(range(3), count):
-            yield tuple("A" if level in hs else "B" for level in range(3))
+        for cups in combinations(range(3), count):
+            yield tuple("E" if level in cups else "I" for level in range(3))
 
 
 def main():

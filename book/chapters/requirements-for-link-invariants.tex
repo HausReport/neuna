@@ -17,20 +17,21 @@ question about requirements rather than about theorems: given a function $F$
 on smoothing trees, whose range may be a number, a polynomial, a vector or a
 metric, which equalities must $F$ satisfy at a Reidemeister-one curl, at a
 Reidemeister-two pair, and at a Reidemeister-three trigon?  Each move turns
-out to demand something of a different shape.  R1 selects a child of a
-two-leaf tree.  R2 selects one leaf among four.  R3 selects nothing at all:
-it is a cancellation between two families of states, and no leaf of a single
-tree carries the statement.
+out to demand something of a different shape.  The local trees have two, four
+and eight leaves respectively.  Their
+requirements compare whole evaluations with the post-move evaluations; they
+do not select decorated leaves.  For the bracket, the R2 and R3 equalities
+arise from cancellation between state families.
 
-The chapter proceeds in the order the moves themselves suggest.  Tangles and
-tangle traces are introduced first, because a Reidemeister move is a local
-move and the natural home of a local move is a disk with fixed boundary.  The
-three move sections follow, each stated first for a diagram neighbourhood and
-then re-read for a tangle.  The dictionary between the moves and the
-operations on a Tait graph comes next, followed by the bookkeeping that a
-framed invariant needs, and by the two representations that have carried the
-argument so far: the two-tangle skein, and the Kauffman bracket as its
-worked example.
+The chapter first states the domain, the local boundary conventions and the
+recursive hypothesis.  It separates the information retained in a leaf from
+the operation folding its parent, and examines reflection and R1 before the
+full move calculations.  R2 then leads to fixed-point equations, mediality,
+quasigroup division and affine state sums.  The move-generating sets, Tait
+graph dictionary and bracket example place those requirements in context.
+Numerical observations of the tree then expose information loss, the effect
+of exterior closure, and obstructions to completeness, while richer circle
+records provide explicitly open experiments.
 
 One warning belongs at the front.  The statements in this chapter are local.
 They identify the equality that a move requires; they do not prove that a
@@ -50,6 +51,7 @@ which are checked on finite examples, and which remain requirements.
 \input{chapters/requirements-for-link-invariants/geometric-identity}%
 \input{chapters/requirements-for-link-invariants/recursive-hypothesis}%
 \input{chapters/requirements-for-link-invariants/primitive-values}%
+\input{chapters/requirements-for-link-invariants/reflection-and-crossing-switches}%
 \input{chapters/requirements-for-link-invariants/analysis-of-r1}%
 \input{chapters/requirements-for-link-invariants/principal-result}%
 \input{chapters/requirements-for-link-invariants/what-an-invariant-must-satisfy}%
@@ -58,12 +60,19 @@ which are checked on finite examples, and which remain requirements.
 \input{chapters/requirements-for-link-invariants/tangles}%
 \input{chapters/requirements-for-link-invariants/r1-and-smoothing}%
 \input{chapters/requirements-for-link-invariants/r2-and-smoothing}%
+\input{chapters/requirements-for-link-invariants/algebra-of-recursive-evaluation}%
+\input{chapters/requirements-for-link-invariants/numerical-tree-information}%
 \input{chapters/requirements-for-link-invariants/r3-and-smoothing}%
+\input{chapters/requirements-for-link-invariants/cyclic-r3-states}%
+\input{chapters/requirements-for-link-invariants/discarding-circles}%
 \input{chapters/requirements-for-link-invariants/minimal-generating-sets}%
 \input{chapters/requirements-for-link-invariants/reidemeister-moves-for-tangles}%
 \input{chapters/requirements-for-link-invariants/linking-number}%
 \input{chapters/requirements-for-link-invariants/tait-graph-dictionary}%
 \input{chapters/requirements-for-link-invariants/framing-writhe-and-normalization}%
+\input{chapters/requirements-for-link-invariants/numerical-writhe-correction}%
 \input{chapters/requirements-for-link-invariants/the-state-sum}%
 \input{chapters/requirements-for-link-invariants/kauffman-bracket}%
+\input{chapters/requirements-for-link-invariants/numerical-tree-completeness}%
+\input{chapters/requirements-for-link-invariants/augmented-trace-information}%
 \input{chapters/requirements-for-link-invariants/what-the-checks-establish}%

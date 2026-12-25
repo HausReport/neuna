@@ -1,0 +1,28 @@
+% !TeX root = ../main.tex
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.78,line cap=round]
+\foreach \dx/\kind in {0/1,7/3}{
+\begin{scope}[shift={(\dx,0)},rotate=60]
+\draw[auxiliary,dashed] (0,0) circle (2);
+\foreach \ang/\name in {0/c,60/b,120/a,180/f,240/e,300/d}{
+  \node[boundary point] at (\ang:2) {};
+  \node at (\ang:1.72) {$\name$};}
+\ifnum\dx=0
+\foreach \ang in {0,120,240}
+  \draw[strand,<-] (\ang:2) .. controls (\ang:3.35)
+  and ({\ang+60}:3.35) .. ({\ang+60}:2);
+\else
+\foreach \ang in {0,180}
+  \draw[strand,<-] (\ang:2) .. controls (\ang:3.35)
+  and ({\ang+60}:3.35) .. ({\ang+60}:2);
+\draw[strand,->] (300:2) .. controls (300:3.2) and (3.3,-1.5)
+ .. (3.3,0) .. controls (3.3,3.1) and (-1.92,3.33) .. (120:2);
+\fi
+\node at (0,0) {Exterior $M_{\kind}$};
+\end{scope}}
+\end{tikzpicture}
+\caption{Two fixed exteriors for the cyclic fixture: $M_1$ and $M_3$.
+The tangle to be compared is inserted into the dashed disk.}
+\label{fig:cyclic-r3-closures}
+\end{figure}

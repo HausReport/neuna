@@ -2,11 +2,12 @@
 \subsection{The Collision Count}
 \label{subsec:collision-count}
 
-Because black holes and white holes alternate, the joint data of a trace is
-very nearly determined by how many of each there are.  A closed component
-carries equally many, by \cref{cor:equal-collision-types}, so it is determined
-by a single number together with the direction of travel when that number is
-zero:
+Because black holes and white holes alternate, their colour word has a
+compact description.  This does not classify the full joint data of a trace.
+A closed component carries equally many, by \cref{cor:equal-collision-types},
+so its cyclic collision-colour word, up to cyclic shift, is determined
+by a single number.  When that number is zero, a direction marker is still
+needed for a coherently oriented embedded circle:
 
 \begin{center}
 \begin{tabular}{@{}lll@{}}
@@ -35,8 +36,9 @@ $[a',b]$ & $k$ & $k+1$ & $2k+1$ \\
 \end{tabular}
 \end{center}
 
-So the smaller of the two counts, which is $k$ in every row, carries the
-information that the total does not.  We adopt the notation $[a,b]_k$ for a
+Thus $k=\min(n_\bullet,n_\circ)$, together with the decorated ends,
+recovers both counts.  Equivalently, the ends and total count recover $k$.
+We adopt the notation $[a,b]_k$ for a
 trace whose two end names are as written and whose smaller collision count is
 $k$:
 \begin{align*}
@@ -50,7 +52,7 @@ $k$:
 \begin{proposition}
 \label{prop:collision-count-sufficient}
 The ordered decorated ends of a component, together with $k$, determine its
-complete collision sequence.
+collision-colour word (with source locations suppressed).
 \end{proposition}
 
 \begin{proof}
@@ -61,13 +63,15 @@ and $k$ fixes the number of complete pairs.
 \end{proof}
 
 Nothing was assumed about $F$ to obtain this, which is the point of the
-notation: it is a lossless description of the joint data of a trace, not a
-hypothesis about evaluation.  A description that lost the collision sequence
+notation: it is lossless for the alternating colour word, not for the full
+source-retaining joint data.  It retains neither source dart names nor the
+locations and associations of joints.  No factorisation of $f$ through this
+word is assumed.  A description that lost the collision sequence
 would have forced a choice about which collisions a function is allowed to
 see, and no such choice is needed.
 
-The count also does not disturb the earlier notation.  In the abbreviations of
-\cref{sec:analysis-of-r1} the two $R1$ identities read
+Under the evaluation-identification hypotheses of \cref{sec:analysis-of-r1},
+the abbreviated R1 identities read
 \[
   f([a,b]_1) \star f\bigl([[a,b]_0,[+]]\bigr)
   =
@@ -86,3 +90,23 @@ or two, so the totals run over $0,2,\dots,2n$ with $\binom{n}{j}$ leaves
 carrying $2j$ of them.  That statement is about a whole leaf.  How the
 collisions are then distributed among the components of that leaf is extra
 information, and $k$ is what records it one component at a time.
+
+For a closed leaf with $2j$ collisions and $m$ distinguished components,
+write $k_i$ for the collision-pair count of component $i$.  Then
+\[
+ k_1+\cdots+k_m=j,\qquad k_i\geq0.
+\]
+This is a weak composition if the components are distinguished; after
+forgetting their order it gives an integer partition with at most $m$
+positive parts.  Counts $(0,2)$ and $(1,1)$ have the same total but different
+component distributions.  Not every such tuple need be realised by a fixed
+source.  A free circle of that source has no darts and always contributes
+$k_i=0$; positive counts occur on edge circles created by smoothing.
+
+Component counts and colour words do not classify planar traces.  Two nested
+circles and two side-by-side circles have the same component inventory but
+different planar arrangements.  Four cyclically labelled boundary points
+admit the distinct noncrossing pairings $ab\mid cd$ and $ad\mid bc$.
+The embedding, boundary matching, zero-collision circle directions and
+retained source data must remain available unless a named observation
+explicitly forgets them.

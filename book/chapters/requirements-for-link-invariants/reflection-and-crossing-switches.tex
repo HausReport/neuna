@@ -1,0 +1,84 @@
+% !TeX root = ../../main.tex
+\section{Reflection, Orientation and Crossing Switches}
+\label{sec:reflection-and-crossing-switches}
+
+Three orientations must be distinguished: the orientation of the ambient
+plane, the orientation of the link components, and the arrows inherited by a
+smoothed trace.  Reversing the first, reversing the second, and changing the
+direction in which a trace is read are different operations.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Decoration & Effect of planar reflection \\
+\midrule
+$A$-smoothing & $B$-smoothing \\
+$B$-smoothing & $A$-smoothing \\
+counterclockwise circle & clockwise circle \\
+clockwise circle & counterclockwise circle \\
+black hole & black hole \\
+white hole & white hole \\
+cyclic ordering of darts & reversed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A reflected incoming dart is still incoming at its image vertex, which explains
+why reflection preserves collision colour.  Circle direction and cyclic order
+do change.  Consequently A/B asymmetry is not the only possible source of
+chirality information for a functional on decorated trees.
+
+\subsection{A conditional obstruction from crossing switches}
+\label{subsec:mirror-as-crossing-switch}
+
+Switching every overpass to an underpass and conversely also produces a
+mirror of a link, while keeping its oriented plane universe fixed.  For a
+fixed crossing order, complementary A/B states then have the same geometric
+pairings, arrows and collisions.  Their \emph{retained sources} differ:
+over/under data and crossing signs have changed.  Equality of the leaf values
+therefore needs a hypothesis; it is not equality of fully decorated traces.
+
+\begin{proposition}[Commutativity and mirror blindness]
+\label{prop:commutative-cannot-see-mirror}
+Suppose $F$ folds every A/B node through the same operation $\star$, and
+corresponding complementary leaves of a diagram and its all-crossing switch
+have equal leaf values.  If $\star$ is commutative, their root values agree.
+\end{proposition}
+\begin{proof}
+At height zero the assertion is the hypothesis on leaves.  At an internal
+node, the corresponding subtrees are exchanged.  Induction gives their
+values in opposite order, and commutativity equates the two products.
+\end{proof}
+
+\begin{corollary}
+\label{cor:noncommutativity-required}
+Under the hypotheses on recursion and leaf values in
+\cref{prop:commutative-cannot-see-mirror}, distinguishing the two mirror
+trefoils requires a noncommutative $\star$.
+\end{corollary}
+
+\begin{remark}
+\label{rem:commutativity-not-sufficient}
+No associativity, identity or disjoint-union law is used.  Noncommutativity
+is only a necessary condition under the stated hypotheses, not a construction
+of an invariant.  If the leaf evaluation reads retained source crossing data,
+or the combining operation changes with crossing type, the proposition need
+not apply.  This qualification matters for the trace objects used in this book.
+\end{remark}
+
+\subsection{Orientation independence does not forfeit chirality}
+
+Reversing every component preserves crossing signs: both tangent directions
+at every crossing reverse, leaving their oriented sign unchanged.  For a knot,
+reversing its orientation also leaves the unoriented bracket unchanged, hence
+leaves its writhe-normalized Jones polynomial unchanged.  That polynomial
+can nevertheless distinguish the mirror trefoils.  Reversing just one
+component of a link is a different operation and can change mixed crossing
+signs.
+
+Nor does the distinction between the Jones polynomial and the two-variable
+Kauffman polynomial give a choice between using and avoiding writhe
+normalization.  Kauffman's regular-isotopy polynomial $L_D(a,z)$ has the
+oriented ambient-isotopy normalization
+$a^{-w(D)}L_D(a,z)$ \cite{kauffman1990regular}.  Link orientation,
+normalization and sensitivity to a mirror must be considered separately.

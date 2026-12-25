@@ -85,189 +85,172 @@ from the local collision lemma alone.
 \subsection{The Two R2 Trees}
 \label{subsec:the-two-r2-trees}
 
-The figure records the shape of the tree and the collision count at each node.
-What it does not record is which trace each node is.  Fixing the boundary
-labels, resolving crossing 1 first, and listing the orientation-incompatible
-child first at each node --- an order adopted only so that the two trees can be
-compared before the $A$/$B$ question is settled --- the decorated nodes of the
-two oriented pairs run as follows.  Crossing signs are suppressed in the
-intermediate traces, because a trace with a crossing still to resolve does not
-yet have a settled collision sequence.
+Fix the boundary labels and resolve crossing 1 before crossing 2.  In the
+following table the incompatible child $R$ is listed before the compatible
+child $P$.  This is a display order, not a change to the A/B convention of
+the fold.  Indentation records parentage.
+
+The entries are \emph{compressed component descriptions}: they display
+boundary endpoints and collision colours but suppress source dart names,
+locations of compatible joints, and over/under decorations.  Write $q$ for
+this explicitly lossy observation of a fully decorated trace.  In particular,
+equality of two table entries means equality after $q$, not equality of the
+inputs to an unrestricted $F$.
 
 \begin{center}
-\small
+\scriptsize
 \begin{tabular}{@{}ll@{}}
 \toprule
-$\Omega_{2a}$ & $\Omega_{2b}$ \\
+First root $\Omega_{2a}$ & Reversed root $\Omega_{2b}$ \\
 \midrule
-$[[a\,O_1^+O_2^-b],\,[d\,U_1^+U_2^-c]]$ & $[[b\,O_2^-O_1^+a],\,[c\,U_2^-U_1^+d]]$ \\[2pt]
-$[[a\,\bullet\,d'],\,[b'\,O_2\circ U_2\,c]]$ & $[[a'\,\circ\,d],\,[b\,O_2\bullet U_2\,c']]$ \\[2pt]
-$[[a\,\bullet\,d'],\,[\bullet\,\circ],\,[b'\circ c]]$ & $[[a'\circ d],\,[\circ\,\bullet],\,[b\bullet c']]$ \\[2pt]
-$[[a\,\bullet\,d'],\,[b'\circ c]]$ & $[[a'\circ d],\,[b\bullet c']]$ \\[2pt]
-$[[a\,U_2^-c],\,[d\,O_2^-b]]$ & $[[c\,U_2^-a],\,[b\,O_2^-d]]$ \\[2pt]
-$[[a\,\bullet\,d'],\,[b'\circ c]]$ & $[[a'\circ d],\,[b\bullet c']]$ \\[2pt]
-$[[a,b],\,[d,c]]$ & $[[b,a],\,[c,d]]$ \\
+$[[a\,O_1^+O_2^-b],[d\,U_1^+U_2^-c]]$ & $[[b\,O_2^-O_1^+a],[c\,U_2^-U_1^+d]]$ \\
+\quad $[[a\bullet d'],[b'O_2\circ U_2c]]$ & \quad $[[a'\circ d],[bO_2\bullet U_2c']]$ \\
+\qquad $[[a\bullet d'],[\bullet\circ],[b'\circ c]]$ & \qquad $[[a'\circ d],[\circ\bullet],[b\bullet c']]$ \\
+\qquad $[[a\bullet d'],[b'\circ c]]$ & \qquad $[[a'\circ d],[b\bullet c']]$ \\
+\quad $[[aU_2^-c],[dO_2^-b]]$ & \quad $[[cU_2^-a],[bO_2^-d]]$ \\
+\qquad $[[a\bullet d'],[b'\circ c]]$ & \qquad $[[a'\circ d],[b\bullet c']]$ \\
+\qquad $[[a,b],[d,c]]$ & \qquad $[[b,a],[c,d]]$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Stripping the intermediate nodes leaves four leaves in each tree, and they are
-the four names of \cref{sec:register}:
+The two roots shown have coherent parallel strand orientations and opposite
+signs at their two crossings.  The second reverses all arrows of the first;
+this comparison does not enumerate the antiparallel R2 cases.  The names here
+refer to these displayed roots; use the precise generating schemas of
+\cref{sec:generating-sets} when invoking Polyak's theorem.
 
-\begin{center}
-\begin{tabular}{@{}lll@{}}
-\toprule
-Leaf & $\Omega_{2a}$ & $\Omega_{2b}$ \\
-\midrule
-CAT & $[[a\,\bullet\,d'],\,[\bullet\,\circ],\,[b'\circ c]]$ & $[[a'\circ d],\,[\circ\,\bullet],\,[b\bullet c']]$ \\
-DOG & $[[a\,\bullet\,d'],\,[b'\circ c]]$ & $[[a'\circ d],\,[b\bullet c']]$ \\
-BEAR & $[[a\,\bullet\,d'],\,[b'\circ c]]$ & $[[a'\circ d],\,[b\bullet c']]$ \\
-SHARK & $[[a,b],\,[d,c]]$ & $[[b,a],\,[c,d]]$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-Four things follow, and the first is the one an eye does not catch.
-
+Name the full leaves CAT, DOG, BEAR and SHARK in $RR,RP,PR,PP$ order,
+respectively, and use primed names for the second tree.  Their compressed
+descriptions are the last four leaf rows of the table.  Then:
 \begin{itemize}
-  \item \textbf{DOG and BEAR are the same decorated trace}, in both trees.  The
-    mixed leaf is reached twice: once by resolving crossing 1 incompatibly and
-    crossing 2 compatibly, once the other way round.  The two paths are
-    different and the leaf is one.
-  \item \textbf{SHARK is the crossing-free trace} of the corresponding pair:
-    $[[a,b],[d,c]]$ for $\Omega_{2a}$ and $[[b,a],[c,d]]$ for $\Omega_{2b}$.
-    The Seifert leaf is the right-hand side of the move, in both trees.
-  \item The free circle carried by CAT is the same circle in the two trees up
-    to cyclic permutation.  It has one black hole and one white hole, so it is
-    a free circle with exactly one collision pair: neither direction of travel.
-  \item Corresponding leaves are related by global orientation reversal.
+  \item $q(\mathrm{DOG})=q(\mathrm{BEAR})$, and likewise for the primed
+    leaves.  Their collision joints occur at different source crossings, so
+    they are distinct source-retaining states.  Equating their values requires
+    an additional hypothesis on the leaf evaluation.
+  \item SHARK has the underlying boundary connectivity of the crossing-free
+    side.  It still carries the original source and compatible smoothing
+    joints; it is not that new source.
+  \item CAT contains a closed \emph{edge circle} with one black hole and one
+    white hole.  It is created from source darts, not a free circle of the
+    source.  The cyclic colour word $[\bullet\circ]$ alone records no coherent
+    clockwise/counterclockwise direction.
+  \item Corresponding descriptions are exchanged by reversing all inherited
+    arrows, with no relabelling of the boundary points.
 \end{itemize}
 
 \begin{definition}[Global orientation reversal]
 \label{def:global-orientation-reversal}
-Write $\rho$ for the operation that reverses every arrow of a decorated trace:
+Write $\rho$ for reversal of every inherited arrow, keeping source dart names,
+pairings and over/under data fixed.  On component notation,
 \[
-  \rho([a,b]) = [a',b'], \qquad
-  \rho(\bullet) = \circ, \qquad
-  \rho(\circ) = \bullet, \qquad
-  \rho([+]) = [-] .
+ \rho([a,b])=[a',b'],\quad
+ \rho(\bullet)=\circ,\quad \rho(\circ)=\bullet,\quad
+ \rho([+])=[-].
 \]
 \end{definition}
 
-This is not traversal reversal.  $\rho$ changes the arrows, so it changes which
-joints are collisions and which ends agree; the reversal of
-\cref{sec:traversal-reversal} changes only the direction in which the trace is
-read, and is invisible to $F$ by \cref{sec:traversal-reversal}.  Applying
-$\rho$ to every node of the $\Omega_{2a}$ tree, with the crossing order held
-fixed, reproduces the $\Omega_{2b}$ tree, so the two trees are one calculation
-done twice.  Reversing both strands also preserves the crossing signs and the
-$A$/$B$ designations, which is why the shape of the two trees is the same.
+Unlike traversal reversal, $\rho$ changes arrows rather than their
+representation.  It preserves whether a joint is a collision, and exchanges
+its black/white type when it is one.  It also preserves crossing signs,
+because both participating arrows reverse, and preserves A/B designations.
+Thus $\rho^2=\mathrm{id}$ and $\rho$ commutes with each smoothing: the
+pairings are the same and arrow reversal may be performed before or after
+choosing them.  It carries the entire first tree to the second, up to the
+traversal conventions used to write their components.
 
-\begin{proposition}[The Seifert leaf is the crossing-free side]
+\begin{proposition}[The Seifert leaf has the crossing-free connectivity]
 \label{prop:seifert-leaf-is-crossing-free}
-For a coherently oriented $R2$ pair, the Seifert state is isotopic relative to
-the boundary to the crossing-free side of the move.
+For the parallel-oriented R2 pair displayed above, forgetting the source
+scaffolding and compatible joints of its Seifert leaf gives the crossing-free
+side up to oriented planar isotopy relative to the boundary.
 \end{proposition}
+\begin{proof}
+The compatible smoothing is $I$ at both crossings in
+\cref{thm:r2-identity-leaf}.  Its underlying tangle is therefore $II=I$,
+with the same boundary arrows and no closed circle.  Straighten the two
+crossing-free arcs inside the bigon neighbourhood.
+\end{proof}
 
-This holds for both orientations and gives an independent check on the two
-trees above: the leaf with no collisions must be the trace the move replaces,
-and in both trees it is.
+For antiparallel strands the Seifert leaf is instead $EE$ and contains a
+circle.  The proposition neither covers that case nor erases retained
+source data in the parallel case.
 
-\subsection{The two sides of R2 are not identified}
-
-The two trees have the same shape, but their Seifert leaves are not the same
-trace, and this is the point at which the two orientations stop being
-interchangeable.  Fix the boundary pseudo-vertices as part of the coordinate
-system of the disc.  Then
+\subsection{The two oriented boundaries are not identified}
 
 \begin{center}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Port & SHARK & SHARK$'$ \\
 \midrule
-$a$ & incoming & outgoing \\
-$b$ & outgoing & incoming \\
-$c$ & outgoing & incoming \\
-$d$ & incoming & outgoing \\
+$a$ & enters disk & leaves disk \\
+$b$ & leaves disk & enters disk \\
+$c$ & leaves disk & enters disk \\
+$d$ & enters disk & leaves disk \\
 \bottomrule
 \end{tabular}
 \end{center}
+These are disk-relative directions.  The code's vertex-relative
+\texttt{incoming} bit at a boundary pseudo-vertex has the opposite reading.
 
 \begin{proposition}
 \label{prop:incidence-orientation-invariant}
-The assignment of incoming and outgoing orientations to fixed boundary
-pseudo-vertices is invariant under oriented Reidemeister moves and under
+The assignment of entering and leaving directions to fixed boundary points
+is invariant under oriented Reidemeister moves in the interior and oriented
 ambient isotopy relative to the boundary.
 \end{proposition}
+\begin{proof}
+Interior moves do not meet the endpoints.  An isotopy transports each oriented
+arc end continuously while fixing its endpoint; it cannot exchange the
+initial and terminal end of that oriented arc.
+\end{proof}
 
-Consequently SHARK and SHARK$'$ are inequivalent as oriented tangles relative
-to their boundary.  What that licenses is worth stating carefully, because the
-permitted conclusion is weaker than the tempting one:
-\[
-  F(\mathrm{SHARK}) \ne F(\mathrm{SHARK}')
-\]
-is permissible and is not required.  So the two $R2$ requirements remain
-potentially independent, and there is no topological justification for
-identifying their right-hand sides under the present boundary conventions.
-Whether an evaluation does identify them is then a property of that evaluation
-and not a consequence of the move.
+Consequently SHARK and SHARK$'$ are inequivalent as ordinary oriented tangles
+relative to the fixed boundary, even after forgetting source data.
+Their values may differ; topology does not require that they differ.  The
+two R2 equations must therefore be imposed in their respective boundary types.
+Global reversal alone does not make either equation redundant.
 
 \subsection{The parenthesized R2 equations}
 \label{subsec:parenthesized-r2}
 
-Writing the leaves of \cref{subsec:the-two-r2-trees} as values, the recursion
-of \cref{sec:recursive-hypothesis} reads the tree off node by node.  For
-$\Omega_{2a}$, with the two upper nodes folded first,
+Let $l,d,b,s$ be the full leaf values of CAT, DOG, BEAR and SHARK, and let
+$t$ be the value of the actual crossing-free target.  Use primes for the
+second tree.  To read the $R$-first display correctly, define
 \[
-  F(\Omega_{2a})
-  =
-  \bigl(\mathrm{CAT} \star \mathrm{DOG}\bigr)
-  \star
-  \bigl(\mathrm{BEAR} \star \mathrm{SHARK}\bigr),
+ x\star_i y=
+ \begin{cases}
+   x\star y,& R\text{ is }A\text{ at crossing }i,\\
+   y\star x,& R\text{ is }B\text{ at crossing }i.
+ \end{cases}
 \]
-and \cref{prop:seifert-leaf-is-crossing-free} supplies the right-hand side, so
-the requirement is
-\begin{equation}
+This is notation for $\star$ with the necessary operand order, not an
+extra operation chosen independently.  The two requirements read
+\begin{align}
 \label{eq:r2a-parenthesized}
-  \bigl(\mathrm{CAT} \star \mathrm{DOG}\bigr)
-  \star
-  \bigl(\mathrm{BEAR} \star \mathrm{SHARK}\bigr)
-  =
-  \mathrm{SHARK} .
-\end{equation}
-For $\Omega_{2b}$ the same argument gives
-\begin{equation}
+ (l\star_2 d)\star_1(b\star_2 s)&=t,\\
 \label{eq:r2b-parenthesized}
-  \bigl(\mathrm{CAT}' \star \mathrm{DOG}'\bigr)
-  \star
-  \bigl(\mathrm{BEAR}' \star \mathrm{SHARK}'\bigr)
-  =
-  \mathrm{SHARK}' .
-\end{equation}
-No algebraic property of $\star$ has been used: the two equations are the
-recursion applied to the two trees, and nothing else.
+ (l'\star_2 d')\star_1(b'\star_2 s')&=t'.
+\end{align}
+The same $\star_i$ apply to the second root because global reversal preserves
+A/B.  Without these order corrections the $R$-first table cannot be folded
+by the original $\star$.
 
-Because DOG and BEAR are the same value, each equation involves only three
-distinct leaves, one of which occurs twice.  Writing $M$ for that value and
-$L$ for the CAT value, \cref{eq:r2a-parenthesized} becomes an equation in
-$L$, $M$ and SHARK alone:
+Equivalently, in actual $AA,AB,BA,BB$ order, with values $v_{AA}$ and so on,
 \[
-  (L \star M) \star (M \star \mathrm{SHARK}) = \mathrm{SHARK} .
+ (v_{AA}\star v_{AB})\star(v_{BA}\star v_{BB})=t,
 \]
-The two crossings of an $R2$ pair have opposite signs, so the
-orientation-compatible smoothing switches $A$/$B$ designation between them, and
-the assignment of the four leaves to the four positions therefore depends on
-the $A$/$B$ convention.  The reference calculation records the alternatives
-\[
-  (M \star L) \star (\mathrm{SHARK} \star M) = \mathrm{SHARK},
-  \qquad
-  (M \star \mathrm{SHARK}) \star (L \star M) = \mathrm{SHARK},
-\]
-and the choice between them is the one item of this section that has not been
-verified against the implementation.  Nothing above depends on it: the shape
-$(\cdot \star \cdot) \star (\cdot \star \cdot)$ and the identity of the
-right-hand side are settled, and only the seating of the leaves is not.
+and a separate primed equation holds.  These equations use only recursion.
+If a leaf evaluation factors through $q$, it identifies $d=b$.  If it also
+identifies the source-retaining $PP$ leaf with the new target, it gives $s=t$.
+Only under both additional hypotheses may the equation be reduced to three
+constants and interpreted as a fixed-point equation in the corresponding
+leaf position; see \cref{subsec:r2-fixed-point}.
 
+The exact adapter from the hand-drawn ports to the software A/B choices is
+still to be checked.  The geometric $I/E$ checker below does not perform that
+check.  In a noncommutative algebra this is a substantive unresolved convention;
+it cannot be bypassed by treating the displayed $R/P$ order as A/B order.
 
 \subsection{R2 invariance for a tree functional}
 
@@ -391,7 +374,8 @@ These are not a general geometric R2 deletion or invariance theorem.
 \subsection{What R2 leaves to R3}
 
 For the bracket weights, R2 forces the circle value
-$\delta=-(A^2+A^{-2})$.  The R3 difference in the next section vanishes
+$\delta=-(A^2+A^{-2})$.  The R3 difference in
+\cref{sec:r3-and-smoothing} vanishes
 at that same value.  The relation is between evaluations, not an
 identification of the decorated state families.
 

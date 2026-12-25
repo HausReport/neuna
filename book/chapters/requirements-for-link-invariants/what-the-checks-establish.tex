@@ -39,3 +39,24 @@ fixed-boundary decorated R3 comparison remain open.  The bracket calculations
 explain the classical invariant, while the current Lean results establish
 the arithmetic and structural statements they actually state.  They do not
 supply a general geometric Reidemeister-invariance theorem.
+
+The algebraic results in \cref{sec:recursive-evaluation-algebra} are ordinary
+mathematical arguments, not Lean formalizations.  The finite checker
+\nolinkurl{book/code/recursive_algebra_check.py} verifies the mod-five example,
+its divisions, and finite instances of the affine-fold formula including a
+nonzero affine constant.  It does not establish a tangle invariant.  The
+A/B adapter for the two hand-derived R2 trees, factorisation through their
+compressed observations, and compatibility with arbitrary exteriors remain
+separate obligations.
+
+The numerical-tree results in
+\cref{sec:numerical-tree-information,sec:wt-rosetta,sec:wt-circles,sec:wt-mutation}
+concern the explicitly specified observations, not arbitrary decorated trees.
+Their graph calculations are checked by
+\nolinkurl{book/code/trace_information_check.py}; the general information
+barrier, writhe formulas, circle-deletion argument and mutation argument are
+mathematical proofs in the text.  Noninvertible knots, the mutant example and
+Suwara's overcrossing-index result are cited classical inputs.  The augmented
+Conway/Kinoshita--Terasaka record comparison in
+\cref{prob:augmented-mutation-record} remains open, and no new Lean
+formalization or complete invariant is asserted.

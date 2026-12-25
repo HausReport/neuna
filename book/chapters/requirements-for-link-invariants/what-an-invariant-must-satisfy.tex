@@ -63,23 +63,22 @@ under which such a normalization works.\par}
 
 \begin{remark}[What the three moves ask for]
 \label{rem:three-shapes}
-The moves are usually listed together, as though one statement covered all
-three.  The list below is the summary this chapter is built to justify, and
-it is worth keeping in view while reading the individual sections.
+Each local tree has one level per resolved crossing.  The following table
+records the size of the calculation and the comparison it requires.
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
-move & crossings & what it selects \\
+move & leaves & comparison \\
 \midrule
-R1 & one & a child of a two-leaf tree \\
-R2 & two & identity connectivity among four leaves \\
-R3 & three & no leaf; a cancellation between two families \\
+R1 & two & curl-free target \\
+R2 & four & bigon-free target \\
+R3 & eight on each side & the two trigon configurations \\
 \bottomrule
 \end{tabular}
 \end{center}
-The pattern is not a matter of taste.  It follows from the number of
-crossings and from the fact that a smoothing tree has one more level for each
-crossing it resolves.
+The target is not automatically a source-retaining leaf.  A cancellation
+between state families is a way the bracket meets the requirements, not a
+necessary algebraic form for every possible functional.
 \end{remark}
 
 There is a second counting question, separate from the shape of each

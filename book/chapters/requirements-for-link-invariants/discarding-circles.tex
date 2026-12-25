@@ -1,0 +1,92 @@
+% !TeX root = ../../main.tex
+\section{The Cost of Discarding a Circle}
+\label{sec:wt-circles}
+The two oriented drawings of an isolated round circle represent
+isotopic oriented unknots. Rotate the circle through a half-turn about
+a diameter in a small ball disjoint from the rest of the link.
+This tells us why a final invariant of ordinary oriented links must
+agree on these drawings. It gives no reason to delete the component.
+
+Call a collision-free circle \emph{clean} and let $c_0$ count such circles. To test the stronger proposal
+that such circles should make no contribution, put
+\[
+                       f_{\rm del}=2^{c-c_0}3^q.
+\]
+\begin{theorem}[An obstruction from R1 alone]
+\label{thm:deleting-clean-circles}
+Suppose a link evaluation uses $f_{\rm del}$ at the leaves, one fixed
+binary operation at every internal node, and is invariant under R1.
+Then both trefoils have the value of the unknot.
+\end{theorem}
+\begin{proof}
+Compare the closure of the two-strand braid with three positive
+crossings to three disjoint unknots each carrying one positive curl.
+In each diagram all three crossings have the same sign. Corresponding
+$A/B$ addresses therefore have the same number $k$ of $R$ choices.
+
+On the braid, $P$ continues the two strands in parallel and $R$ pairs
+the upper ends together and the lower ends together. If $k>0$, the
+intervals between successive $R$ choices in cyclic order each give
+one circle with a collision pair. This includes the interval through
+the braid closure. If $k=0$ there are two clean circles. On the curled
+unlink each $R$ gives one marked circle and each $P$ gives two clean
+circles. The calculation is as follows.
+\begin{center}
+\begin{tabular}{@{}ccccr@{}}
+\toprule
+$k$ & Trefoil $(c,c_0)$ & Curled unlink $(c,c_0)$ & $q$ & Both values\\
+\midrule
+0 & $(2,2)$ & $(6,6)$ & 0 & 1\\
+1 & $(1,0)$ & $(5,4)$ & 2 & 18\\
+2 & $(2,0)$ & $(4,2)$ & 4 & 324\\
+3 & $(3,0)$ & $(3,0)$ & 6 & 5832\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both trees have the same value $18^k$ at each corresponding leaf.
+The roots agree. Remove the three curls by R1. The crossing-free
+three-component unlink and the crossing-free unknot both evaluate
+to $1$. Repeating the comparison with three negative crossings and
+three negative curls proves the other case.
+\end{proof}
+
+This compares addressed leaves, so no associativity, commutativity,
+mediality or cancellation was used.  The hypothesis includes the rule that
+a singleton tree is evaluated by its leaf value.
+The total linking number is zero throughout. Even a correction
+depending on writhe gives the same correction to each member of
+each comparison pair. With $f_0$ restored, seven of the eight leaf
+pairs differ. Whether the roots differ is a separate question.
+
+\subsection{A containment tree at each leaf}
+After separating the smoothing joints geometrically, every completely
+smoothed component of a closed diagram is a simple
+closed plane curve. Two such curves have disjoint interiors or one
+contains the other. Join each circle to its immediate enclosing circle,
+using the exterior as parent when there is none. This gives an
+unordered rooted tree, as in \cref{subsec:tree-duals-and-circle-nesting}. Its non-root vertices can record $+$ or $-$ for collision-free circles,
+and positive collision-pair counts for marked ones.  This observation still
+forgets source locations and associations.
+\input{figures/trace-containment-examples}
+
+Counting strict containment pairs gives $\eta=0,2,3$ respectively; see
+\cref{fig:trace-containment-examples}.
+The unmarked circles in all three examples represent the same unlink.
+
+\textit{An experiment with the trefoil.}
+Choose a small segment of an oriented trefoil. Put a curl on each
+side of the segment in separate drawings, choosing the overpasses so
+the two curls have the same sign. First fix a smoothing of the old
+crossings. The segment now belongs to a Jordan curve. In the $P$
+child of the new curl its small circle lies inside that curve in one
+drawing and outside it in the other. The two containment counts
+differ by one. Other enclosing circles contain both small circles
+in the respective drawings. The new circles also have opposite
+orientations. A test of nesting must control for this second change.
+
+Working from the innermost circles outwards removes nesting for
+ordinary unlinks by spatial isotopy. Whether to forget it at
+collision-bearing leaves remains open. The curl experiment requires
+agreement of the final answers, even when the two lists of primitive
+values differ.
+

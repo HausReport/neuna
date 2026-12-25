@@ -46,3 +46,37 @@ on the isolated tangle, and to leave the exterior out of the calculation,
 depends on properties of $F$ that have not been assumed: it is a question
 about the compatibility of the three compositions listed in
 \cref{sec:three-spaces}, and not a question the moves can settle on their own.
+
+\subsection{Fixed ports and variable angles}
+\label{subsec:boundary-angular-freedom}
+
+We fix the boundary point positions and their disk-relative entering/leaving
+directions, not their tangent angles or a collar of terminal segments.
+These conditions are progressively stronger:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Fixed boundary data & Remaining freedom \\
+\midrule
+cyclic order & endpoint positions can slide \\
+point positions & incident angles can vary \\
+positions and tangents & terminal shapes can vary \\
+whole collar & terminal segments are prescribed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a smooth transverse arc end, parameterise from the boundary into the disk
+and measure its tangent angle $\phi$ from the inward normal.  Then
+$-\pi/2<\phi<\pi/2$.  This is an inward geometric parameterisation, which
+need not agree with the inherited arrow.  Its angle can be changed to any
+other value in that interval by an isotopy fixing the boundary pointwise and
+supported in a small neighbourhood of that endpoint.
+Indeed choose a half-disk meeting only this arc end, interpolate its initial
+segment through inward transverse arcs, and keep its exit segment fixed.
+A local isotopy extension supplies an ambient isotopy of the half-disk.
+No crossing or other endpoint is involved.  Tame tangles admit smooth or
+piecewise-linear representatives for this argument; tameness does not assert
+that every chosen representative has a tangent.  The angular freedom changes
+no endpoint incidence orientation, as formalised in
+\cref{prop:incidence-orientation-invariant}.

@@ -26,7 +26,8 @@ value on a crossing-free diagram depends on how many circles it contains.
 
 \begin{definition}
 \label{def:leaf-evaluation}
-Let $\mathcal D_0$ denote the collection of crossing-free decorated diagrams
+Let $\mathcal D_0$ denote the collection of complete decorated traces
+(including crossing-free source diagrams)
 and define the \emph{leaf evaluation}
 \[
   f \colon \mathcal D_0 \longrightarrow X, \qquad
@@ -35,12 +36,12 @@ and define the \emph{leaf evaluation}
 \end{definition}
 
 With this name the hypothesis of \cref{sec:recursive-hypothesis} becomes a
-single recursion on the number of crossings of $D$:
+single recursion on the number of unresolved crossings of $D$:
 \[
   F(\mathcal T(D))
   =
   \begin{cases}
-    f(D), & D \text{ crossing-free}, \\[2pt]
+    f(D), & D \text{ has no unresolved crossings}, \\[2pt]
     F(\mathcal T(D_A)) \star F(\mathcal T(D_B)), & \text{otherwise},
   \end{cases}
 \]
@@ -53,13 +54,13 @@ base of a construction of $F$.  Read the other way round it is stronger and
 more useful.  The hypothesis is that $F \circ \mathcal T$ is \emph{obtained by
 folding}; $f$ is the name of the factor that folding leaves free.  Spelled
 out: there is a fold, the fold is determined by $f$ and $\star$, and $f$ is
-the restriction of $F \circ \mathcal T$ to the crossing-free diagrams.  A
+the restriction of $F \circ \mathcal T$ to complete decorated traces.  A
 reader who takes the definition for a construction will believe that $F$ has
 been specified, when all that has been specified is the shape of the
 specification.
 \end{remark}
 
-What is left free is genuinely free.  Nothing above constrains $f$: it may
+Before invariance conditions are imposed, the recursion leaves $f$ free: it may
 send two crossing-free diagrams to any two elements of $X$, including the same
 one.  Which equivalences on $\mathcal D_0$ a leaf evaluation should respect is
 therefore a further decision and not a consequence, and it is the decision
@@ -71,8 +72,8 @@ about it.
 \subsection{The algebra of terms}
 \label{subsec:algebra-of-terms}
 
-The recursion has a standard reading.  Regard each crossing-free decorated
-diagram as supplying a nullary operation, that is to say a constant symbol,
+The recursion has a standard reading.  Regard each complete decorated
+trace as supplying a nullary operation, that is to say a constant symbol,
 and $\star$ as supplying a binary operation.  A smoothing tree is then a
 \emph{term} in this language, and $F \circ \mathcal T$ is the value of that
 term in the algebra $\bigl(X, \star, \{f(D)\}_{D \in \mathcal D_0}\bigr)$.

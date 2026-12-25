@@ -2,19 +2,20 @@
 \section{R3 and Smoothing}
 \label{sec:r3-and-smoothing}
 
-The first two moves each selected something.  At a curl the collision count
-picked one child of a two-leaf tree, and at an R2 pair it picked the unique
-collision-free leaf of a four-leaf tree.  The third move does not select
-anything.  It has three crossings, so its tree has eight leaves, and the
-equality that R3 requires relates two families of leaves rather than two
-nodes of one tree.
+The R1 calculation identifies which child has the curl-free underlying
+connectivity.  The R2 calculation shows why collision count alone does not
+identify the move target: its identity-connectivity leaf can have zero or
+four collisions.  R3 compares two three-crossing trees, each with eight
+leaves, and again requires equality of the full evaluations rather than
+selection of a decorated leaf.
 
-That difference is the reason this section exists separately from the two
-before it.  It is also the reason for a warning.  R3 is often described as a
-symmetry of the state cube, and that description is wrong in a way that
-matters: it suggests that the two sides of the move can be matched leaf by
-leaf, and they cannot.  What matches is a family against a family, and the
-match is only completed by the circle relation that R2 supplies.
+That difference separates this calculation from the R1 and R2 analyses.
+A proposed symmetry of state cubes must specify which
+decorations and boundary labels it preserves; no general fixed-boundary
+decorated correspondence is established here.  The bracket comparison below
+instead equates two state sums, using the circle relation supplied by R2.
+That cancellation is an evaluation identity, not an identification of the
+underlying decorated families.
 
 \subsection{The local picture}
 \label{subsec:r3-local-picture}
@@ -35,8 +36,9 @@ The triangle is the R3 analogue of the R1 monogon and the R2 bigon: it is the
 local face that names the configuration.  The monogon names a curl, the bigon
 names a pair of crossings through which the same two strands pass twice, and
 the trigon names the three crossings that the move rearranges.  The analogy
-stops there, because the first two faces support a collision count and the
-third does not.
+does not identify the required evaluations: collision counts at all three
+types of neighbourhood leave boundary connectivity and retained decorations
+to be compared separately.
 
 \subsection{The marked trigon}
 \label{subsec:marked-trigon}
@@ -85,21 +87,26 @@ this section would otherwise leave open, and it shows that the difference
 between the two trees is far more concentrated than the count suggests.
 
 Fix the all-positive configuration of \cref{subsec:two-economies}: all three
-strands directed downward, all three crossings positive.  Write $A$ for the
-smoothing that pairs the two upper ports and the two lower ports, and $B$ for
-the one that lets both strands pass through; in this downward picture those are
-the horizontal and the vertical smoothing respectively.  A state is determined
-by the set of crossings smoothed with $A$, and the word determines which pair of positions each crossing
-involves: $\sigma_1\sigma_2\sigma_1$ uses positions $(1,2,1)$ and
+strands directed downward, all three crossings positive.  Write $I$ for the
+through pairing and $E$ for the upper cup and lower cap.  These are geometric
+tile names, not additional smoothing instructions.  In the signed convention
+of \cref{thm:extreme-leaves-writhe}, the compatible $I$ choice is $A$ and the
+incompatible $E$ choice is $B$.  A local port-frame adapter must respect that
+convention rather than identify ``upper'' in two different frames.
+
+Index the following geometric table by the set of crossings using $E$.
+The word determines the positions involved:
+$\sigma_1\sigma_2\sigma_1$ uses $(1,2,1)$ and
 $\sigma_2\sigma_1\sigma_2$ uses $(2,1,2)$.
 
 Two facts make the enumeration mechanical.
 
 \emph{Connectivity.}  A state resolves to a crossing-free tangle in the disk,
-and two such tangles are the same object exactly when they have the same
-connectivity.  Writing $E_i$ for the cup-cap on positions $i$ and $i+1$ and
+and the skein calculation explicitly forgets source data, arrows, joints
+and nesting.  A matching and the number of closed circles then determine
+the reduced term, rather than the full decorated object.  Writing $E_i$ for the cup-cap on positions $i$ and $i+1$ and
 identities as in \cref{sec:kauffman-bracket}, the resolution of a state is the
-product of $E_i$ over the crossings smoothed with $A$, reduced by
+product of $E_i$ over the crossings using the $E$ pairing, reduced by
 $E_i^2=\delta E_i$ and the two collapse identities.  A $\delta$ in the reduced
 form records a closed circle; the remaining basis word records the
 connectivity.
@@ -110,10 +117,11 @@ by \cref{lem:r2-local-collision}.  In the all-positive all-downward
 configuration the same choice is the collision-free one at all three crossings,
 and the reason is co-orientation rather than positivity.  When both strands at
 a crossing point downward, both upper ports carry the same inherited
-orientation and both lower ports carry the other, so the $B$ smoothing
-joins an upper port to a lower one while the $A$ smoothing joins two
-ports of the same sign.  The sign of the crossing plays no part.  So the
-collision count of a state is twice the number of its $A$ smoothings,
+orientation and both lower ports carry the other, so the $I$ pairing
+joins an upper port to a lower one while the $E$ pairing joins two
+ports with the same inherited direction.  This test concerns the geometric
+pairing; identifying its A/B instruction also uses the crossing convention.
+The collision count is therefore twice the number of $E$ choices,
 and it is constant on the set of states with a given number of them.
 
 The general rule behind the sentence is worth recording, since the book will
@@ -127,7 +135,7 @@ a port records only whether the strand enters or leaves the crossing there.
 \centering
 \begin{tabular}{@{}lccl@{}}
 \toprule
-$A$ at & $\sigma_1\sigma_2\sigma_1$ & $\sigma_2\sigma_1\sigma_2$ & collisions \\
+$E$ at & $\sigma_1\sigma_2\sigma_1$ & $\sigma_2\sigma_1\sigma_2$ & collisions \\
 \midrule
 none            & $I$              & $I$              & $0$ \\
 first           & $E_1$            & $E_2$            & $2$ \\
@@ -145,8 +153,7 @@ not of the side.}
 \label{tab:r3-leaves}
 \end{table}
 
-Now sum each side stratum by stratum, weighting a state with $k$ $A$
-smoothings by $a^{3-k}b^k$:
+Now sum each side stratum by stratum, weighting a state with $k$ cup-cap choices by $a^{3-k}b^k$:
 \begin{align}
 k=0:\quad & I &&\text{versus}&& I, \\
 k=1:\quad & 2E_1+E_2 &&\text{versus}&& E_1+2E_2, \\
@@ -177,20 +184,20 @@ in \cref{tab:r3-leaves}.  Six of the eight rows pair across the two sides with
 the \emph{same} reduced element --- the two middle rows cancel against each
 other, since $E_1E_2$ and $E_2E_1$ each occur once on each side, merely at
 different positions.  What survives is the imbalance in the three rows where
-the $A$ smoothing sits at a position that appears twice in one word and
+the $E$ pairing sits at a position that appears twice in one word and
 once in the other: the ends of $\sigma_1\sigma_2\sigma_1$ are both position
 $1$, while the ends of $\sigma_2\sigma_1\sigma_2$ are both position $2$.  Every
 formula in \eqref{eq:r3-graded-difference} is a count of that imbalance.
 \end{remark}
 
-\begin{remark}[Where a collision-sensitive functional enters]
+\begin{remark}[Collision-sensitive functionals]
 \label{rem:r3-collision-sensitive-entry}
 \Cref{tab:r3-leaves} is a classification of connectivity, and the collision
 column only stratifies.  Two consequences follow for a functional that sees
 more than connectivity.
 
 First, the collision count refines nothing inside a stratum: it is a function
-of the number of $A$ smoothings, so it separates the four strata and
+of the number of $E$ choices, so it separates the four strata and
 nothing finer.  A functional whose only collision data are counts behaves, on
 this configuration, like one that sees the weight $b$ and not the leaves.
 
@@ -246,9 +253,9 @@ lower ports \(s_0,s_1\), indexed left and right.  Both strands point downward,
 so both upper ports carry one inherited orientation and both lower ports the
 other.  The two smoothings therefore have joints
 \[
-    V:\ n_0s_0,\ n_1s_1 \ \text{(collision-free)},
+    I:\ n_0s_0,\ n_1s_1 \ \text{(collision-free)},
     \qquad
-    H:\ n_0n_1,\ s_0s_1 \ \text{(both collisions)} .
+    E:\ n_0n_1,\ s_0s_1 \ \text{(both collisions)} .
 \]
 
 \emph{Code.}  A trace is a sorted, bracketed list of words, one per arc, in the
@@ -261,11 +268,11 @@ code that the notation forces, since a boundary label takes a digit suffix and
 \(a\) followed by \(1{:}n_0s_0\) would read as the label \(a1\).
 
 The two \(E_1\) leaves of \(\sigma_1\sigma_2\sigma_1\) then read
-\begin{flushleft}\ttfamily
-H at crossing 1:\\
-[[a *1:n0n1 b],[c 2:n1s1 d],[e 3:n1s1 2:n0s0 *1:s0s1 3:n0s0 f]]\\[2pt]
-H at crossing 3:\\
-[[a 1:n0s0 *3:n0n1 2:n0s0 1:n1s1 b],[c 2:n1s1 d],[e *3:s0s1 f]]
+\begin{flushleft}\small\ttfamily
+E at crossing 1:\par
+\noindent [[a *1:n0n1 b],[c 2:n1s1 d],[e 3:n1s1 2:n0s0 *1:s0s1 3:n0s0 f]]\par\smallskip
+E at crossing 3:\par
+\noindent [[a 1:n0s0 *3:n0n1 2:n0s0 1:n1s1 b],[c 2:n1s1 d],[e *3:s0s1 f]]
 \end{flushleft}
 Both have three arcs, connectivity \(E_1\), and two collisions.  They differ in
 which crossing supplies the cup and the cap, and in how the cup arc is routed
@@ -274,10 +281,10 @@ than the classification of \cref{tab:r3-leaves}.
 
 \begin{remark}[What the distribution adds to the count]
 \label{rem:r3-distribution}
-The collision count is \(2\cdot\#A\), so it is constant on every set of leaves
-with the same number of $A$ smoothings.  The number of
+The collision count is \(2\cdot\#E\), so it is constant on every set of leaves
+with the same number of cup-cap choices.  The number of
 \emph{collision-bearing arcs} is not: it is \(0\), \(2\) and \(3\) for zero, one
-and two or more $A$ smoothings.  Two leaves can therefore agree in
+and two or more cup-cap choices.  Two leaves can therefore agree in
 connectivity, in circle count and in collision count, and still differ in where
 their collisions sit.  That difference is what a joint-level functional sees,
 and is the reason to retain located joints rather than their count alone.
@@ -288,11 +295,13 @@ and is the reason to retain located joints rather than their count alone.
 For a fixed source diagram the smoothing state already identifies the trace, so
 the code is not an identifier.  Its role is presentation: it makes the joints
 and their placement visible, and it allows leaves of the two trees to be
-compared line by line.  That is why it should be optimised for legibility ---
+compared word by word.  That is why it should be optimised for legibility ---
 canonical boundary order, one word per arc, joints marked in place --- rather
 than for minimality.
 \end{remark}
 
+The standalone checker uses $I/E$ to select these geometric pairings; its
+trace words retain the same located joints independently of branch names.
 The codes generated by
 \texttt{book/\allowbreak code/\allowbreak r3\_trace\_codes.\allowbreak py}
 are a computational presentation of a fixed source and its smoothing choices.

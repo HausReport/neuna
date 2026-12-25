@@ -16,18 +16,41 @@ invariance}.  It does not include R1.  A fixed tangle boundary does not change
 this distinction: a curl supported away from that boundary still changes
 writhe by one while preserving the boundary pairing.
 
-There is a conditional normalization, not a universal repair for an arbitrary
-functional.  Suppose $G$ is regular-isotopy invariant and a positive curl
-multiplies its value by a fixed unit $r$, while a negative curl multiplies it
-by $r^{-1}$.  Then
+\subsection{Equivariance before invariance}
+
+A raw evaluation $G$ need not itself be R1-invariant.  Instead a curl may act
+by a fixed permutation $T$ of its value set.  This allows a normalization
+without initially assuming an additive group, ring or scalar action.
+
+\begin{proposition}[Writhe correction by a permutation]
+\label{prop:permutation-writhe-correction}
+Suppose $G$ is independent of crossing order and planar isotopy, is unchanged
+by $\Omega_{2a}$ and $\Omega_{3a}$ in every exterior, and each addition of
+Polyak's curls $\Omega_{1a},\Omega_{1b}$ acts by the same permutation $T$.
+Then
 \[
- \widehat G(D)=r^{-w(D)}G(D)
+ F(D)=T^{-w(D)}\bigl(G(D)\bigr)
 \]
-is unchanged by either curl and by R2 and R3.  The factors cancel locally;
-for a tangle-valued $G$ the same calculation applies whenever the curl acts by
-these scalars.  A functional with a more complicated R1 defect need not admit
-this normalization.  Recording a framing instead retains information that
-ordinary ambient isotopy forgets.
+is an invariant of oriented links.
+\end{proposition}
+\begin{proof}
+Both specified curl additions increase writhe by one, although their changes
+to rotation number are opposite \cite[discussion before Lemma~3.1]{polyak2010minimal}.
+At either curl $T^{-w(D)-1}(T(G(D)))=T^{-w(D)}(G(D))$.  Removal uses
+$T^{-1}$.  The other two generators preserve writhe and $G$, so apply
+\cref{thm:polyak-generating} to $F$.
+\end{proof}
+
+All hypotheses concern moves in context.  Two isolated curl calculations do
+not establish them.  In particular the intermediate curls used to generate
+other R2 moves must obey the same rule on every strand and in every exterior.
+One may instead assume regular-isotopy invariance and curl actions $T,T^{-1}$
+for all oriented positive and negative curls; the same proof then applies
+directly to all three move types.
+
+Scalar normalization is the special case $T(x)=rx$ for a fixed unit $r$.
+A general R1 defect need not admit any such uniform permutation.  Recording
+a framing instead retains information that ambient isotopy forgets.
 
 For the bracket, put $\delta=-A^2-A^{-2}$ and normalize the unknot to one.
 The positive and negative curl factors are, respectively,

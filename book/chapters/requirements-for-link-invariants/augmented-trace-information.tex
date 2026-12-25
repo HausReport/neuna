@@ -1,0 +1,119 @@
+% !TeX root = ../../main.tex
+\section{Keeping the Individual Circles}
+\label{sec:wt-extended}
+The four-port lemma fixes the matching as a set. It can still exchange
+the two arcs. This small distinction suggests an experiment before we
+choose a new algebra.
+
+\subsection{Moving a collision pair}
+Take ports $a,b,c,d$ clockwise from $a$ at nine o'clock. Inside the disk
+draw disjoint arcs $a\to b$ and $d\to c$. Outside, connect $b\to d$
+and $c\to a$ with one crossing. The result is one knot component; the numerical distribution below is
+checked directly from its source walks.
+Put one curl on the interior arc $ab$ and a second on the exterior
+arc just after $b$. Rotate the interior through a half-turn in the
+plane \emph{and reverse both interior strand orientations}.  Its curl moves
+to the arc $dc$.  The reversal is essential: rotation alone exchanges
+entering and leaving ports and would not match the fixed exterior.
+
+Smooth both curls incompatibly and the exterior crossing compatibly.
+The exterior now joins $b$ to $a$ and $c$ to $d$. Record the number
+of collision pairs on each closed component.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Pair counts & $c$ & $q$ & $f_0$ & Marked circles\\
+\midrule
+Before & $(2,0)$ & 2 & 4 & 324 & 1\\
+After  & $(1,1)$ & 2 & 4 & 324 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus even the number of circles carrying collisions can change at a
+corresponding state. There is a catch. Removing the two curls on
+either side leaves a one-crossing unknot. This example tests the
+sensitivity of the encoding and, at the same time, the need for a
+final evaluation to discard some of that information.
+
+\subsection{An augmented arithmetic record}
+\label{subsec:augmented-arithmetic-record}
+For a closed oriented link diagram $D$ with a chosen exterior face
+and a completely smoothed state $s$, put
+\[
+ \boxed{E_D(s)=2^c3^q5^{\eta}7^p11^{\ell(D)}13^h17^m.}
+\]
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Prime & Exponent & Data recorded\\
+\midrule
+2 & $c$ & All closed components of the trace\\
+3 & $q$ & Total collisions\\
+5 & $\eta$ & Strict containment pairs\\
+7 & $p$ & Counterclockwise collision-free circles\\
+11 & $\ell(D)$ & Total linking number of the original link\\
+13 & $h$ & Circles carrying collisions\\
+17 & $m$ & Clockwise collision-free circles\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\eta$ counts ordered pairs of distinct circles with one strictly
+inside the other in the plane; it is not the crossing count.  The chosen
+exterior face is needed to interpret containment and circle direction.
+For a closed trace $c=p+h+m$. Retaining the redundant exponent lets
+us project directly to the old record. If $\nu_r$ denotes the exponent
+of the prime $r$ in a positive rational number, then
+\[
+                f_0=2^{\nu_2(E_D(s))}3^{\nu_3(E_D(s))}.
+\]
+Unique prime factorisation makes this a lossless encoding of the listed
+statistics into a positive rational number, not a lossless encoding of a
+complete decorated trace.  It need not distinguish two different distributions of
+$q$ among the same $h$ circles. For instance, $(1,3)$ and $(2,2)$
+have the same sum and the same number of nonzero entries.
+
+The link supplies the extra datum
+\[
+ \ell(D)=\sum_{i<j}\operatorname{lk}(K_i,K_j)
+       =\tfrac12\sum_{v\text{ between distinct components}}
+          \operatorname{sgn}(v).
+\]
+It is zero for knots. A negative exponent of $11$ is allowed.
+One can store this common datum once at the root and recover the
+displayed record at every leaf. Multiplying a numerical answer by
+$11^{\ell(D)}$ after evaluation is a separate choice. Moving that
+factor through $\star$ would require a compatibility law.
+
+\subsection{A necessary distinction}
+A counterclockwise crossing-free circle has code $14$, and a clockwise one
+has code $34$. Both have writhe zero. Any proposed invariant that
+returns this code unchanged on singleton trees already fails on the
+oriented unknot. Allow a final map $H$ from the evaluated data to
+the reported answer. It must identify these two singleton cases.
+Whether their distinct intermediate values help elsewhere is a
+question for the construction. A similar test applies to the three
+drawings of the unlink above.
+
+\subsection{The next comparison}
+\begin{problem}[An augmented-record comparison]
+\label{prob:augmented-mutation-record}
+For the Conway and Kinoshita--Terasaka diagrams, first exhibit the
+mutation and transport the crossing order. Use consistent orientations
+and the same exterior point outside the mutation disc. For a matched
+eleven-crossing pair compare all $2^{11}=2048$ addresses. Check
+$c,q$ first as a control. Then compare $h$, the multiset of collision
+counts, $p,m$, and the containment trees separately. Distinguishing
+a single pair of leaves would separate the records of those diagrams.
+Distinguishing the knots requires an invariant evaluation as well.
+This comparison remains open here.
+\end{problem}
+
+
+The record deliberately does not assert a neutrality rule for deleting
+clean or marked circles, a multiplicative law for disjoint union, or a rule
+that forgets nesting.  Those are separate evaluation hypotheses.  R2 and R3
+must hold in arbitrary compatible exteriors.  Traversal and crossing-order
+independence are requirements of the reported answer; a raw evaluation may
+instead be R1-equivariant and then normalized as in
+\cref{sec:framing-and-writhe}.  The register in \cref{sec:register} separates
+these obligations from properties of $\star$.

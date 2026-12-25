@@ -1,0 +1,147 @@
+% !TeX root = ../../main.tex
+\section{Cyclic R3 States and Their Exteriors}
+\label{sec:wt-rosetta}
+
+The braid calculation of \cref{sec:r3-and-smoothing} is not a table of the
+cyclic generator.  We now give a separate explicit fixture for Polyak's
+$\Omega_{3a}$ \cite[Fig.~4]{polyak2010minimal}, with the six boundary labels
+fixed in the book's clockwise order from $a$ at nine o'clock.
+
+\input{figures/cyclic-r3-information}
+
+The three oriented strands and their encounters are
+\[
+\begin{array}{c@{\qquad}cc}
+ & L&R\\ \hline
+a\to d&O_1U_2&U_2O_1\\
+e\to b&U_3U_1&U_1U_3\\
+c\to f&O_2O_3&O_3O_2
+\end{array}
+\]
+The strand $cf$ is over both others and $eb$ under both.  In this numbering
+crossing signs are $(+,+,-)$; compare
+\cite[Fig.~10]{suwara2017directed}.  On the left the central directed triangle
+runs $1\to2\to3\to1$.  Its Seifert state contains a closed edge circle,
+providing a check on the crossing words.
+
+\subsection{Eight states in compatible/incompatible coordinates}
+
+Retain $P/R$ for compatibility and $A/B$ for smoothing instructions, as in
+\cref{sec:numerical-tree-information}.  With signs $(+,+,-)$, the $A$
+instructions choose $(P,P,R)$ and the $B$ instructions their complements.
+The following matching names are independent of smoothing instructions:
+\[
+\begin{array}{c@{\quad}l@{\qquad}c@{\quad}l}
+ M_1&af,ed,cb&M_2&ab,ef,cd\\
+ M_3&ad,ef,cb&M_4&af,eb,cd\\
+ M_5&ab,ed,cf&&
+\end{array}
+\]
+These are the five noncrossing matchings on $a,b,c,d,e,f$.  In the table,
+$uv_1$ abbreviates $[u,v]_1$: one black hole followed by one white hole.
+A bare $uv$ has no collisions.  The descriptions suppress source locations
+and compatible joints, exactly as the observation $q$ in
+\cref{subsec:the-two-r2-trees}; they do not classify full decorated traces.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}cllcc@{}}
+\toprule
+State & Left description & Right description & Left & Right\\
+\midrule
+$RRR$ & $af_1,ed_1,cb_1$ & $ab_1,ef_1,cd_1$ & $M_1$ & $M_2$\\
+$RRP$ & $ad_1,ef,cb_1$ & $ad_1,ef_1,cb$ & $M_3$ & $M_3$\\
+$RPR$ & $af_1,eb_1,cd$ & $af,eb_1,cd_1$ & $M_4$ & $M_4$\\
+$RPP$ & $ab_1,ef,cd$ & $af,ed_1,cb$ & $M_2$ & $M_1$\\
+$PRR$ & $ab,ed_1,cf_1$ & $ab_1,ed,cf_1$ & $M_5$ & $M_5$\\
+$PRP$ & $ab,ef,cd_1$ & $af_1,ed,cb$ & $M_2$ & $M_1$\\
+$PPR$ & $ab,ef_1,cd$ & $af,ed,cb_1$ & $M_2$ & $M_1$\\
+$PPP$ & $ab,ef,cd,[-]$ & $af,ed,cb,[+]$ & $M_2$ & $M_1$\\
+\bottomrule
+\end{tabular}
+\caption{The eight states of the displayed cyclic R3 fixture, resolving
+crossings $1,2,3$.  The last columns retain only boundary matchings.}
+\label{tab:cyclic-r3-information}
+\end{table}
+
+\begin{proposition}[A correspondence with boundary relabelling]
+\label{prop:cyclic-r3-half-turn}
+Let $\Phi$ rotate the disk by a half-turn and reverse every inherited arrow.
+With corresponding crossing names, it carries each left state to the right
+state at the same $P/R$ address, up to traversal and component ordering.
+\end{proposition}
+\begin{proof}
+The boundary permutation is $(a\,d)(b\,e)(c\,f)$.  The half-turn exchanges
+the ends of each source strand, and arrow reversal restores its direction
+while reversing encounter order.  The crossing words above are therefore
+carried from left to right with overpasses unchanged.  Both operations
+commute with smoothing.  The half-turn exchanges $M_1,M_2$ and fixes the
+other three matchings, while arrow reversal exchanges circle directions.
+\end{proof}
+
+This is not a correspondence relative to the fixed labelled boundary.  A
+leaf map invariant under $\Phi$ nevertheless has equal values on these two
+open families, and their folds then agree for every binary operation by
+\cref{prop:numerical-tree-information-barrier}.  No external diagram has yet
+been included in that assertion.
+
+\subsection{Closing the disk}
+
+For $f_0=2^c3^q$, each row has the same open value on both sides: it has three
+arcs and $2j$ collisions when $j$ incompatible choices are made, and only
+$PPP$ adds a circle.  A fixed exterior need not share the rotational symmetry.
+
+Glue an interior and exterior matching.  Each alternating cycle of their
+union gives one circle; a shared pair is a cycle of length two, with one edge
+from each matching.  Additional closed components from inside or outside
+are counted separately.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Interior $\backslash$ exterior & $M_1$ & $M_2$ & $M_3$ & $M_4$ & $M_5$\\
+\midrule
+$M_1$ & 3&1&2&2&2\\
+$M_2$ & 1&3&2&2&2\\
+$M_3$ & 2&2&3&1&1\\
+$M_4$ & 2&2&1&3&1\\
+$M_5$ & 2&2&1&1&3\\
+\bottomrule
+\end{tabular}
+\caption{Circle counts from joining two six-port matchings, before adding
+circles already present on either side.}
+\label{tab:six-port-closure-counts}
+\end{table}
+
+For example, closing $RRR$ with $M_1$ gives
+$2^3 3^6=5832$ on the left and $2^1 3^6=1458$ on the right.  Thus equality
+of open $f_0$ values is not preserved by arbitrary closure.  This does not
+by itself disprove equality of final root evaluations.
+
+The $M_3,M_4,M_5$ columns behave differently: the first two rows agree.
+For every fixed fully resolved exterior with one of these matchings,
+corresponding closed leaves have equal $f_0$ values.  Any extra exterior
+circles and collisions contribute equally.
+
+\input{figures/cyclic-r3-closures}
+
+With exterior $M_1$, the left drawing has an empty R2 bigon at crossings 2
+and 3 along the exterior arc $de$, with strand $cf$ over both.  Removing it
+leaves a curl.  On the right the crossings are removable curls.  Thus R1 and
+R2 invariance already settle this closure.
+
+Exterior $M_3$ gives a different test.  The top and bottom strands belong to
+one component and the middle to the other.  Suwara's overcrossing index
+$\operatorname{OCI}$ is preserved by planar isotopy, R1 and R2, and changes
+by one in absolute value for this R3 configuration
+\cite[Proposition~19]{suwara2017directed}.  It is defined using crossing signs
+and the average of the two adjacent winding indices of the overpassing
+component at a crossing between distinct components.  Consequently a third
+move is indispensable for these closed diagrams, even though their $f_0$
+values agree at every corresponding leaf.  Topological necessity of a move
+does not force a particular observation to detect it.
+
+The finite checker \nolinkurl{book/code/trace_information_check.py} traces
+these eight states, compares located collision data under $\Phi$, and verifies
+the closure matrix.  It is a separate geometric fixture, not an unchecked
+identification with the existing Lean port conventions.
