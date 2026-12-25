@@ -243,19 +243,21 @@ function performs no filesystem operations.
 def stateToJsonString (S : DiagramState) : Except String String := do
   return (← stateToJson S).compress
 /--
-Parse a component through its closing bracket, also reporting a crossing-free
-component's direction.  `[+]` is counterclockwise, `[-]` clockwise, `[]` undirected.
+Parse a component through its closing bracket, also reporting a crossing-free component's
+marker.  `[+]` is counterclockwise, `[-]` clockwise, `[?]` a circle whose arrows conflict,
+and `[]` a circle with no recorded sense.
 Encounter syntax is as in `Internal.component`; the two parsers share it in spirit but
-are kept separate so that the undirected entry point keeps rejecting direction markers
-it could not represent.
+are kept separate so that the undirected entry point keeps rejecting markers it could not
+represent.
 -/
 def Internal.componentD :
-    Nat → List Char → Except String (Component × List (Option CircleDir) × List Char)
+    Nat → List Char → Except String (Component × List Marker × List Char)
   | 0, _ => .error "component parser exhausted input bound"
   | _+1, [] => .error "unterminated component"
-  | _+1, ']' :: cs => .ok ([], [none], cs)
-  | _+1, '+' :: ']' :: cs => .ok ([], [some .ccw], cs)
-  | _+1, '-' :: ']' :: cs => .ok ([], [some .cw], cs)
+  | _+1, ']' :: cs => .ok ([], [.bare], cs)
+  | _+1, '+' :: ']' :: cs => .ok ([], [.plus], cs)
+  | _+1, '-' :: ']' :: cs => .ok ([], [.minus], cs)
+  | _+1, '?' :: ']' :: cs => .ok ([], [.collided], cs)
   | fuel+1, p :: cs => do
     let strand ← if p == 'O' then pure Strand.over else if p == 'U' then pure Strand.under
       else throw "expected O or U encounter"
@@ -272,7 +274,7 @@ def Internal.componentD :
 
 /-- Parse a bracketed component list, collecting circle directions in order. -/
 def Internal.componentsD :
-    Nat → List Char → Except String (List Component × List (Option CircleDir))
+    Nat → List Char → Except String (List Component × List Marker)
   | 0, _ => .error "diagram parser exhausted input bound"
   | fuel+1, '[' :: cs => do
     let (c, ds, rest) ← Internal.componentD (cs.length+1) cs
@@ -285,10 +287,11 @@ def Internal.componentsD :
   | _, _ => .error "expected bracketed component"
 
 /--
-Parse a compact signed Gauss code together with the directions of its crossing-free
-components.  Accepts everything `parseCode` accepts, and additionally `[+]` and `[-]`
-as directed isolated circles.  Structural validity is checked as in `parseCode`;
-planar realization is not.
+Parse a compact signed Gauss code together with the markers of its crossing-free
+components.  Accepts everything `parseCode` accepts, and additionally `[+]`, `[-]` and `[?]`
+as markers on isolated circles.  A `?` records that the circle's arrows conflict, not how
+many times; the code has nowhere to write a count.  Structural validity is checked as in
+`parseCode`; planar realization is not.
 -/
 def parseDirectedCode (text : String) : Except String DirectedDiagram := do
   let chars := text.toList
@@ -302,29 +305,25 @@ def parseDirectedCode (text : String) : Except String DirectedDiagram := do
   unless wellFormedCheck D do throw "invalid crossing multiplicity, passage, sign or label"
   return ⟨normalize D, dirs⟩
 
-/-- Render components, consuming one direction entry per crossing-free component. -/
+/-- Render components, consuming one marker per crossing-free component. -/
 def Internal.renderComponents :
-    List Component → List (Option CircleDir) → Except String (List String)
+    List Component → List Marker → Except String (List String)
   | [], [] => .ok []
-  | [], _ :: _ => throw "circle directions exceed crossing-free components"
+  | [], _ :: _ => throw "circle markers exceed crossing-free components"
   | c :: cs, ds =>
     if c.isEmpty then
       match ds with
-      | [] => throw "missing circle direction"
+      | [] => throw "missing circle marker"
       | d :: ds' =>
-        let txt := match d with
-          | some .ccw => "[+]"
-          | some .cw => "[-]"
-          | none => "[]"
-        return txt :: (← Internal.renderComponents cs ds')
+        return ("[" ++ Marker.text d ++ "]") :: (← Internal.renderComponents cs ds')
     else
       return ("[" ++ String.join (c.map Internal.encounterText) ++ "]") ::
         (← Internal.renderComponents cs ds)
 
 /--
 Validate and print a directed diagram, writing `[+]` and `[-]` for directed isolated
-circles and `[]` for undirected ones.  A direction count that does not match the number
-of crossing-free components is refused.
+circles, `[?]` for a circle whose arrows conflict, and `[]` for one with no recorded sense.
+A marker count that does not match the number of crossing-free components is refused.
 -/
 def printDirectedCode (D : DirectedDiagram) : Except String String := do
   unless wellFormedCheck D.diagram do throw "cannot print malformed diagram"

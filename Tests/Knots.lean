@@ -113,28 +113,28 @@ theorem sameUpToRotation_trefoil_mirror :
     sameUpToRotation (trefoilRight.getD 0 []) (trefoilLeft.getD 0 []) = false := by decide
 
 /--
-Mirroring a directed circle reverses its sense.
+Mirroring a directed circle reverses its sense, written as a marker.
 -/
 theorem directed_mirror_circle :
-    (DirectedDiagram.mirror ⟨[], [some .ccw]⟩).dirs = [some .cw] := by decide
+    (DirectedDiagram.mirror ⟨[], [.plus]⟩).dirs = [.minus] := by decide
 
 /--
 A collided circle stays collided under mirroring: the collision is not quietly resolved
-into a sense that the diagram never had.
+into a sense that the diagram never had, and `?` is not rewritten as a bare marker.
 -/
 theorem directed_mirror_collision :
-    (DirectedDiagram.mirror ⟨[], [none]⟩).dirs = [none] := by decide
+    (DirectedDiagram.mirror ⟨[], [.collided]⟩).dirs = [.collided] := by decide
 
 /--
 Reversing a directed diagram carries its circle sense along with the code.
 -/
 theorem directed_reverse_circle :
-    (DirectedDiagram.reverse ⟨[], [some .cw]⟩).dirs = [some .ccw] := by decide
+    (DirectedDiagram.reverse ⟨[], [.minus]⟩).dirs = [.plus] := by decide
 
 /--
 Forgetting directions gives the crossing-level mirror, whatever the circles said.
 -/
 theorem directed_forget_mirror_circle :
-    (DirectedDiagram.mirror ⟨[], [some .ccw]⟩).forget = [] := rfl
+    (DirectedDiagram.mirror ⟨[], [.plus]⟩).forget = [] := rfl
 
 end Tests.Knots

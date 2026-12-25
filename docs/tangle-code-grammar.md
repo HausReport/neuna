@@ -79,12 +79,17 @@ end      ::= label prime?
 prime    ::= '\''
 label    ::= [a-z] [0-9]*          -- one letter, optional digit suffix
 crossing ::= ( 'O' | 'U' ) number sign
-marker   ::= '+' | '-'
+marker   ::= '+' | '-' | '?'
 ```
 
-A closed strand with no visits is a crossing-free circle, so `[+]`, `[-]` and `[]` are
-degenerate cases of the closed form, and the marker is optional on any closed strand.
+A closed strand with no visits is a crossing-free circle, so `[+]`, `[-]`, `[?]` and `[]`
+are degenerate cases of the closed form, and the marker is optional on any closed strand.
 `Directed` is what demands it, not the grammar.
+
+The two markers that name no sense are not the same marker. `[]` says no sense was supplied;
+`[?]` says the circle's arrows conflict with each other, so there is no sense to supply. The
+code keeps the two apart, but it cannot say how many conflicts there are: `?` records that
+there are some, and the count stays in the decoration.
 
 Examples, all over `m = 2` so labels are `a`–`d` except where a single strand is shown:
 
@@ -93,7 +98,8 @@ Examples, all over `m = 2` so labels are `a`–`d` except where a single strand 
 | `[]` | the empty tangle: no strands |
 | `[[+]]` | one counterclockwise crossing-free circle |
 | `[[-]]` | one clockwise crossing-free circle |
-| `[[]]` | one crossing-free circle, direction unrecorded |
+| `[[]]` | one crossing-free circle, no sense supplied |
+| `[[?]]` | one crossing-free circle whose arrows conflict, so it has no sense |
 | `[[ab]]` | one crossing-free arc from `a` to `b` |
 | `[[ab']]` | the same arc, arriving at `b` against `b`'s dart |
 | `[[aO1+U2-b],[cU1+O2-d]]` | two arcs; crossing 1 is over on the first and under on

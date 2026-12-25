@@ -234,6 +234,48 @@ theorem ofSense_eq_bare_iff (s : StrandSense) : ofSense s = bare ↔ s = .unorie
 @[simp] theorem ofSense_directed (p : Bool) :
     ofSense (.directed p) = (if p then plus else minus) := by cases p <;> rfl
 
+/-- Whether the marker names a sense rather than an absence of one. -/
+def IsDirected : Marker → Prop
+  | plus => True
+  | minus => True
+  | bare => False
+  | collided => False
+
+instance (m : Marker) : Decidable m.IsDirected := by
+  cases m <;> unfold IsDirected <;> infer_instance
+
+/--
+Reverse a circle's sense. Reflection and retraversal act the same way on a circle, so this
+serves both.
+
+`?` stays `?`: a conflict is not a sense to reverse, and reflecting the plane does not
+resolve one. Promoting it to a sign here would invent a direction the circle does not have.
+-/
+def flip : Marker → Marker
+  | plus => minus
+  | minus => plus
+  | bare => bare
+  | collided => collided
+
+/-- Flipping a marker twice recovers it, conflicts included. -/
+@[simp] theorem flip_flip (m : Marker) : m.flip.flip = m := by
+  cases m <;> rfl
+
+/-- Flipping the marker is flipping the sense and then writing: the code layer's flip and
+the semantic one commmute, so reversing a code reverses what it says. -/
+theorem ofSense_flip (s : StrandSense) : ofSense s.flip = (ofSense s).flip := by
+  cases s with
+  | unoriented => rfl
+  | collided n => rfl
+  | directed p => cases p <;> rfl
+
+/-- The marker names a sense exactly when the sense it writes is directed. -/
+theorem ofSense_isDirected (s : StrandSense) : (ofSense s).IsDirected ↔ s.IsDirected := by
+  cases s with
+  | unoriented => simp [ofSense, IsDirected, StrandSense.IsDirected]
+  | collided n => simp [ofSense, IsDirected, StrandSense.IsDirected]
+  | directed p => cases p <;> simp [ofSense, IsDirected, StrandSense.IsDirected]
+
 /-- The text does not carry the count: every collided sense writes the same marker. -/
 theorem ofSense_collided_ignores_count (m n : ℕ) :
     ofSense (.collided m) = ofSense (.collided n) := rfl

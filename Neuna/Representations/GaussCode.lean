@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Data.List.Count
 public import Mathlib.Data.List.Rotate
+public import Neuna.Representations.StrandSense
 
 /-!
 # Finite signed Gauss-code foundations
@@ -41,7 +42,7 @@ minimum-label overpass.
 
 `DirectedDiagram.mirror` and `DirectedDiagram.reverse` also reverse each isolated
 circle's sense, since reflection and retraversal both do; a circle recorded as collided
-(`none`) stays collided, because a collision is not a sense to reverse. `renumber` names
+(`?`) stays collided, because a collision is not a sense to reverse. `renumber` names
 crossings by first appearance and `sameUpToRotation` decides whether two components agree
 after some start position and renaming -- a decision about signed words, not about knots,
 and no claim about planar realization.
@@ -735,8 +736,14 @@ distinguish a clockwise circle from a counterclockwise one; only this wrapper ca
 structure DirectedDiagram where
   /-- The underlying Gauss data. -/
   diagram : Diagram
-  /-- One entry per crossing-free component, in order; `none` means undirected. -/
-  dirs : List (Option CircleDir) := []
+  /--
+  One entry per crossing-free component, in order.
+
+  `plus` and `minus` name a sense, `bare` says none was supplied, and `collided` says the
+  circle's arrows conflict with each other so there is no sense to write. The last two are
+  different statements and the marker keeps them apart.
+  -/
+  dirs : List Marker := []
   deriving Repr, DecidableEq
 
 /-- Forget all circle directions. -/
@@ -746,46 +753,19 @@ def DirectedDiagram.forget (D : DirectedDiagram) : Diagram := D.diagram
 def DirectedDiagram.Consistent (D : DirectedDiagram) : Prop :=
   D.dirs.length = freeCircleCount D.diagram
 
-/-- Every crossing-free component carries a direction. -/
+/-- Every crossing-free component carries a sense. A bare or collided marker does not. -/
 def DirectedDiagram.Directed (D : DirectedDiagram) : Prop :=
-  ∀ d ∈ D.dirs, d.isSome
-
-/-- Reverse the sense of a directed circle. Reflection and retraversal act the same way
-on a circle, so this serves both operations. -/
-def CircleDir.flip : CircleDir → CircleDir
-  | .ccw => .cw
-  | .cw => .ccw
-
-/-- Flipping a direction twice recovers it. -/
-@[simp] theorem CircleDir.flip_flip (d : CircleDir) : d.flip.flip = d := by
-  cases d <;> rfl
-
-/--
-Reverse a circle direction when one is recorded, and leave `none` alone.
-
-`none` is not an answer still to be found: it records that the circle's traversal carries
-an orientation collision, and reflecting the plane does not resolve a collision. Promoting
-`none` to a direction here would invent orientation the diagram does not have.
--/
-def flipDirOption : Option CircleDir → Option CircleDir
-  | some d => some d.flip
-  | none => none
-
-/-- Flipping an optional direction twice recovers it, collisions included. -/
-@[simp] theorem flipDirOption_flipDirOption (d : Option CircleDir) :
-    flipDirOption (flipDirOption d) = d := by
-  cases d with
-  | none => rfl
-  | some d => cases d <;> rfl
+  ∀ d ∈ D.dirs, d.IsDirected
 
 /--
 Mirror the underlying code and reverse the sense of every directed circle.
 
 A reflection reverses a circle's orientation, so the crossing half alone would be wrong
-here even though it is right for diagrams without free circles. Collisions stay collisions.
+here even though it is right for diagrams without free circles. `Marker.flip` leaves a bare
+or collided circle as it was: neither has a sense to reverse.
 -/
 def DirectedDiagram.mirror (X : DirectedDiagram) : DirectedDiagram :=
-  ⟨Neuna.Representations.mirror X.diagram, X.dirs.map flipDirOption⟩
+  ⟨Neuna.Representations.mirror X.diagram, X.dirs.map Marker.flip⟩
 
 /--
 Reverse every component and reverse the sense of every directed circle.
@@ -794,7 +774,7 @@ Traversing a crossing-free circle the other way exchanges clockwise and counterc
 so the direction list moves with the code.
 -/
 def DirectedDiagram.reverse (X : DirectedDiagram) : DirectedDiagram :=
-  ⟨Neuna.Representations.reversed X.diagram, X.dirs.map flipDirOption⟩
+  ⟨Neuna.Representations.reversed X.diagram, X.dirs.map Marker.flip⟩
 
 /-- Forgetting directions commutes with mirroring: the two operations touch disjoint parts
 of the wrapper. -/
@@ -869,14 +849,24 @@ theorem DirectedDiagram.reverse_wellFormed {X : DirectedDiagram} (h : WellFormed
     WellFormed X.reverse.diagram :=
   reversed_wellFormed h
 
-/-- Forgetting directions identifies the two directions of an isolated circle. -/
+/-- Forgetting directions identifies the two senses of an isolated circle. -/
 theorem forget_ignores_circle_dir :
-    DirectedDiagram.forget ⟨[], [some .ccw]⟩ = DirectedDiagram.forget ⟨[], [some .cw]⟩ :=
+    DirectedDiagram.forget ⟨[], [.plus]⟩ = DirectedDiagram.forget ⟨[], [.minus]⟩ :=
   rfl
 
 /-- The directed data does distinguish them. -/
 theorem circle_dir_distinguishes :
-    (⟨[], [some .ccw]⟩ : DirectedDiagram) ≠ ⟨[], [some .cw]⟩ := by
+    (⟨[], [.plus]⟩ : DirectedDiagram) ≠ ⟨[], [.minus]⟩ := by
   simp
+
+/-- A collided circle is not the same as a bare one: both write no sense, and the marker
+keeps the reason apart. -/
+theorem collided_is_not_bare :
+    (⟨[], [.collided]⟩ : DirectedDiagram) ≠ ⟨[], [.bare]⟩ := by
+  simp
+
+/-- Mirroring a collided circle leaves it collided rather than inventing a sense. -/
+@[simp] theorem mirror_collided :
+    (DirectedDiagram.mirror ⟨[], [.collided]⟩).dirs = [.collided] := by decide
 
 end Neuna.Representations
