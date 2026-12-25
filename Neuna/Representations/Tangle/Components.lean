@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Representations.Tangle.Trace
+public import Neuna.Representations.Trace.Tangle
 public import Neuna.Representations.StrandSense
 
 /-!
@@ -27,10 +27,10 @@ variable {n m : ℕ} {S : Tangle n m}
 
 /-- The involutive permutation of original interior joints. -/
 def interiorPerm (T : TangleTrace S) : Equiv.Perm (Dart n) where
-  toFun := T.localInterior
-  invFun := T.localInterior
-  left_inv := T.local_interior_involutive
-  right_inv := T.local_interior_involutive
+  toFun := T.localPairing
+  invFun := T.localPairing
+  left_inv := T.localPairing_involutive
+  right_inv := T.localPairing_involutive
 
 /-- Strand-search rotation fixes individual boundary darts without joining them. -/
 def strandRotation (T : TangleTrace S) : Equiv.Perm (TangleDart n m) :=
@@ -152,10 +152,10 @@ theorem graph_interior_perm_eq_of_complete (T : TangleTrace S) (h : T.Complete) 
   change (match T.choice d.1 with
     | none => rotate d
     | some .adjacentA => adjacentA d
-    | some .adjacentB => adjacentB d) = T.localInterior d
+    | some .adjacentB => adjacentB d) = T.localPairing d
   cases hc : T.choice d.1 with
   | none => exact False.elim (h d.1 hc)
-  | some s => cases s <;> simp [localInterior, hc]
+  | some s => cases s <;> simp [localPairing, TraceCore.pairing, hc]
 
 /-- Complete trace graph and strand maps agree on every original boundary and interior dart. -/
 theorem graph_map_eq_of_complete (T : TangleTrace S) (h : T.Complete) :

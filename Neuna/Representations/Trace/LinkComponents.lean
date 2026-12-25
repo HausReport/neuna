@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Representations.LinkTrace
+public import Neuna.Representations.Trace.Link
 public import Neuna.Representations.StrandSense
 public import Neuna.CombinatorialMaps.RotationMapSearch
 public import Neuna.CombinatorialMaps.Map4Adapter
@@ -234,7 +234,7 @@ theorem graphRotation_eq_localPerm_of_complete (T : LinkTrace S) (h : T.Complete
     | some .adjacentB => adjacentB d) = T.localPairing d
   cases hc : T.choice d.1 with
   | none => exact False.elim (h d.1 hc)
-  | some s => cases s <;> simp [localPairing, hc]
+  | some s => cases s <;> simp [localPairing, TraceCore.pairing, hc]
 
 /-- Complete graph and strand counts coincide, including free circles. -/
 theorem counts_eq_of_complete (T : LinkTrace S) (h : T.Complete) :

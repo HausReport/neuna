@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public meta import Neuna.Representations.TraceCodeIO
+public meta import Neuna.Representations.Trace.CodeIO
 
 /-!
 # Golden traces for the trace code parser

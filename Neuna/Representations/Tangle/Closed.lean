@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Representations.Tangle.Trace
+public import Neuna.Representations.Trace.Tangle
 
 /-!
 # Zero-boundary compatibility
@@ -130,7 +130,7 @@ def toClosedTrace (T : TangleTrace S) : LinkTrace S.toTraceSource := ⟨T.choice
 
 /-- The original local pairing agrees with the existing closed-trace pairing. -/
 @[simp] theorem to_closed_trace_local_pairing (T : TangleTrace S) (d : Dart n) :
-    T.toClosedTrace.localPairing d = T.localInterior d := rfl
+    T.toClosedTrace.localPairing d = T.localPairing d := rfl
 
 /-- Every original collision identity survives the closed-trace adapter unchanged. -/
 @[simp] theorem to_closed_trace_collision_joints (T : TangleTrace S) :

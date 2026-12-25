@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Representations.LinkTrace
+public import Neuna.Representations.Trace.Link
 public import Neuna.CombinatorialMaps.RotationMapSearch
 
 /-!

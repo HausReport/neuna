@@ -15,5 +15,6 @@ public import Neuna.Representations.LabelHistory
 public import Neuna.Representations.GaussCodeIO
 public import Neuna.Representations.OrientedDiagram
 public import Neuna.Representations.GaussDart
-public import Neuna.Representations.TraceComponents
+public import Neuna.Representations.Trace.Core
+public import Neuna.Representations.Trace.LinkComponents
 public import Neuna.Representations.Tangle

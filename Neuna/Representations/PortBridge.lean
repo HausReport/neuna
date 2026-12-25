@@ -6,7 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.CombinatorialMaps.Basic
-public import Neuna.Representations.TraceCodeIO
+public import Neuna.Representations.Trace.CodeIO
 
 /-!
 # The port bridge: a trace code's port names against the model's cyclic ports

@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Representations.TraceComponents
+public import Neuna.Representations.Trace.LinkComponents
 public import Tests.FiniteFixtures
 import all Tests.FiniteFixtures
 import all Mathlib.Data.List.Defs

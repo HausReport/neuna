@@ -44,6 +44,7 @@ GitHub is storage for one branch. There are no feature branches, no pull request
 
 ## Layout and namespaces
 
+- The trace layer lives under `Neuna/Representations/Trace/`. `Core.lean` holds the smoothing payload and everything provable from a choice alone — the pairing, completeness, smoothing and the collision joints and counts — parameterised by `incoming : Dart n → Bool` rather than by a source. `Link.lean` and `Tangle.lean` supply their sources and delegate, so a new trace lemma belongs in the core unless it mentions a source; `LinkComponents.lean` counts components and `CodeIO.lean` is the code syntax. Both layers name the total interior pairing `localPairing`; the tangle-only partial one is `dartPairing`.
 - `Neuna/` owns the library. Topic modules use nested namespaces under `Neuna`: `GraphTheory`, `Representations`, `Bracket`, `Metrics`, `Algebra`, `CombinatorialMaps`, `KnotUniverses`, and `Topology`; diagnostics live under `Neuna`. The named-knot catalog remains under `Neuna.Knots`.
 - Chapter-II map primitives and theory live under `Neuna/CombinatorialMaps/` in `Neuna.CombinatorialMaps`. Its umbrella is `Neuna.CombinatorialMaps`; map-specific traversal and homology support are nested beneath that directory.
 - Chapter-III universe construction, enumeration, soundness/completeness, and bicycle universes live under `Neuna/KnotUniverses/` in `Neuna.KnotUniverses`. Its umbrella is `Neuna.KnotUniverses`.
@@ -165,7 +166,7 @@ Decision: move to the plane.  `[+]` = counterclockwise circle, `[-]` = clockwise
   `forget_ignores_circle_dir` (rfl), `circle_dir_distinguishes`.
 - `parseDirectedCode` / `printDirectedCode` in `GaussCodeIO.lean`.  The old `parseCode` still REJECTS `[+]`
   rather than silently dropping the marker.  Tests in `Tests/DirectedCircles.lean`.
-- Tangle side: `FreeCircleDecoration.IsDirected` in `LinkTrace.lean` (storage already existed).
+- Tangle side: `FreeCircleDecoration.IsDirected` in `Trace/Link.lean` (storage already existed).
 - Correction recorded in the book: R1 stays independent in BOTH models via writhe; the sphere only removes the
   rotation-number argument, since rho is defined only mod 2 there.  Kinked vs plain unknot is the sphere-safe witness.
 
@@ -183,11 +184,11 @@ into the model's opposite pairs.
 
 ## Code surfaces and the shared lexical layer (2026-12-25)
 
-`DecoratedTrace` is now `LinkTrace` (file `Neuna/Representations/LinkTrace.lean`): the link-layer
+`DecoratedTrace` is now `LinkTrace` (file `Neuna/Representations/Trace/Link.lean`): the link-layer
 sibling of `TangleTrace`, both a single `choice` field over a source.  `root_traversal` is the
 justification for the name: `root` is the link itself.
 
-There are three code surfaces, not four.  `TraceCodeIO`'s own header calls it "Tangle-trace code",
+There are three code surfaces, not four.  `Trace/CodeIO`'s own header calls it "Tangle-trace code",
 so a separate tangle-trace code would be a duplicate; the genuinely missing one is a *closed*
 (link-trace) code, which needs no new syntax.
 

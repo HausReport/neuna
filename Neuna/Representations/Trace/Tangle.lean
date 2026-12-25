@@ -6,6 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.Tangle.Basic
+public import Neuna.Representations.Trace.Core
 
 /-!
 # Persistent tangle traces
@@ -50,64 +51,53 @@ variable {n m : ℕ} {S : Tangle n m}
 /-- The original diagram, with no smoothed interior crossing. -/
 def root (S : Tangle n m) : TangleTrace S := ⟨fun _ => none⟩
 
-/-- Interior strand pairing, using precisely the existing four-port operations. -/
-def localInterior (T : TangleTrace S) (d : Dart n) : Dart n :=
-  match T.choice d.1 with
-  | none => opposite d
-  | some .adjacentA => adjacentA d
-  | some .adjacentB => adjacentB d
+/-- Interior strand pairing, the same operation the link layer uses, stated on the
+interior darts of a decorated disk. The work is the shared core's. -/
+abbrev localPairing (T : TangleTrace S) (d : Dart n) : Dart n := TraceCore.pairing T.choice d
 
 /-- A local strand joint stays at the original interior crossing. -/
-@[simp] theorem local_interior_fst (T : TangleTrace S) (d : Dart n) :
-    (T.localInterior d).1 = d.1 := by unfold localInterior; split <;> rfl
+@[simp] theorem localPairing_fst (T : TangleTrace S) (d : Dart n) :
+    (T.localPairing d).1 = d.1 := TraceCore.pairing_fst T.choice d
 
 /-- Interior pairings are involutions even when their inherited arrows conflict. -/
-theorem local_interior_involutive (T : TangleTrace S) :
-    Function.Involutive T.localInterior := by
-  intro d
-  cases h : T.choice d.1 with
-  | none => simpa [localInterior, h, opposite] using opposite_involutive d
-  | some s => cases s <;> simp [localInterior, h, adjacentA, adjacentB]
+theorem localPairing_involutive (T : TangleTrace S) :
+    Function.Involutive T.localPairing := TraceCore.pairing_involutive T.choice
 
 /-- A joint never pairs an original interior dart with itself. -/
-theorem local_interior_no_fixed (T : TangleTrace S) (d : Dart n) : T.localInterior d ≠ d := by
-  unfold localInterior
-  split
-  · exact opposite_no_fixed d
-  · exact adjacentA_no_fixed d
-  · exact adjacentB_no_fixed d
+theorem localPairing_no_fixed (T : TangleTrace S) (d : Dart n) :
+    T.localPairing d ≠ d := TraceCore.pairing_no_fixed T.choice d
 
 /-- Local continuation is undefined at every boundary incidence. -/
-def localPairing (T : TangleTrace S) : TangleDart n m → Option (TangleDart n m)
-  | .inl d => some (.inl (T.localInterior d))
+def dartPairing (T : TangleTrace S) : TangleDart n m → Option (TangleDart n m)
+  | .inl d => some (.inl (T.localPairing d))
   | .inr _ => none
 
 /-- Boundary darts have no opposite port and no smoothing joint. -/
-@[simp] theorem local_pairing_boundary (T : TangleTrace S) (b : Fin (2 * m)) :
-    T.localPairing (.inr b) = none := rfl
+@[simp] theorem dart_pairing_boundary (T : TangleTrace S) (b : Fin (2 * m)) :
+    T.dartPairing (.inr b) = none := rfl
 
 /-- At an interior incidence, continuation retains the original crossing label. -/
-@[simp] theorem local_pairing_interior (T : TangleTrace S) (d : Dart n) :
-    T.localPairing (.inl d) = some (.inl (T.localInterior d)) := rfl
+@[simp] theorem dart_pairing_interior (T : TangleTrace S) (d : Dart n) :
+    T.dartPairing (.inl d) = some (.inl (T.localPairing d)) := rfl
 
 /-- Local continuation is a partial involution wherever it is defined. -/
-theorem local_pairing_reverse (T : TangleTrace S) {d e : TangleDart n m}
-    (h : T.localPairing d = some e) : T.localPairing e = some d := by
+theorem dart_pairing_reverse (T : TangleTrace S) {d e : TangleDart n m}
+    (h : T.dartPairing d = some e) : T.dartPairing e = some d := by
   cases d with
   | inr b => simp at h
   | inl d =>
-    simp only [localPairing, Option.some.injEq] at h
+    simp only [dartPairing, Option.some.injEq] at h
     subst e
-    simp [T.local_interior_involutive d]
+    simp [T.localPairing_involutive d]
 
 /-- One original edge traversal followed by a local continuation, if any. -/
 def nextDart (T : TangleTrace S) (d : TangleDart n m) : Option (TangleDart n m) :=
-  T.localPairing (S.edge d)
+  T.dartPairing (S.edge d)
 
 /-- Traversal stops exactly when that original edge arrives at a boundary vertex. -/
 theorem next_dart_eq_none_iff (T : TangleTrace S) (d : TangleDart n m) :
     T.nextDart d = none ↔ ∃ b : Fin (2 * m), S.edge d = .inr b := by
-  cases h : S.edge d <;> simp [nextDart, localPairing, h]
+  cases h : S.edge d <;> simp [nextDart, dartPairing, h]
 
 /-- No continuation is manufactured after arrival at a named boundary endpoint. -/
 theorem next_dart_arrives_boundary (T : TangleTrace S) (d : TangleDart n m)
@@ -140,41 +130,41 @@ theorem walk_prefix_arrives_boundary (T : TangleTrace S) (k : ℕ) (d : TangleDa
   simp [walkPrefix, T.next_dart_arrives_boundary d b h, h]
 
 /-- A complete state has smoothed every original interior crossing. -/
-def Complete (T : TangleTrace S) : Prop := ∀ v, T.choice v ≠ none
+abbrev Complete (T : TangleTrace S) : Prop := TraceCore.Complete T.choice
 
 /-- Apply one smoothing to an unsmoothed interior crossing, retaining its source. -/
 def smooth (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
-    (_h : T.choice v = none) : TangleTrace S := ⟨Function.update T.choice v (some s)⟩
+    (_h : T.choice v = none) : TangleTrace S := ⟨TraceCore.smooth T.choice v s⟩
 
 /-- The selected interior crossing receives exactly the requested pairing. -/
 @[simp] theorem smooth_choice_self (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
-    (h : T.choice v = none) : (T.smooth v s h).choice v = some s := by simp [smooth]
+    (h : T.choice v = none) : (T.smooth v s h).choice v = some s :=
+  TraceCore.smooth_choice_self T.choice v s
 
 /-- Choices at other original interior crossings remain unchanged. -/
 @[simp] theorem smooth_choice_of_ne (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
     (h : T.choice v = none) (w : Fin n) (hw : w ≠ v) :
-    (T.smooth v s h).choice w = T.choice w := Function.update_of_ne hw _ _
+    (T.smooth v s h).choice w = T.choice w := TraceCore.smooth_choice_of_ne T.choice v s w hw
 
 /-- Local pairings at other crossings survive smoothing verbatim. -/
-theorem smooth_local_interior_of_ne (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
+theorem smooth_localPairing_of_ne (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
     (h : T.choice v = none) (d : Dart n) (hd : d.1 ≠ v) :
-    (T.smooth v s h).localInterior d = T.localInterior d := by
-  simp only [localInterior, smooth_choice_of_ne T v s h d.1 hd]
+    (T.smooth v s h).localPairing d = T.localPairing d :=
+  TraceCore.smooth_pairing_of_ne T.choice v s d hd
 
 /-- Smoothing at distinct original crossings commutes as decorated states. -/
 theorem smooth_commute (T : TangleTrace S) (v w : Fin n) (s t : TraceSmoothing)
     (hv : T.choice v = none) (hw : T.choice w = none) (hne : v ≠ w) :
     (T.smooth v s hv).smooth w t (by simpa [smooth, hne.symm] using hw) =
       (T.smooth w t hw).smooth v s (by simpa [smooth, hne] using hv) := by
-  change (⟨Function.update (Function.update T.choice v (some s)) w (some t)⟩ :
-    TangleTrace S) = ⟨Function.update (Function.update T.choice w (some t)) v (some s)⟩
-  congr 1
-  funext u
-  by_cases hu : u = v <;> by_cases hu' : u = w <;> simp_all
+  change (⟨TraceCore.smooth (TraceCore.smooth T.choice v s) w t⟩ : TangleTrace S) =
+    ⟨TraceCore.smooth (TraceCore.smooth T.choice w t) v s⟩
+  exact congrArg TangleTrace.mk (TraceCore.smooth_commute T.choice v w s t hne)
 
-/-- A conflicting adjacent joint has equal inherited arrows at its original ports. -/
-def CollisionAt (T : TangleTrace S) (d : Dart n) : Prop :=
-  T.choice d.1 ≠ none ∧ S.incoming (.inl (T.localInterior d)) = S.incoming (.inl d)
+/-- A conflicting adjacent joint has equal inherited arrows at its original ports.
+The tangle layer passes the inherited arrow restricted to interior ports. -/
+abbrev CollisionAt (T : TangleTrace S) (d : Dart n) : Prop :=
+  TraceCore.CollisionAt T.choice (fun d => S.incoming (.inl d)) d
 
 /-- Conflict detection is decidable directly from source arrows and state choices. -/
 instance (T : TangleTrace S) (d : Dart n) : Decidable (T.CollisionAt d) :=
@@ -207,11 +197,11 @@ theorem black_hole_or_white_hole (T : TangleTrace S) (d : Dart n)
 
 /-- Both darts of a collision share their arrow, so the hole colour is well defined. -/
 theorem black_hole_partner (T : TangleTrace S) (d : Dart n) (h : T.BlackHole d) :
-    S.incoming (.inl (T.localInterior d)) = true := h.1.2.trans h.2
+    S.incoming (.inl (T.localPairing d)) = true := h.1.2.trans h.2
 
 /-- Both darts of a white hole point away from the joint. -/
 theorem white_hole_partner (T : TangleTrace S) (d : Dart n) (h : T.WhiteHole d) :
-    S.incoming (.inl (T.localInterior d)) = false := h.1.2.trans h.2
+    S.incoming (.inl (T.localPairing d)) = false := h.1.2.trans h.2
 
 /-- An adjacent pairing never uses the opposite port. -/
 theorem adjacentA_ne_opposite_port : ∀ q : ZMod 4, (1 - q : ZMod 4) ≠ q + 2 := by decide
@@ -225,9 +215,9 @@ The strand still visits the crossing, but it leaves by an adjacent port, so the 
 joint rather than a passage. This is why a leaf word lists joints and not over/under
 passages. -/
 theorem complete_state_turns (T : TangleTrace S) (d : Dart n) (h : T.choice d.1 ≠ none) :
-    T.localInterior d ≠ opposite d := by
+    T.localPairing d ≠ opposite d := by
   obtain ⟨v, p⟩ := d
-  unfold localInterior
+  unfold localPairing TraceCore.pairing
   cases hc : T.choice v with
   | none => exact absurd hc h
   | some s =>
@@ -249,16 +239,16 @@ theorem zmod4_three_sub_add_two (p : ZMod 4) : (3 : ZMod 4) - (p + 2) = (3 - p) 
 The diagram loses the crossing when it is smoothed, but the over/under distinction survives: each
 joint has one over end and one under end, so it can be carried down the smoothing tree. -/
 theorem joint_flips_over (T : TangleTrace S) (d : Dart n) (h : T.choice d.1 ≠ none) :
-    IsOverDart S (T.localInterior d) = !IsOverDart S d := by
+    IsOverDart S (T.localPairing d) = !IsOverDart S d := by
   obtain ⟨v, p⟩ := d
   cases hc : T.choice v with
   | none => exact absurd hc h
   | some s =>
     cases s with
     | adjacentA =>
-      simpa [IsOverDart, localInterior, hc, adjacentA] using over_flip_A (S.over v) p
+      simpa [IsOverDart, localPairing, hc, adjacentA] using over_flip_A (S.over v) p
     | adjacentB =>
-      simpa [IsOverDart, localInterior, hc, adjacentB] using over_flip_B (S.over v) p
+      simpa [IsOverDart, localPairing, hc, adjacentB] using over_flip_B (S.over v) p
 
 /-- A crossing cannot host a single hole: two ports away from a black hole sits a white one.
 
@@ -279,23 +269,23 @@ theorem white_hole_add_two (T : TangleTrace S) (v : Fin n) (p : ZMod 4)
       cases s with
       | adjacentA =>
         have hpair' := hpair
-        simp only [localInterior, hcv, adjacentA] at hpair'
+        simp only [TraceCore.pairing, hcv, adjacentA] at hpair'
         have h1 : S.incoming (.inl (v, 1 - p)) = true := hpair'.trans hin
         have h3 : S.incoming (.inl (v, (1 - p) + 2)) = false := by
           have := S.incoming_opposite (v, 1 - p)
           simpa [opposite, h1] using this
         have heq : (1 : ZMod 4) - (p + 2) = (1 - p) + 2 := zmod4_one_sub_add_two p
-        simp only [localInterior, hcv, adjacentA, heq, hp2]
+        simp only [TraceCore.pairing, hcv, adjacentA, heq, hp2]
         exact h3
       | adjacentB =>
         have hpair' := hpair
-        simp only [localInterior, hcv, adjacentB] at hpair'
+        simp only [TraceCore.pairing, hcv, adjacentB] at hpair'
         have h1 : S.incoming (.inl (v, 3 - p)) = true := hpair'.trans hin
         have h3 : S.incoming (.inl (v, (3 - p) + 2)) = false := by
           have := S.incoming_opposite (v, 3 - p)
           simpa [opposite, h1] using this
         have heq : (3 : ZMod 4) - (p + 2) = (3 - p) + 2 := zmod4_three_sub_add_two p
-        simp only [localInterior, hcv, adjacentB, heq, hp2]
+        simp only [TraceCore.pairing, hcv, adjacentB, heq, hp2]
         exact h3
 
 /-- A crossing hosts a black hole exactly when it hosts a white hole. -/
@@ -317,23 +307,23 @@ theorem black_hole_iff_white_hole (T : TangleTrace S) (v : Fin n) :
         cases s with
         | adjacentA =>
           have hpair' := hpair
-          simp only [localInterior, hcv, adjacentA] at hpair'
+          simp only [TraceCore.pairing, hcv, adjacentA] at hpair'
           have h1 : S.incoming (.inl (v, 1 - p)) = false := hpair'.trans hin
           have h3 : S.incoming (.inl (v, (1 - p) + 2)) = true := by
             have := S.incoming_opposite (v, 1 - p)
             simpa [opposite, h1] using this
           have heq : (1 : ZMod 4) - (p + 2) = (1 - p) + 2 := zmod4_one_sub_add_two p
-          simp only [localInterior, hcv, adjacentA, heq, hp2]
+          simp only [TraceCore.pairing, hcv, adjacentA, heq, hp2]
           exact h3
         | adjacentB =>
           have hpair' := hpair
-          simp only [localInterior, hcv, adjacentB] at hpair'
+          simp only [TraceCore.pairing, hcv, adjacentB] at hpair'
           have h1 : S.incoming (.inl (v, 3 - p)) = false := hpair'.trans hin
           have h3 : S.incoming (.inl (v, (3 - p) + 2)) = true := by
             have := S.incoming_opposite (v, 3 - p)
             simpa [opposite, h1] using this
           have heq : (3 : ZMod 4) - (p + 2) = (3 - p) + 2 := zmod4_three_sub_add_two p
-          simp only [localInterior, hcv, adjacentB, heq, hp2]
+          simp only [TraceCore.pairing, hcv, adjacentB, heq, hp2]
           exact h3
 
 /-- A crossing the trace has not smoothed cannot host a collision. -/
@@ -345,26 +335,18 @@ def collisionDarts (T : TangleTrace S) : Finset (Dart n) :=
   Finset.univ.filter T.CollisionAt
 
 /-- Unordered original interior joints, each counted once and never cancelled. -/
-def collisionJoints (T : TangleTrace S) : Finset (Finset (Dart n)) :=
-  T.collisionDarts.image (fun d => {d, T.localInterior d})
+abbrev collisionJoints (T : TangleTrace S) : Finset (Finset (Dart n)) :=
+  TraceCore.collisionJoints T.choice (fun d => S.incoming (.inl d))
 
 /-- Total collision joints, rather than their twice-counted port incidences. -/
-def collisionCount (T : TangleTrace S) : ℕ := T.collisionJoints.card
+abbrev collisionCount (T : TangleTrace S) : ℕ :=
+  TraceCore.collisionCount T.choice (fun d => S.incoming (.inl d))
 
 /-- Further smoothing preserves all previously introduced collision identities. -/
 theorem collision_joints_subset_smooth (T : TangleTrace S) (v : Fin n)
     (s : TraceSmoothing) (h : T.choice v = none) :
-    T.collisionJoints ⊆ (T.smooth v s h).collisionJoints := by
-  intro joint hj
-  obtain ⟨d, hd, rfl⟩ := Finset.mem_image.mp hj
-  have hd' := (Finset.mem_filter.mp hd).2
-  have hn : d.1 ≠ v := by intro he; exact hd'.1 (he ▸ h)
-  refine Finset.mem_image.mpr ⟨d, ?_, ?_⟩
-  · apply Finset.mem_filter.mpr
-    exact ⟨Finset.mem_univ _, by
-      simpa only [CollisionAt, smooth_choice_of_ne T v s h d.1 hn,
-        smooth_local_interior_of_ne T v s h d hn] using hd'⟩
-  · rw [smooth_local_interior_of_ne T v s h d hn]
+    T.collisionJoints ⊆ (T.smooth v s h).collisionJoints :=
+  TraceCore.collisionJoints_subset_smooth T.choice (fun d => S.incoming (.inl d)) v s h
 
 /-- The unsmoothed source has no marked collision joint. -/
 @[simp] theorem root_collision_count (S : Tangle n m) : (root S).collisionCount = 0 := by
@@ -372,7 +354,11 @@ theorem collision_joints_subset_smooth (T : TangleTrace S) (v : Fin n)
     apply Finset.eq_empty_iff_forall_notMem.mpr
     intro d hd
     exact (Finset.mem_filter.mp hd).2.1 rfl
-  rw [collisionCount, collisionJoints, hc, Finset.image_empty, Finset.card_empty]
+  have hj : (root S).collisionJoints = ∅ := by
+    rw [show (root S).collisionJoints = (root S).collisionDarts.image
+      (fun d => {d, (root S).localPairing d}) from rfl, hc, Finset.image_empty]
+  rw [show (root S).collisionCount = (root S).collisionJoints.card from rfl, hj,
+    Finset.card_empty]
 
 /-- The established local zero-or-two collision law applies without a closed-source map. -/
 theorem local_collision_count (v : Fin n) (s : TraceSmoothing) :

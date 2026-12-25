@@ -6,6 +6,6 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.Tangle.Basic
-public import Neuna.Representations.Tangle.Trace
+public import Neuna.Representations.Trace.Tangle
 public import Neuna.Representations.Tangle.Components
 public import Neuna.Representations.Tangle.Closed

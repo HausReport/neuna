@@ -83,5 +83,5 @@ counts, per-strand collision multiset, and traversal cycles.
 `Tests/LinkTrace.lean` is generated alongside it and checks pairings, joint
 membership/counts, both component counts and collision multisets in the kernel.
 Traversal cycles are recorded for inspection; the general two-cycle theorem is
-in `Neuna/Representations/TraceComponents.lean`. Source labels and directions
+in `Neuna/Representations/Trace/LinkComponents.lean`. Source labels and directions
 remain separate from dart-bearing components, including newly separated loops.

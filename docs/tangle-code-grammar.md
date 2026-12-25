@@ -285,7 +285,7 @@ Partly settled, and not a grammar of independent data.
   (`(circle) 1:n0s0`, `a 1:n0s0 - b`, one word per line) was replaced for consistency
   with the tangle code, and `book/code/r3_trace_codes.py` plus the sixteen golden traces
   were regenerated with this one.
-- **Implemented:** `Neuna/Representations/TraceCodeIO.lean` provides `parseTraceCode`
+- **Implemented:** `Neuna/Representations/Trace/CodeIO.lean` provides `parseTraceCode`
   and `printTraceCode`, with the sixteen harness traces as regressions in
   `Tests/TraceCode.lean`. Only the syntax layer: nothing ties a parsed code to a
   `TangleTrace` yet. **[settled]**

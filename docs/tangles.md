@@ -179,7 +179,7 @@ four-port operations. Boundary endpoints cannot be smoothing targets.
 
 The entire decorated source is retained as a type parameter: arrows, over bits,
 original edge wiring and individually indexed circles survive every update.
-`localInterior` is an involution without fixed points. `localPairing` returns
+`localPairing` is a total involution without fixed points on interior darts. `dartPairing` returns
 an optional original tangle dart, with no value at a boundary. `nextDart` first
 crosses the original edge and then applies this optional continuation.
 
