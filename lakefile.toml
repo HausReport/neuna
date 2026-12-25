@@ -2,7 +2,8 @@ name = "neuna"
 version = "0.1.0"
 license = "MIT"
 keywords = ["math", "knot-theory", "formal-verification"]
-defaultTargets = ["Neuna", "verify-expansion", "Tests", "Examples"]
+defaultTargets = ["Neuna", "verify-expansion", "Examples"]
+testDriver = "Tests"
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`

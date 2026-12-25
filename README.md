@@ -86,8 +86,16 @@ lake build
 The project pins its Lean and Mathlib versions in
 [`lean-toolchain`](lean-toolchain) and [`lakefile.toml`](lakefile.toml).
 
-The default build checks the library, examples, tests, and verification
-executable.
+The default `lake build` checks the library, examples, and verification
+executable. Run the regression suite separately with:
+
+```bash
+lake test
+```
+
+This builds the `Tests` library, checking its proofs and executing its
+elaboration-time checks (including `#guard`). Successful cached tests are
+reused until their sources or dependencies change.
 
 ### First calculation
 

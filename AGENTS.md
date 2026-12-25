@@ -14,8 +14,19 @@ Read this file before making changes and revisit it when the task scope changes.
 ## Environment and validation
 
 - `lean-toolchain` and `lakefile.toml` pin Lean and Mathlib to v4.37.0-rc1. Preserve those pins unless an upgrade is requested.
-- The default build checks the Neuna library, Examples, Tests, and the verify-expansion launcher. Example theorems and runtime `#guard` checks are part of this validation.
+- The default `lake build` checks the Neuna library, Examples, and the verify-expansion launcher, excluding Tests. Run `lake test` separately to build the Tests library and check its proofs and elaboration-time `#guard` checks. Validate both commands when core changes affect the regression suite.
 - The project is now under git control, on github.
+- The link-trace regression file is generated as one 1256-line module with 774 `by decide`
+  kernel checks, and it dominates `lake test`: ~0.5 s per check, serially inside a file. It is
+  split one module per knot under `Tests/LinkTrace/`, with `Tests/LinkTrace.lean` as the umbrella,
+  so lake builds the parts on separate cores. When regenerating it, keep the split.
+- A module that supplies a value other modules must *reduce* (a `TraceSource`, say) needs both
+  `public import` (visibility) and `import all` (body exposure). Under the module system a
+  `public import` alone leaves the definition visible but irreducible, and `decide` then fails
+  with "reduction got stuck at ..." naming a definition that plainly computes.
+- The trefoil and Hopf link-trace checks are commented out at the user's request pending a cheaper
+  harness; the module bodies are preserved verbatim inside a block comment, so deleting the
+  `/- Disabled ...` header re-enables them.
 
 ## Commits and authorship
 
