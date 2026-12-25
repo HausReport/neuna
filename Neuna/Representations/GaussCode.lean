@@ -461,6 +461,137 @@ theorem reversed_wellFormed {D : Diagram} (hD : WellFormed D) : WellFormed (reve
   simpa [reversed] using hD.1
 
 /--
+Whether the component meets crossing `k` exactly once, so that `k` is shared with
+another component rather than crossing itself inside this one.
+
+Counts are raw: a malformed component meeting `k` three times answers `false`.
+-/
+def meetsOnce (c : Component) (k : ℕ) : Bool :=
+  decide (c.countP (fun e => decide (e.crossing = k)) = 1)
+
+/--
+Negate the sign of every visit to a crossing that `p` marks, leaving labels, strands,
+and order alone.
+
+This is the sign half of reversing a single component, and it has to be applied to the
+whole diagram rather than to that component alone: a shared crossing must keep one sign
+across both its visits. The decision depends only on the label, so the two visits of a
+crossing always move together.
+-/
+def flipAt (p : ℕ → Bool) : Encounter → Encounter :=
+  fun e => if p e.crossing then { e with sign := e.sign.neg } else e
+
+/--
+Apply `flipAt` to every visit of every component. Component order, count, and every
+label are preserved; only the marked signs change.
+-/
+def flipDiagram (p : ℕ → Bool) (D : Diagram) : Diagram := D.map (List.map (flipAt p))
+
+/--
+Reverse the traversal of the `i`-th component alone, leaving the other components,
+labels, strands, and signs untouched. An index past the end is the identity.
+-/
+def reverseAt : ℕ → Diagram → Diagram
+  | 0, [] => []
+  | 0, c :: rest => c.reverse :: rest
+  | _ + 1, [] => []
+  | i + 1, c :: rest => c :: reverseAt i rest
+
+/--
+Reverse the traversal of the `i`-th component of a link, adjusting signs.
+
+Reversing one component reverses one strand at every crossing that component shares with
+another component, and both strands at every crossing of its own. The sign reads that
+ordered pair, so exactly the shared crossings change sign -- and they change at both of
+their visits, which is why the flip is applied across the whole diagram rather than to
+the reversed component alone. A reversal that left the signs fixed would
+describe no orientation of the link.
+
+An out-of-range index is the identity. Reversing a knot's only component is `reversed`.
+Reversing every component in turn flips each shared crossing once per component that
+meets it, so twice, which agrees with `reversed`; that agreement is checked on the
+fixtures in `Tests.Knots`, not proved in general here.
+-/
+def reverseComponent (i : ℕ) (D : Diagram) : Diagram :=
+  flipDiagram (fun k => meetsOnce (D.getD i []) k) (reverseAt i D)
+
+/-- Flipping preserves the crossing label of a visit. -/
+@[simp] theorem flipAt_crossing (p : ℕ → Bool) (e : Encounter) :
+    (flipAt p e).crossing = e.crossing := by
+  unfold flipAt; split <;> rfl
+
+/--
+Flipping commutes with taking the mate, because the decision depends only on the label
+and the mate shares it. This is what keeps the two visits of a crossing in agreement.
+-/
+theorem flipAt_mate (p : ℕ → Bool) (e : Encounter) : (flipAt p e).mate = flipAt p e.mate := by
+  have hc : e.mate.crossing = e.crossing := by cases e with | mk c s g => rfl
+  unfold flipAt
+  rw [hc]
+  by_cases hp : p e.crossing = true <;> simp [hp, Encounter.mate, Strand.other]
+
+/--
+Flattening commutes with the sign flip, so the encounter multiset is preserved exactly.
+-/
+theorem encounters_flipDiagram (p : ℕ → Bool) (D : Diagram) :
+    encounters (flipDiagram p D) = (encounters D).map (flipAt p) := by
+  induction D with
+  | nil => rfl
+  | cons _ _ _ => simp [encounters, flipDiagram]
+
+/--
+A sign flip that treats both visits of a crossing alike preserves structural validity:
+labels, strands, and multiplicities are untouched, and mates stay mates.
+-/
+theorem flipDiagram_wellFormed {D : Diagram} (p : ℕ → Bool) (hD : WellFormed D) :
+    WellFormed (flipDiagram p D) := by
+  refine ⟨by simpa [flipDiagram] using hD.1, ?_⟩
+  intro g hg
+  rw [encounters_flipDiagram] at hg
+  obtain ⟨e, he, rfl⟩ := List.mem_map.mp hg
+  obtain ⟨hp, hc, hm⟩ := hD.2 e he
+  refine ⟨by rw [flipAt_crossing]; exact hp, ?_, ?_⟩
+  · rw [encounters_flipDiagram, List.countP_map]
+    have hcomp : ((fun f : Encounter => decide (f.crossing = (flipAt p e).crossing)) ∘ flipAt p)
+        = fun f => decide (f.crossing = e.crossing) := by
+      funext x
+      simp only [Function.comp_apply, flipAt_crossing]
+    rw [hcomp, hc]
+  · rw [encounters_flipDiagram]
+    exact List.mem_map.mpr ⟨e.mate, hm, (flipAt_mate p e).symm⟩
+
+/-- Reversing one component permutes the flattened encounters. -/
+theorem encounters_reverseAt_perm (i : ℕ) (D : Diagram) :
+    (encounters (reverseAt i D)).Perm (encounters D) := by
+  induction i generalizing D with
+  | zero =>
+    match D with
+    | [] => simp [reverseAt, encounters]
+    | c :: _ => simpa [reverseAt, encounters] using
+        (List.reverse_perm c).append (List.Perm.refl _)
+  | succ i ih =>
+    match D with
+    | [] => simp [reverseAt, encounters]
+    | c :: rest => simpa [reverseAt, encounters] using (List.Perm.refl c).append (ih rest)
+
+/--
+Reversing one component of a structurally valid link preserves structural validity.
+The reversal only permutes one component's visits, and the sign flip keeps each
+crossing's two visits in agreement.
+
+This is not a claim that the result realizes the reversed link, only that the signed
+data stays admissible.
+-/
+theorem reverseComponent_wellFormed {D : Diagram} (i : ℕ) (hD : WellFormed D) :
+    WellFormed (reverseComponent i D) := by
+  have hne : reverseAt i D ≠ [] := by
+    match D with
+    | [] => exact (hD.1 rfl).elim
+    | _ :: _ => cases i <;> simp [reverseAt]
+  exact flipDiagram_wellFormed _
+    (wellFormed_of_encounters_perm (encounters_reverseAt_perm i D) hne hD)
+
+/--
 Exclude the empty collection of components from the structural model.
 This distinguishes no components from one crossing-free circle; individual
 empty components remain admissible.
