@@ -117,14 +117,32 @@ both into the joint is a black hole, both away from it a white hole. -/
 def visitCollides {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (d : Dart n) : Bool :=
   S.incoming d == S.incoming (T.localPairing d)
 
-/-- Which way the joint turns from `d` to its partner, as a signed quarter turn in the port frame
-where `p ↦ p + 1` is clockwise: `-1` clockwise, `1` counterclockwise, `0` for a passage.
+/-- Whether a dart sits on the overpass. Over and under are not stored on a source, they are the
+port parity: ports `0` and `2` are over, `1` and `3` under. -/
+def visitOver {n : ℕ} (d : Dart n) : Bool := d.2 == 0 || d.2 == 2
 
-A passage is what an unsmoothed crossing still pairs, opposite ports with nothing turned, so it is
-not a visit of a circle and contributes no turn. -/
-def visitTurn {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (d : Dart n) : Int :=
+/-- The crossing's sign, the writhe convention: stand on the overpass looking along its arrow, and
+the understrand running to your left is `1`, to your right `-1`.
+
+Over and under are port parity and each passage carries opposite arrows at its two ports, so the two
+strands point the same way round exactly when the arrows at ports `0` and `1` agree, and that is the
+negative sign. This is `Neuna.Representations.crossingSign` with the source's own arrows in place of
+an oriented diagram's; the two agree wherever both are defined. -/
+def traceCrossingSign {n : ℕ} {S : TraceSource n} (_T : LinkTrace S) (v : Fin n) : Int :=
+  let q : ZMod 4 := if S.incoming (v, 0) then 0 else 2
+  if S.incoming (v, q + 1) then -1 else 1
+
+/-- The signed contribution of one visit to the circle it belongs to.
+
+A visit joins two adjacent ports, one over and one under, so the circle turns from one strand of the
+crossing onto the other and the sign of that turn is the crossing's sign. Taking the joint from its
+underport to its overport sees the same crossing from the other strand, so it takes the opposite
+sign. A passage joins opposite ports instead: nothing is turned, and a strand that has not been
+smoothed there is not a circle, so a passage contributes nothing. -/
+def visitSign {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (d : Dart n) : Int :=
   let p := (T.localPairing d).2
-  if p = d.2 + 2 then 0 else if p = d.2 + 1 then -1 else 1
+  if p = d.2 + 2 then 0
+  else if visitOver d then traceCrossingSign T d.1 else -traceCrossingSign T d.1
 
 /-- The sense of the strand through `start`, walking from an arrival.
 
@@ -133,15 +151,15 @@ dart; the arrivals of one strand are exactly one of the walk's two halves, so th
 direction without any dart standing for the whole circle.
 
 * any visit whose two darts point the same way is a collision, so the count is reported instead;
-* otherwise every visit runs from its arrival into its departure, and the sense is the net quarter
-  turn of the visits, with `directed true` for counterclockwise. A strand whose visits turn both
-  ways nets no sense and is reported `unoriented` rather than guessed. -/
+* otherwise every visit runs from its arrival into its departure, and the sense is the net crossing
+  sign of its visits, with `directed true` for `1` and `false` for `-1`. A strand whose visits
+  carry both signs nets no sign and is reported `unoriented` rather than guessed. -/
 def strandSense {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (start : Dart n) : Sense :=
   let vs := strandVisits T start
   let collisions := vs.countP (visitCollides T)
   if collisions = 0 then
-    let turn := (vs.map (visitTurn T)).sum
-    if turn = 0 then .unoriented else .directed (0 < turn)
+    let sign := (vs.map (visitSign T)).sum
+    if sign = 0 then .unoriented else .directed (0 < sign)
   else .collided collisions
 
 /-- The sense of a free circle, walked from one of its darts that the source's arrows point into.

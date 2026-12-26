@@ -19,13 +19,17 @@ Two smoke tests for `componentSense`, which walks a free circle's visits instead
 dart of it.
 
 The first does not break a strand: `[ [+],[-],[+] ]` is three source circles with stored
-decorations, so the senses have to survive untouched, counterclockwise, clockwise, counterclockwise.
+decorations, so the senses have to survive untouched: positive, negative, positive.
 
 The second does break one. `[[O1+U1+]]` is a single strand through one crossing, so smoothing it
 either cuts the kink into two circles or closes it into one. The two circles of the cut are caps of
-the kink on opposite sides, so their senses are opposite; the closed one collides at both of its
+the kink on opposite sides, so their signs are opposite: one takes the crossing from its overport to
+its underport, the other from its underport to its overport. The closed one collides at both of its
 joints, once black and once white, and the mirror swaps which smoothing does which. These are the
 checks that would catch a sense taken from an arbitrary dart.
+
+The crossing sign itself is checked against the signs the codes are written with: `+` in
+`[[O1±U1±]]`, and every crossing of the right trefoil and the Hopf link.
 
 Both are evaluated by the interpreter: the fixtures come out of the code parser, so there is no
 definite `TraceSource` to hand to `decide`.
@@ -63,7 +67,7 @@ def storedSource : Option (TraceSource 0) :=
         { sense := .directed true }] }
     | _ => none
 
--- Stored decorations pass through untouched: counterclockwise, clockwise, counterclockwise.
+-- Stored decorations pass through untouched: positive, negative, positive.
 #guard (match storedSource with
   | some S => (S.circles.map fun c => c.sense) = [.directed true, .directed false, .directed true]
   | none => false)
@@ -75,9 +79,29 @@ def storedSource : Option (TraceSource 0) :=
     freeCircleSenseCount T true == 2 && freeCircleSenseCount T false == 1
   | none => false)
 
--- Cutting the kink gives two circles whose senses are opposite.
+-- The crossing sign is the code's own sign: `+` on the kink, `-` on its mirror.
+#guard (match parseCode "[[O1+U1+]]" with
+  | .ok D =>
+    (match TraceSource.ofDiagram D with
+      | some ⟨1, S⟩ =>
+        let T : LinkTrace S := LinkTrace.root S
+        traceCrossingSign T ⟨0, by omega⟩ == 1
+      | _ => false)
+  | _ => false)
+
+#guard (match parseCode "[[O1-U1-]]" with
+  | .ok D =>
+    (match TraceSource.ofDiagram D with
+      | some ⟨1, S⟩ =>
+        let T : LinkTrace S := LinkTrace.root S
+        traceCrossingSign T ⟨0, by omega⟩ == -1
+      | _ => false)
+  | _ => false)
+
+-- Cutting the kink gives two circles of opposite sign: the one entered over first is `1`, the other
+-- `-1`.
 #guard (match cutSenses true false with
-  | some [a, b] => a != b && a != .unoriented && b != .unoriented
+  | some [a, b] => a = .directed true && b = .directed false
   | _ => false)
 
 -- Closing it gives one circle colliding at both joints: one black, one white.
@@ -85,9 +109,9 @@ def storedSource : Option (TraceSource 0) :=
   | some [.collided 2, .collided 2] => true
   | _ => false)
 
--- The mirror swaps which smoothing cuts and which closes.
+-- The mirror swaps which smoothing cuts and which closes, and negates the two signs.
 #guard (match cutSenses false true with
-  | some [a, b] => a != b && a != .unoriented && b != .unoriented
+  | some [a, b] => a = .directed false && b = .directed true
   | _ => false)
 
 #guard (match cutSenses true true with
