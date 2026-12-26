@@ -14,7 +14,7 @@ Read this file before making changes and revisit it when the task scope changes.
 ## Environment and validation
 
 - `lean-toolchain` and `lakefile.toml` pin Lean and Mathlib to v4.37.0-rc1. Preserve those pins unless an upgrade is requested.
-- The default `lake build` checks the Neuna library, Examples, and the verify-expansion launcher, excluding Tests. Run `lake test` separately to build the Tests library and check its proofs and elaboration-time `#guard` checks. Validate both commands when core changes affect the regression suite.
+- The default `lake build` checks the Neuna library, Examples, the verify-expansion launcher and the `fred-demo` launcher, excluding Tests. Run `lake test` separately to build the Tests library and check its proofs and elaboration-time `#guard` checks. Validate both commands when core changes affect the regression suite.
 - The project is now under git control, on github.
 - The link-trace regression file is generated as one 1256-line module with 774 `by decide`
   kernel checks, and it dominates `lake test`: ~0.5 s per check, serially inside a file. It is
@@ -64,6 +64,7 @@ GitHub is storage for one branch. There are no feature branches, no pull request
 - `Examples/` contains the existing worked examples and their accompanying checks, with `Examples.<file>` namespaces and `open Neuna`. `Examples.lean` imports these files. Place standalone regression tests in `Tests/`.
 - `Tests/check_json_parser.lean` probes the pinned JSON parser; `Tests/GaussCode.lean` and `Tests/LabelHistory.lean` contain extracted regression tests. `Tests.lean` imports these suites.
 - `CLI/VerifyExpansion.lean` is the compiled launcher, which runs `CLI/VerifyExpansionRun.lean` through `lake env lean --run` from this checkout.
+- `CLI/FREDDemo.lean` (`fred-demo`, a default target) and `CLI/LoadDiagram.lean` are thin clients: they name a catalog entry, print strings the library returned, and choose an exit code. Tree rendering lives in `Neuna/FRED/Visitors/Print.lean` (`reportLink`, `reportTangle`, `reportLinkCodes`, `reportTangleCodes`), catalog access in `Neuna/IO/DiagramCatalog.lean` (`loadLink`/`loadTangle` by name; `loadLinkEntry`/`loadTangleEntry` when the file must be named). Do not re-create dump/describe helpers in a CLI, and do not name a catalog path, section or field in one.
 - `CLI/VerifierInterop.lean` and `IOInterop.lean` are fixture bridges with separate `main` functions; check them separately with `lake env lean`.
 - `Sample.lean` is an older standalone scratch example, outside the default targets.
 

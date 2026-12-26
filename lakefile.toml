@@ -2,7 +2,7 @@ name = "neuna"
 version = "0.1.0"
 license = "MIT"
 keywords = ["math", "knot-theory", "formal-verification"]
-defaultTargets = ["Neuna", "FRED", "verify-expansion", "Examples"]
+defaultTargets = ["Neuna", "FRED", "verify-expansion", "fred-demo", "Examples"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -35,6 +35,10 @@ name = "Examples"
 [[lean_exe]]
 name = "verify-expansion"
 root = "CLI.VerifyExpansion"
+
+[[lean_exe]]
+name = "fred-demo"
+root = "CLI.FREDDemo"
 
 [[lean_exe]]
 name = "book"

@@ -43,8 +43,9 @@ are retained as decorated source circles; the parser does not add one when
 finishing a component that has crossings.
 
 The imported crossing frame has ports 0/2 over. Tangle readers that request
-an over assignment therefore take `fun _ => true`. This is the Gauss importer's
-existing frame, not a change to the independent trace-code port-name bridge.
+an over assignment therefore take `Tangle.importedOverChoice`, which is
+`fun _ => true`. This is the Gauss importer's existing frame, not a change to
+the independent trace-code port-name bridge.
 Boundary labels are clockwise and boundary indices counterclockwise. Primed
 arcs are assembled in their inherited orientation, not their printed direction.
 External crossing numbers become vertices in first-visit order; callers needing
@@ -64,16 +65,28 @@ import Neuna.IO.DiagramCatalog
 
 -- IO (Except String (Σ n, Neuna.Clean.OrientedDiagram n))
 def loadTrefoil : IO (Except String (Σ n, Neuna.Clean.OrientedDiagram n)) :=
-  Neuna.IO.DiagramCatalog.loadKnot
-  "Neuna/data/knots-3-12.toml" "3a-torus" "3at_1"
+  Neuna.IO.DiagramCatalog.loadLink "3at_1"
 
 -- IO (Except String (Σ n, Σ m, Neuna.Representations.Tangle n m))
 def loadArc : IO (Except String (Σ n, Σ m, Neuna.Representations.Tangle n m)) :=
-  Neuna.IO.DiagramCatalog.loadTangle
-  "Neuna/data/Tangles.toml" "tangles" "arc"
+  Neuna.IO.DiagramCatalog.loadTangle "arc"
 ```
 
-The existing knot catalog uses `gauss` fields. The tangle catalog uses `code`:
+A name is the whole input. The catalog the library ships, the section it lives in and the field
+the entry must carry are library constants — `defaultLinkCatalog`, `defaultTangleCatalog`,
+`defaultTangleGroup` — because the data files ship with the library. `loadLink` searches every
+group of the link catalog, so a knot name needs no `[3a-torus]`; `loadTangle` reads the tangle
+section. Both return `Except String` values and never print: a client decides what an error means,
+and a name the catalog lacks is reported together with the entries it does have.
+
+The explicit form, for pointing at another catalog, takes all three names:
+
+```lean
+Neuna.IO.DiagramCatalog.loadLinkEntry "Neuna/data/knots-3-12.toml" "3a-torus" "3at_1"
+Neuna.IO.DiagramCatalog.loadTangleEntry "Neuna/data/Tangles.toml" "tangles" "arc"
+```
+
+The knot catalog uses `gauss` fields. The tangle catalog uses `code`:
 
 ```toml
 [tangles]
@@ -88,14 +101,23 @@ a Regina `sig` is not used as a certificate of handedness or map validity.
 The selected entry is constructed on demand, rather than constructing every
 knot each time the catalog is read.
 
-Run the concrete consumer from the checkout:
+`OrientedDiagram.summary` and `Tangle.summary` are the one-line dimension reports a loader's
+caller usually wants; they read the constructed model. A smoothing tree over a loaded source is
+rendered by `Neuna.FRED.Visitors` — `reportLink`, `reportTangle`, `reportLinkCodes`,
+`reportTangleCodes` — so a client never folds over a tree or formats a node itself.
+
+Run the concrete consumers from the checkout:
 
 ```sh
-lake env lean --run CLI/LoadDiagram.lean knot Neuna/data/knots-3-12.toml 3a-torus 3at_1
-lake env lean --run CLI/LoadDiagram.lean tangle Neuna/data/Tangles.toml tangles arc_and_circle
+lake env lean --run CLI/LoadDiagram.lean knot 3at_1
+lake env lean --run CLI/LoadDiagram.lean tangle arc_and_circle
+lake env lean --run CLI/FREDDemo.lean omega_3a_left
 ```
 
-It reports dimensions read from the constructed models. Exit codes are 0 for
-success, 1 for load/validation failure and 2 for command-line usage errors.
+`LoadDiagram` reports dimensions read from the constructed models; `FREDDemo` prints the smoothing
+tree and then the code at each of its nodes, for the named tangles. Exit codes are 0 for success,
+1 for load/validation failure and 2 for command-line usage errors. Both files are thin clients:
+they name entries, print strings the library returned, and choose an exit code.
 Pure regressions live in `Tests/DiagramLoading.lean`, including kernel checks
-of the edge wiring and boundary arrows on a crossing-free arc and its reverse.
+of the edge wiring and boundary arrows on a crossing-free arc and its reverse,
+and runtime checks that the shipped catalogs exist and load by name.

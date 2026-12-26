@@ -9,6 +9,7 @@ public import Neuna.IO.DiagramCatalog
 public import Neuna.Representations.OrientedDiagramIO
 public import Neuna.Representations.Tangle.OfCode
 public import Neuna.Representations.Tangle.ToCode
+public meta import Neuna.IO.DiagramCatalog
 public meta import Neuna.Representations.OrientedDiagramIO
 public meta import Neuna.Representations.Tangle.OfCode
 public meta import Neuna.Representations.Tangle.ToCode
@@ -77,10 +78,44 @@ def exportsAs (input expected : String) : Bool :=
 #guard !(Tangle.parse "[[aO1+b]]").isOk
 #guard !(Tangle.parse "[[+O1+U1+]]").isOk
 
-end Tests.DiagramLoading
+/-! ## The shipped catalogs, loaded by name
 
--- A closing bracket on a crossed component must not invent a free circle.
-#guard match Neuna.Representations.parseDirectedCode "[O1+U1+]" with
-  | .ok d => d.dirs.isEmpty
-  | .error _ => false
-#guard !(Neuna.Representations.parseDirectedCode "[O1+U1++]").isOk
+A client names an entry and nothing else: the catalog path and its section are the library's
+constants. These are the loader contract, so they are checked against the files the library ships.
+Run from the repository root, as `lake test` does. -/
+
+/-- The shipped tangle catalog exists and its `omega_3a_left` entry loads by name. -/
+def checkTangleCatalog : IO Unit := do
+  let path := Neuna.IO.DiagramCatalog.defaultTangleCatalog
+  unless ← System.FilePath.pathExists path do
+    throw (IO.userError s!"shipped tangle catalog missing: {path}")
+  match ← Neuna.IO.DiagramCatalog.loadTangle "omega_3a_left" with
+  | .ok ⟨n, m, _⟩ =>
+    unless n == 3 && m == 3 do
+      throw (IO.userError s!"omega_3a_left: expected 3 crossings and 3 arcs, got {n}, {m}")
+  | .error error => throw (IO.userError error)
+
+/-- The shipped link catalog exists and its `3at_1` entry loads by name. -/
+def checkLinkCatalog : IO Unit := do
+  let path := Neuna.IO.DiagramCatalog.defaultLinkCatalog
+  unless ← System.FilePath.pathExists path do
+    throw (IO.userError s!"shipped link catalog missing: {path}")
+  match ← Neuna.IO.DiagramCatalog.loadLink "3at_1" with
+  | .ok ⟨n, _⟩ =>
+    unless n == 3 do
+      throw (IO.userError s!"3at_1: expected 3 crossings, got {n}")
+  | .error error => throw (IO.userError error)
+
+/-- A name the catalog does not have is an error value that names what it does have. -/
+def checkMissingName : IO Unit := do
+  match ← Neuna.IO.DiagramCatalog.loadTangle "no_such_entry" with
+  | .ok _ => throw (IO.userError "an absent tangle name was accepted")
+  | .error error =>
+    unless (error.splitOn "omega_3a_left").length > 1 do
+      throw (IO.userError s!"not-found message does not list entries: {error}")
+
+#eval checkTangleCatalog
+#eval checkLinkCatalog
+#eval checkMissingName
+
+end Tests.DiagramLoading

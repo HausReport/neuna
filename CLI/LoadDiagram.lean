@@ -8,28 +8,23 @@ module
 public import Neuna.IO.DiagramCatalog
 meta import Neuna.IO.DiagramCatalog
 
-/-! Runnable catalog consumer: successful output is read from the constructed dart model. -/
+/-! Runnable catalog consumer: the report is read from the constructed dart model, not from the code. -/
 
 public section
 
+open Neuna.Clean Neuna.Representations
+
 /-- Load one named catalog entry and report its model dimensions. Errors exit nonzero. -/
 def main (args : List String) : IO UInt32 := do
-  let [kind, path, group, entry] := args |
-    IO.eprintln "usage: LoadDiagram.lean (knot|tangle) CATALOG.toml SECTION ENTRY"
+  match args with
+  | "knot" :: name :: _ =>
+    match ← Neuna.IO.DiagramCatalog.loadLink name with
+    | .ok ⟨n, diagram⟩ => IO.println (OrientedDiagram.summary (n := n) diagram); return 0
+    | .error error => IO.eprintln error; return 1
+  | "tangle" :: name :: _ =>
+    match ← Neuna.IO.DiagramCatalog.loadTangle name with
+    | .ok ⟨n, m, tangle⟩ => IO.println (Tangle.summary (n := n) (m := m) tangle); return 0
+    | .error error => IO.eprintln error; return 1
+  | _ =>
+    IO.eprintln "usage: LoadDiagram.lean (knot|tangle) NAME"
     return 2
-  match kind with
-  | "knot" =>
-    match ← Neuna.IO.DiagramCatalog.loadKnot path group entry with
-    | .ok ⟨n, diagram⟩ =>
-      IO.println (s!"OrientedDiagram: {n} crossings, {4 * n} darts, " ++
-        s!"{diagram.freeCircleTotal} free circles; planar wiring checked")
-      return 0
-    | .error error => IO.eprintln error; return 1
-  | "tangle" =>
-    match ← Neuna.IO.DiagramCatalog.loadTangle path group entry with
-    | .ok ⟨n, m, tangle⟩ =>
-      IO.println (s!"Tangle: {n} crossings, {2 * m} boundary ends, " ++
-        s!"{4 * n + 2 * m} darts, {tangle.freeCircles} free circles; disk wiring checked")
-      return 0
-    | .error error => IO.eprintln error; return 1
-  | _ => IO.eprintln "kind must be knot or tangle"; return 2

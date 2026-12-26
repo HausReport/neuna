@@ -45,6 +45,10 @@ def parsePlane (text : String) : Except String (Σ n, OrientedDiagram n) :=
       .ok ⟨n, diagram⟩
     else .error "Gauss code determines a nonplanar rotation map"
 
+/-- A one-line description of a loaded diagram: its dimensions, not its code. -/
+def summary {n : Nat} (D : OrientedDiagram n) : String :=
+  s!"OrientedDiagram: {n} crossings, {4 * n} darts, {D.freeCircleTotal} free circles"
+
 /-- Successful plane import supplies the mathematical componentwise Euler certificate, not just
 an executable flag. This says nothing about geometric circle nesting. -/
 theorem parsePlane_isPlanar {text : String} {p : Σ n, OrientedDiagram n}

@@ -5,3 +5,15 @@ arc = { code = "[[ab]]", description = "One crossing-free oriented arc" }
 parallel = { code = "[[ad],[b'c']]", description = "Two disjoint arcs" }
 curl = { code = "[[aO1+U1+b]]", description = "An arc with a positive curl" }
 arc_and_circle = { code = "[[ab],[+]]", description = "An arc and a directed free circle" }
+
+omega_1a_left = { code = "[[ab]]", description = "Left side of omega 1a rule" }
+omega_1a_right = { code = "[[aO1+U1+b]]", description = "Right side of omega 1a rule" }
+
+omega_1b_left = { code = "[[ba]]", description = "Left side of omega 1b rule" }
+omega_1b_right = { code = "[[bU1-U1-a]]", description = "Right side of omega 1b rule" }
+
+omega_2a_left = { code = "[[da],[cb]]", description = "Left side of omega 2a rule" }
+omega_2a_right = { code = "[[dO1+O2-a],[cU1+U2-b]]", description = "Right side of omega 2b rule" }
+
+omega_3a_left = { code = "[[aO1+U2+d],[eU3-U1+b],[cO2+O3-f]]", description = "Left side of omega 3a rule" }
+omega_3a_right = { code = "[[aU1+O3+d],[cO2-O1+f],[eU3+U2-b]]", description = "Right side of omega 3a rule" }

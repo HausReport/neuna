@@ -121,6 +121,16 @@ def parseDisk (text : String) : Except String (Σ n, Σ m, Tangle n m) :=
     if tangle.toTangleMap.IsDiskPlanar then .ok ⟨n, m, tangle⟩
     else .error "tangle code determines a nonplanar capped rotation map"
 
+/-- The over assignment the importer installs: at every imported crossing the incoming overpass is
+interior port zero, so ports zero and two are over. `Tangle` stores no over/under data, so readers
+that need an assignment (`signOf`, `toCode`) take this one for an imported tangle. -/
+def importedOverChoice {n : Nat} : Fin n → Bool := fun _ => true
+
+/-- A one-line description of a loaded tangle: its dimensions, not its code. -/
+def summary {n m : Nat} (T : Tangle n m) : String :=
+  s!"Tangle: {n} crossings, {2 * m} boundary ends, " ++
+    s!"{4 * n + 2 * m} darts, {T.freeCircles} free circles"
+
 /-- Successful disk import supplies the source's capped Euler certificate. This is the existing
 finite disk-admissibility predicate, not an analytic embedding or a nesting theorem. -/
 theorem parseDisk_isDiskPlanar {text : String} {p : Σ n, Σ m, Tangle n m}
