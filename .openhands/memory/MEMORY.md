@@ -49,8 +49,19 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
   `LinkTrace`, and `Neuna.FRED.Visitors.foo` takes a `τ → ℤ` argument. The class existed only to
   make one demo function typecheck over four types, and its `LinkDiagram` instance was a reason
   for the sigma-with-nonemptiness-witness `GaussDart.LinkDiagram` to exist.
-- Classes in the library are down to 6: `Smoothable` and the five counting ones in
-  `Trace/Counts.lean`, which are one method each over the same `τ` and are the next thing to fold.
+- The five counting classes (`StrandCount`, `CollisionCount`, `Positive/Negative/CollidedFreeCircles`)
+  are gone too (46e3528). `Neuna.FRED.Obs` holds all six counts — strands, graphs, collisions and the
+  free-circle partition — because `Smoothable.statistics` already stored three of them per node;
+  `bar : Obs → List ℤ` is now a pure projection and `foo [Smoothable τ τ Obs] (ln : τ → ℤ)` has one
+  constraint instead of seven. The free-circle functions stay in `Trace/Counts.lean` as plain
+  functions (`freeCircleSenseCount T true/false`, `freeCircleCollisionCount T`); the layer's own
+  `strandComponentCount` / `collisionCount` are what `Obs` records.
+- `Smoothable` (`FRED/Build.lean:111`) is now the library's **only** class. Its four fields are
+  `toTrace`, `crossingCount`, `split`, `statistics`; on the knot path `toTrace` is the identity, so
+  only `crossingCount` and `split` are load-bearing.
+- `ℤ` is Mathlib notation (`Mathlib.Data.Int.Notation`), not core. `FRED/Build.lean` and
+  `FRED/Observations.lean` import nothing, so a module over them that mentions `ℤ` must import that
+  file; `Trace/Counts` used to supply it transitively by accident.
 
 ## FRED order
 - `FRED d (order : List Nat := List.range (crossingCount root))`; the class is
