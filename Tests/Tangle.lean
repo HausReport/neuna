@@ -376,10 +376,11 @@ theorem over_selects_ports_0_2 :
 
 /-- A known closed source with independently decorated free circles. -/
 def closedSource : TraceSource 1 where
-  map := Tests.FiniteFixtures.R1.map
-  incoming := Tests.FiniteFixtures.R1.incoming
-  consistent := Tests.FiniteFixtures.R1.orientation
-  circles := [⟨some "outer", .directed true⟩, ⟨some "inner", .directed false⟩]
+  diagram :=
+    { toMap4 := Tests.FiniteFixtures.R1.map
+      incoming := Tests.FiniteFixtures.R1.incoming
+      consistent := Tests.FiniteFixtures.R1.orientation
+      circles := [⟨some "outer", .directed true⟩, ⟨some "inner", .directed false⟩] }
 
 /-- The old source enters the new model only with an explicit disk certificate. -/
 def closedTangle : Tangle 1 0 :=

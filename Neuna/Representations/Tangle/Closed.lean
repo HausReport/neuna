@@ -80,13 +80,14 @@ variable {n : ℕ}
 
 /-- Forget the empty-boundary type wrapper. All source arrows and circle metadata survive. -/
 def toTraceSource (S : Tangle n 0) : TraceSource n where
-  map := S.toTangleMap.toMap4
-  incoming := fun d => S.incoming (.inl d)
-  consistent := ⟨fun d => by
-    change S.incoming (.inl (S.toTangleMap.toMap4.edge d)) = !S.incoming (.inl d)
-    rw [S.toTangleMap.to_map4_edge_inl]
-    exact S.incoming_edge (.inl d), S.incoming_opposite⟩
-  circles := S.circles
+  diagram :=
+    { toMap4 := S.toTangleMap.toMap4
+      incoming := fun d => S.incoming (.inl d)
+      consistent := ⟨fun d => by
+        change S.incoming (.inl (S.toTangleMap.toMap4.edge d)) = !S.incoming (.inl d)
+        rw [S.toTangleMap.to_map4_edge_inl]
+        exact S.incoming_edge (.inl d), S.incoming_opposite⟩
+      circles := S.circles }
 
 /-- Admit a closed decorated source as a tangle. -/
 def ofTraceSource (S : TraceSource n) : Tangle n 0 where

@@ -22,11 +22,8 @@ open Neuna.CombinatorialMaps Neuna.Representations
 abbrev originalMap := Tests.FiniteFixtures.R1.map
 abbrev incoming := Tests.FiniteFixtures.R1.incoming
 theorem orientation : IsOrientation originalMap incoming := Tests.FiniteFixtures.R1.orientation
-def source : TraceSource 1 where
-  map := originalMap
-  incoming := incoming
-  consistent := orientation
-  circles := Neuna.Clean.Circle.ofCount 0
+/-- The fixture is the diagram, so the source is that diagram wrapped. -/
+def source : TraceSource 1 := ⟨Tests.FiniteFixtures.R1.diagram⟩
 def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none

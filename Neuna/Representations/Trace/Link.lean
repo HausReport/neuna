@@ -16,7 +16,9 @@ public import Neuna.Representations.Trace.Core
 # Link traces on original darts
 
 A trace is relative to immutable original four-port data and its compatible
-incoming assignment. At each original vertex it retains either the opposite
+incoming assignment. That data is an `OrientedDiagram`, wrapped by `TraceSource` so the trace layer
+can say "source" where it means "the diagram as given". The wrapper adds nothing to it.
+At each original vertex it retains either the opposite
 pairing or one of the two adjacent pairings. No original darts are deleted.
 A collision is an unordered smoothing joint with equal inherited arrows;
 it is never silently cancelled. Free circles have stable
@@ -39,40 +41,59 @@ optional bool so that "no sense was supplied" and "an orientation was supplied a
 conflict at `n` joints" stay distinguishable. -/
 abbrev FreeCircleDecoration := Neuna.Clean.Circle
 
-/-- Immutable original oriented universe data; crossing assignments are optional. -/
+/-- The immutable original oriented diagram a trace is taken of.
+
+A wrapper, not a copy: it names the diagram's role — the link as given, before any crossing is
+smoothed — and holds nothing of its own. The wiring and its four-port incidence, the inherited
+arrows, the crossing conventions and the decorated free circles are all `OrientedDiagram`'s, so a
+source and the diagram behind it cannot drift apart, and the two bridges below lose nothing.
+
+The accessors below abbreviate the diagram's own fields rather than re-declaring them: they only
+shorten the names the trace layer reads, and they cannot hold a value the diagram does not. -/
 structure TraceSource (n : ℕ) where
-  /-- Original edge wiring and cyclic four-port incidence. -/
-  map : Map4 n
-  /-- Whether each original dart points into its incident vertex. -/
-  incoming : Dart n → Bool
-  /-- The original assignment is consistent across edges and opposite ports. -/
-  consistent : IsOrientation map incoming
-  /-- The free circles without darts, in order. Their count is the list's length. -/
-  circles : List FreeCircleDecoration := []
+  /-- The diagram this trace is taken of: the original link, with no crossing smoothed. Everything
+  the source knows is this field. -/
+  diagram : OrientedDiagram n
+
+namespace TraceSource
+variable {n : ℕ}
+
+/-- The original edge wiring and cyclic four-port incidence, read from the diagram. -/
+abbrev map (S : TraceSource n) : Map4 n := S.diagram.toMap4
+
+/-- Whether each original dart points into its incident vertex, read from the diagram. -/
+abbrev incoming (S : TraceSource n) : Dart n → Bool := S.diagram.incoming
+
+/-- The original assignment is consistent across edges and opposite ports, because the diagram's
+is. -/
+abbrev consistent (S : TraceSource n) : IsOrientation S.diagram.toMap4 S.diagram.incoming :=
+  S.diagram.consistent
+
+/-- The crossing-free circles without darts, in order, read from the diagram. Their count is the
+list's length. -/
+abbrev circles (S : TraceSource n) : List FreeCircleDecoration := S.diagram.circles
+
+/-- The source as the diagram it wraps: the original link, with no smoothing applied. Not a rebuilt
+record, so no crossing-free circle loses its sense on the way out. -/
+abbrev toOrientedDiagram (S : TraceSource n) : OrientedDiagram n := S.diagram
 
 /-- The number of free circles: the length of the circle list. -/
-def TraceSource.freeCircles (S : TraceSource n) : ℕ := Neuna.Clean.Circle.count S.circles
+def freeCircles (S : TraceSource n) : ℕ := Neuna.Clean.Circle.count S.circles
 
-/-- Preserve an existing diagram's data without inventing missing free-circle decorations. -/
-def TraceSource.ofOrientedDiagram (D : OrientedDiagram n) : TraceSource n where
-  map := D.toMap4
-  incoming := D.incoming
-  consistent := D.consistent
-  circles := D.circles
+/-- Take a diagram as the source of a trace. No data moves and none is invented, so a decorated free
+circle keeps its sense and its label here. -/
+def ofOrientedDiagram (D : OrientedDiagram n) : TraceSource n := ⟨D⟩
 
-/-- Read a source back as the oriented diagram it came from: the original link, with no smoothing
-applied.
+/-- A source read back as its own diagram: literally the diagram it was taken from, circles and all,
+which is why this is `rfl`. -/
+theorem toOrientedDiagram_ofOrientedDiagram (D : OrientedDiagram n) :
+    (ofOrientedDiagram D).toOrientedDiagram = D := rfl
 
-**Explicitly lossy.** `OrientedDiagram` records only the *number* of crossing-free circles, so
-`S.circles` — and with it every sense — is dropped, and `ofOrientedDiagram` restores the circles
-as `unoriented`. Round-tripping a source through this pair therefore loses the direction of every
-crossing-free circle, which is exactly the data a geometric orientation test needs. Use a
-decoration-preserving bridge wherever the sense matters. -/
-def TraceSource.toOrientedDiagram (S : TraceSource n) : OrientedDiagram n where
-  toMap4 := S.map
-  incoming := S.incoming
-  consistent := S.consistent
-  circles := S.circles
+/-- The other round trip: a source is its diagram wrapped, so wrapping loses nothing either. -/
+theorem ofOrientedDiagram_toOrientedDiagram (S : TraceSource n) :
+    ofOrientedDiagram S.toOrientedDiagram = S := rfl
+
+end TraceSource
 
 /--
 A partial trace state over fixed original data. None means an unsmoothed crossing.

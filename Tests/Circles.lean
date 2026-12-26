@@ -65,8 +65,9 @@ def storedSource : Option (TraceSource 0) :=
   | .ok D =>
     match TraceSource.ofDiagram D with
     | some ⟨0, S⟩ =>
-      some { S with circles := [{ sense := .directed true }, { sense := .directed false },
-        { sense := .directed true }] }
+      some { diagram :=
+        { S.diagram with circles := [{ sense := .directed true }, { sense := .directed false },
+          { sense := .directed true }] } }
     | _ => none
 
 -- Stored decorations pass through untouched: positive, negative, positive.

@@ -47,10 +47,11 @@ def incoming (d : Dart 2) : Bool :=
   | _, _ => false
 theorem orientation : IsOrientation originalMap incoming := by unfold IsOrientation; decide
 def source : TraceSource 2 where
-  map := originalMap
-  incoming := incoming
-  consistent := orientation
-  circles := Neuna.Clean.Circle.ofCount 0
+  diagram :=
+    { toMap4 := originalMap
+      incoming := incoming
+      consistent := orientation
+      circles := Neuna.Clean.Circle.ofCount 0 }
 def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none
