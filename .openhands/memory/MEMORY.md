@@ -83,6 +83,14 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
   mark both darts of a joint visited or every strand is reported twice. `parseTraceCode` rejects
   opposite pairs, so only complete states round-trip.
 
+## Clients and catalogues
+- A CLI names a catalogue entry and prints a string the library returned: `loadLink "3at_1"`,
+  `loadTangle "omega_3a_left"`, `reportTangle`/`reportTangleCodes` (+ `reportLink`, `reportLinkCodes`).
+  Library constants hold the paths (`defaultLinkCatalog`, `defaultTangleCatalog`,
+  `defaultTangleGroup`); only `loadLinkEntry`/`loadTangleEntry` name a file. Never re-create
+  dump/describe helpers in a client.
+- The library returns `String`/`Except String _` and never prints; `main` owns stdout and exit codes.
+
 ## Pointers
 - `saveme/` is outside every `lean_lib`: `lake build`/`lake test` never build it.
 - See `2026-12-25.md` for the FRED smoothing-tree scaffold and its proof design.
