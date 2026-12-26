@@ -272,7 +272,9 @@ def Internal.componentD :
       | '-' :: tail => pure (Sign.negative, tail)
       | _ => throw "expected crossing sign"
     let (others, dirs, remaining) ← Internal.componentD fuel tail
-    return (⟨n,strand,sign⟩ :: others, dirs, remaining)
+    unless dirs.all (fun c => c == Circle.unoriented) do
+      throw "circle markers belong only to crossing-free components"
+    return (⟨n,strand,sign⟩ :: others, [], remaining)
 
 /-- Parse a bracketed component list, collecting circle directions in order. -/
 def Internal.componentsD :

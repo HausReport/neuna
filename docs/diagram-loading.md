@@ -1,0 +1,101 @@
+# Loading concrete diagrams from strings and TOML
+
+String import returns a dart model, not a Gauss-code list. Parse failures return
+`Except.error`; no partially constructed model is returned.
+
+## Pure constructors
+
+Import `Neuna` (or the two narrow representation modules below):
+
+```lean
+import Neuna.Representations.OrientedDiagramIO
+import Neuna.Representations.Tangle.OfCode
+
+open Neuna.Clean Neuna.Representations
+
+-- Except String (Σ n, OrientedDiagram n)
+def trefoil : Except String (Σ n, OrientedDiagram n) := OrientedDiagram.parsePlane "[O1+U2+O3+U1+O2+U3+]"
+
+-- Except String (Σ n, Σ m, Tangle n m)
+def arcWithCircle : Except String (Σ n, Σ m, Tangle n m) := Tangle.parseDisk "[[ab],[+]]"
+```
+
+`n` is the number of crossings; `2*m` is the number of tangle endpoints. Those
+counts come from the string, so the result packages them with the model.
+After matching `.ok ⟨n, diagram⟩`, `diagram.toMap4` is its actual edge-involution
+map. After matching `.ok ⟨n, m, tangle⟩`, `tangle.toTangleMap` contains its
+boundary-aware edge involution and `tangle.toTangleMap.capMap` is its capped
+rotation map. These are usable model values with orientation proofs, not
+summaries of the input string.
+
+`OrientedDiagram.parse` and `Tangle.parse` construct oriented incidence models
+on arbitrary orientable surfaces. `parsePlane` and `parseDisk` additionally
+reject positive genus using the executable Euler checks. The diagram check is
+componentwise; the tangle check uses the prescribed boundary cyclic order, so
+`[[ac],[bd]]` is structurally valid but fails the disk check. No constructor
+records geometric nesting of separate circles or a distinguished exterior face.
+
+The knot path checks signed crossing multiplicities before the existing Gauss
+importer certifies wiring and arrows. The tangle path additionally checks
+boundary labels and primes, assembles original edges and certifies the edge
+involution, lack of fixed darts and orientation compatibility. Free circles
+are retained as decorated source circles; the parser does not add one when
+finishing a component that has crossings.
+
+The imported crossing frame has ports 0/2 over. Tangle readers that request
+an over assignment therefore take `fun _ => true`. This is the Gauss importer's
+existing frame, not a change to the independent trace-code port-name bridge.
+Boundary labels are clockwise and boundary indices counterclockwise. Primed
+arcs are assembled in their inherited orientation, not their printed direction.
+External crossing numbers become vertices in first-visit order; callers needing
+the original code's labels/basepoints should retain that presentation separately.
+
+Free-circle markers are preserved. A marker on a closed word WITH crossings is
+rejected by tangle import: the current `Tangle` type has no corresponding field,
+and importing it would silently discard supplied metadata. This is an explicit
+representation limitation, not a claim that the syntax is malformed.
+
+## TOML catalogs
+
+Import the opt-in file/format adapter:
+
+```lean
+import Neuna.IO.DiagramCatalog
+
+-- IO (Except String (Σ n, Neuna.Clean.OrientedDiagram n))
+def loadTrefoil : IO (Except String (Σ n, Neuna.Clean.OrientedDiagram n)) :=
+  Neuna.IO.DiagramCatalog.loadKnot
+  "Neuna/data/knots-3-12.toml" "3a-torus" "3at_1"
+
+-- IO (Except String (Σ n, Σ m, Neuna.Representations.Tangle n m))
+def loadArc : IO (Except String (Σ n, Σ m, Neuna.Representations.Tangle n m)) :=
+  Neuna.IO.DiagramCatalog.loadTangle
+  "Neuna/data/Tangles.toml" "tangles" "arc"
+```
+
+The existing knot catalog uses `gauss` fields. The tangle catalog uses `code`:
+
+```toml
+[tangles]
+arc = { code = "[[ab]]" }
+arc_and_circle = { code = "[[ab],[+]]" }
+```
+
+Both loaders construct and check the selected model before returning it.
+They use Lean's bundled standard TOML parser and report file, TOML, missing-key,
+wrong-field-type, code and nonplanarity errors. Other catalog fields are metadata;
+a Regina `sig` is not used as a certificate of handedness or map validity.
+The selected entry is constructed on demand, rather than constructing every
+knot each time the catalog is read.
+
+Run the concrete consumer from the checkout:
+
+```sh
+lake env lean --run CLI/LoadDiagram.lean knot Neuna/data/knots-3-12.toml 3a-torus 3at_1
+lake env lean --run CLI/LoadDiagram.lean tangle Neuna/data/Tangles.toml tangles arc_and_circle
+```
+
+It reports dimensions read from the constructed models. Exit codes are 0 for
+success, 1 for load/validation failure and 2 for command-line usage errors.
+Pure regressions live in `Tests/DiagramLoading.lean`, including kernel checks
+of the edge wiring and boundary arrows on a crossing-free arc and its reverse.

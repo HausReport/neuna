@@ -24,3 +24,5 @@ public import Neuna.Representations.Trace.Counts
 public import Neuna.Representations.Trace.LinkingNumber
 public import Neuna.Representations.Tangle
 
+
+public import Neuna.Representations.OrientedDiagramIO

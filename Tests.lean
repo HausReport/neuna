@@ -32,3 +32,5 @@ public import Tests.CrossingSign
 public import Tests.DirectedCircles
 public import Tests.OfCode
 public import Tests.FRED
+
+public import Tests.DiagramLoading

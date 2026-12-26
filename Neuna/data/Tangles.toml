@@ -1,0 +1,7 @@
+# Small oriented disk tangles. Entries are parsed into certified dart maps.
+# Labels run clockwise from a; the importer converts to CCW boundary indices.
+[tangles]
+arc = { code = "[[ab]]", description = "One crossing-free oriented arc" }
+parallel = { code = "[[ad],[b'c']]", description = "Two disjoint arcs" }
+curl = { code = "[[aO1+U1+b]]", description = "An arc with a positive curl" }
+arc_and_circle = { code = "[[ab],[+]]", description = "An arc and a directed free circle" }
