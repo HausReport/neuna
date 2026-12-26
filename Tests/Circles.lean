@@ -1,0 +1,108 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
+module
+
+public import Neuna.Representations.Trace.Counts
+public import Neuna.Representations.Trace.OfCode
+public import Neuna.Representations.GaussCodeIO
+public meta import Neuna.Representations.Trace.Counts
+public meta import Neuna.Representations.Trace.OfCode
+public meta import Neuna.Representations.GaussCodeIO
+
+/-!
+# The circles a smoothing makes
+
+Two smoke tests for `componentSense`, which walks a free circle's visits instead of sampling one
+dart of it.
+
+The first does not break a strand: `[ [+],[-],[+] ]` is three source circles with stored
+decorations, so the senses have to survive untouched, counterclockwise, clockwise, counterclockwise.
+
+The second does break one. `[[O1+U1+]]` is a single strand through one crossing, so smoothing it
+either cuts the kink into two circles or closes it into one. The two circles of the cut are caps of
+the kink on opposite sides, so their senses are opposite; the closed one collides at both of its
+joints, once black and once white, and the mirror swaps which smoothing does which. These are the
+checks that would catch a sense taken from an arbitrary dart.
+
+Both are evaluated by the interpreter: the fixtures come out of the code parser, so there is no
+definite `TraceSource` to hand to `decide`.
+-/
+
+public section
+
+namespace Tests.Circles
+
+open Neuna Neuna.Representations
+
+/-- The two circles of the cut kink, senses in the order of their first dart. -/
+def cutSenses (b : Bool) (mirror : Bool) : Option (List Sense) :=
+  match parseCode (if mirror then "[[O1-U1-]]" else "[[O1+U1+]]") with
+  | .error _ => none
+  | .ok D =>
+    match TraceSource.ofDiagram D with
+    | some ⟨1, S⟩ =>
+      let sm := if b then TraceSmoothing.adjacentA else TraceSmoothing.adjacentB
+      let T : LinkTrace S := ⟨fun _ => some sm⟩
+      some [componentSense T (T.componentOf ⟨0, 0⟩),
+        componentSense T (T.componentOf ⟨0, 2⟩)]
+    | _ => none
+
+/-- A source whose only components are three decorated circles, counterclockwise, clockwise and
+counterclockwise. The empty diagram supplies the incidence data; nothing else is needed, because a
+dart-free circle has no darts to hold. -/
+def storedSource : Option (TraceSource 0) :=
+  match parseCode "[[]]" with
+  | .error _ => none
+  | .ok D =>
+    match TraceSource.ofDiagram D with
+    | some ⟨0, S⟩ =>
+      some { S with circles := [{ sense := .directed true }, { sense := .directed false },
+        { sense := .directed true }] }
+    | _ => none
+
+-- Stored decorations pass through untouched: counterclockwise, clockwise, counterclockwise.
+#guard (match storedSource with
+  | some S => (S.circles.map fun c => c.sense) = [.directed true, .directed false, .directed true]
+  | none => false)
+
+-- And the counting sees two of one and one of the other.
+#guard (match storedSource with
+  | some S =>
+    let T : LinkTrace S := LinkTrace.root S
+    freeCircleSenseCount T true == 2 && freeCircleSenseCount T false == 1
+  | none => false)
+
+-- Cutting the kink gives two circles whose senses are opposite.
+#guard (match cutSenses true false with
+  | some [a, b] => a != b && a != .unoriented && b != .unoriented
+  | _ => false)
+
+-- Closing it gives one circle colliding at both joints: one black, one white.
+#guard (match cutSenses false false with
+  | some [.collided 2, .collided 2] => true
+  | _ => false)
+
+-- The mirror swaps which smoothing cuts and which closes.
+#guard (match cutSenses false true with
+  | some [a, b] => a != b && a != .unoriented && b != .unoriented
+  | _ => false)
+
+#guard (match cutSenses true true with
+  | some [.collided 2, .collided 2] => true
+  | _ => false)
+
+-- The collision count of a closed kink agrees with the trace's own joint count, which is the number
+-- the printer reports.
+#guard (match parseCode "[[O1+U1+]]" with
+  | .ok D =>
+    (match TraceSource.ofDiagram D with
+      | some ⟨1, S⟩ =>
+        let T : LinkTrace S := ⟨fun _ => some TraceSmoothing.adjacentB⟩
+        (componentSense T (T.componentOf ⟨0, 0⟩)).collisionCount == T.collisionCount
+      | _ => false)
+  | _ => false)
+
+end Tests.Circles

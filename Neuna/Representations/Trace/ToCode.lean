@@ -7,6 +7,7 @@ module
 
 public import Neuna.Representations.PortBridge
 public import Neuna.Representations.Trace.CodeIO
+public import Neuna.Representations.Trace.Counts
 public import Neuna.Representations.Trace.Link
 public import Neuna.Representations.Trace.Tangle
 public import Neuna.Representations.Tangle.ToCode
@@ -104,11 +105,11 @@ def orbitFrom (T : LinkTrace S) (start : Dart n) : ℕ → Dart n → List (Dart
 def strandDarts (T : LinkTrace S) (start : Dart n) : List (Dart n) :=
   T.orbitFrom start (4 * n) start
 
-/-- The sense a closed strand carries: the arrow at the dart the walk reports it from, with the
-collisions inside it. -/
-def sense (T : LinkTrace S) (start : Dart n) (orbit : List (Dart n)) : Sense :=
-  Sense.ofStrand T.collisionJoints
-    (orbit ++ orbit.map (T.localPairing)).toFinset (S.incoming start)
+/-- The sense of the closed strand whose visit darts are `orbit`: the sense of the circle they
+make, walked from one of its arrivals. This is the function the free-circle counts use too, so a
+circle is classified one way everywhere. -/
+def sense (T : LinkTrace S) (orbit : List (Dart n)) : Sense :=
+  componentSense T (orbit ++ orbit.map (T.localPairing)).toFinset
 
 /-- One closed word per strand, in the order the strands' first darts appear.
 
@@ -120,7 +121,7 @@ def strandWords (T : LinkTrace S) (visited : List (Dart n)) : List (Dart n) → 
     if d ∈ visited then T.strandWords visited ds
     else
       let orbit := T.strandDarts d
-      .closed (CodeWord.closedCircle (T.sense d orbit) (orbit.map (T.jointAt)))
+      .closed (CodeWord.closedCircle (T.sense orbit) (orbit.map (T.jointAt)))
           (canonicalRotation (orbit.map (T.jointAt)))
         :: T.strandWords (visited ++ orbit ++ orbit.map (T.localPairing)) ds
 

@@ -97,7 +97,7 @@ def gaussWords (T : LinkTrace S) (visited : List (Dart n)) : List (Dart n) → C
     if d ∈ visited then T.gaussWords visited ds
     else
       let orbit := T.strandDarts d
-      .closed (CodeWord.closedCircle (T.sense d orbit) (T.gaussWord d)) (T.gaussWord d)
+      .closed (CodeWord.closedCircle (T.sense orbit) (T.gaussWord d)) (T.gaussWord d)
         :: T.gaussWords (visited ++ orbit ++ orbit.map (T.localPairing)) ds
 
 /-- The code of a partial link: one closed word per strand, plus the free circles.
