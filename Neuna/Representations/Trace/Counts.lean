@@ -15,10 +15,10 @@ A trace is a crossing structure with a pairing at each crossing, so its strands 
 of the resulting one-manifold: the orbits of "pair the ports, then cross the edge". A strand is
 counted once, and a dart-free circle is counted once, because it is a strand with nothing on it.
 
-Both layers already compute this — `LinkTrace.strandComponentCount` and
-`TangleTrace.strandComponentCount`, each a component count plus `freeCircles`. This module names the
-common operation so one function serves both, which is what a visitor will want to ask before it
-does anything else.
+Both layers already compute the strand and collision counts — `LinkTrace.strandComponentCount` and
+`TangleTrace.strandComponentCount`, each a component count plus `freeCircles`, and the same for
+collisions. This module adds the one observation they do not compute: the partition of the free
+circles by the sense they report. `Neuna.FRED.Observations` records all of it, once per node.
 
 A collision is the other thing a trace records. At a smoothed crossing the pairing joins two ports;
 when the two darts at that joint agree about whether they point into the crossing, the strand's
@@ -67,40 +67,6 @@ set_option linter.missingDocs true
 namespace Neuna.Representations
 
 open Neuna.CombinatorialMaps
-
-/-- A trace that can count its strands. -/
-class StrandCount (τ : Type) where
-  /-- The number of strand components, free circles included. -/
-  count : τ → ℕ
-
-/-- The link instance. -/
-instance instStrandCountLink {n : ℕ} {S : TraceSource n} : StrandCount (LinkTrace S) :=
-  ⟨LinkTrace.strandComponentCount⟩
-
-/-- The tangle instance. -/
-instance instStrandCountTangle {n m : ℕ} {S : Tangle n m} : StrandCount (TangleTrace S) :=
-  ⟨TangleTrace.strandComponentCount⟩
-
-/-- The number of strands in a trace: its strand components, each counted once, plus every
-dart-free free circle. -/
-def strandCount {τ : Type} [StrandCount τ] (T : τ) : ℕ := StrandCount.count T
-
-/-- A trace that can count its collisions. -/
-class CollisionCount (τ : Type) where
-  /-- The number of collision joints. -/
-  count : τ → ℕ
-
-/-- The link instance. -/
-instance instCollisionCountLink {n : ℕ} {S : TraceSource n} : CollisionCount (LinkTrace S) :=
-  ⟨LinkTrace.collisionCount⟩
-
-/-- The tangle instance. -/
-instance instCollisionCountTangle {n m : ℕ} {S : Tangle n m} : CollisionCount (TangleTrace S) :=
-  ⟨TangleTrace.collisionCount⟩
-
-/-- The number of collisions in a trace: the joints where the strand's arrows conflict. A colliding
-crossing contributes two, since it has two joints. -/
-def collisionCount {τ : Type} [CollisionCount τ] (T : τ) : ℕ := CollisionCount.count T
 
 /-- Every dart of a link trace, in a fixed order: by crossing, then by port. -/
 def allDarts (n : ℕ) : List (Dart n) :=
@@ -188,62 +154,5 @@ def tangleFreeCircleCollisionCount {n m : ℕ} {S : Tangle n m} (T : TangleTrace
   ((tangleFreeCircleComponents T).filter fun C =>
       0 < (T.senseOfComponent C (repPositive T C)).collisionCount).card
     + (List.finRange S.freeCircles).countP fun i => 0 < (S.circles.get i).sense.collisionCount
-
-/-- A trace whose positive free circles can be counted. -/
-class PositiveFreeCircles (τ : Type) where
-  /-- The number of free circles carrying a positive sense. -/
-  count : τ → ℕ
-
-/-- The link instance. -/
-instance instPositiveFreeCirclesLink {n : ℕ} {S : TraceSource n} :
-    PositiveFreeCircles (LinkTrace S) :=
-  ⟨fun T => freeCircleSenseCount T true⟩
-
-/-- The tangle instance. -/
-instance instPositiveFreeCirclesTangle {n m : ℕ} {S : Tangle n m} :
-    PositiveFreeCircles (TangleTrace S) :=
-  ⟨fun T => tangleFreeCircleSenseCount T true⟩
-
-/-- The number of free circles in a trace that carry a positive sense. -/
-def positiveFreeCircles {τ : Type} [PositiveFreeCircles τ] (T : τ) : ℕ :=
-  PositiveFreeCircles.count T
-
-/-- A trace whose negatively sensed free circles can be counted. -/
-class NegativeFreeCircles (τ : Type) where
-  /-- The number of free circles carrying a negative sense. -/
-  count : τ → ℕ
-
-/-- The link instance. -/
-instance instNegativeFreeCirclesLink {n : ℕ} {S : TraceSource n} :
-    NegativeFreeCircles (LinkTrace S) :=
-  ⟨fun T => freeCircleSenseCount T false⟩
-
-/-- The tangle instance. -/
-instance instNegativeFreeCirclesTangle {n m : ℕ} {S : Tangle n m} :
-    NegativeFreeCircles (TangleTrace S) :=
-  ⟨fun T => tangleFreeCircleSenseCount T false⟩
-
-/-- The number of free circles in a trace that carry a negative sense. -/
-def negativeFreeCircles {τ : Type} [NegativeFreeCircles τ] (T : τ) : ℕ :=
-  NegativeFreeCircles.count T
-
-/-- A trace whose collided free circles can be counted. -/
-class CollidedFreeCircles (τ : Type) where
-  /-- The number of free circles reporting at least one collision joint. -/
-  count : τ → ℕ
-
-/-- The link instance. -/
-instance instCollidedFreeCirclesLink {n : ℕ} {S : TraceSource n} :
-    CollidedFreeCircles (LinkTrace S) :=
-  ⟨freeCircleCollisionCount⟩
-
-/-- The tangle instance. -/
-instance instCollidedFreeCirclesTangle {n m : ℕ} {S : Tangle n m} :
-    CollidedFreeCircles (TangleTrace S) :=
-  ⟨tangleFreeCircleCollisionCount⟩
-
-/-- The number of free circles in a trace that report at least one collision joint. -/
-def collidedFreeCircles {τ : Type} [CollidedFreeCircles τ] (T : τ) : ℕ :=
-  CollidedFreeCircles.count T
 
 end Neuna.Representations

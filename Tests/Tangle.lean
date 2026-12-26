@@ -390,14 +390,17 @@ def closedState : TangleTrace closedTangle := ⟨fun _ => some .adjacentB⟩
 
 -- The same decoration on the tangle side: the outer circle positive, the inner one not. This is a
 -- kernel check rather than a runtime guard, because `Tangle.ofTraceSource` has no native code.
-theorem closed_positive_free_circles : positiveFreeCircles closedState = 1 := by decide
+theorem closed_positive_free_circles :
+    tangleFreeCircleSenseCount closedState true = 1 := by decide
 
 /-- The other circle of the same pair, on the tangle side. -/
-theorem closed_negative_free_circles : negativeFreeCircles closedState = 1 := by decide
+theorem closed_negative_free_circles :
+    tangleFreeCircleSenseCount closedState false = 1 := by decide
 
 /-- The source circles are both directed, but the resolved closed component carries two conflict
 joints, so it is a collided free circle in its own right. -/
-theorem closed_collided_free_circles : collidedFreeCircles closedState = 1 := by decide
+theorem closed_collided_free_circles :
+    tangleFreeCircleCollisionCount closedState = 1 := by decide
 
 theorem closed_circles_retained : closedTangle.toTraceSource.circles.get ⟨1, by decide⟩ =
     ⟨some "inner", .directed false⟩ := by decide

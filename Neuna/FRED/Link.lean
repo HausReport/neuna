@@ -8,13 +8,14 @@ module
 public import Neuna.FRED.Build
 public import Neuna.FRED.Fuel
 public import Neuna.FRED.Observations
-public import Neuna.Representations.Trace.LinkComponents
+public import Neuna.Representations.Trace.Counts
 
 /-!
 # FRED over link traces
 
 The link instance: nodes hold `LinkTrace`s, the crossing order is the least unsmoothed crossing,
-and the statistics are the strand, graph and collision counts of the partial trace.
+and the statistics are the counts of the partial trace: strands, graphs, collisions, and its free
+circles partitioned by sense.
 
 ## Why the input is a trace, not a source
 
@@ -55,7 +56,10 @@ abbrev unsmoothed (T : LinkTrace S) : ℕ := Fuel.unsmoothed T.choice
 
 /-- Read the observations of one partial link trace. -/
 def observe (T : LinkTrace S) : Obs :=
-  ⟨T.strandComponentCount, T.graphComponentCount, T.collisionCount⟩
+  ⟨T.strandComponentCount, T.graphComponentCount, T.collisionCount,
+    Neuna.Representations.freeCircleSenseCount T true,
+    Neuna.Representations.freeCircleCollisionCount T,
+    Neuna.Representations.freeCircleSenseCount T false⟩
 
 /-- Split at one crossing, both ways, `A` first. -/
 def splitAt (T : LinkTrace S) (v : Fin n) (hv : T.choice v = none) :

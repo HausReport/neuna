@@ -59,7 +59,7 @@ def state0 : LinkTrace source :=
 theorem collisions_0 : state0.collisionCount = 0 := by decide
 
 -- The outer circle is counterclockwise and the inner one clockwise, so exactly one is positive.
-#guard positiveFreeCircles (LinkTrace.root source) = 1
+#guard freeCircleSenseCount (LinkTrace.root source) true = 1
 
 -- The code says the same: one `[+]` word and one `[-]` word among the free circles.
 #guard ((LinkTrace.root source).toGaussCode).countP
@@ -69,14 +69,14 @@ theorem collisions_0 : state0.collisionCount = 0 := by decide
 
 -- The same two circles the other way round, and every circle is directed, so the two counts cover
 -- both of them.
-#guard negativeFreeCircles (LinkTrace.root source) = 1
-#guard positiveFreeCircles (LinkTrace.root source) + negativeFreeCircles (LinkTrace.root source)
-  = source.freeCircles
+#guard freeCircleSenseCount (LinkTrace.root source) false = 1
+#guard freeCircleSenseCount (LinkTrace.root source) true
+    + freeCircleSenseCount (LinkTrace.root source) false = source.freeCircles
 
 -- Three circles, three different senses: one of each, and the unoriented one in none of them.
-#guard positiveFreeCircles (LinkTrace.root mixedSource) = 1
-#guard negativeFreeCircles (LinkTrace.root mixedSource) = 0
-#guard collidedFreeCircles (LinkTrace.root mixedSource) = 1
+#guard freeCircleSenseCount (LinkTrace.root mixedSource) true = 1
+#guard freeCircleSenseCount (LinkTrace.root mixedSource) false = 0
+#guard freeCircleCollisionCount (LinkTrace.root mixedSource) = 1
 
 -- The code agrees: `[+]`, `[?]`, and a bare `[]` for the circle with no sense.
 #guard ((LinkTrace.root mixedSource).toGaussCode).countP

@@ -8,15 +8,16 @@ module
 public import Neuna.FRED.Build
 public import Neuna.FRED.Fuel
 public import Neuna.FRED.Observations
-public import Neuna.Representations.Tangle.Components
+public import Neuna.Representations.Trace.Counts
 
 /-!
 # FRED over tangle traces
 
 The tangle instance: nodes hold `TangleTrace`s of one decorated disk, the crossing order is the
-least unsmoothed interior crossing, and the statistics are the strand, graph and collision counts
-of the partial trace. Open strands end at boundary pseudo-vertices, which the trace layer already
-accounts for, so nothing here distinguishes boundary from closed components.
+least unsmoothed interior crossing, and the statistics are the counts of the partial trace —
+strands, graphs, collisions, and its free circles partitioned by sense. Open strands end at
+boundary pseudo-vertices, which the trace layer already accounts for, so nothing here
+distinguishes boundary from closed components.
 
 The crossing order is a priority list of interior crossing indices, exactly as in the link layer:
 `splitTangle` resolves the first index still unsmoothed, skips out-of-range indices and resolved
@@ -45,7 +46,10 @@ abbrev unsmoothed (T : TangleTrace S) : ℕ := Fuel.unsmoothed T.choice
 
 /-- Read the observations of one partial tangle trace. -/
 def observe (T : TangleTrace S) : Obs :=
-  ⟨T.strandComponentCount, T.graphComponentCount, T.collisionCount⟩
+  ⟨T.strandComponentCount, T.graphComponentCount, T.collisionCount,
+    Neuna.Representations.tangleFreeCircleSenseCount T true,
+    Neuna.Representations.tangleFreeCircleCollisionCount T,
+    Neuna.Representations.tangleFreeCircleSenseCount T false⟩
 
 /-- Split at one interior crossing, both ways, `A` first. -/
 def splitAt (T : TangleTrace S) (v : Fin n) (hv : T.choice v = none) :

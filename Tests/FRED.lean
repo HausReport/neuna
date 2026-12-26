@@ -108,8 +108,8 @@ def trefoilCounts : Nat × Nat × Nat :=
 
 `toTraceCode` walks the trace; the counts it must agree with are computed by other means. On every
 node of the imported trefoil: one word per strand, `2 * n` joints (each crossing is a pairing, so it
-contributes two), and as many collision markers as `collisionCount` reports. The codes also parse
-back to themselves, so a printed tree is machine-readable line by line.
+contributes two), and as many collision markers as the trace's `collisionCount` reports. The codes
+also parse back to themselves, so a printed tree is machine-readable line by line.
 -/
 
 /-- The joints of a code, in word order. -/
@@ -136,7 +136,7 @@ def codesAgree : Bool :=
       let c := nd.trace.toTraceCode
       decide (c.length = nd.trace.strandComponentCount)
         && decide ((codeJoints c).length = 2 * 3)
-        && decide (codeCollisions c = collisionCount nd.trace)
+        && decide (codeCollisions c = nd.trace.collisionCount)
         && (codeRoundTrips c == allAdjacent c)
   | _ => false
 
@@ -179,9 +179,9 @@ def leavesHaveNoEncounters : Bool :=
 
 /-! ## Strand counts
 
-`strandCount` is the union-find component count of the strand structure; `toGaussCode` writes one
-word per strand by walking it. Two independent computations of the same number, so they must agree
-at every node. -/
+`strandComponentCount` is the union-find component count of the strand structure; `toGaussCode`
+writes one word per strand by walking it. Two independent computations of the same number, so they
+must agree at every node. -/
 
 /-- Every node's path and strand count, for the imported trefoil. -/
 def trefoilStrandTable : List (String × Nat) :=
@@ -189,7 +189,7 @@ def trefoilStrandTable : List (String × Nat) :=
   | some ⟨3, S⟩ =>
     let rows : List (SmoothingNode (LinkTrace S) Obs) :=
       (FRED (LinkTrace.root S)).fold (fun nd => [nd]) (fun nd l r => nd :: (l ++ r))
-    rows.map fun nd => (nd.address.path, strandCount nd.trace)
+    rows.map fun nd => (nd.address.path, nd.trace.strandComponentCount)
   | _ => []
 
 #guard trefoilStrandTable.length = 15
@@ -203,13 +203,13 @@ def strandCountMatchesCode : Bool :=
   | some ⟨3, S⟩ =>
     let rows : List (SmoothingNode (LinkTrace S) Obs) :=
       (FRED (LinkTrace.root S)).fold (fun nd => [nd]) (fun nd l r => nd :: (l ++ r))
-    rows.all fun nd => strandCount nd.trace == nd.trace.toGaussCode.length
+    rows.all fun nd => nd.trace.strandComponentCount == nd.trace.toGaussCode.length
   | _ => false
 
 #guard strandCountMatchesCode
 
 -- The same function on a tangle: the one-crossing example has two strands at the root.
-#guard strandCount (TangleTrace.root Examples.Tangles.Crossing.diagram) = 2
+#guard (TangleTrace.root Examples.Tangles.Crossing.diagram).strandComponentCount = 2
 
 /-! ## Collision counts
 
@@ -223,7 +223,7 @@ def trefoilCollisionTable : List (String × Nat) :=
   | some ⟨3, S⟩ =>
     let rows : List (SmoothingNode (LinkTrace S) Obs) :=
       (FRED (LinkTrace.root S)).fold (fun nd => [nd]) (fun nd l r => nd :: (l ++ r))
-    rows.map fun nd => (nd.address.path, collisionCount nd.trace)
+    rows.map fun nd => (nd.address.path, nd.trace.collisionCount)
   | _ => []
 
 #guard trefoilCollisionTable.length = 15
@@ -236,12 +236,13 @@ def trefoilCollisionTable : List (String × Nat) :=
 #guard trefoilCollisionTable.all fun e => e.2 % 2 = 0
 
 -- A tangle root has none either.
-#guard collisionCount (TangleTrace.root Examples.Tangles.Crossing.diagram) = 0
+#guard (TangleTrace.root Examples.Tangles.Crossing.diagram).collisionCount = 0
 
 -- The trefoil has no free circles at all, so both orientation counts are zero.
 #guard (match TraceSource.ofDiagram trefoilRight with
-  | some ⟨3, S⟩ => positiveFreeCircles (LinkTrace.root S) + negativeFreeCircles (LinkTrace.root S)
-      + collidedFreeCircles (LinkTrace.root S)
+  | some ⟨3, S⟩ => freeCircleSenseCount (LinkTrace.root S) true
+      + freeCircleSenseCount (LinkTrace.root S) false
+      + freeCircleCollisionCount (LinkTrace.root S)
   | _ => 99) = 0
 
 /-- One line per node, so fifteen lines for the imported trefoil, opening at the root. -/
