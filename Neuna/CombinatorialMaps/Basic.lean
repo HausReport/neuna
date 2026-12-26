@@ -32,6 +32,10 @@ structure Map4 (n : ℕ) where
   edge_involutive : Function.Involutive edge
   edge_no_fixed : ∀ d, edge d ≠ d
 
+/-- Every interior dart, ordered by crossing then port. -/
+def interiorDarts (n : ℕ) : List (Dart n) :=
+  (List.finRange n).flatMap fun v => (List.finRange 4).map fun p => (v, (p.val : ZMod 4))
+
 theorem opposite_involutive :
     Function.Involutive (opposite (n := n)) := by
   intro d

@@ -2,7 +2,7 @@ name = "neuna"
 version = "0.1.0"
 license = "MIT"
 keywords = ["math", "knot-theory", "formal-verification"]
-defaultTargets = ["Neuna", "verify-expansion", "Examples"]
+defaultTargets = ["Neuna", "FRED", "verify-expansion", "Examples"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -21,6 +21,10 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "Neuna"
+
+[[lean_lib]]
+name = "FRED"
+roots = ["Neuna.FRED"]
 
 [[lean_lib]]
 name = "Tests"

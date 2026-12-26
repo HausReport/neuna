@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circle pipeline: text ↔ model ↔ FRED</title>
+<style>
+  :root { --ink:#111; --dim:#666; --line:#333; --circ:#1a5fb4; --bad:#c01c28; --ok:#26a269; --box:#f6f6f6; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:28px 32px 48px; font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;
+         color:var(--ink); background:#fff; }
+  h1 { font:600 17px/1.3 ui-sans-serif,system-ui,sans-serif; margin:0 0 4px; }
+  .sub { color:var(--dim); margin:0 0 22px; font:12px ui-sans-serif,system-ui,sans-serif; }
+  .cols { display:flex; gap:44px; align-items:flex-start; }
+  .col { flex:1 1 0; min-width:0; }
+  .hd { font:600 12px ui-sans-serif,system-ui,sans-serif; letter-spacing:.06em; text-transform:uppercase;
+        color:var(--dim); border-bottom:2px solid var(--line); padding-bottom:5px; margin-bottom:14px; }
+  .node { border:1.5px solid var(--line); border-radius:6px; background:var(--box); padding:9px 11px; }
+  .node .nm { font-weight:700; }
+  .node .sig { color:#444; font-size:12px; display:block; margin-top:3px; word-break:break-word; }
+  .text { background:#fff; border-style:dashed; }
+  .circ { border-color:var(--circ); background:#eef4fd; }
+  .circ .nm, .circ .sig b { color:var(--circ); }
+  .bad { border-color:var(--bad); background:#fdeeee; }
+  .bad .nm { color:var(--bad); }
+  .ok { border-color:var(--ok); background:#eef8f1; }
+  .ok .nm { color:var(--ok); }
+  .arrow { text-align:center; color:var(--dim); padding:3px 0; font-size:12px; }
+  .arrow .lab { display:block; color:#333; background:#fff; padding:1px 4px; }
+  .arrow .lab code { background:#f0f0f0; padding:0 3px; border-radius:3px; }
+  .note { font:12px ui-sans-serif,system-ui,sans-serif; margin-top:6px; padding:6px 8px; border-radius:4px; }
+  .note.bad { color:var(--bad); }
+  .note.ok { color:var(--ok); }
+  .legend { margin-top:30px; border-top:2px solid var(--line); padding-top:14px; display:flex; gap:36px; flex-wrap:wrap; }
+  .legend div { font-size:12px; }
+  .legend b { color:var(--circ); }
+  .key { margin-top:18px; font:12px ui-sans-serif,system-ui,sans-serif; color:#333; }
+  .key li { margin:2px 0; }
+</style>
+</head>
+<body>
+<h1>Where a circle mark can and cannot go</h1>
+<p class="sub">read from the source: GaussCodeIO, GaussDart/Basic, Clean/OrientedDiagram, Trace/Link, FRED/Build</p>
+
+<div class="cols">
+
+  <!-- ============ PARSE ============ -->
+  <div class="col">
+    <div class="hd">text &rarr; model &nbsp;(parse) &nbsp;&mdash;&nbsp; BREAKS</div>
+
+    <div class="node text"><span class="nm">"[+]"</span><span class="sig">a file, or a string</span></div>
+    <div class="arrow">&#8595;<span class="lab"><code>parseDirectedCode : String &rarr; Except String DirectedDiagram</code></span></div>
+
+    <div class="node"><span class="nm">DirectedDiagram</span>
+      <span class="sig">{ diagram : <b>Diagram</b> , dirs : <b class="circ" style="color:var(--circ)">List Circle</b> }</span>
+      <div class="note ok" style="color:#333;background:#eef8f1">dirs and diagram are parsed in the same pass, so they always agree. The mark survives to here.</div>
+    </div>
+
+    <div class="arrow">&#8595;<span class="lab"><code>fromGaussCode : Diagram &rarr; Option BasedDiagram</code> &nbsp;&mdash; takes <b>.diagram</b> only</span></div>
+
+    <div class="node bad"><span class="nm">&#9888; the break: dirs is dropped here</span>
+      <span class="sig">Gauss.candidate builds the circles itself:<br>
+        <b>circles := Circle.ofCount (cs.count [])</b><br>
+        = one <b>unoriented</b> circle per crossing-free component</span>
+      <div class="note bad">Your <b>[+]</b> becomes <b>unoriented</b>. Nothing is lost in the map &mdash; the map is built fine &mdash; the marks had no slot to travel in.</div>
+    </div>
+
+    <div class="arrow">&#8595;<span class="lab"><code>BasedDiagram { n, diagram : OrientedDiagram n, label, slots }</code></span></div>
+
+    <div class="node circ"><span class="nm">OrientedDiagram n</span>
+      <span class="sig">extends Map4 n &nbsp;+&nbsp; over, incoming, consistent<br>
+        <b>circles : List Circle</b> &nbsp;&larr; now all <b>unoriented</b></span>
+    </div>
+
+    <div class="arrow">&#8595;<span class="lab"><code>TraceSource.ofOrientedDiagram</code></span></div>
+
+    <div class="node"><span class="nm">TraceSource n</span>
+      <span class="sig">{ map : Map4 n , incoming , consistent , over , <b class="circ" style="color:var(--circ)">circles : List Circle</b> }<br>
+        <span style="color:var(--dim)">freeCircles : &Nopf; := Circle.count circles</span></span>
+    </div>
+
+    <div class="arrow">&#8595;<span class="lab"><code>LinkTrace S</code> &nbsp;/&nbsp; <code>TangleTrace S</code></span></div>
+
+    <div class="node"><span class="nm">FRED <span style="font-weight:400">[Smoothable D &tau; &sigma;]</span></span>
+      <span class="sig">d : D &rarr; Tree (SmoothingNode &tau; &sigma;)<br>
+        node = { address, trace, statistics } &nbsp;&middot;&nbsp; <code>observe</code> &rarr; Obs</span>
+    </div>
+  </div>
+
+  <!-- ============ PRINT ============ -->
+  <div class="col">
+    <div class="hd">model &rarr; text &nbsp;(print) &nbsp;&mdash;&nbsp; WORKS</div>
+
+    <div class="node circ"><span class="nm">OrientedDiagram n</span>
+      <span class="sig"><b>circles : List Circle</b></span>
+    </div>
+
+    <div class="arrow">&#8595;<span class="lab"><code>toGaussCode : OrientedDiagram n &rarr; Diagram</code></span></div>
+
+    <div class="node"><span class="nm">Diagram</span><span class="sig">one empty component per crossing-free circle</span></div>
+
+    <div class="arrow">&#8595;<span class="lab"><code>DirectedDiagram.ofOrientedDiagram</code> &nbsp;&mdash;&nbsp; dirs := circles</span></div>
+
+    <div class="node ok"><span class="nm">DirectedDiagram</span>
+      <span class="sig">{ diagram , dirs := D.circles }</span>
+      <div class="note ok">the marks come straight from the model; no recomputation</div>
+    </div>
+
+    <div class="arrow">&#8595;<span class="lab"><code>printDirectedCode</code> &nbsp;&mdash;&nbsp; checks dirs.length = freeCircleCount</span></div>
+
+    <div class="node text ok"><span class="nm">"[+]" &nbsp; "[-]" &nbsp; "[?]" &nbsp; "[?k]" &nbsp; "[]"</span>
+      <span class="sig"><code>Circle.spell</code></span>
+    </div>
+
+    <div class="legend" style="margin-top:34px;border-top-width:1px">
+      <div><b>Circle</b> = { label : Option String , sense : StrandSense }<br>
+        <span style="color:var(--dim)">StrandSense = unoriented | directed Bool | collided Nat</span></div>
+    </div>
+    <div class="legend" style="margin-top:10px;border:0;padding:0">
+      <div><b>+</b> directed true &nbsp;&middot;&nbsp; <b>-</b> directed false &nbsp;&middot;&nbsp; <b>[]</b> unoriented &nbsp;&middot;&nbsp; <b>[?]</b> collided 0 &nbsp;&middot;&nbsp; <b>[?k]</b> collided k</div>
+    </div>
+  </div>
+</div>
+
+<div class="key">
+  <b>The whole difference between the two columns:</b>
+  <ul>
+    <li><b style="color:var(--ok)">print</b> passes <code>dirs := D.circles</code> explicitly &mdash; one argument, nothing inferred.</li>
+    <li><b style="color:var(--bad)">parse</b> calls <code>fromGaussCode</code>, whose signature is <code>Diagram &rarr; Option BasedDiagram</code> &mdash; written before <code>circles</code> existed, so it invents them with <code>ofCount</code>.</li>
+    <li>Fix = give that function a <code>marks : List Circle</code> argument and set <code>circles := marks</code>. Nothing else in the diagram changes; the map construction, <code>Map4</code>, <code>TraceSource</code>, FRED and the printer all already carry circles.</li>
+    <li>The circles are <b>not</b> the obstacle. <code>OrientedDiagram</code> is a plain <code>List Circle</code> with one count and one constructor. The obstacle is one parameter that was never added.</li>
+  </ul>
+</div>
+</body>
+</html>

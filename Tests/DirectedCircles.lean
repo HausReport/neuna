@@ -6,6 +6,8 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.GaussCodeIO
+public import Neuna.Representations.GaussDart.Basic
+meta import Neuna.Representations.GaussDart.Basic
 public meta import Neuna.Representations.GaussCodeIO
 
 /-!
@@ -13,7 +15,7 @@ public meta import Neuna.Representations.GaussCodeIO
 
 Regressions for the four markers of an isolated circle: `[+]`, `[-]`, `[?]` and `[]`.
 `Component` is a list of encounters, so the sense cannot live in the component itself;
-`DirectedDiagram` carries it alongside as a `Marker`.
+`DirectedDiagram` carries it alongside as a `Circle`.
 
 The code checks are interpreter checks rather than `decide` goals: instance search for
 equality of `Except` values lands on a batteries instance whose `decEq` will not reduce, so
@@ -25,33 +27,36 @@ elaborated ones, and the theorems below carry the kernel-checked part.
 
 namespace Tests.DirectedCircles
 
+open Neuna
+open Neuna.Clean
 open Neuna.Representations
 
 -- `[+]` is a counterclockwise circle.
-#guard match parseDirectedCode "[+]" with | .ok ⟨[[]], [.plus]⟩ => true | _ => false
+#guard match parseDirectedCode "[+]" with | .ok ⟨[[]], [c]⟩ => c == Circle.positive | _ => false
 
 -- `[-]` is a clockwise circle.
-#guard match parseDirectedCode "[-]" with | .ok ⟨[[]], [.minus]⟩ => true | _ => false
+#guard match parseDirectedCode "[-]" with | .ok ⟨[[]], [c]⟩ => c == Circle.negative | _ => false
 
 -- A plain `[]` records that no sense was supplied.
-#guard match parseDirectedCode "[[]]" with | .ok ⟨[[]], [.bare]⟩ => true | _ => false
+#guard match parseDirectedCode "[[]]" with | .ok ⟨[[]], [c]⟩ => c == Circle.unoriented | _ => false
 
 -- `[?]` records a circle whose arrows conflict, which the bare spelling does not.
-#guard match parseDirectedCode "[[?]]" with | .ok ⟨[[]], [.collided]⟩ => true | _ => false
+#guard match parseDirectedCode "[[?]]" with | .ok ⟨[[]], [c]⟩ => c == Circle.collided 0 | _ => false
 
 -- Markers are collected in component order, with no entry for a crossing component.
 #guard match parseDirectedCode "[[],[+],[],[?]]" with
-  | .ok ⟨[[], [], [], []], [.bare, .plus, .bare, .collided]⟩ => true
+  | .ok ⟨[[], [], [], []], [a, b, c, d]⟩ =>
+    a == Circle.unoriented && b == Circle.positive && c == Circle.unoriented
+      && d == Circle.collided 0
   | _ => false
 
 -- Printing restores the marker it was given.
-#guard match printDirectedCode ⟨[[]], [.plus]⟩ with | .ok "[+]" => true | _ => false
-#guard match printDirectedCode ⟨[[]], [.minus]⟩ with | .ok "[-]" => true | _ => false
+#guard match printDirectedCode ⟨[[]], [Circle.positive]⟩ with | .ok "[+]" => true | _ => false
+#guard match printDirectedCode ⟨[[]], [Circle.negative]⟩ with | .ok "[-]" => true | _ => false
 
 -- A conflicted circle writes `?` and a bare one writes nothing, so a code carrying the
 -- difference can be read back with it intact.
-#guard match printDirectedCode ⟨[[]], [.collided]⟩ with | .ok "[?]" => true | _ => false
-#guard match printDirectedCode ⟨[[], []], [.bare, .collided]⟩ with
+#guard match printDirectedCode ⟨[[], []], [Circle.unoriented, Circle.collided 0]⟩ with
   | .ok "[[],[?]]" => true
   | _ => false
 
@@ -72,13 +77,26 @@ open Neuna.Representations
 
 /-- A conflicted circle is not an unoriented one, which is why the code can carry the
 difference at all: `[?]` and `[]` name different markers. -/
-theorem collided_ne_bare : (Marker.collided : Marker) ≠ .bare := by decide
+theorem collided_ne_bare :
+    (Neuna.Clean.Circle.collided 0 : Neuna.Clean.Circle) ≠ .unoriented := by decide
 
 /-- Reversing a `?` circle leaves it `?`, so mirroring a code cannot turn a conflict into a
 sign. -/
-theorem flip_collided : (Marker.collided).flip = .collided := rfl
+theorem flip_collided : (Circle.collided 0).flip = .collided 0 := rfl
 
 /-- A `?` circle is not directed, so `DirectedDiagram.Directed` refuses it. -/
-theorem collided_not_directed : ¬ (Marker.collided).IsDirected := by decide
+theorem collided_not_directed : ¬ (Circle.collided 0).IsDirected := by decide
 
 end Tests.DirectedCircles
+
+open Neuna.Representations Neuna.Clean Neuna.Representations.GaussDart
+
+-- The conflict count is now part of the spelling, so a code can carry it.
+#guard match parseDirectedCode "[[?3]]" with
+  | .ok ⟨[[]], [c]⟩ => c == Circle.collided 3 | _ => false
+
+-- A parsed mark reaches the model unchanged: `[+]` is `Circle.positive` on the diagram.
+#guard match parseDirectedCode "[+]" with
+  | .ok d => (match Neuna.Representations.GaussDart.DirectedDiagram.toOrientedDiagram? d with
+      | some B => B.diagram.circles == [Circle.positive] | none => false)
+  | _ => false

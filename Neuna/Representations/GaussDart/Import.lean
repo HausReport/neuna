@@ -19,6 +19,8 @@ public section
 
 namespace Neuna.Representations.GaussDart
 
+open Neuna.Clean
+
 open Neuna.CombinatorialMaps
 
 open Neuna Gauss Neuna.CombinatorialMaps.Traversal

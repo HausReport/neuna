@@ -16,6 +16,8 @@ public section
 
 namespace Neuna.Representations.GaussDart
 
+open Neuna.Clean
+
 open Neuna.CombinatorialMaps
 open Neuna
 open Neuna.Representations
@@ -26,7 +28,7 @@ theorem export_unlink_wellFormed (m : ℕ) (hm : 0 < m) :
   exact unlink_wellFormed m hm
 
 theorem import_unlink (m : ℕ) (hm : 0 < m) :
-    ∃ B, fromGaussCode (unlink m) = some B ∧ B.n = 0 ∧ B.diagram.freeCircles = m := by
+    ∃ B, fromGaussCode (unlink m) = some B ∧ B.n = 0 ∧ B.diagram.freeCircleTotal = m := by
   have hw := (wellFormedCheck_eq_true_iff _).mpr (unlink_wellFormed m hm)
   have hf : encounters (unlink m) = [] := by simp [encounters, unlink]
   have hc : (unlink m).mapM (List.mapM (Gauss.locate [])) =
@@ -43,6 +45,7 @@ theorem import_unlink (m : ℕ) (hm : 0 < m) :
   rw [show (List.map Encounter.crossing []).eraseDups = [] from rfl]
   dsimp only
   rw [hc]
-  simp [Gauss.assemble, Gauss.slot, BasedDiagram.toGaussCode]
+  simp [Gauss.assemble, Gauss.slot, BasedDiagram.toGaussCode,
+    OrientedDiagram.freeCircleTotal, Neuna.Clean.Circle.count]
 
 end Neuna.Representations.GaussDart

@@ -34,8 +34,17 @@ theorem parse_outer_empty : parseCode "[[]]" = .ok [[]] := by decide +kernel
 theorem parse_unlink : parseCode "[[],[]]" = .ok [[],[]] := by decide +kernel
 theorem parse_sparse : parseCode "[[U50-O50-]]" =
     .ok [[⟨50,.over,.negative⟩,⟨50,.under,.negative⟩]] := by decide +kernel
+-- The outer brackets are the code, the inner ones its components: a one-component diagram keeps
+-- both pairs, so a knot and a link are printed by the same rule.
 theorem print_rotation : printCode [[⟨3,.under,.positive⟩,⟨3,.over,.positive⟩]] =
-    .ok "[O3+U3+]" := by decide +kernel
+    .ok "[[O3+U3+]]" := by decide +kernel
+
+theorem print_unknot : printCode [[]] = .ok "[[]]" := by decide +kernel
+
+-- Printing then parsing returns the normalized diagram, for one component and for two.
+theorem print_parse_round_trip :
+    (printCode [[⟨3,.under,.positive⟩,⟨3,.over,.positive⟩]]).map parseCode =
+      .ok (.ok [[⟨3,.over,.positive⟩,⟨3,.under,.positive⟩]]) := by decide +kernel
 theorem invalid_print : (printCode []).isOk = false := by decide +kernel
 theorem missing_mate : (parseCode "[O1+]").isOk = false := by decide +kernel
 theorem leading_zero : (parseCode "[O01+U01+]").isOk = false := by decide +kernel

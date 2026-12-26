@@ -9,7 +9,7 @@ public import Neuna.Representations.CodeCore
 public import Neuna.Representations.CodePayload
 public import Neuna.Representations.CodeWord
 public import Neuna.Representations.GaussCode
-public import Neuna.Representations.StrandSense
+public import Neuna.Representations.Sense
 
 /-!
 # Tangle code: parsing and printing
@@ -28,7 +28,7 @@ crossing ::= ( 'O' | 'U' ) number sign
 
 A closed strand's marker is one of `+`, `-`, `?` or absent. The absent spelling says no sense
 was supplied; `?` says the circle's arrows conflict, so it has no sense to write. Both read
-as `StrandSense` values, and the two are not the same value.
+as `Sense` values, and the two are not the same value.
 
 A prime means travel at that end opposes the dart's arrow, so an open strand can be read
 from either end and the primes absorb the reversal.  A closed strand has no ends to
@@ -49,6 +49,8 @@ is recorded as unproved.
 @[expose] public section
 
 namespace Neuna.Representations
+
+open Neuna.Clean
 
 namespace TangleCodeIO
 
@@ -202,26 +204,26 @@ def parseVisits (cs : List Char) : Except String (List Encounter × List Char) :
 def parseStrand (cs : List Char) : Except String (TangleStrand × List Char) :=
   match cs with
   | [] => .error "unexpected end of input inside a strand"
-  | ']' :: rest => return (.closed .bare [], rest)
+  | ']' :: rest => return (.closed Circle.unoriented [], rest)
   | '+' :: rest => do
     let (vs, r) ← parseVisits rest
     match r with
-    | ']' :: r' => return (.closed .plus vs, r')
+    | ']' :: r' => return (.closed Circle.positive vs, r')
     | _ => .error "expected ']' after a strand"
   | '-' :: rest => do
     let (vs, r) ← parseVisits rest
     match r with
-    | ']' :: r' => return (.closed .minus vs, r')
+    | ']' :: r' => return (.closed Circle.negative vs, r')
     | _ => .error "expected ']' after a strand"
   | '?' :: rest => do
     let (vs, r) ← parseVisits rest
     match r with
-    | ']' :: r' => return (.closed .collided vs, r')
+    | ']' :: r' => return (.closed (Circle.collided 0) vs, r')
     | _ => .error "expected ']' after a strand"
   | 'O' :: _ | 'U' :: _ => do
     let (vs, r) ← parseVisits cs
     match r with
-    | ']' :: r' => return (.closed .bare vs, r')
+    | ']' :: r' => return (.closed Circle.unoriented vs, r')
     | _ => .error "expected ']' after a strand"
   | c :: _ =>
     if 97 ≤ c.toNat && c.toNat ≤ 122 then do

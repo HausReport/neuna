@@ -6,7 +6,11 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.Trace.LinkComponents
+public import Neuna.Representations.Trace.Counts
+public import Neuna.Representations.Trace.ToGauss
 public import Tests.FiniteFixtures
+public meta import Neuna.Representations.Trace.Counts
+public meta import Neuna.Representations.Trace.ToGauss
 import all Tests.FiniteFixtures
 import all Mathlib.Data.List.Defs
 import all Mathlib.Data.List.Perm.Basic
@@ -17,6 +21,8 @@ public section
 attribute [local semireducible] Neuna.CombinatorialMaps.RotationMap.Search.close
 
 namespace Tests.LinkTrace.TwoFreeCircles
+open Neuna
+open Neuna.Clean
 open Neuna.CombinatorialMaps Neuna.Representations
 
 def edge (d : Dart 0) : Dart 0 :=
@@ -34,15 +40,51 @@ def source : TraceSource 0 where
   map := originalMap
   incoming := incoming
   consistent := orientation
-  freeCircles := 2
-  circles := fun i => match i.val with
-    | 0 => { label := some "outer", sense := .directed true }
-    | 1 => { label := some "inner", sense := .directed false }
-    | _ => {}
+  circles := [{ label := some "outer", sense := .directed true },
+    { label := some "inner", sense := .directed false }]
+/-- A source with three free circles: one counterclockwise, one whose arrows conflict, and one with
+no sense at all. The three orientation counts have to see one each, and the unoriented circle is in
+none of them. -/
+def mixedSource : TraceSource 0 where
+  map := originalMap
+  incoming := incoming
+  consistent := orientation
+  circles := [{ label := some "ccw", sense := .directed true },
+    { label := some "conflict", sense := .collided 2 },
+    { label := some "bare", sense := .unoriented }]
+
 def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | _ => none⟩
 theorem collisions_0 : state0.collisionCount = 0 := by decide
+
+-- The outer circle is counterclockwise and the inner one clockwise, so exactly one is positive.
+#guard positiveFreeCircles (LinkTrace.root source) = 1
+
+-- The code says the same: one `[+]` word and one `[-]` word among the free circles.
+#guard ((LinkTrace.root source).toGaussCode).countP
+  (fun w => w.circle.sense == Sense.directed true) = 1
+#guard ((LinkTrace.root source).toGaussCode).countP
+  (fun w => w.circle.sense == Sense.directed false) = 1
+
+-- The same two circles the other way round, and every circle is directed, so the two counts cover
+-- both of them.
+#guard negativeFreeCircles (LinkTrace.root source) = 1
+#guard positiveFreeCircles (LinkTrace.root source) + negativeFreeCircles (LinkTrace.root source)
+  = source.freeCircles
+
+-- Three circles, three different senses: one of each, and the unoriented one in none of them.
+#guard positiveFreeCircles (LinkTrace.root mixedSource) = 1
+#guard negativeFreeCircles (LinkTrace.root mixedSource) = 0
+#guard collidedFreeCircles (LinkTrace.root mixedSource) = 1
+
+-- The code agrees: `[+]`, `[?]`, and a bare `[]` for the circle with no sense.
+#guard ((LinkTrace.root mixedSource).toGaussCode).countP
+  (fun w => w.circle.sense == Sense.directed true) = 1
+#guard ((LinkTrace.root mixedSource).toGaussCode).countP
+  (fun w => 0 < w.circle.sense.collisionCount) = 1
+#guard ((LinkTrace.root mixedSource).toGaussCode).countP
+  (fun w => w.circle.sense == Sense.unoriented) = 1
 theorem strands_0 : state0.strandComponentCount = 2 := by decide
 theorem graphs_0 : state0.graphComponentCount = 2 := by decide
 theorem collision_multiset_0 : state0.collisionMultiset =

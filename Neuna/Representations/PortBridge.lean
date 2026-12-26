@@ -41,6 +41,18 @@ def PortName.toZMod4 : PortName → ZMod 4
   | .s0 => 3
   | .s1 => 2
 
+/-- The inverse bridge, for printing: a port's cyclic label read back as a port name. -/
+def PortName.ofZMod4 (i : ZMod 4) : PortName :=
+  if i = 0 then .n0 else if i = 1 then .n1 else if i = 2 then .s1 else .s0
+
+/-- Reading a port name back gives the label it came from. -/
+theorem PortName.ofZMod4_toZMod4 (p : PortName) : PortName.ofZMod4 p.toZMod4 = p := by
+  cases p <;> rfl
+
+/-- The label read back as a port name is the label itself. -/
+theorem PortName.toZMod4_ofZMod4 (i : ZMod 4) : (PortName.ofZMod4 i).toZMod4 = i := by
+  fin_cases i <;> rfl
+
 /-- The four port names, so that the bridge can be settled by enumeration. -/
 instance : Fintype PortName :=
   ⟨{.n0, .n1, .s0, .s1}, by intro p; cases p <;> simp⟩

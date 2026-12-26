@@ -5,9 +5,11 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Representations.OrientedDiagram
+public import Neuna.Clean.Circle
+
+public import Neuna.Clean.OrientedDiagram
 public import Neuna.CombinatorialMaps.RotationMap
-public import Neuna.Representations.StrandSense
+public import Neuna.Representations.Sense
 public import Neuna.Representations.Trace.Core
 
 /-!
@@ -24,23 +26,18 @@ No geometric nesting or link-equivalence relation is supplied by this model.
 
 @[expose] public section
 namespace Neuna.Representations
+
+open Neuna.Clean
 open Neuna.CombinatorialMaps
 
-/-- Optional decoration relative to a free circle's supplied reference path. -/
-structure FreeCircleDecoration where
-  /-- A label, when known; the free circle index remains its identity. -/
-  label : Option String := none
-  /--
-  The sense the circle carries, relative to a retained reference path.
+/-- A free circle's label and sense.
 
-  `unoriented` is what an absent sense is when nothing supplied one. `collided n` is a
-  different answer: an orientation was supplied and the circles's arrows conflict with it at
-  `n` joints, so there is no sense to write and the count is kept instead. Reading the two
-  as one value would lose the reason, which is why the decoration carries a `StrandSense`
-  rather than an optional bool.
-  -/
-  sense : StrandSense := .unoriented
-  deriving DecidableEq
+This is `Neuna.Clean.Circle`: the same record the code layer reads and writes, so a free circle and
+a written circle are one type rather than two that must be kept in step. The label is optional
+because the free-circle index is the circle's identity; the sense is a `Sense` rather than an
+optional bool so that "no sense was supplied" and "an orientation was supplied and the arrows
+conflict at `n` joints" stay distinguishable. -/
+abbrev FreeCircleDecoration := Neuna.Clean.Circle
 
 /-- Immutable original oriented universe data; crossing assignments are optional. -/
 structure TraceSource (n : ℕ) where
@@ -52,10 +49,11 @@ structure TraceSource (n : ℕ) where
   consistent : IsOrientation map incoming
   /-- Optional over-pair bits in the existing Lean polarity. -/
   «over» : Option (Fin n → Bool) := none
-  /-- Number of free circles without darts. -/
-  freeCircles : ℕ := 0
-  /-- Stable per-original-circle metadata, indexed separately from darts. -/
-  circles : Fin freeCircles → FreeCircleDecoration := fun _ => {}
+  /-- The free circles without darts, in order. Their count is the list's length. -/
+  circles : List FreeCircleDecoration := []
+
+/-- The number of free circles: the length of the circle list. -/
+def TraceSource.freeCircles (S : TraceSource n) : ℕ := Neuna.Clean.Circle.count S.circles
 
 /-- Preserve an existing diagram's data without inventing missing free-circle decorations. -/
 def TraceSource.ofOrientedDiagram (D : OrientedDiagram n) : TraceSource n where
@@ -63,7 +61,23 @@ def TraceSource.ofOrientedDiagram (D : OrientedDiagram n) : TraceSource n where
   incoming := D.incoming
   consistent := D.consistent
   «over» := some D.over
-  freeCircles := D.freeCircles
+  circles := D.circles
+
+/-- Read a source back as the oriented diagram it came from: the original link, with no smoothing
+applied.
+
+**Explicitly lossy.** `OrientedDiagram` records only the *number* of crossing-free circles, so
+`S.circles` — and with it every sense — is dropped, and `ofOrientedDiagram` restores the circles
+as `unoriented`. Round-tripping a source through this pair therefore loses the direction of every
+crossing-free circle, which is exactly the data a geometric orientation test needs. The over bits
+are also defaulted: a source that recorded none is read as over-at-port-zero. Use a
+decoration-preserving bridge wherever the sense matters. -/
+def TraceSource.toOrientedDiagram (S : TraceSource n) : OrientedDiagram n where
+  toMap4 := S.map
+  «over» := S.over.getD (fun _ => true)
+  incoming := S.incoming
+  consistent := S.consistent
+  circles := S.circles
 
 /--
 A partial trace state over fixed original data. None means an unsmoothed crossing.
@@ -112,6 +126,28 @@ def traversal (T : LinkTrace S) : Equiv.Perm (Dart n) := S.map.edge.trans T.loca
 /-- A complete trace has an adjacent choice at every original crossing. -/
 abbrev Complete (T : LinkTrace S) : Prop := TraceCore.Complete T.choice
 
+/-- No crossing of the retained source has been smoothed: the state a link diagram occupies. -/
+abbrev IsDiagram (T : LinkTrace S) : Prop := TraceCore.IsDiagram T.choice
+
+/-- Every link trace starts as its diagram. -/
+@[simp] theorem isDiagram_root (source : TraceSource n) : (root source).IsDiagram :=
+  fun _ => rfl
+
+/-- A link trace that is a diagram is the root: one inhabitant per source. -/
+theorem eq_root_of_isDiagram (T : LinkTrace S) (h : T.IsDiagram) : T = root S := by
+  cases T with
+  | mk c => exact congrArg LinkTrace.mk (funext h)
+
+/-- Diagrams over a fixed source are unique. -/
+theorem diagram_unique (source : TraceSource n) (T : { T : LinkTrace source // T.IsDiagram }) :
+    T = ⟨root source, isDiagram_root source⟩ := by
+  obtain ⟨T, hT⟩ := T
+  exact Subtype.ext (eq_root_of_isDiagram T hT)
+
+/-- A diagram keeps the source's opposite-port pairing at every dart. -/
+theorem localPairing_of_isDiagram (T : LinkTrace S) (h : T.IsDiagram) (d : Dart n) :
+    T.localPairing d = opposite d := TraceCore.pairing_of_isDiagram T.choice h d
+
 /-- Apply one smoothing to an unsmoothed original crossing.
 The precondition prevents silent overwriting of existing joints. -/
 def smooth (T : LinkTrace S) (v : Fin n) (s : TraceSmoothing)
@@ -153,6 +189,10 @@ abbrev collisionJoints (T : LinkTrace S) : Finset (Finset (Dart n)) :=
 /-- Total number of retained collision joints, not a quotient by collision cancellation. -/
 abbrev collisionCount (T : LinkTrace S) : ℕ := TraceCore.collisionCount T.choice S.incoming
 
+/-- A diagram carries no collision joints. -/
+@[simp] theorem collisionCount_eq_zero_of_isDiagram (T : LinkTrace S) (h : T.IsDiagram) :
+    T.collisionCount = 0 := TraceCore.collisionCount_eq_zero_of_isDiagram T.choice S.incoming h
+
 /-- R2 at the link layer. A complete state is collision-free at exactly one leaf of the
 smoothing tree, the one that smooths every crossing compatibly, so the bracket's "take the
 unique collision-free leaf" has a single candidate whatever the link. -/
@@ -181,6 +221,9 @@ theorem incoming_edge (_T : LinkTrace S) (d : Dart n) :
 
 /-- Forgetting all smoothing choices restores the retained original oriented universe. -/
 def originalSource (_T : LinkTrace S) : TraceSource n := S
+
+/-- Forgetting the smoothing of a diagram returns the retained source. -/
+theorem originalSource_root (source : TraceSource n) : (root source).originalSource = source := rfl
 
 /-- The root retains the existing opposite-port traversal exactly. -/
 theorem root_traversal (source : TraceSource n) :
@@ -224,6 +267,6 @@ instance (d : FreeCircleDecoration) : Decidable d.IsDirected :=
 /-- An undecorated free circle is not directed. -/
 theorem freeCircleDecoration_default_not_directed :
     ¬ FreeCircleDecoration.IsDirected {} := by
-  simp [FreeCircleDecoration.IsDirected, StrandSense.IsDirected]
+  simp [FreeCircleDecoration.IsDirected, Sense.IsDirected]
 
 end Neuna.Representations

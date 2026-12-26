@@ -30,7 +30,7 @@ def source : TraceSource 3 where
   map := originalMap
   incoming := incoming
   consistent := orientation
-  freeCircles := 0
+  circles := Neuna.Clean.Circle.ofCount 0
 
 end Trefoil
 

@@ -34,7 +34,7 @@ def source : TraceSource 0 where
   map := originalMap
   incoming := incoming
   consistent := orientation
-  freeCircles := 0
+  circles := Neuna.Clean.Circle.ofCount 0
 def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | _ => none⟩

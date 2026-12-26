@@ -6,11 +6,15 @@ Authors: T.J. Willis
 module
 
 public import Neuna.CombinatorialMaps.Duality
-public import Neuna.Representations.OrientedDiagram
+public import Neuna.Clean.OrientedDiagram
+
+
 
 /-! Generated finite interoperability checks. Regenerate with generate_fixtures.py.
 Python expectations are independently checked by the Lean kernel.
 General tables check finite permutation laws pending the general-map adapter. -/
+
+open Neuna.Clean
 
 public section
 namespace Tests.FiniteFixtures
@@ -26,7 +30,7 @@ def map : Map4 0 where
   edge_no_fixed := by decide
 theorem face_count : faceCount map = 0 := by decide
 theorem original_circle_count :
-    (Neuna.Representations.OrientedDiagram.unlink 0).componentCount = 0 := by
+    (Neuna.Clean.OrientedDiagram.unlink 0).componentCount = 0 := by
   decide
 end Empty
 
@@ -40,7 +44,7 @@ def map : Map4 0 where
   edge_no_fixed := by decide
 theorem face_count : faceCount map = 0 := by decide
 theorem original_circle_count :
-    (Neuna.Representations.OrientedDiagram.unlink 1).componentCount = 1 := by
+    (Neuna.Clean.OrientedDiagram.unlink 1).componentCount = 1 := by
   decide
 end Unknot
 
@@ -54,7 +58,7 @@ def map : Map4 0 where
   edge_no_fixed := by decide
 theorem face_count : faceCount map = 0 := by decide
 theorem original_circle_count :
-    (Neuna.Representations.OrientedDiagram.unlink 2).componentCount = 2 := by
+    (Neuna.Clean.OrientedDiagram.unlink 2).componentCount = 2 := by
   decide
 end TwoCircles
 
@@ -278,14 +282,14 @@ def incoming (d : Dart 1) : Bool :=
   | 0, 3 => true
   | _, _ => false
 theorem orientation : IsOrientation map incoming := by unfold IsOrientation; decide
-def diagram : Neuna.Representations.OrientedDiagram 1 where
+def diagram : Neuna.Clean.OrientedDiagram 1 where
   toMap4 := map
   incoming := incoming
   consistent := orientation
   «over» := fun v => match v.val with
     | 0 => true
     | _ => false
-  freeCircles := 0
+  circles := []
 theorem over_0 : diagram.over 0 = true := by decide
 end R1
 
@@ -334,7 +338,7 @@ def incoming (d : Dart 2) : Bool :=
   | 1, 3 => false
   | _, _ => false
 theorem orientation : IsOrientation map incoming := by unfold IsOrientation; decide
-def diagram : Neuna.Representations.OrientedDiagram 2 where
+def diagram : Neuna.Clean.OrientedDiagram 2 where
   toMap4 := map
   incoming := incoming
   consistent := orientation
@@ -342,7 +346,7 @@ def diagram : Neuna.Representations.OrientedDiagram 2 where
     | 0 => true
     | 1 => true
     | _ => false
-  freeCircles := 0
+  circles := []
 theorem over_0 : diagram.over 0 = true := by decide
 theorem over_1 : diagram.over 1 = true := by decide
 end Hopf

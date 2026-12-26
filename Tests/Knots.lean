@@ -20,6 +20,7 @@ public section
 
 namespace Tests.Knots
 open Neuna
+open Neuna.Clean
 open Neuna.Representations
 open Neuna.Metrics
 
@@ -116,25 +117,25 @@ theorem sameUpToRotation_trefoil_mirror :
 Mirroring a directed circle reverses its sense, written as a marker.
 -/
 theorem directed_mirror_circle :
-    (DirectedDiagram.mirror ⟨[], [.plus]⟩).dirs = [.minus] := by decide
+    (DirectedDiagram.mirror ⟨[], [Circle.positive]⟩).dirs = [Circle.negative] := by decide
 
 /--
 A collided circle stays collided under mirroring: the collision is not quietly resolved
 into a sense that the diagram never had, and `?` is not rewritten as a bare marker.
 -/
 theorem directed_mirror_collision :
-    (DirectedDiagram.mirror ⟨[], [.collided]⟩).dirs = [.collided] := by decide
+    (DirectedDiagram.mirror ⟨[], [Circle.collided 0]⟩).dirs = [Circle.collided 0] := by decide
 
 /--
 Reversing a directed diagram carries its circle sense along with the code.
 -/
 theorem directed_reverse_circle :
-    (DirectedDiagram.reverse ⟨[], [.minus]⟩).dirs = [.plus] := by decide
+    (DirectedDiagram.reverse ⟨[], [Circle.negative]⟩).dirs = [Circle.positive] := by decide
 
 /--
 Forgetting directions gives the crossing-level mirror, whatever the circles said.
 -/
 theorem directed_forget_mirror_circle :
-    (DirectedDiagram.mirror ⟨[], [.plus]⟩).forget = [] := rfl
+    (DirectedDiagram.mirror ⟨[], [Circle.positive]⟩).forget = [] := rfl
 
 end Tests.Knots

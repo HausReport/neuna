@@ -45,6 +45,8 @@ standalone harness frame and are not necessarily port zero of the dart model.
 
 namespace Neuna.Representations
 
+open Neuna.Clean
+
 /-- One of the four ports of a crossing. -/
 inductive PortName where
   /-- North-west, the upper port at the left position. -/
@@ -237,7 +239,7 @@ word whose first token is an end is an arc, and one whose tokens are all joints 
 -/
 def parseWordTokens (toks : List String) : Except String TraceWord :=
   match toks with
-  | [] => return .closed .bare []
+  | [] => return .closed Circle.unoriented []
   | t :: _ =>
     if isEndToken t then
       match toks.drop 1 with
@@ -249,7 +251,7 @@ def parseWordTokens (toks : List String) : Except String TraceWord :=
           let a ← parseEnd t
           let b ← parseEnd finish
           return .arc a b (← (toks.drop 1).dropLast.mapM parseJoint)
-    else return .closed .bare (← toks.mapM parseJoint)
+    else return .closed Circle.unoriented (← toks.mapM parseJoint)
 
 /-- Parse the words of a code, with fuel one more than the input length. -/
 def parseWordsAux : ℕ → List Char → Except String (TraceCode × List Char)

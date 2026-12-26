@@ -8,9 +8,13 @@ module
 public import Neuna.Representations.GaussDart.Basic
 public import Neuna.CombinatorialMaps.Homology.Components
 
+
+
 /-!
 # Signed intersections of strand components
 -/
+
+open Neuna.Clean
 
 @[expose] public section
 
@@ -80,11 +84,45 @@ theorem signedCrossingSum_even (D : OrientedDiagram n)
         split <;> norm_num)
   rw [Int.even_iff, hsumMod, hcardmod]
 
-/-- Integer-valued linking number, normalized as half the signed crossing
-sum between two distinct planar strand components. -/
+/-- Two darts in different components have different components. A component is never disjoint from
+itself, because it contains its own darts. -/
+theorem componentOf_ne_of_disjoint (D : OrientedDiagram n) {s t : Dart n}
+    (hdisj : Disjoint (componentOf D.toMap4 s) (componentOf D.toMap4 t)) :
+    componentOf D.toMap4 s ≠ componentOf D.toMap4 t := by
+  intro h
+  have hs : s ∈ componentOf D.toMap4 s :=
+    Finset.mem_union_left _ ((mem_pathOf D.toMap4).mpr ⟨0, by simp⟩)
+  exact (Finset.disjoint_left.mp hdisj) hs (h ▸ hs)
+
+/-- Integer-valued linking number of the two components carrying `s` and `t`.
+
+Zero when both darts lie in the same component: a component has no linking number with itself, and
+the signed sum over one component is its writhe, a different quantity. For distinct components the
+halving is exact, by `signedCrossingSum_even`. -/
 def linkingNumber (D : OrientedDiagram n) (s t : Dart n) : ℤ :=
-  signedCrossingSum D
+  if componentOf D.toMap4 s = componentOf D.toMap4 t then 0
+  else signedCrossingSum D
     (componentOf D.toMap4 s) (componentOf D.toMap4 t) / 2
+
+/-- The total linking number of a link: the sum of the pairwise linking numbers over all unordered
+pairs of distinct strand components.
+
+No component is ever paired with itself, so half a writhe cannot appear; a knot has one component,
+so it has no pairs and the answer is `0`. The nested sums run over *ordered* pairs, which visits
+each unordered pair twice, so the outer division by two undoes that double count. -/
+def totalLinkingNumber (D : OrientedDiagram n) : ℤ :=
+  ((components D.toMap4).sum fun C =>
+    (components D.toMap4).sum fun C' =>
+      if C = C' then 0 else signedCrossingSum D C C' / 2) / 2
+
+/-- A component's linking number with itself is zero, not half its writhe. -/
+@[simp] theorem linkingNumber_self (D : OrientedDiagram n) (s : Dart n) :
+    linkingNumber D s s = 0 := by
+  unfold linkingNumber
+  split
+  · rfl
+  · rename_i h
+    exact absurd rfl h
 
 theorem twice_linkingNumber (D : OrientedDiagram n)
     (s t : Dart n) (hp : IsPlanar D.toMap4)
@@ -93,12 +131,16 @@ theorem twice_linkingNumber (D : OrientedDiagram n)
     2 * linkingNumber D s t =
       signedCrossingSum D
         (componentOf D.toMap4 s) (componentOf D.toMap4 t) := by
+  have hne := componentOf_ne_of_disjoint D hdisj
   have hEven := signedCrossingSum_even D s t hp hdisj
   have hdiv : (2 : ℤ) ∣ signedCrossingSum D
       (componentOf D.toMap4 s) (componentOf D.toMap4 t) :=
     even_iff_two_dvd.mp hEven
   unfold linkingNumber
-  calc
+  split
+  · rename_i h
+    exact absurd h hne
+  · calc
     2 * (signedCrossingSum D
       (componentOf D.toMap4 s) (componentOf D.toMap4 t) / 2) =
         (signedCrossingSum D

@@ -13,8 +13,13 @@ public import Neuna.Representations.GaussCode
 public import Neuna.Representations.ReidemeisterOne
 public import Neuna.Representations.LabelHistory
 public import Neuna.Representations.GaussCodeIO
-public import Neuna.Representations.OrientedDiagram
+public import Neuna.Clean.OrientedDiagram
 public import Neuna.Representations.GaussDart
 public import Neuna.Representations.Trace.Core
 public import Neuna.Representations.Trace.LinkComponents
+public import Neuna.Representations.Trace.OfCode
+public import Neuna.Representations.Trace.ToGauss
+public import Neuna.Representations.Trace.Counts
+public import Neuna.Representations.Trace.LinkingNumber
 public import Neuna.Representations.Tangle
+

@@ -1,0 +1,54 @@
+# Neuna — project memory
+
+Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`).
+
+## Environment
+- Lean core in this toolchain keeps `String` opaque (no `String.data`), but
+  `String.toList`, `String.toList_append`, `String.ext`, `String.empty_append`,
+  `String.append_empty`, `String.append_assoc` and `String.length_append` work
+  with **no imports**. Literal lengths such as `"A".length = 1` need `decide`;
+  `(p ++ "A").length = p.length + 1` needs `rw [String.length_append]; congr 1`.
+- Core has `List.nodup_append`, `List.Pairwise.map`, `List.append_inj`,
+  `List.append_cancel_left/right`, `List.foldl_append`, `List.map_map`,
+  `List.map_append`, `List.mem_map`; **not** `List.Nodup.map`,
+  `List.nodup_singleton`, `pow_succ` (use `Nat.pow_succ`).
+- A `let rec` inside a `def` becomes a real constant named after the binder
+  (e.g. `Neuna.FRED.go`) and *can* be proved about — it is just not API. Lift it
+  when a theorem must name the recursion.
+
+## Project conventions worth remembering
+- Theorem/lemma names are snake_case; defs lowerCamelCase.
+- A node holds the object of interest; it is not the object. Don't strip
+  materialised payload fields as "redundant" without asking.
+- Keep structural (shape) theorems separate from domain-validity theorems; the
+  user wants the cheap structural infrastructure accumulated in Lean.
+
+## Bridges
+- Code → trace: `TraceSource.ofDiagram (D : Diagram) : Option (Σ n, TraceSource n)` in
+  `Neuna/Representations/Trace/OfCode.lean`, composing `GaussDart.fromGaussCode` with
+  `TraceSource.ofOrientedDiagram`; success ⟺ `WellFormed D`. Imported trees match the Python
+  trefoil fixture only up to the **global A/B swap** — compare accordingly.
+
+## FRED order
+- `FRED d (order : List Nat := List.range (crossingCount root))`; the class is
+  `split : List Nat → τ → τ × τ`. The list is a *priority* consulted per node (skip out-of-range
+  and resolved indices, fall back to least-unsmoothed), so any list works and the measure still
+  drops by one per split. `dif_pos`/`dif_neg` are deprecated here: use `dite_eq_left`/`dite_eq_right`.
+
+## FRED visitors
+- `Neuna.FRED.Visitors` (`Neuna/FRED/Visitors/Basic.lean`): `countNodes` (all nodes — 15 for a
+  3-crossing tree), `countLeaves` (8), `countBelowRoot` (14, structural not a fold). `Tree.fold`
+  visits root + internal + leaves, so a "node counter" is 15, never 14.
+
+## Codes
+- Bracket rule (user ruling): outer brackets are the code, inner ones the components, ALWAYS —
+  a knot is `[[O1+…]]`, never `[O1+…]`. `printCode`, `printTangleCode` and the FRED print visitor
+  all follow it, and a node's code equals `printCode` of the same diagram exactly.
+- Trace → code lives in `Neuna/Representations/Trace/ToCode.lean` (`LinkTrace.toTraceCode`,
+  `TangleTrace.toTraceCode`); `CodeIO` only parses/prints. A **joint is a visit, not a dart**:
+  mark both darts of a joint visited or every strand is reported twice. `parseTraceCode` rejects
+  opposite pairs, so only complete states round-trip.
+
+## Pointers
+- `saveme/` is outside every `lean_lib`: `lake build`/`lake test` never build it.
+- See `2026-12-25.md` for the FRED smoothing-tree scaffold and its proof design.

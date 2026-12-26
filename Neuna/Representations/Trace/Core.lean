@@ -127,6 +127,19 @@ theorem pairing_no_fixed (c : Choice n) (d : Dart n) : pairing c d ≠ d := by
 /-- A complete state has an adjacent choice at every original crossing. -/
 abbrev Complete (c : Choice n) : Prop := ∀ v, c v ≠ none
 
+/-- No original crossing has been smoothed: the state a diagram itself occupies, and the dual of
+`Complete`. The root of a smoothing tree is a diagram; a terminal leaf is `Complete`. -/
+abbrev IsDiagram (c : Choice n) : Prop := ∀ v, c v = none
+
+/-- Being a diagram is the same as the constant `none` choice. -/
+theorem isDiagram_iff (c : Choice n) : IsDiagram c ↔ c = fun _ => none :=
+  ⟨fun h => funext h, fun h v => by rw [h]⟩
+
+/-- A diagram pairs opposite ports at every crossing, so its strands are the source's own. -/
+theorem pairing_of_isDiagram (c : Choice n) (h : IsDiagram c) (d : Dart n) :
+    pairing c d = opposite d :=
+  pairing_of_none c d (h d.1)
+
 /-- Resolve one more original crossing, leaving the others alone. -/
 abbrev smooth (c : Choice n) (v : Fin n) (s : TraceSmoothing) : Choice n :=
   Function.update c v (some s)
@@ -139,6 +152,14 @@ abbrev smooth (c : Choice n) (v : Fin n) (s : TraceSmoothing) : Choice n :=
 @[simp] theorem smooth_choice_self (c : Choice n) (v : Fin n) (s : TraceSmoothing) :
     smooth c v s v = some s := by
   simp [smooth]
+
+/-- Resolving any crossing leaves a state that is no longer a diagram. -/
+theorem not_isDiagram_smooth (c : Choice n) (v : Fin n) (s : TraceSmoothing) :
+    ¬ IsDiagram (smooth c v s) := by
+  intro h
+  have hv : smooth c v s v = none := h v
+  rw [smooth_choice_self] at hv
+  exact (Option.some_ne_none s) hv
 
 /-- An existing local strand pairing is unchanged at the other crossings. -/
 theorem smooth_pairing_of_ne (c : Choice n) (v : Fin n) (s : TraceSmoothing)
@@ -169,6 +190,21 @@ abbrev collisionJoints (c : Choice n) (incoming : Dart n → Bool) :
 /-- Total collision joints, rather than their twice-counted port incidences. -/
 abbrev collisionCount (c : Choice n) (incoming : Dart n → Bool) : ℕ :=
   (collisionJoints c incoming).card
+
+/-- A diagram has no collisions: a collision requires a smoothed crossing. -/
+theorem not_collisionAt_of_isDiagram (c : Choice n) (incoming : Dart n → Bool)
+    (h : IsDiagram c) (d : Dart n) : ¬ CollisionAt c incoming d :=
+  fun hc => hc.1 (h d.1)
+
+/-- A diagram touches no collision dart. -/
+theorem collisionDarts_eq_empty_of_isDiagram (c : Choice n) (incoming : Dart n → Bool)
+    (h : IsDiagram c) : collisionDarts c incoming = ∅ :=
+  Finset.filter_false_of_mem fun d _ => not_collisionAt_of_isDiagram c incoming h d
+
+/-- A diagram carries no collision joints at all. -/
+theorem collisionCount_eq_zero_of_isDiagram (c : Choice n) (incoming : Dart n → Bool)
+    (h : IsDiagram c) : collisionCount c incoming = 0 := by
+  simp [collisionCount, collisionJoints, collisionDarts_eq_empty_of_isDiagram c incoming h]
 
 /-- Further smoothing preserves all previously introduced collision identities. -/
 theorem collisionJoints_subset_smooth (c : Choice n) (incoming : Dart n → Bool)

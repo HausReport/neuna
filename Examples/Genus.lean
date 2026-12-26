@@ -6,11 +6,15 @@ Authors: T.J. Willis
 module
 
 public import Neuna.CombinatorialMaps.GraphComponents
-import Neuna.Representations.OrientedDiagram
+import Neuna.Clean.OrientedDiagram
+
+
 
 /-!
 # Small maps distinguishing Euler characteristic from planarity
 -/
+
+open Neuna.Clean
 
 namespace Examples.Genus
 

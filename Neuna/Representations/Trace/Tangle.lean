@@ -132,6 +132,28 @@ theorem walk_prefix_arrives_boundary (T : TangleTrace S) (k : ℕ) (d : TangleDa
 /-- A complete state has smoothed every original interior crossing. -/
 abbrev Complete (T : TangleTrace S) : Prop := TraceCore.Complete T.choice
 
+/-- No interior crossing of the decorated source has been smoothed: the state a tangle diagram
+occupies. -/
+abbrev IsDiagram (T : TangleTrace S) : Prop := TraceCore.IsDiagram T.choice
+
+/-- Every tangle trace starts as its diagram. -/
+@[simp] theorem isDiagram_root (S : Tangle n m) : (root S).IsDiagram := fun _ => rfl
+
+/-- A tangle trace that is a diagram is the root. -/
+theorem eq_root_of_isDiagram (T : TangleTrace S) (h : T.IsDiagram) : T = root S := by
+  cases T with
+  | mk c => exact congrArg TangleTrace.mk (funext h)
+
+/-- Diagrams over a fixed decorated source are unique. -/
+theorem diagram_unique (S : Tangle n m) (T : { T : TangleTrace S // T.IsDiagram }) :
+    T = ⟨root S, isDiagram_root S⟩ := by
+  obtain ⟨T, hT⟩ := T
+  exact Subtype.ext (eq_root_of_isDiagram T hT)
+
+/-- A diagram pairs opposite ports at every interior crossing. -/
+theorem localPairing_of_isDiagram (T : TangleTrace S) (h : T.IsDiagram) (d : Dart n) :
+    T.localPairing d = opposite d := TraceCore.pairing_of_isDiagram T.choice h d
+
 /-- Apply one smoothing to an unsmoothed interior crossing, retaining its source. -/
 def smooth (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
     (_h : T.choice v = none) : TangleTrace S := ⟨TraceCore.smooth T.choice v s⟩
@@ -342,6 +364,11 @@ abbrev collisionJoints (T : TangleTrace S) : Finset (Finset (Dart n)) :=
 abbrev collisionCount (T : TangleTrace S) : ℕ :=
   TraceCore.collisionCount T.choice (fun d => S.incoming (.inl d))
 
+/-- A diagram carries no collision joints. -/
+theorem collisionCount_eq_zero_of_isDiagram (T : TangleTrace S) (h : T.IsDiagram) :
+    T.collisionCount = 0 :=
+  TraceCore.collisionCount_eq_zero_of_isDiagram T.choice (fun d => S.incoming (.inl d)) h
+
 /-- R2 at the tangle layer, with the inherited arrow restricted to interior ports. -/
 theorem collisionFree_iff_eq_compatibleState (T : TangleTrace S) (h : T.Complete) :
     (∀ d, ¬ T.CollisionAt d) ↔
@@ -362,16 +389,8 @@ theorem collision_joints_subset_smooth (T : TangleTrace S) (v : Fin n)
   TraceCore.collisionJoints_subset_smooth T.choice (fun d => S.incoming (.inl d)) v s h
 
 /-- The unsmoothed source has no marked collision joint. -/
-@[simp] theorem root_collision_count (S : Tangle n m) : (root S).collisionCount = 0 := by
-  have hc : (root S).collisionDarts = ∅ := by
-    apply Finset.eq_empty_iff_forall_notMem.mpr
-    intro d hd
-    exact (Finset.mem_filter.mp hd).2.1 rfl
-  have hj : (root S).collisionJoints = ∅ := by
-    rw [show (root S).collisionJoints = (root S).collisionDarts.image
-      (fun d => {d, (root S).localPairing d}) from rfl, hc, Finset.image_empty]
-  rw [show (root S).collisionCount = (root S).collisionJoints.card from rfl, hj,
-    Finset.card_empty]
+@[simp] theorem root_collision_count (S : Tangle n m) : (root S).collisionCount = 0 :=
+  collisionCount_eq_zero_of_isDiagram _ (isDiagram_root S)
 
 /-- The established local zero-or-two collision law applies without a closed-source map. -/
 theorem local_collision_count (v : Fin n) (s : TraceSmoothing) :

@@ -33,6 +33,8 @@ property of a tangle.
 @[expose] public section
 
 namespace Neuna.Representations
+
+open Neuna.Clean
 open Neuna.CombinatorialMaps
 
 /-- From an interior dart, cross the passage and take the edge. -/
@@ -134,11 +136,12 @@ toward it, then returns through the crossing along the smoothing arc.  Ports are
 clockwise, so the round trip is clockwise exactly when the travel along the edge runs in the
 direction of increasing port number, that is when the lower port's arrow points inwards.
 -/
-def kinkRotation {n m : ℕ} (T : Tangle n m) (d : Dart n) : Option CircleDir :=
+def kinkRotation {n m : ℕ} (T : Tangle n m) (d : Dart n) : Option Neuna.Clean.Circle :=
   match T.edge (.inl d) with
   | .inl d' =>
     if d'.1 = d.1 ∧ d'.2 = d.2 + 1 then
-      some (if T.incoming (.inl d) then .ccw else .cw)
+      some (if T.incoming (.inl d) then Neuna.Clean.Circle.positive
+        else Neuna.Clean.Circle.negative)
     else none
   | .inr _ => none
 
@@ -150,20 +153,20 @@ other two ports: `adjacentA` when `q` is even, `adjacentB` when it is odd. That 
 is the only joint on the resulting circle, so the circle is directed exactly when the
 smoothing agrees with the arrows there, and otherwise it carries exactly one conflict.
 
-Counterclockwise is `true`, matching `+` in the code and `CircleDir.ccw` in the link code. An
+Counterclockwise is `true`, matching `+` in the code. An
 edge that is not a kink is not a circle at all and supplies no sense, which is `unoriented`
 rather than `collided`: nothing was measured for it to disagree with.
 
 The incompatible branch is not exercised by any fixture in `Tests`; both example curls close
 at a compatible smoothing, so they stay directed.
 -/
-def kinkSense {n m : ℕ} (T : Tangle n m) (d : Dart n) : StrandSense :=
+def kinkSense {n m : ℕ} (T : Tangle n m) (d : Dart n) : Sense :=
   match kinkRotation T d with
   | none => .unoriented
   | some c =>
     let s : TraceSmoothing := if d.2.val % 2 = 0 then .adjacentA else .adjacentB
     if (s.collisionPorts fun p => T.incoming (.inl (d.1, p))).card = 0 then
-      .directed (c == .ccw)
+      .directed (c == Neuna.Clean.Circle.positive)
     else .collided 1
 
 /-- The direction a code writes for a smoothed kink: counterclockwise is `true`. A kink that
@@ -174,12 +177,53 @@ def kinkForward {n m : ℕ} (T : Tangle n m) (d : Dart n) : Option Bool :=
 /-- The free circles of a tangle, carrying whatever sense they were given.  A directed circle
 writes its sign, an unoriented one writes nothing, and one whose arrows conflict writes `?`. -/
 def freeCircleWords {n m : ℕ} (T : Tangle n m) : List TangleStrand :=
-  (List.finRange T.freeCircles).map fun i => .closed (Marker.ofSense (T.circles i).sense) []
+  (List.finRange T.freeCircles).map fun i => .closed (T.circles.get i) []
 
-/-- The code of a tangle: its open strands and its free circles.  Ports are the source's
-own rather than canonical in the sense of §6, and closed strands with crossings are not
-reported. -/
-def toCode {n m : ℕ} (T : Tangle n m) : TangleCode := openWords T ++ freeCircleWords T
+/-- One step along a closed strand: the passage, then the edge. -/
+def closedStep {n m : ℕ} (T : Tangle n m) (d : Dart n) : TangleDart n m :=
+  T.edge (.inl (opposite d))
+
+/-- The darts of the closed strand through `start`, or `none` when the walk reaches the boundary,
+in which case the strand through `start` is an arc.
+
+The walk stops on either dart of the starting passage, because a passage is one visit and its two
+darts lie in the two halves of the walk. -/
+def closedOrbit {n m : ℕ} (T : Tangle n m) (start : Dart n) : ℕ → Dart n → Option (List (Dart n))
+  | 0, _ => none
+  | fuel + 1, d =>
+    match closedStep T d with
+    | .inr _ => none
+    | .inl next =>
+      if next = start ∨ next = opposite start then some [d]
+      else (closedOrbit T start fuel next).map fun ds => d :: ds
+
+/-- The interior darts the open words already used. -/
+def arcDarts {n m : ℕ} (T : Tangle n m) : List (Dart n) :=
+  (List.finRange (2 * m)).flatMap fun b =>
+    match (walk T (4 * n + 2 * m + 1) (.inr b)).2 with
+    | .inr b' => if b.val < b'.val then (walk T (4 * n + 2 * m + 1) (.inr b)).1 else []
+    | .inl _ => []
+
+/-- The closed strands: the words of the strands that never reach the boundary. -/
+def closedWords {n m : ℕ} (T : Tangle n m) (visited : List (Dart n)) :
+    List (Dart n) → List TangleStrand
+  | [] => []
+  | d :: ds =>
+    if d ∈ visited then closedWords T visited ds
+    else
+      match closedOrbit T d (4 * n) d with
+      | none => closedWords T visited ds
+      | some orbit =>
+        .closed Circle.unoriented (orbit.map (visitAt T))
+          :: closedWords T (visited ++ orbit ++ orbit.map (opposite)) ds
+
+/-- The code of a tangle: its open strands, its closed strands, and its free circles.
+
+Ports are the source's own rather than canonical in the sense of §6. The closed strands are the
+strands that never reach the boundary; at a tangle every crossing is still a crossing, so those
+words carry encounters and no marker. -/
+def toCode {n m : ℕ} (T : Tangle n m) : TangleCode :=
+  openWords T ++ closedWords T (arcDarts T) (interiorDarts n) ++ freeCircleWords T
 
 /-- The two primes of an open word agree, which is the parity argument of §3. -/
 theorem openWord_primes_agree {n m : ℕ} (T : Tangle n m) (b b' : Fin (2 * m))

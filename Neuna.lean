@@ -5,7 +5,9 @@ Authors: T.J. Willis
 -/
 module
 
+public import Neuna.Clean
 public import Neuna.Representations
+public import Neuna.FRED
 public import Neuna.Knots
 public import Neuna.Verifier
 public import Neuna.Bracket
@@ -28,6 +30,10 @@ Jones normalization, and structured pedagogical bracket solutions with Markdown 
 Component order, orientation, crossing identities, and explicit empty circles are
 significant. Allocation ceilings record lineage separately from surviving labels.
 
+`Neuna.FRED` re-exports the FRED smoothing-tree library: a full A/B tree built once
+from a diagram or a partially smoothed trace, with structural results (perfection,
+height, node and leaf counts, address uniqueness and exhaustiveness) proved for
+every `Smoothable` instance.
 The core proves structural validation and preservation/counting results for
 normalization, relabeling, and R1 deletion, together with arithmetic-refinement
 and state-sum/Jones-conversion specifications. Smoothing, expansion, JSON operations,

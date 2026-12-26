@@ -29,6 +29,8 @@ No coordinates, layout, polygon sampling, or rendering data occur in this layer.
 
 @[expose] public section
 namespace Neuna.Representations
+
+open Neuna.Clean
 open Neuna.CombinatorialMaps
 
 /-- Original incidences: four darts per crossing and one per boundary endpoint. -/
@@ -99,13 +101,14 @@ structure Tangle (n m : ℕ) extends TangleMap n m where
   incoming_edge : ∀ d, incoming (edge d) = !incoming d
   /-- The original passages use opposite interior ports with opposite arrows. -/
   incoming_opposite : ∀ d : Dart n, incoming (.inl (opposite d)) = !incoming (.inl d)
-  /-- Free circles, separate from every dart-bearing component. -/
-  freeCircles : ℕ := 0
-  /-- Stable individual source-circle labels and optional reference directions. -/
-  circles : Fin freeCircles → FreeCircleDecoration := fun _ => {}
+  /-- Free circles, separate from every dart-bearing component, in order. -/
+  circles : List FreeCircleDecoration := []
 
 namespace Tangle
 variable {n m : ℕ}
+
+/-- The number of free circles: the length of the circle list. -/
+def freeCircles (T : Tangle n m) : ℕ := Neuna.Clean.Circle.count T.circles
 
 /-- The strand enters the disk at this boundary end: true when it leaves the rim toward
 the interior, so the word starts here. `incoming` is vertex-relative everywhere; this is

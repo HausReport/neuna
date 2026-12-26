@@ -5,7 +5,9 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Representations.StrandSense
+public import Neuna.Clean.Circle
+
+public import Neuna.Representations.Sense
 
 /-!
 # The envelope a code word shares
@@ -28,6 +30,8 @@ line-oriented spelling; that one becomes `CodeWord Joint` if its envelope is eve
 @[expose] public section
 
 namespace Neuna.Representations
+
+open Neuna.Clean
 
 /-- A boundary label: one lowercase letter and an optional digit suffix. -/
 structure Label where
@@ -59,7 +63,7 @@ One word of a code: one strand.
 
 A crossing-free circle is a closed word with no payload.  Its marker says what sense it
 carries: `+` or `-` for a sense, nothing at all when none was supplied, and `?` when its
-arrows conflict.  `Marker` is the shared spelling both layers write.
+arrows conflict.  `Circle` is the shared record both layers write.
 
 `arc` carries a boundary end at each side; `closed` has none, and the model's counterpart is
 the absence of the `Fin m` pseudo-vertex summand.
@@ -67,30 +71,39 @@ the absence of the `Fin m` pseudo-vertex summand.
 inductive CodeWord (α : Type) where
   /-- An open strand between two boundary ends. -/
   | arc (start finish : End) (payload : List α)
-  /-- A closed strand: no boundary ends, so its sense is written by a marker. -/
-  | closed (marker : Marker) (payload : List α)
+  /-- A closed strand: no boundary ends, so its state is a `Circle`. -/
+  | closed (circle : Circle) (payload : List α)
   deriving Repr, DecidableEq
 
 /-- A code: the words of one diagram or state. -/
 abbrev Code (α : Type) := List (CodeWord α)
+
+/-- The circle a closed word carries.
+
+A circle's state is what a *crossing-free* strand writes. A strand that still carries crossings has
+no state to write, because its identity is its crossings — which is why a link's code at the root
+declares no circle anywhere. A circle created by a smoothing has no declared sense, so it reads
+`unoriented`; nothing infers one for it. -/
+def CodeWord.closedCircle {α : Type} (sense : Sense) (payload : List α) : Circle :=
+  if payload.isEmpty then ⟨none, sense⟩ else Circle.unoriented
 
 /-- The crossings a word carries, in traversal order. -/
 def CodeWord.payload : CodeWord α → List α
   | .arc _ _ xs => xs
   | .closed _ xs => xs
 
-/-- The marker a word carries; a strand with ends has no sense of its own to write. -/
-def CodeWord.marker : CodeWord α → Marker
-  | .arc _ _ _ => .bare
-  | .closed m _ => m
+/-- The circle a word carries; a strand with ends has no state of its own to write. -/
+def CodeWord.circle : CodeWord α → Circle
+  | .arc _ _ _ => Circle.unoriented
+  | .closed c _ => c
 
 /-- Whether the word is closed, so whether the diagram has no boundary at this strand. -/
 def CodeWord.isClosed : CodeWord α → Bool
   | .arc _ _ _ => false
   | .closed _ _ => true
 
-/-- A word with no boundary ends and no marker: what a link component is. -/
-def CodeWord.closedBare (xs : List α) : CodeWord α := .closed .bare xs
+/-- A word with no boundary ends and no declared state: what a link component is. -/
+def CodeWord.closedBare (xs : List α) : CodeWord α := .closed Circle.unoriented xs
 
 /-- A bare closed word carries exactly the payload it was given. -/
 theorem CodeWord.closedBare_payload (xs : List α) : (closedBare xs).payload = xs := rfl
@@ -98,6 +111,6 @@ theorem CodeWord.closedBare_payload (xs : List α) : (closedBare xs).payload = x
 /-- Spelling of a word, using its stored order and the payload's own spelling. -/
 def CodeWord.renderWith (render : α → String) : CodeWord α → String
   | .arc a b xs => End.render a ++ String.join (xs.map render) ++ End.render b
-  | .closed m xs => Marker.text m ++ String.join (xs.map render)
+  | .closed c xs => Circle.spell c ++ String.join (xs.map render)
 
 end Neuna.Representations

@@ -6,7 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.Trace.Tangle
-public import Neuna.Representations.StrandSense
+public import Neuna.Representations.Sense
 
 /-!
 # Components and boundary connectivity of tangle traces
@@ -189,30 +189,30 @@ arrows run with the reported traversal.
 This does not claim the piece is a component of the closed link, and it says nothing about
 the plane.
 -/
-def strandSenseOfComponent (T : TangleTrace S) (component : Finset (TangleDart n m))
-    (positive : Bool) : StrandSense :=
-  StrandSense.ofStrand (T.collisionJoints.image (Finset.image Sum.inl)) component positive
+def senseOfComponent (T : TangleTrace S) (component : Finset (TangleDart n m))
+    (positive : Bool) : Sense :=
+  Sense.ofStrand (T.collisionJoints.image (Finset.image Sum.inl)) component positive
 
 /-- A strand piece is directed exactly when no collision joint lies inside it. -/
-theorem strandSenseOfComponent_isDirected_iff (T : TangleTrace S)
+theorem senseOfComponent_isDirected_iff (T : TangleTrace S)
     (component : Finset (TangleDart n m)) (positive : Bool) :
-    (T.strandSenseOfComponent component positive).IsDirected ↔
+    (T.senseOfComponent component positive).IsDirected ↔
       collisionCountOn (T.collisionJoints.image (Finset.image Sum.inl)) component = 0 :=
-  StrandSense.ofStrand_isDirected _ _ _
+  Sense.ofStrand_isDirected _ _ _
 
 /-- A collided piece reports the number of collision joints inside it. -/
-theorem strandSenseOfComponent_collisionCount (T : TangleTrace S)
+theorem senseOfComponent_collisionCount (T : TangleTrace S)
     (component : Finset (TangleDart n m)) (positive : Bool) :
-    (T.strandSenseOfComponent component positive).collisionCount =
+    (T.senseOfComponent component positive).collisionCount =
       if collisionCountOn (T.collisionJoints.image (Finset.image Sum.inl)) component = 0 then 0
       else collisionCountOn (T.collisionJoints.image (Finset.image Sum.inl)) component := by
-  unfold strandSenseOfComponent StrandSense.ofStrand strandSenseOf
+  unfold senseOfComponent Sense.ofStrand senseOf
   split <;> simp_all
 
 /-- No piece of an oriented tangle trace is reported as unoriented. -/
-theorem strandSenseOfComponent_ne_unoriented (T : TangleTrace S)
+theorem senseOfComponent_ne_unoriented (T : TangleTrace S)
     (component : Finset (TangleDart n m)) (positive : Bool) :
-    T.strandSenseOfComponent component positive ≠ .unoriented :=
-  strandSenseOf_ne_unoriented _ _
+    T.senseOfComponent component positive ≠ .unoriented :=
+  senseOf_ne_unoriented _ _
 
 end Neuna.Representations.TangleTrace

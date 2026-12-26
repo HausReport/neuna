@@ -19,6 +19,8 @@ public section
 
 namespace Neuna.Representations.GaussDart.Gauss
 
+open Neuna.Clean
+
 open Neuna.CombinatorialMaps Neuna.CombinatorialMaps.Traversal
 
 variable {n : ℕ} {cs : List (List (Dart n))}

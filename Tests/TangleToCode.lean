@@ -6,8 +6,10 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.Tangle.ToCode
+public import Neuna.Representations.Trace.ToGauss
 public import Examples.Tangles
 public meta import Neuna.Representations.Tangle.ToCode
+public meta import Neuna.Representations.Trace.ToGauss
 public meta import Examples.Tangles
 
 /-!
@@ -30,6 +32,8 @@ them, that the two primes of an open word agree, is proved in
 
 namespace Tests.TangleToCode
 
+open Neuna
+open Neuna.Clean
 open Neuna.Representations
 
 #guard printTangleCode (toCode Examples.Tangles.R3aHigh.diagram) =
@@ -45,6 +49,22 @@ open Neuna.Representations
 -- The other curl: kink between ports 1 and 2, positive where `Curl` is negative.
 #guard printTangleCode (toCode Examples.Tangles.CurlB.diagram) = "[[aU1+O1+b]]"
 
+/-! ### One code, two walks
+
+`toCode` walks a `Tangle` and `TangleTrace.toGaussCode` walks a trace. On a tangle nothing is
+smoothed, so the root trace *is* the tangle and the two must print the same string. They are
+separate walks over the same data, so this is a check on both. -/
+
+/-- The two walks agree on a tangle. -/
+def agrees {n m : ℕ} (S : Tangle n m) : Bool :=
+  printTangleCode (toCode S) == printTangleCode (TangleTrace.root S).toGaussCode
+
+#guard agrees Examples.Tangles.Crossing.diagram
+#guard agrees Examples.Tangles.Curl.diagram
+#guard agrees Examples.Tangles.CurlB.diagram
+#guard agrees Examples.Tangles.R3aHigh.diagram
+#guard agrees Examples.Tangles.R3aLow.diagram
+
 /-! ### Circle rotation
 
 `kinkRotation` reads the direction of the circle a kink smooths to off the kink edge's
@@ -53,8 +73,8 @@ pointing toward it, and ports are numbered clockwise.  Both curls have the lower
 pointing inward, so both give counterclockwise.
 -/
 
-#guard kinkRotation Examples.Tangles.Curl.diagram (0, 2) = some .ccw
-#guard kinkRotation Examples.Tangles.CurlB.diagram (0, 1) = some .ccw
+#guard kinkRotation Examples.Tangles.Curl.diagram (0, 2) = some Circle.positive
+#guard kinkRotation Examples.Tangles.CurlB.diagram (0, 1) = some Circle.positive
 
 /-- A crossing-free handlebody: one arc across the disk, no crossings. -/
 def arcEdge : TangleDart 0 1 → TangleDart 0 1
@@ -74,9 +94,7 @@ def smoothedCurl : Tangle 0 1 where
     | .inr b => b.val = 0
   incoming_edge := by decide
   incoming_opposite := by decide
-  freeCircles := 1
-  circles := fun _ =>
-    { label := none, sense := kinkSense Examples.Tangles.Curl.diagram (0, 2) }
+  circles := [{ label := none, sense := kinkSense Examples.Tangles.Curl.diagram (0, 2) }]
 
 -- R1 at the level of codes: the smoothed curl is the arc it straightens to, plus a circle
 -- whose marker came from the computation above.
@@ -91,21 +109,21 @@ def smoothedCurl : Tangle 0 1 where
 
 -- A free circle with no sense supplied prints with no marker, which says that nothing was
 -- recorded rather than guessing a direction.
-#guard printTangleCode [.closed .bare []] = "[[]]"
+#guard printTangleCode [.closed Circle.unoriented []] = "[[]]"
 
 -- A circle whose arrows conflict writes `?`: it has no sense to write, and that is a
 -- different statement from having none supplied.
-#guard printTangleCode [.closed .collided []] = "[[?]]"
+#guard printTangleCode [.closed (Circle.collided 0) []] = "[[?]]"
 
 -- The two spellings are not interchangeable, and the parser keeps them apart.
-#guard printTangleCode [.closed .bare [], .closed .collided []] = "[[],[?]]"
+#guard printTangleCode [.closed Circle.unoriented [], .closed (Circle.collided 0) []]
+  = "[[],[?]]"
 #guard (match parseTangleCode "[[?]]" with
-        | .ok [.closed .collided []] => true
+        | .ok [w] => w.circle.sense == Sense.collided 0
         | _ => false)
 
--- A decorated circle whose sense is collided with any count writes the same `?`: the text
--- carries no count, so reading the code back cannot recover one.
-#guard printTangleCode [.closed (Marker.ofSense (.collided 2)) []] = "[[?]]"
-#guard Marker.text (Marker.ofSense (.collided 7)) = "?"
+-- A collided circle writes `?` and its count, so the count survives the round trip.
+#guard printTangleCode [.closed (Circle.collided 2) []] = "[[?2]]"
+#guard Circle.spell (Circle.collided 7) = "?7"
 
 end Tests.TangleToCode

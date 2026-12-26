@@ -20,6 +20,8 @@ No existing closed diagram or link trace API is replaced.
 
 @[expose] public section
 namespace Neuna.Representations
+
+open Neuna.Clean
 open Neuna.CombinatorialMaps
 
 /-- With no boundary, the original tangle dart set is exactly the interior dart set. -/
@@ -86,7 +88,6 @@ def toTraceSource (S : Tangle n 0) : TraceSource n where
     rw [S.toTangleMap.to_map4_edge_inl]
     exact S.incoming_edge (.inl d), S.incoming_opposite⟩
   «over» := some S.over
-  freeCircles := S.freeCircles
   circles := S.circles
 
 /-- Admit a closed decorated source only with known over data and a disk certificate. -/
@@ -103,7 +104,6 @@ def ofTraceSource (S : TraceSource n) (overChoice : Fin n → Bool)
     | inl d => exact S.consistent.1 d
     | inr b => exact Fin.elim0 b
   incoming_opposite := S.consistent.2
-  freeCircles := S.freeCircles
   circles := S.circles
 
 /-- The closed-source adapter preserves the supplied known crossing assignment. -/

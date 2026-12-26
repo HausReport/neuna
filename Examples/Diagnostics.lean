@@ -8,6 +8,7 @@ module
 public import Neuna.Diagnostics
 public import Neuna.Representations.GaussDart.Handedness
 public import Neuna.Knots
+
 meta import Neuna.Diagnostics
 meta import Neuna.Representations.GaussDart.Handedness
 meta import Neuna.Knots
@@ -15,6 +16,8 @@ meta import Neuna.Knots
 /-!
 # Diagnostics for independent curls and the Neuna catalog
 -/
+
+open Neuna.Clean
 
 namespace Examples.Diagnostics
 

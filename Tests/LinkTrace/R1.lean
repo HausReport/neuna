@@ -26,7 +26,7 @@ def source : TraceSource 1 where
   map := originalMap
   incoming := incoming
   consistent := orientation
-  freeCircles := 0
+  circles := Neuna.Clean.Circle.ofCount 0
   «over» := some (fun v => match v.val with
     | 0 => true
     | _ => false)

@@ -48,24 +48,24 @@ theorem collision_multiset_26 : state26.collisionMultiset =
 The strand of the two-collision state is reported as collided, with the count, rather than
 as a direction its arrows contradict.
 -/
-theorem sense_1_collided : state1.strandSenseAt (2, 0) = .collided 2 := by decide
+theorem sense_1_collided : state1.senseAt (2, 0) = .collided 2 := by decide
 
 /-- A collided strand reads as zero orientation, and `collisionCount` says why. -/
-theorem sense_1_toInt : (state1.strandSenseAt (2, 0)).toInt = 0 := by decide
+theorem sense_1_toInt : (state1.senseAt (2, 0)).toInt = 0 := by decide
 
 /-- The collided strand carries no sense at all. -/
-theorem sense_1_not_directed : ¬ (state1.strandSenseAt (2, 0)).IsDirected := by decide
+theorem sense_1_not_directed : ¬ (state1.senseAt (2, 0)).IsDirected := by decide
 
 /-- A strand with no collision joints is directed, reported from the dart whose arrow runs
 against the traversal. -/
-theorem sense_0_incoming : state0.strandSenseAt (0, 0) = .directed false := by decide
+theorem sense_0_incoming : state0.senseAt (0, 0) = .directed false := by decide
 
 /-- The opposite dart of the same crossing reports the opposite sense. -/
-theorem sense_0_outgoing : state0.strandSenseAt (0, 2) = .directed true := by decide
+theorem sense_0_outgoing : state0.senseAt (0, 2) = .directed true := by decide
 
 /-- The two reports of one strand differ by exactly the flip, not by anything about the
 collisions. -/
-theorem sense_0_flip : state0.strandSenseAt (0, 2) = (state0.strandSenseAt (0, 0)).flip := by
+theorem sense_0_flip : state0.senseAt (0, 2) = (state0.senseAt (0, 0)).flip := by
   decide
 
 end Trefoil

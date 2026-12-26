@@ -10,6 +10,8 @@ public import Neuna.CombinatorialMaps.GraphSearch
 public import Neuna.Representations.GaussCodeIO
 public import Neuna.Metrics.JonesPolynomial
 
+
+
 /-!
 # Diagnostic reports for oriented diagrams
 
@@ -17,6 +19,8 @@ The map supplies the combinatorics. Neuna computes the bracket once and
 derives Jones by writhe normalization. Its printer rotates component starts.
 No classical realizability test is imposed.
 -/
+
+open Neuna.Clean
 
 @[expose] public section
 
@@ -37,7 +41,7 @@ def Invariants.compute (code : Neuna.Representations.Diagram) : Except String In
   let jones ← Neuna.Metrics.jonesFromNormalized? (Neuna.Metrics.normalizeBracket w bracket)
   return ⟨w, bracket, jones⟩
 
-def Representations.OrientedDiagram.invariants (D : OrientedDiagram n) : Except String Invariants :=
+def Clean.OrientedDiagram.invariants (D : OrientedDiagram n) : Except String Invariants :=
   Invariants.compute (toGaussCode D)
 
 def Diagnostics.fieldLine (name value : String) : String :=

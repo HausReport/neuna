@@ -6,7 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.Trace.Link
-public import Neuna.Representations.StrandSense
+public import Neuna.Representations.Sense
 public import Neuna.CombinatorialMaps.RotationMapSearch
 public import Neuna.CombinatorialMaps.Map4Adapter
 
@@ -259,7 +259,7 @@ theorem root_strandComponentCount (S : TraceSource n) :
 /-
 ## The orientation of one strand
 
-The count and the case analysis come from `StrandSense`; this layer supplies the two inputs
+The count and the case analysis come from `Sense`; this layer supplies the two inputs
 it needs, the strand's dart set and the arrow at the dart its traversal is reported from.
 -/
 
@@ -274,21 +274,21 @@ sense to report, and the number of those joints is kept instead.
 This is a statement about one strand's agreement with the source's orientation. It does not
 claim the strand realizes a circle, and it does not decide anything about the plane.
 -/
-def strandSenseAt (T : LinkTrace S) (d : Dart n) : StrandSense :=
-  StrandSense.ofStrand T.collisionJoints (T.componentOf d) (!S.incoming d)
+def senseAt (T : LinkTrace S) (d : Dart n) : Sense :=
+  Sense.ofStrand T.collisionJoints (T.componentOf d) (!S.incoming d)
 
 /-- The strand through `d` is directed exactly when no collision joint lies on it. -/
-theorem strandSenseAt_isDirected_iff (T : LinkTrace S) (d : Dart n) :
-    (T.strandSenseAt d).IsDirected ↔
+theorem senseAt_isDirected_iff (T : LinkTrace S) (d : Dart n) :
+    (T.senseAt d).IsDirected ↔
       collisionCountOn T.collisionJoints (T.componentOf d) = 0 :=
-  StrandSense.ofStrand_isDirected _ _ _
+  Sense.ofStrand_isDirected _ _ _
 
 /-- A collided strand reports the number of collision joints lying on it. -/
-theorem strandSenseAt_collisionCount (T : LinkTrace S) (d : Dart n) :
-    (T.strandSenseAt d).collisionCount =
+theorem senseAt_collisionCount (T : LinkTrace S) (d : Dart n) :
+    (T.senseAt d).collisionCount =
       if collisionCountOn T.collisionJoints (T.componentOf d) = 0 then 0
       else collisionCountOn T.collisionJoints (T.componentOf d) := by
-  unfold strandSenseAt StrandSense.ofStrand strandSenseOf
+  unfold senseAt Sense.ofStrand senseOf
   split <;> simp_all
 
 /--
@@ -300,16 +300,16 @@ opposite dart of the same crossing has the opposite arrow, so the traversal repo
 runs the other way. A collided strand stays collided with the same count, since reversing a
 traversal does not repair a conflict.
 -/
-theorem strandSenseAt_edge (T : LinkTrace S) (d : Dart n) :
-    T.strandSenseAt (S.map.edge d) = (T.strandSenseAt d).flip := by
+theorem senseAt_edge (T : LinkTrace S) (d : Dart n) :
+    T.senseAt (S.map.edge d) = (T.senseAt d).flip := by
   have hcomp : T.componentOf (S.map.edge d) = T.componentOf d := by
     unfold componentOf
     rw [S.map.edge_involutive]
     exact Finset.union_comm _ _
-  rw [strandSenseAt, strandSenseAt, hcomp, T.incoming_edge d]
-  simp only [StrandSense.ofStrand]
+  rw [senseAt, senseAt, hcomp, T.incoming_edge d]
+  simp only [Sense.ofStrand]
   simpa [Bool.not_not] using
-    strandSenseOf_flip (collisionCountOn T.collisionJoints (T.componentOf d)) (!S.incoming d)
+    senseOf_flip (collisionCountOn T.collisionJoints (T.componentOf d)) (!S.incoming d)
 
 /--
 The count a strand reports is one of the per-strand counts the trace keeps in
@@ -332,11 +332,11 @@ theorem collisionCountOn_componentOf_mem_collisionMultiset (T : LinkTrace S) (d 
 
 /-- What a strand reports for its count is one of the multiset's per-strand counts, whether
 or not the strand is collided. The zero branch is the multiset's own zero for that strand. -/
-theorem strandSenseAt_collisionCount_mem_collisionMultiset (T : LinkTrace S) (d : Dart n) :
-    (T.strandSenseAt d).collisionCount ∈ T.collisionMultiset := by
-  have hc : (T.strandSenseAt d).collisionCount
+theorem senseAt_collisionCount_mem_collisionMultiset (T : LinkTrace S) (d : Dart n) :
+    (T.senseAt d).collisionCount ∈ T.collisionMultiset := by
+  have hc : (T.senseAt d).collisionCount
       = collisionCountOn T.collisionJoints (T.componentOf d) := by
-    unfold strandSenseAt StrandSense.ofStrand strandSenseOf
+    unfold senseAt Sense.ofStrand senseOf
     split
     · next hk =>
       change (0 : ℕ) = collisionCountOn T.collisionJoints (T.componentOf d)
@@ -347,8 +347,8 @@ theorem strandSenseAt_collisionCount_mem_collisionMultiset (T : LinkTrace S) (d 
 
 /-- No strand of an oriented trace is reported as unoriented: that value belongs to sources
 that carry no arrows at all. -/
-theorem strandSenseAt_ne_unoriented (T : LinkTrace S) (d : Dart n) :
-    T.strandSenseAt d ≠ .unoriented :=
-  strandSenseOf_ne_unoriented _ _
+theorem senseAt_ne_unoriented (T : LinkTrace S) (d : Dart n) :
+    T.senseAt d ≠ .unoriented :=
+  senseOf_ne_unoriented _ _
 
 end Neuna.Representations.LinkTrace

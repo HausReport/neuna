@@ -29,6 +29,8 @@ Closing south to east and west to north gives the negative curl.
 
 namespace Neuna.Representations.GaussDart
 
+open Neuna.Clean
+
 open Neuna.CombinatorialMaps
 open Neuna
 open Neuna.Representations
@@ -65,7 +67,7 @@ def positiveCurl : OrientedDiagram 1 where
   «over» _ := true
   incoming d := d.2 == 0 || d.2 == 3
   consistent := by unfold IsOrientation; decide
-  freeCircles := 0
+  circles := []
 
 /-- Explicit wiring (0,3) and (1,2), incoming north and east. -/
 def negativeCurl : OrientedDiagram 1 where
@@ -73,7 +75,7 @@ def negativeCurl : OrientedDiagram 1 where
   «over» _ := true
   incoming d := d.2 == 0 || d.2 == 1
   consistent := by unfold IsOrientation; decide
-  freeCircles := 0
+  circles := []
 
 theorem positiveCurl_code : toGaussCode positiveCurl = [[⟨1, .over, .positive⟩,
     ⟨1, .under, .positive⟩]] := by decide

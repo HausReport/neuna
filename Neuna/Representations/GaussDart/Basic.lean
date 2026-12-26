@@ -5,7 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna.Representations.OrientedDiagram
+public import Neuna.Clean.OrientedDiagram
 public import Neuna.CombinatorialMaps.GroupTheory.Traversal
 public import Neuna.Representations.GaussCode
 
@@ -23,6 +23,8 @@ Only the map supplies the successive encounters, their roles and signs.
 @[expose] public section
 
 namespace Neuna.Representations.GaussDart
+
+open Neuna.Clean
 
 open Neuna.CombinatorialMaps
 
@@ -289,7 +291,7 @@ def assemble (cs : List (List (Dart n))) : Option (OrientedDiagram n) :=
       «over» := fun _ => true
       incoming := incoming
       consistent := h.2.2
-      freeCircles := cs.count []
+      circles := List.replicate (cs.count []) Neuna.Clean.Circle.unoriented
     }
   else none
 
@@ -299,15 +301,35 @@ def candidate (D : Diagram) : Option BasedDiagram := do
   let A ← assemble cs
   return ⟨labels.length, A, labels.get, cs.map slot⟩
 
+/-- The same construction, with the caller's circle marks instead of all-unoriented ones. -/
+def candidateWith (D : Diagram) (marks : List Neuna.Clean.Circle) : Option BasedDiagram :=
+  (candidate D).map fun B => { B with diagram := { B.diagram with circles := marks } }
+
 end Gauss
 
 /-- A successful import certifies structural validity and exact reconstruction.
 Completeness for all well-formed codes is a separate obligation. -/
+def fromGaussCodeWith (D : Diagram) (marks : List Neuna.Clean.Circle) : Option BasedDiagram := do
+  guard (wellFormedCheck D)
+  let B ← Gauss.candidateWith D marks
+  guard (B.toGaussCode == D)
+  return B
+
 def fromGaussCode (D : Diagram) : Option BasedDiagram := do
   guard (wellFormedCheck D)
   let B ← Gauss.candidate D
   guard (B.toGaussCode == D)
   return B
+
+/--
+A parsed directed code as an oriented diagram, carrying its marks.
+
+The marks travel as an argument rather than being recomputed, so `[+]` reaches the model as
+`Circle.positive`.  `none` when the code does not determine a map, or when the marks do not match
+its crossing-free components.
+-/
+def DirectedDiagram.toOrientedDiagram? (X : DirectedDiagram) : Option BasedDiagram :=
+  fromGaussCodeWith X.diagram X.dirs
 
 theorem fromGaussCode_sound {D : Diagram} {B : BasedDiagram} (h : fromGaussCode D = some B) :
     WellFormed D ∧ B.toGaussCode = D := by
@@ -356,16 +378,29 @@ end Gauss
 The empty map with no circles exports to the raw empty list. -/
 def withDefaultBases (D : OrientedDiagram n) : BasedDiagram :=
   ⟨n, D, fun v => v.val + 1,
-    Gauss.traversals D [] (Gauss.visits D) ++ List.replicate D.freeCircles none⟩
+    Gauss.traversals D [] (Gauss.visits D) ++ List.replicate D.freeCircleTotal none⟩
 
 def toGaussCode (D : OrientedDiagram n) : Diagram :=
   (withDefaultBases D).toGaussCode
 
+/--
+An oriented diagram as a directed code: the exported code, with one direction per crossing-free
+circle.
+
+This is the route from the model's `circles` to a printed `[+]`, `[-]` or `[?]`. The direction list
+and the crossing-free components of the code are built from the same `circles` field, so a
+`Consistent` check on the result is expected to be automatic; that it is automatic is
+`DirectedDiagram.ofOrientedDiagram_consistent`, which is not yet proved.
+-/
+def DirectedDiagram.ofOrientedDiagram (D : OrientedDiagram n) : DirectedDiagram where
+  diagram := toGaussCode D
+  dirs := D.circles
 theorem toGaussCode_unlink (m : ℕ) :
     toGaussCode (OrientedDiagram.unlink m) = List.replicate m [] := by
   simp [toGaussCode, withDefaultBases, Gauss.visits, Gauss.traversals,
     Neuna.CombinatorialMaps.Traversal.starts,
     BasedDiagram.toGaussCode,
-    OrientedDiagram.unlink]
+    OrientedDiagram.unlink, OrientedDiagram.freeCircleTotal,
+    Neuna.Clean.Circle.count, Neuna.Clean.Circle.ofCount]
 
 end Neuna.Representations.GaussDart

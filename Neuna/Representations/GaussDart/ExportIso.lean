@@ -20,6 +20,8 @@ public section
 
 namespace Neuna.Representations.GaussDart
 
+open Neuna.Clean
+
 open Neuna.CombinatorialMaps
 
 open Neuna Gauss Neuna.CombinatorialMaps.Traversal
@@ -112,7 +114,7 @@ private noncomputable def component (A : OrientedDiagram n) (d : Dart n) :=
   (cycle (incomingPerm A) d).map (readDart A)
 
 private theorem export_eq (A : OrientedDiagram n) :
-    toGaussCode A = (reps A).map (component A) ++ List.replicate A.freeCircles [] := by
+    toGaussCode A = (reps A).map (component A) ++ List.replicate A.freeCircleTotal [] := by
   simp only [toGaussCode, BasedDiagram.toGaussCode, withDefaultBases, traversals, List.map_append,
     List.map_replicate, List.map_map]
   congr 1
@@ -156,7 +158,7 @@ theorem DiagramIso.export_match (f : DiagramIso D E) :
       List.Forall₂ List.IsRotated (relabel r (toGaussCode D)) Z := by
   obtain ⟨r, hz, hr⟩ := f.label_perm
   obtain ⟨zs, hp, hm⟩ := reps_match f
-  refine ⟨r, zs.map (component E) ++ List.replicate E.freeCircles [], hz, ?_, ?_⟩
+  refine ⟨r, zs.map (component E) ++ List.replicate E.freeCircleTotal [], hz, ?_, ?_⟩
   · rw [export_eq]
     exact (hp.map _).append_right _
   have he (d : Dart n) : relabelEncounter r (readDart D d) = readDart E (f.darts d) := by

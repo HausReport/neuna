@@ -18,6 +18,8 @@ The exported encounters are a permutation of the two local visits per vertex.
 
 namespace Neuna.Representations.GaussDart
 
+open Neuna.Clean
+
 open Neuna.CombinatorialMaps
 
 open Neuna Neuna.CombinatorialMaps.Traversal
@@ -172,7 +174,7 @@ theorem count_crossing (v : Fin n) :
     have h : w.val ≠ v.val := fun he => hw (Fin.ext he)
     simp [vertexCode, h]
 
-theorem export_nonempty_iff : toGaussCode D ≠ [] ↔ 0 < n ∨ 0 < D.freeCircles := by
+theorem export_nonempty_iff : toGaussCode D ≠ [] ↔ 0 < n ∨ 0 < D.freeCircleTotal := by
   constructor
   · contrapose!
     rintro ⟨hn, hc⟩
@@ -190,7 +192,7 @@ theorem export_nonempty_iff : toGaussCode D ≠ [] ↔ 0 < n ∨ 0 < D.freeCircl
 /-- Exact domain of the exporter. The empty map with no free circles is
 the only oriented diagram that exports to a structurally invalid code. -/
 theorem toGaussCode_wellFormed_iff :
-    WellFormed (toGaussCode D) ↔ 0 < n ∨ 0 < D.freeCircles := by
+    WellFormed (toGaussCode D) ↔ 0 < n ∨ 0 < D.freeCircleTotal := by
   refine ⟨fun h => (export_nonempty_iff D).mp h.1, fun h => ⟨(export_nonempty_iff D).mpr h, ?_⟩⟩
   intro e he
   rw [(encounters_perm_vertices D).mem_iff, List.mem_flatMap] at he

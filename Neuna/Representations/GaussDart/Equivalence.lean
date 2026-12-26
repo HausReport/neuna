@@ -18,6 +18,8 @@ of first encounter. Neither relation includes Reidemeister moves.
 
 namespace Neuna.Representations.GaussDart
 
+open Neuna.Clean
+
 open Neuna.CombinatorialMaps
 open Neuna.Representations
 
@@ -29,7 +31,7 @@ structure DiagramIso (D : OrientedDiagram n) (E : OrientedDiagram m) where
   rotation : ∀ d, darts (rotate d) = rotate (darts d)
   orientation : ∀ d, D.incoming d = E.incoming (darts d)
   strand : ∀ d, isOver D d = isOver E (darts d)
-  circles : D.freeCircles = E.freeCircles
+  circles : D.freeCircleTotal = E.freeCircleTotal
 
 namespace DiagramIso
 
@@ -83,7 +85,7 @@ def gaussSetoid : Setoid ValidCode where
   iseqv := Relation.EqvGen.equivalence _
 
 /-- Exclude precisely the empty map with no crossing-free circles. -/
-abbrev LinkDiagram := {A : Σ n, OrientedDiagram n // 0 < A.1 ∨ 0 < A.2.freeCircles}
+abbrev LinkDiagram := {A : Σ n, OrientedDiagram n // 0 < A.1 ∨ 0 < A.2.freeCircleTotal}
 
 def diagramSetoid : Setoid LinkDiagram where
   r D E := Nonempty (DiagramIso D.val.2 E.val.2)

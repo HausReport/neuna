@@ -5,11 +5,13 @@ Authors: T.J. Willis
 -/
 module
 
+public import Neuna.Clean.Circle
+
 public import Mathlib.Data.List.Count
 public import Mathlib.Data.List.Rotate
 public import Neuna.Representations.CodePayload
 public import Neuna.Representations.CodeWord
-public import Neuna.Representations.StrandSense
+public import Neuna.Representations.Sense
 
 /-!
 # Finite signed Gauss-code foundations
@@ -68,6 +70,8 @@ set_option linter.missingDocs true
 
 namespace Neuna.Representations
 
+open Neuna.Clean
+
 /--
 An oriented cyclic traversal represented by a linear list of encounters.
 The starting point is representational; reversing traversal changes the data.
@@ -90,7 +94,7 @@ A link component has no boundary ends and no sense marker, so it embeds in `Code
 as a bare closed word; a tangle code allows arcs, which is the boundary, and markers on words
 that carry crossings.
 -/
-def Component.toWord (c : Component) : CodeWord Encounter := .closed .bare c
+def Component.toWord (c : Component) : CodeWord Encounter := .closed Circle.unoriented c
 
 /-- The embedding does not touch the payload. -/
 @[simp] theorem Component.toWord_payload (c : Component) : c.toWord.payload = c := rfl
@@ -109,7 +113,7 @@ def Diagram.toCode (D : Diagram) : Code Encounter := D.map Component.toWord
 /-- Every word of a link code is closed and carries no marker.  A tangle code is the same
 grammar with those two restrictions lifted. -/
 theorem Diagram.toCode_words (D : Diagram) :
-    ∀ w ∈ D.toCode, w.isClosed = true ∧ w.marker = .bare := by
+    ∀ w ∈ D.toCode, w.isClosed = true ∧ w.circle = Circle.unoriented := by
   intro w hw
   obtain ⟨c, -, rfl⟩ := List.mem_map.mp hw
   exact ⟨rfl, rfl⟩
@@ -760,20 +764,13 @@ theorem empty_not_wellFormed : ¬ WellFormed [] := by
   simp [WellFormed]
 
 /--
-Direction of a crossing-free circle, which has no darts to carry one.
-
-Counterclockwise and clockwise are the two planar directions relative to a marked outer
-face.  They are not crossing signs and must not be confused with `Sign`.
+A component with no encounters is a crossing-free circle: the `Diagram`-level spelling of a
+circle that no code word carries. Every other component is a circle that does carry encounters.
 -/
-inductive CircleDir where
-  /-- Counterclockwise traversal. -/
-  | ccw
-  /-- Clockwise traversal. -/
-  | cw
-  deriving Repr, DecidableEq
+def Component.isFreeCircle (c : Component) : Bool := c.isEmpty
 
 /-- Number of crossing-free components, each represented by an empty component. -/
-def freeCircleCount (D : Diagram) : ℕ := (D.filter (·.isEmpty)).length
+def freeCircleCount (D : Diagram) : ℕ := (D.filter Component.isFreeCircle).length
 
 /--
 A diagram together with a direction for each of its crossing-free components.
@@ -788,13 +785,13 @@ structure DirectedDiagram where
   /-- The underlying Gauss data. -/
   diagram : Diagram
   /--
-  One entry per crossing-free component, in order.
+  One entry per crossing-free component, in order of appearance.
 
-  `plus` and `minus` name a sense, `bare` says none was supplied, and `collided` says the
-  circle's arrows conflict with each other so there is no sense to write. The last two are
-  different statements and the marker keeps them apart.
+  Each entry is a full `Circle`, so a direction, an absent direction, and a conflict count are
+  all recorded here and none of them is spelled by the crossing data. A bare circle and a
+  collided one are different statements and this field keeps them apart.
   -/
-  dirs : List Marker := []
+  dirs : List Circle := []
   deriving Repr, DecidableEq
 
 /-- Forget all circle directions. -/
@@ -812,11 +809,11 @@ def DirectedDiagram.Directed (D : DirectedDiagram) : Prop :=
 Mirror the underlying code and reverse the sense of every directed circle.
 
 A reflection reverses a circle's orientation, so the crossing half alone would be wrong
-here even though it is right for diagrams without free circles. `Marker.flip` leaves a bare
+here even though it is right for diagrams without free circles. `Circle.flip` leaves a bare
 or collided circle as it was: neither has a sense to reverse.
 -/
 def DirectedDiagram.mirror (X : DirectedDiagram) : DirectedDiagram :=
-  ⟨Neuna.Representations.mirror X.diagram, X.dirs.map Marker.flip⟩
+  ⟨Neuna.Representations.mirror X.diagram, X.dirs.map Circle.flip⟩
 
 /--
 Reverse every component and reverse the sense of every directed circle.
@@ -825,7 +822,7 @@ Traversing a crossing-free circle the other way exchanges clockwise and counterc
 so the direction list moves with the code.
 -/
 def DirectedDiagram.reverse (X : DirectedDiagram) : DirectedDiagram :=
-  ⟨Neuna.Representations.reversed X.diagram, X.dirs.map Marker.flip⟩
+  ⟨Neuna.Representations.reversed X.diagram, X.dirs.map Circle.flip⟩
 
 /-- Forgetting directions commutes with mirroring: the two operations touch disjoint parts
 of the wrapper. -/
@@ -863,7 +860,7 @@ theorem DirectedDiagram.mirror_consistent {X : DirectedDiagram} (h : X.Consisten
     induction D with
     | nil => rfl
     | cons c rest ih =>
-      simp only [List.map_cons, List.filter_cons, hempty c]
+      simp only [Component.isFreeCircle, List.map_cons, List.filter_cons, hempty c]
       by_cases h : c.isEmpty <;> simp [h, ih]
   have hfc : freeCircleCount X.mirror.diagram = freeCircleCount X.diagram := key X.diagram
   unfold DirectedDiagram.Consistent at h ⊢
@@ -883,7 +880,7 @@ theorem DirectedDiagram.reverse_consistent {X : DirectedDiagram} (h : X.Consiste
     induction D with
     | nil => rfl
     | cons c rest ih =>
-      simp only [List.map_cons, List.filter_cons, hempty c]
+      simp only [Component.isFreeCircle, List.map_cons, List.filter_cons, hempty c]
       by_cases h : c.isEmpty <;> simp [h, ih]
   have hfc : freeCircleCount X.reverse.diagram = freeCircleCount X.diagram := key X.diagram
   unfold DirectedDiagram.Consistent at h ⊢
@@ -902,22 +899,23 @@ theorem DirectedDiagram.reverse_wellFormed {X : DirectedDiagram} (h : WellFormed
 
 /-- Forgetting directions identifies the two senses of an isolated circle. -/
 theorem forget_ignores_circle_dir :
-    DirectedDiagram.forget ⟨[], [.plus]⟩ = DirectedDiagram.forget ⟨[], [.minus]⟩ :=
+    DirectedDiagram.forget ⟨[], [Circle.positive]⟩ =
+      DirectedDiagram.forget ⟨[], [Circle.negative]⟩ :=
   rfl
 
 /-- The directed data does distinguish them. -/
 theorem circle_dir_distinguishes :
-    (⟨[], [.plus]⟩ : DirectedDiagram) ≠ ⟨[], [.minus]⟩ := by
-  simp
+    (⟨[], [Circle.positive]⟩ : DirectedDiagram) ≠ ⟨[], [Circle.negative]⟩ := by
+  simp [Circle.positive, Circle.negative]
 
-/-- A collided circle is not the same as a bare one: both write no sense, and the marker
-keeps the reason apart. -/
+/-- A collided circle is not the same as a bare one: `?` writes a conflict, nothing writes no
+sense, and the two states stay apart. -/
 theorem collided_is_not_bare :
-    (⟨[], [.collided]⟩ : DirectedDiagram) ≠ ⟨[], [.bare]⟩ := by
-  simp
+    (⟨[], [Circle.collided 0]⟩ : DirectedDiagram) ≠ ⟨[], [Circle.unoriented]⟩ := by
+  simp [Circle.collided, Circle.unoriented]
 
 /-- Mirroring a collided circle leaves it collided rather than inventing a sense. -/
 @[simp] theorem mirror_collided :
-    (DirectedDiagram.mirror ⟨[], [.collided]⟩).dirs = [.collided] := by decide
+    (DirectedDiagram.mirror ⟨[], [Circle.collided 0]⟩).dirs = [Circle.collided 0] := by decide
 
 end Neuna.Representations

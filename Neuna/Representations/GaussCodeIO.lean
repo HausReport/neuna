@@ -5,6 +5,8 @@ Authors: T.J. Willis
 -/
 module
 
+public import Neuna.Clean.Circle
+
 public import Neuna.Representations.CodeCore
 public import Neuna.Representations.LabelHistory
 public import Lean.Data.Json
@@ -36,6 +38,8 @@ set_option linter.missingDocs true
 @[expose] public section
 
 namespace Neuna.Representations
+
+open Neuna.Clean
 open Lean
 
 
@@ -110,14 +114,17 @@ def Internal.encounterText (e : Encounter) : String :=
 
 /--
 Validate and rotation-normalize a diagram, then print compact Gauss syntax.
-One component uses its single bracket pair; multiple components use an outer
-list, retaining empty circles. Malformed diagrams return an error. Surviving
-labels, component order, and traversal orientation are not changed.
+
+The outer brackets are the code and the inner ones are its components, always: a one-component
+diagram is `[[O1+U2+…]]`, not `[O1+U2+…]`. A knot is a link with one component and gets the same
+treatment, so the printed form never distinguishes the two. Empty circles are retained.
+Malformed diagrams return an error. Surviving labels, component order, and traversal orientation
+are not changed.
 -/
 def printCode (D : Diagram) : Except String String := do
   unless wellFormedCheck D do throw "cannot print malformed diagram"
   let parts := (normalize D).map (fun c => "[" ++ String.join (c.map Internal.encounterText) ++ "]")
-  return if parts.length == 1 then String.join parts else "[" ++ String.intercalate "," parts ++ "]"
+  return "[" ++ String.intercalate "," parts ++ "]"
 
 /--
 Parse and normalize a code, then attach the given allocation ceiling.
@@ -241,13 +248,18 @@ are kept separate so that the undirected entry point keeps rejecting markers it 
 represent.
 -/
 def Internal.componentD :
-    Nat → List Char → Except String (Component × List Marker × List Char)
+    Nat → List Char → Except String (Component × List Circle × List Char)
   | 0, _ => .error "component parser exhausted input bound"
   | _+1, [] => .error "unterminated component"
-  | _+1, ']' :: cs => .ok ([], [.bare], cs)
-  | _+1, '+' :: ']' :: cs => .ok ([], [.plus], cs)
-  | _+1, '-' :: ']' :: cs => .ok ([], [.minus], cs)
-  | _+1, '?' :: ']' :: cs => .ok ([], [.collided], cs)
+  | _+1, ']' :: cs => .ok ([], [Circle.unoriented], cs)
+  | _+1, '+' :: ']' :: cs => .ok ([], [Circle.positive], cs)
+  | _+1, '-' :: ']' :: cs => .ok ([], [Circle.negative], cs)
+  | _+1, '?' :: ']' :: cs => .ok ([], [Circle.collided 0], cs)
+  | _+1, '?' :: cs => do
+    let (k, rest) := readDigits 0 cs
+    match rest with
+    | ']' :: cs' => .ok ([], [Circle.collided k], cs')
+    | _ => throw "expected closing bracket after a conflict count"
   | fuel+1, p :: cs => do
     let strand ← if p == 'O' then pure Strand.over else if p == 'U' then pure Strand.under
       else throw "expected O or U encounter"
@@ -264,7 +276,7 @@ def Internal.componentD :
 
 /-- Parse a bracketed component list, collecting circle directions in order. -/
 def Internal.componentsD :
-    Nat → List Char → Except String (List Component × List Marker)
+    Nat → List Char → Except String (List Component × List Circle)
   | 0, _ => .error "diagram parser exhausted input bound"
   | fuel+1, '[' :: cs => do
     let (c, ds, rest) ← Internal.componentD (cs.length+1) cs
@@ -297,7 +309,7 @@ def parseDirectedCode (text : String) : Except String DirectedDiagram := do
 
 /-- Render components, consuming one marker per crossing-free component. -/
 def Internal.renderComponents :
-    List Component → List Marker → Except String (List String)
+    List Component → List Circle → Except String (List String)
   | [], [] => .ok []
   | [], _ :: _ => throw "circle markers exceed crossing-free components"
   | c :: cs, ds =>
@@ -305,7 +317,7 @@ def Internal.renderComponents :
       match ds with
       | [] => throw "missing circle marker"
       | d :: ds' =>
-        return ("[" ++ Marker.text d ++ "]") :: (← Internal.renderComponents cs ds')
+        return ("[" ++ Circle.spell d ++ "]") :: (← Internal.renderComponents cs ds')
     else
       return ("[" ++ String.join (c.map Internal.encounterText) ++ "]") ::
         (← Internal.renderComponents cs ds)
