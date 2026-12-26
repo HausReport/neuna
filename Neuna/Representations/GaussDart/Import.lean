@@ -130,7 +130,7 @@ private theorem read_located (hw : WellFormed X) (hl : Function.Injective L)
     simpa using (hp.mem_iff (a := ((g e).1, j)))
   have hz := (hm 0).mpr (Or.inl rfl)
   have hsign : crossingSign D (g e).1 = e.sign := by
-    simp only [crossingSign, ↓reduceIte, hz, zero_add, hm]
+    simp only [crossingSign, crossingSignFrom, ↓reduceIte, hz, zero_add, hm]
     cases e.sign <;> rfl
   have hrole : (if isOver D (g e) then Strand.over else .under) = e.strand := by
     rw [isOver, (hg e he).2]

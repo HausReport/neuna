@@ -63,7 +63,6 @@ theorem crossingSign_det (D : OrientedDiagram n) (v : Fin n) (a b : ZMod 4)
     decide +kernel
   have he := h f a b (fun i => D.consistent.2 (v, i)) ha hb ho hu
   unfold crossingSign
-  dsimp only
   rw [he]
   simp only [f] at he ⊢
   exact sign_ite _

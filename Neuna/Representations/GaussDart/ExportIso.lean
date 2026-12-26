@@ -74,11 +74,12 @@ private theorem sign_at {A : OrientedDiagram n} (d : Dart n)
   have hi02all : ∀ j : ZMod 4, (j == 0 || j == 2) = true → j = 0 ∨ j = 2 := by decide
   have hi02 : i = 0 ∨ i = 2 := hi02all i (by simpa [isOver] using ho)
   rcases hi02 with rfl | rfl
-  · simp [crossingSign, hi]
+  · simp [crossingSign, crossingSignFrom, hi]
   · have hz : A.incoming (v, 0) = false := by
       change A.incoming (opposite (v, 0)) = true at hi
       simpa [A.consistent.2] using hi
-    simp [crossingSign, hz, rotate_two, show (2 : ZMod 4) + 1 = 3 from by decide]
+    simp [crossingSign, crossingSignFrom, hz, rotate_two,
+      show (2 : ZMod 4) + 1 = 3 from by decide]
 
 theorem sign (d : Dart n) : crossingSign D d.1 = crossingSign E (f.darts d).1 := by
   obtain ⟨a, hv, hi, ho⟩ : ∃ a : Dart n, a.1 = d.1 ∧ D.incoming a = true ∧ isOver D a = true := by

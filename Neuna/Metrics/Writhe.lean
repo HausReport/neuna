@@ -5,6 +5,8 @@ Authors: T.J. Willis
 -/
 module
 
+public import Neuna.Representations.CrossingSign
+public import Neuna.Representations.GaussDart.Basic
 public import Neuna.Representations.GaussCode
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 
@@ -28,21 +30,89 @@ set_option linter.missingDocs true
 
 namespace Neuna.Metrics
 open Neuna.Representations
+open Neuna.Representations.GaussDart
+open Neuna.CombinatorialMaps
 
-/-- Signed integer weight of a crossing: positive contributes +1 and negative contributes -1. -/
-def writheWeight (sign : Sign) : Int :=
-  match sign with
-  | .positive => 1
-  | .negative => -1
+/-- Writhe as one crossing sign per crossing, read from the arrows: `crossingSignFrom` is the only
+place the left/right rule is written, and this sums it once per crossing.
+
+`writhe` below is the same sum taken over a code's overpass visits, and the two agree wherever a
+code was read off a diagram: `writhe_toGaussCode` proves it for a based diagram and
+`writhe_eq_of_import` for anything `fromGaussCode` accepts. What is not proved is that the visit
+list meets each crossing exactly once for an arbitrary diagram; that is the step from the visit sum
+below to this one. -/
+def writheOfCrossings (incoming : Dart n → Bool) : Int :=
+  ((List.finRange n).map fun v => crossingSignWeight incoming v).sum
 
 /--
 Sum crossing signs once per overpass visit, avoiding double-counting the two
 visits of each well-formed crossing. Empty circles contribute zero. This raw
 function does not check validity; use `writhe?` for untrusted diagrams.
+
+The sign is read from the code, not from the arrows, because a code is the level at which a crossing
+can be deleted; `writheOfCrossings` is the same `±1` read from the arrows, and `Sign.toInt` is the
+only place either becomes a number.
 -/
 def writhe (D : Diagram) : Int :=
   (((encounters D).filter fun e => decide (e.strand = .over)).map
-    fun e => writheWeight e.sign).sum
+    fun e => Sign.toInt e.sign).sum
+
+/-- One walk's overpass visits carry its crossings' port signs. -/
+private theorem map_filter_walk (B : BasedDiagram) (k : ℕ) (d : Dart B.n) :
+    List.map (fun e : Encounter => Sign.toInt e.sign)
+        (List.filter (fun e : Encounter => decide (e.strand = .over)) (B.walk k d))
+      = List.map (fun d : Dart B.n => crossingSignWeight B.diagram.incoming d.1)
+        (List.filter (fun d : Dart B.n => isOver B.diagram d) (B.walkDarts k d)) := by
+  rw [BasedDiagram.walk_eq_map_walkDarts, List.filter_map, List.map_map]
+  have hpr : ((fun e : Encounter => decide (e.strand = .over)) ∘ B.read) = isOver B.diagram := by
+    funext d
+    exact BasedDiagram.read_over B d
+  rw [hpr]
+  congr 1
+
+/-- **Agreement.** Read off a diagram, the code's writhe is the arrow-level sum over the overpass
+visits: each visit carries the port sign of the crossing it is at (`BasedDiagram.read_sign`), so a
+code that came from a diagram stores no sign the arrows dispute.
+
+This is the sum over the darts the walks actually visit rather than over `writheOfCrossings`:
+turning the visit list into one term per crossing needs the walk to meet each crossing once, which
+is where the general statement waits. -/
+theorem writhe_toGaussCode (B : BasedDiagram) :
+    writhe B.toGaussCode
+      = ((B.visitDarts.filter fun d => isOver B.diagram d).map
+          fun d => crossingSignWeight B.diagram.incoming d.1).sum := by
+  have key : ∀ slots : List (Option (Traversal B.n)),
+      List.map (fun e : Encounter => Sign.toInt e.sign)
+        (List.filter (fun e : Encounter => decide (e.strand = .over))
+          (slots.flatMap fun
+            | none => []
+            | some t => B.walk t.length t.start))
+      = List.map (fun d : Dart B.n => crossingSignWeight B.diagram.incoming d.1)
+        (List.filter (fun d : Dart B.n => isOver B.diagram d)
+          (slots.flatMap fun
+            | none => []
+            | some t => B.walkDarts t.length t.start)) := by
+    intro slots
+    induction slots with
+    | nil => rfl
+    | cons s ss ih =>
+      rcases s with _ | t
+      · simpa [List.flatMap_cons] using ih
+      · rw [List.flatMap_cons, List.flatMap_cons, List.filter_append, List.filter_append,
+          List.map_append, List.map_append, map_filter_walk]
+        rw [ih]
+  rw [writhe, encounters, BasedDiagram.toGaussCode, BasedDiagram.visitDarts, ← List.flatMap_def]
+  exact congrArg List.sum (key B.slots)
+
+/-- **Agreement, at the code level.** A well-formed code that imports into a diagram has the same
+writhe read from its stored signs and from the crossings' arrows, so the stored sign of a crossing
+and `crossingSignFrom` never part company on a code that came from a diagram. -/
+theorem writhe_eq_of_import {D : Diagram} {B : BasedDiagram} (h : fromGaussCode D = some B) :
+    writhe D
+      = ((B.visitDarts.filter fun d => isOver B.diagram d).map
+          fun d => crossingSignWeight B.diagram.incoming d.1).sum := by
+  rw [← (fromGaussCode_sound h).2]
+  exact writhe_toGaussCode B
 
 /-- Return the writhe of structurally valid data, or `none` for a malformed diagram. -/
 def writhe? (D : Diagram) : Option Int :=
@@ -183,14 +253,14 @@ private lemma filter_under_mate_perm {l : List Encounter}
 /--
 Negating a sign negates its integer weight.
 -/
-private lemma writheWeight_neg (s : Sign) : writheWeight s.neg = -writheWeight s := by
+private lemma Sign.toInt_neg (s : Sign) : Sign.toInt s.neg = -Sign.toInt s := by
   cases s <;> rfl
 
 /--
 Taking the mate preserves the integer weight, since it leaves the sign alone.
 -/
-private lemma writheWeight_mate (e : Encounter) :
-    writheWeight e.mate.sign = writheWeight e.sign := rfl
+private lemma Sign.toInt_mate (e : Encounter) :
+    Sign.toInt e.mate.sign = Sign.toInt e.sign := rfl
 
 /--
 The sum of a pointwise-negated list is the negation of the sum.
@@ -233,23 +303,23 @@ theorem writhe_mirror {D : Diagram} (hD : WellFormed D) : writhe (mirror D) = -w
   have hP : ((fun e : Encounter => decide (e.strand = Strand.over)) ∘ Encounter.mirror)
       = fun e => decide (e.strand = Strand.under) := by
     funext e; cases e with | mk c s g => cases s <;> rfl
-  have hW : ((fun e : Encounter => writheWeight e.sign) ∘ Encounter.mirror)
-      = fun e => -writheWeight e.sign := by
-    funext e; cases e with | mk c s g => simpa [Encounter.mirror] using writheWeight_neg g
+  have hW : ((fun e : Encounter => Sign.toInt e.sign) ∘ Encounter.mirror)
+      = fun e => -Sign.toInt e.sign := by
+    funext e; cases e with | mk c s g => simpa [Encounter.mirror] using Sign.toInt_neg g
   have expand : writhe (mirror D)
       = (((encounters D).filter (fun e => decide (e.strand = .under))).map
-          (fun e => -writheWeight e.sign)).sum := by
+          (fun e => -Sign.toInt e.sign)).sum := by
     simp only [writhe, encounters_mirror, List.filter_map, List.map_map, hP, hW]
   have hSame : (((encounters D).filter (fun e => decide (e.strand = .under))).map
-        (fun e => writheWeight e.sign)).sum
+        (fun e => Sign.toInt e.sign)).sum
       = ((((encounters D).filter (fun e => decide (e.strand = .under))).map
-          Encounter.mate).map (fun e => writheWeight e.sign)).sum := by
-    simp only [List.map_map, Function.comp_def, writheWeight_mate]
+          Encounter.mate).map (fun e => Sign.toInt e.sign)).sum := by
+    simp only [List.map_map, Function.comp_def, Sign.toInt_mate]
   have hM : ((((encounters D).filter (fun e => decide (e.strand = .under))).map
-        Encounter.mate).map (fun e => writheWeight e.sign)).sum
+        Encounter.mate).map (fun e => Sign.toInt e.sign)).sum
       = (((encounters D).filter (fun e => decide (e.strand = .over))).map
-          (fun e => writheWeight e.sign)).sum :=
-    (hperm.map (fun e => writheWeight e.sign)).sum_eq
+          (fun e => Sign.toInt e.sign)).sum :=
+    (hperm.map (fun e => Sign.toInt e.sign)).sum_eq
   rw [expand, sum_map_neg, hSame, hM]
   rfl
 

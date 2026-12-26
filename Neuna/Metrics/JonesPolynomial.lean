@@ -87,7 +87,7 @@ theorem jonesFromNormalized_spec {p : SparseLaurent} {j : JonesPolynomial}
         (p.terms.map fun (e, c) => (-(e / 2), c)) := by
   unfold jonesFromNormalized? at h
   cases hr : p.reindex? (fun e => if e % 2 = 0 then some (-(e / 2)) else none) with
-  | none => simp [hr] at h
+  | none => rw [hr] at h; simp at h
   | some q =>
     simp only [hr, Except.ok.injEq] at h
     subst j

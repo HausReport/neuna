@@ -28,6 +28,7 @@ public import Tests.TangleCode
 public import Tests.TangleToCode
 public import Tests.TraceCode
 public import Tests.Circles
+public import Tests.CrossingSign
 public import Tests.DirectedCircles
 public import Tests.OfCode
 public import Tests.FRED

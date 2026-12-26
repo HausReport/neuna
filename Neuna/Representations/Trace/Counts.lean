@@ -5,6 +5,7 @@ Authors: T.J. Willis
 -/
 module
 
+public import Neuna.Representations.CrossingSign
 public import Neuna.Representations.Trace.LinkComponents
 public import Neuna.Representations.Tangle.Components
 
@@ -121,17 +122,6 @@ def visitCollides {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (d : Dart n) :
 port parity: ports `0` and `2` are over, `1` and `3` under. -/
 def visitOver {n : ℕ} (d : Dart n) : Bool := d.2 == 0 || d.2 == 2
 
-/-- The crossing's sign, the writhe convention: stand on the overpass looking along its arrow, and
-the understrand running to your left is `1`, to your right `-1`.
-
-Over and under are port parity and each passage carries opposite arrows at its two ports, so the two
-strands point the same way round exactly when the arrows at ports `0` and `1` agree, and that is the
-negative sign. This is `Neuna.Representations.crossingSign` with the source's own arrows in place of
-an oriented diagram's; the two agree wherever both are defined. -/
-def traceCrossingSign {n : ℕ} {S : TraceSource n} (_T : LinkTrace S) (v : Fin n) : Int :=
-  let q : ZMod 4 := if S.incoming (v, 0) then 0 else 2
-  if S.incoming (v, q + 1) then -1 else 1
-
 /-- The signed contribution of one visit to the circle it belongs to.
 
 A visit joins two adjacent ports, one over and one under, so the circle turns from one strand of the
@@ -142,7 +132,8 @@ smoothed there is not a circle, so a passage contributes nothing. -/
 def visitSign {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (d : Dart n) : Int :=
   let p := (T.localPairing d).2
   if p = d.2 + 2 then 0
-  else if visitOver d then traceCrossingSign T d.1 else -traceCrossingSign T d.1
+  else if visitOver d then crossingSignWeight S.incoming d.1
+  else -crossingSignWeight S.incoming d.1
 
 /-- The sense of the strand through `start`, walking from an arrival.
 

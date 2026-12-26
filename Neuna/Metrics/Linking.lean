@@ -26,8 +26,14 @@ open Neuna.Representations.GaussDart
 open Neuna.Representations
 
 /-- Convert the local oriented crossing sign to its integer value. -/
-def crossingSignInt (D : OrientedDiagram n) (v : Fin n) : ℤ :=
-  if crossingSign D v = .positive then 1 else -1
+def crossingSignInt (D : OrientedDiagram n) (v : Fin n) : ℤ := crossingSignWeight D.incoming v
+
+/-- A crossing's integer sign is `1` or `-1`, so a signed sum is congruent to its crossing count. -/
+theorem crossingSignInt_eq_or (D : OrientedDiagram n) (v : Fin n) :
+    crossingSignInt D v = 1 ∨ crossingSignInt D v = -1 := by
+  unfold crossingSignInt crossingSignWeight crossingSignFrom
+  simp only [Sign.toInt]
+  split <;> simp
 
 /-- The signed crossing sum over the common vertices of two strand components. -/
 def signedCrossingSum (D : OrientedDiagram n)
@@ -80,8 +86,7 @@ theorem signedCrossingSum_even (D : OrientedDiagram n)
     exact sum_mod_two_eq_card S (crossingSignInt D)
       (by
         intro v hv
-        unfold crossingSignInt
-        split <;> norm_num)
+        rcases crossingSignInt_eq_or D v with h | h <;> rw [h] <;> norm_num)
   rw [Int.even_iff, hsumMod, hcardmod]
 
 /-- Two darts in different components have different components. A component is never disjoint from

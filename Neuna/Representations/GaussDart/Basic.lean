@@ -7,6 +7,7 @@ module
 
 public import Neuna.Clean.OrientedDiagram
 public import Neuna.CombinatorialMaps.GroupTheory.Traversal
+public import Neuna.Representations.CrossingSign
 public import Neuna.Representations.GaussCode
 
 /-!
@@ -93,9 +94,7 @@ theorem universeWalk_covers (M : Map4 n) (start : Dart n)
       ((Neuna.CombinatorialMaps.mem_pathOf M).mp hmem), by simp [d, opposite]⟩
 /-- With ports clockwise, a positive crossing has the outgoing underpass
 clockwise from the incoming overpass. See Knot Atlas, Planar Diagrams, Xp. -/
-def crossingSign (D : OrientedDiagram n) (v : Fin n) : Sign :=
-  let q : ZMod 4 := if D.incoming (v, 0) then 0 else 2
-  if D.incoming (v, q + 1) then .negative else .positive
+abbrev crossingSign (D : OrientedDiagram n) (v : Fin n) : Sign := crossingSignFrom D.incoming v
 
 /-- Follow the outgoing port to the incoming port of the next encounter. -/
 def nextIncoming (D : OrientedDiagram n) (d : Dart n) : Dart n :=
@@ -108,9 +107,39 @@ theorem nextIncoming_orientation (D : OrientedDiagram n) (d : Dart n) :
 def BasedDiagram.read (B : BasedDiagram) (d : Dart B.n) : Encounter :=
   ⟨B.label d.1, if isOver B.diagram d then .over else .under, crossingSign B.diagram d.1⟩
 
+/-- Reading a dart gives it the sign the ports give, so a code read off a diagram stores no sign the
+arrows dispute. -/
+theorem BasedDiagram.read_sign (B : BasedDiagram) (d : Dart B.n) :
+    (B.read d).sign = crossingSignFrom B.diagram.incoming d.1 := rfl
+
+/-- The overpass test of a read encounter is the port parity of the dart it came from. -/
+theorem BasedDiagram.read_over (B : BasedDiagram) (d : Dart B.n) :
+    decide ((B.read d).strand = .over) = isOver B.diagram d := by
+  by_cases h : (d.2 == 0 || d.2 == 2) = true
+  · simp [BasedDiagram.read, isOver, h]
+  · simp [BasedDiagram.read, isOver, h]
+
 def BasedDiagram.walk (B : BasedDiagram) : ℕ → Dart B.n → Component
   | 0, _ => []
   | k + 1, d => B.read d :: B.walk k (nextIncoming B.diagram d)
+
+/-- The darts a walk passes through, before they are read as encounters. -/
+def BasedDiagram.walkDarts (B : BasedDiagram) : ℕ → Dart B.n → List (Dart B.n)
+  | 0, _ => []
+  | k + 1, d => d :: B.walkDarts k (B.diagram.edge (opposite d))
+
+/-- A walk reads exactly the darts it visits. -/
+theorem BasedDiagram.walk_eq_map_walkDarts (B : BasedDiagram) (k : ℕ) (d : Dart B.n) :
+    B.walk k d = (B.walkDarts k d).map B.read := by
+  induction k generalizing d with
+  | zero => rfl
+  | succ k ih => simp [BasedDiagram.walk, BasedDiagram.walkDarts, nextIncoming, ih]
+
+/-- The darts visited by every slot's walk, in code order. -/
+def BasedDiagram.visitDarts (B : BasedDiagram) : List (Dart B.n) :=
+  B.slots.flatMap fun
+    | none => []
+    | some t => B.walkDarts t.length t.start
 
 /-- Read ordered signed encounters from the dart wiring. -/
 def BasedDiagram.toGaussCode (B : BasedDiagram) : Diagram :=
@@ -140,12 +169,12 @@ theorem port_read (B : BasedDiagram) (v : Fin B.n) (i : ZMod 4)
   have hall : ∀ j : ZMod 4, j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 := by decide
   rcases hall i with rfl | rfl | rfl | rfl
   · simp [BasedDiagram.read, isOver, port]
-  · simp [BasedDiagram.read, isOver, port, crossingSign, hz, hi]
+  · simp [BasedDiagram.read, isOver, port, crossingSign, crossingSignFrom, hz, hi]
     rfl
   · simp [h₂] at hi
   · rw [h₃] at hi
     simp at hi
-    simp [BasedDiagram.read, isOver, port, crossingSign, hz, hi]
+    simp [BasedDiagram.read, isOver, port, crossingSign, crossingSignFrom, hz, hi]
     rfl
 
 def locate (labels : List ℕ) (e : Encounter) : Option (Dart labels.length) :=

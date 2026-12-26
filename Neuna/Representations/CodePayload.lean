@@ -66,6 +66,12 @@ structure Encounter where
   sign : Sign
   deriving Repr, DecidableEq
 
+/-- The integer reading of a sign: `+1` positive, `-1` negative. This is the only place a crossing
+sign becomes a number, so the writhe and the linking numbers add the same `±1`. -/
+def Sign.toInt : Sign → Int
+  | .positive => 1
+  | .negative => -1
+
 /-- Whether the visit passes over, as the tangle side spells it. -/
 def Strand.isOver : Strand → Bool
   | .over => true

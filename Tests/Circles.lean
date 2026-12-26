@@ -85,18 +85,14 @@ def storedSource : Option (TraceSource 0) :=
 #guard (match parseCode "[[O1+U1+]]" with
   | .ok D =>
     (match TraceSource.ofDiagram D with
-      | some ⟨1, S⟩ =>
-        let T : LinkTrace S := LinkTrace.root S
-        traceCrossingSign T ⟨0, by omega⟩ == 1
+      | some ⟨1, S⟩ => crossingSignWeight S.incoming ⟨0, by omega⟩ == 1
       | _ => false)
   | _ => false)
 
 #guard (match parseCode "[[O1-U1-]]" with
   | .ok D =>
     (match TraceSource.ofDiagram D with
-      | some ⟨1, S⟩ =>
-        let T : LinkTrace S := LinkTrace.root S
-        traceCrossingSign T ⟨0, by omega⟩ == -1
+      | some ⟨1, S⟩ => crossingSignWeight S.incoming ⟨0, by omega⟩ == -1
       | _ => false)
   | _ => false)
 
