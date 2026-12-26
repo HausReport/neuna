@@ -96,6 +96,50 @@ def componentSense {n : ℕ} {S : TraceSource n} (T : LinkTrace S)
   | some d => T.senseAt d
   | none => .unoriented
 
+/-- Resolution of a component, unfolded: every crossing it visits has been smoothed. -/
+theorem resolvedComponent_iff {n : ℕ} {S : TraceSource n} (T : LinkTrace S)
+    {C : Finset (Dart n)} :
+    resolvedComponent T C = true ↔ ∀ d ∈ C, (T.choice d.1).isSome := by
+  simp only [resolvedComponent, beq_iff_eq, Finset.card_eq_zero]
+  constructor
+  · intro h d hd
+    by_contra hf
+    have hf' : (T.choice d.1).isSome = false := by
+      cases hc : (T.choice d.1).isSome <;> simp_all
+    have hmem : d ∈ C.filter (fun d => (T.choice d.1).isSome = false) :=
+      Finset.mem_filter.2 ⟨hd, hf'⟩
+    rw [h] at hmem
+    simp at hmem
+  · intro h
+    ext x
+    simp only [Finset.mem_filter]
+    constructor
+    · rintro ⟨hx, hf⟩
+      have hone := h x hx
+      rw [hone] at hf
+      exact Bool.noConfusion hf
+    · intro hempty
+      simp at hempty
+
+/-- A component is a free circle exactly when it is a strand component of the trace and every
+crossing on it has been resolved.
+
+This is the statement that a circle created by smoothing is a *resolution* fact, not a stored
+object: the component exists in the trace all along, and it becomes a circle when its last
+crossing is smoothed. -/
+theorem mem_freeCircleComponents {n : ℕ} {S : TraceSource n} (T : LinkTrace S)
+    {C : Finset (Dart n)} :
+    C ∈ freeCircleComponents T ↔
+      C ∈ T.strandDartComponents ∧ ∀ d ∈ C, (T.choice d.1).isSome := by
+  rw [freeCircleComponents, Finset.mem_filter, resolvedComponent_iff]
+
+/-- Every crossing a free circle visits has been smoothed. So every joint of a created circle is a
+smoothing joint, which is what makes its collision count a count of smoothing collisions. -/
+theorem free_circle_crossings_smoothed {n : ℕ} {S : TraceSource n} (T : LinkTrace S)
+    {C : Finset (Dart n)} (hC : C ∈ freeCircleComponents T) {d : Dart n} (hd : d ∈ C) :
+    (T.choice d.1).isSome :=
+  (mem_freeCircleComponents T).1 hC |>.2 d hd
+
 /-- Free circles of a link trace whose sense is `positive`, source circles included. -/
 def freeCircleSenseCount {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (positive : Bool) : ℕ :=
   ((freeCircleComponents T).filter fun C => (componentSense T C).toOption = some positive).card
