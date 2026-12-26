@@ -66,26 +66,31 @@ def printLinkCodes {n : Nat} {S : TraceSource n}
     (t : Tree (SmoothingNode (LinkTrace S) Obs)) : String :=
   printCodes (fun T => printTangleCode (LinkTrace.toGaussCode T)) t
 
-/-- The code of every node of a tangle tree, under an explicit over assignment.
+/-- The code of every node of a tangle tree.
 
-The assignment is an argument because a `Tangle` stores no over/under data; a link trace does not
-need one, since its imports put the overpass on ports 0 and 2. -/
-def printTangleCodes {n m : Nat} {S : Tangle n m} (overChoice : Fin n → Bool)
+The over assignment is read from the trace: a `Tangle` stores no over/under data, so the trace holds
+it (`TangleTrace.overChoice`), and a tree is built over one source and one assignment. A link trace
+needs none, since its imports put the overpass on ports 0 and 2. -/
+def printTangleCodes {n m : Nat} {S : Tangle n m}
     (t : Tree (SmoothingNode (TangleTrace S) Obs)) : String :=
-  printCodes (fun T => printMarkCode (T.toMarkCode overChoice)) t
+  printCodes (fun T => printMarkCode (T.toMarkCode T.overChoice)) t
 
 /-! ## Observation reports
 
 `codeLine` prints the code a node holds; the reports below print what the partial trace *counts*.
 Both are the same visit-and-render, so a client never folds over a tree itself. -/
 
-/-- Which smoothing each crossing carries: `-` unsmoothed, `A` or `B` once resolved. -/
-def choiceString {n : Nat} (ch : Fin n → Option TraceSmoothing) : String :=
+/-- Which smoothing each crossing carries: `-` unsmoothed, `A` or `B` once resolved.
+
+The letter is the bracket weight and not the geometry, so the same joint prints differently at two
+crossings: it is `A` when it is `TraceSmoothing.a` of that crossing's over bit, which is `adjacentA`
+under an overpass on ports `0`/`2` and `adjacentB` under one on `1`/`3`. -/
+def choiceString {n : Nat} (overChoice : Fin n → Bool)
+    (ch : Fin n → Option TraceSmoothing) : String :=
   String.ofList ((List.finRange n).map fun v =>
     match ch v with
     | none => '-'
-    | some .adjacentA => 'A'
-    | some .adjacentB => 'B')
+    | some s => if s = .a (overChoice v) then 'A' else 'B')
 
 /-- What one node contributes: where it sits, which crossings it resolved, what it counts. -/
 def observationLine (address : Address) (choices : String) (obs : Obs) : String :=
@@ -97,17 +102,22 @@ def observationLine (address : Address) (choices : String) (obs : Obs) : String 
     ++ "/-" ++ toString obs.negativeCircles
     ++ "/?" ++ toString obs.collidedCircles
 
-/-- One line per node of a link tree: its address, its choices, its counts. -/
+/-- One line per node of a link tree: its address, its choices, its counts.
+
+A link trace has no over assignment of its own -- its imports put the overpass on ports `0` and `2`
+-- so the columns are labelled with that one. -/
 def observeLink {n : Nat} {S : TraceSource n}
     (t : Tree (SmoothingNode (LinkTrace S) Obs)) : String :=
   renderFrom 0 (FRED.visitNodes
-    (fun nd => observationLine nd.address (choiceString nd.trace.choice) nd.statistics) t)
+    (fun nd => observationLine nd.address
+      (choiceString (fun _ => true) nd.trace.choice) nd.statistics) t)
 
 /-- One line per node of a tangle tree: its address, its choices, its counts. -/
 def observeTangle {n m : Nat} {S : Tangle n m}
     (t : Tree (SmoothingNode (TangleTrace S) Obs)) : String :=
   renderFrom 0 (FRED.visitNodes
-    (fun nd => observationLine nd.address (choiceString nd.trace.choice) nd.statistics) t)
+    (fun nd => observationLine nd.address
+      (choiceString nd.trace.overChoice nd.trace.choice) nd.statistics) t)
 
 /-- The heading of a report: its title, what the source is, and the tree's shape counts. -/
 def heading {α : Type} (title source : String) (t : Tree α) : String :=
@@ -121,10 +131,14 @@ def reportLink {n : Nat} (title : String) (S : TraceSource n)
   let t := FRED (LinkTrace.root S) order
   heading title (toString n ++ " crossings") t ++ observeLink t ++ "\n"
 
-/-- A titled report of a tangle's smoothing tree: one line per node, root first. -/
+/-- A titled report of a tangle's smoothing tree: one line per node, root first.
+
+The over assignment is an argument because it is needed to build the tree: it decides which branch
+of every node is called `A`. -/
 def reportTangle {n m : Nat} (title : String) (S : Tangle n m)
+    (overChoice : Fin n → Bool := Tangle.importedOverChoice)
     (order : List Nat := List.range n) : String :=
-  let t := FRED (TangleTrace.root S) order
+  let t := FRED (TangleTrace.root S overChoice) order
   heading title (toString n ++ " crossings, " ++ toString m ++ " boundary arcs") t
     ++ observeTangle t ++ "\n"
 
@@ -139,6 +153,6 @@ def reportTangleCodes {n m : Nat} (title : String) (S : Tangle n m)
     (overChoice : Fin n → Bool := Tangle.importedOverChoice)
     (order : List Nat := List.range n) : String :=
   "== " ++ title ++ " (codes) ==\n"
-    ++ printTangleCodes overChoice (FRED (TangleTrace.root S) order)
+    ++ printTangleCodes (FRED (TangleTrace.root S overChoice) order)
 
 end Neuna.FRED.Visitors

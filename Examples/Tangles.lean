@@ -91,7 +91,8 @@ def incoming (d : TangleDart 1 2) : Bool :=
     | 2 => true
     | 3 => true
     | _ => false
-/-- The over assignment: `true` puts the overpass on interior ports 0 and 2. -/
+/-- The over assignment: `true` puts the overpass on interior ports 0 and 2, as the importer
+reads a code. Under it `A` is `adjacentA`. -/
 def overChoice : Fin 1 → Bool := fun _ => true
 
 /-- The oriented source, including its checked disk-admissibility certificate. -/
@@ -100,12 +101,12 @@ def diagram : Tangle 1 2 where
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
-/-- The original source as an unsmoothed tangle trace. -/
-def original : TangleTrace diagram := TangleTrace.root diagram
-/-- First adjacent smoothing at the original crossing, preserving all source decorations. -/
-def smoothedA : TangleTrace diagram := original.smooth 0 .adjacentA rfl
-/-- Second adjacent smoothing at the original crossing, with collisions retained. -/
-def smoothedB : TangleTrace diagram := original.smooth 0 .adjacentB rfl
+/-- The original source as an unsmoothed tangle trace, under this fixture's over assignment. -/
+def original : TangleTrace diagram := TangleTrace.root diagram overChoice
+/-- The `A` smoothing at the original crossing, preserving all source decorations. -/
+def smoothedA : TangleTrace diagram := original.smooth 0 (.a (overChoice 0)) rfl
+/-- The `B` smoothing at the original crossing, with collisions retained. -/
+def smoothedB : TangleTrace diagram := original.smooth 0 (.b (overChoice 0)) rfl
 end Crossing
 
 namespace Curl
@@ -140,8 +141,12 @@ def incoming (d : TangleDart 1 1) : Bool :=
     | 0 => true
     | 1 => false
     | _ => false
-/-- The over assignment: `true` puts the overpass on interior ports 0 and 2. -/
-def overChoice : Fin 1 → Bool := fun _ => false
+/-- The over assignment: `true` puts the overpass on interior ports 0 and 2.
+
+Ports 0 and 1 run out to the boundary, so the kink is the `2`--`3` passage and it is the *over*pass:
+this curl is `Ω1b`'s right-hand side, `[[aO1+U1+b]]`. Under this reading `A` is `adjacentA`, the
+smoothing that closes the kink. -/
+def overChoice : Fin 1 → Bool := fun _ => true
 
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 1 1 where
@@ -149,12 +154,12 @@ def diagram : Tangle 1 1 where
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
-/-- The original source as an unsmoothed tangle trace. -/
-def original : TangleTrace diagram := TangleTrace.root diagram
-/-- First adjacent smoothing at the original crossing, preserving all source decorations. -/
-def smoothedA : TangleTrace diagram := original.smooth 0 .adjacentA rfl
-/-- Second adjacent smoothing at the original crossing, with collisions retained. -/
-def smoothedB : TangleTrace diagram := original.smooth 0 .adjacentB rfl
+/-- The original source as an unsmoothed tangle trace, under this fixture's over assignment. -/
+def original : TangleTrace diagram := TangleTrace.root diagram overChoice
+/-- The `A` smoothing at the original crossing: `adjacentA` here, and it closes the kink. -/
+def smoothedA : TangleTrace diagram := original.smooth 0 (.a (overChoice 0)) rfl
+/-- The `B` smoothing at the original crossing: `adjacentB`, which leaves the collided arc. -/
+def smoothedB : TangleTrace diagram := original.smooth 0 (.b (overChoice 0)) rfl
 end Curl
 
 /-! ### The other curl, same ends and same arrows
@@ -192,7 +197,11 @@ def incoming (d : TangleDart 1 1) : Bool :=
   | .inr b => match b.val with
     | 0 => false
     | _ => true
-/-- The over assignment: `true` puts the overpass on interior ports 0 and 2. -/
+/-- The over assignment: `false` here, so the overpass is on interior ports 1 and 3.
+
+The kink here is the `1`--`2` passage, which is the *under*pass under this reading, so this curl is
+`Ω1a`'s right-hand side, `[[aO1-U1-b]]`. The letters come out crosswise: `A` is `adjacentB`, the
+smoothing that closes the kink, and `B` is `adjacentA`. -/
 def overChoice : Fin 1 → Bool := fun _ => false
 
 /-- The oriented source, including its checked disk-admissibility certificate. -/
@@ -201,8 +210,12 @@ def diagram : Tangle 1 1 where
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
-/-- The original source as an unsmoothed tangle trace. -/
-def original : TangleTrace diagram := TangleTrace.root diagram
+/-- The original source as an unsmoothed tangle trace, under this fixture's over assignment. -/
+def original : TangleTrace diagram := TangleTrace.root diagram overChoice
+/-- The `A` smoothing at the original crossing: `adjacentB` here, and it closes the kink. -/
+def smoothedA : TangleTrace diagram := original.smooth 0 (.a (overChoice 0)) rfl
+/-- The `B` smoothing at the original crossing: `adjacentA`, which leaves the collided arc. -/
+def smoothedB : TangleTrace diagram := original.smooth 0 (.b (overChoice 0)) rfl
 end CurlB
 
 /-! ### Polyak's `Ω3a`, drawn as a three-strand tangle

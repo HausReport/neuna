@@ -51,12 +51,18 @@ def observe (T : TangleTrace S) : Obs :=
     Neuna.Representations.tangleFreeCircleCollisionCount T,
     Neuna.Representations.tangleFreeCircleSenseCount T false⟩
 
-/-- Split at one interior crossing, both ways, `A` first. -/
+/-- Split at one interior crossing, both ways, `A` first.
+
+`A` and `B` here are the bracket's weights, so which joint is first depends on the crossing: under
+an overpass on ports `0`/`2` it is `adjacentA`, under one on `1`/`3` it is `adjacentB`. The tree
+enumerates the same states either way -- what the assignment decides is which branch is called `A`,
+and that is what the node addresses and the choice columns print. -/
 def splitAt (T : TangleTrace S) (v : Fin n) (hv : T.choice v = none) :
     TangleTrace S × TangleTrace S :=
-  (T.smooth v .adjacentA hv, T.smooth v .adjacentB hv)
+  (T.smooth v (.a (T.overChoice v)) hv, T.smooth v (.b (T.overChoice v)) hv)
 
-/-- Resolve the least unsmoothed interior crossing, `A` first: the fallback when an order runs out.
+/-- Resolve the least unsmoothed interior crossing, `A` first (in the sense of `splitAt`): the
+fallback when an order runs out.
 
 The `else` branch is unreachable while the fuel stays equal to `unsmoothed`, which
 `leaves_complete` establishes; splitting needs a total function because `Smoothable.split`
@@ -112,8 +118,8 @@ theorem unsmoothed_splitLeast (T : TangleTrace S) :
   · have hv : T.choice ((Finset.univ.filter (fun v => T.choice v = none)).min' h) = none := by
       have hv' := Finset.min'_mem (Finset.univ.filter (fun v => T.choice v = none)) h
       simpa using (Finset.mem_filter.mp hv').2
-    simp only [splitLeast, h]
-    exact ⟨unsmoothed_smooth T _ .adjacentA hv, unsmoothed_smooth T _ .adjacentB hv⟩
+    simp only [splitLeast, h, splitAt]
+    exact ⟨unsmoothed_smooth T _ _ hv, unsmoothed_smooth T _ _ hv⟩
   · have hzero : unsmoothed T = 0 := by
       rw [unsmoothed, Fuel.unsmoothed, Finset.not_nonempty_iff_eq_empty.mp h, Finset.card_empty]
     simp only [splitLeast, h]
@@ -128,8 +134,8 @@ theorem unsmoothed_split (order : List Nat) (T : TangleTrace S) :
   | cons i rest ih =>
     by_cases hin : i < n
     · by_cases hnone : T.choice ⟨i, hin⟩ = none
-      · simp only [splitTangle, dite_eq_left hin, dite_eq_left hnone]
-        exact ⟨unsmoothed_smooth T _ .adjacentA hnone, unsmoothed_smooth T _ .adjacentB hnone⟩
+      · simp only [splitTangle, dite_eq_left hin, dite_eq_left hnone, splitAt]
+        exact ⟨unsmoothed_smooth T _ _ hnone, unsmoothed_smooth T _ _ hnone⟩
       · simp only [splitTangle, dite_eq_left hin, dite_eq_right hnone]
         exact ih T
     · simp only [splitTangle, dite_eq_right hin]

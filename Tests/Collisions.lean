@@ -54,7 +54,6 @@ namespace Tests.Collisions
 
 open Examples.Tangles
 
--- The values held by the leaves of a FRED tree, left to right. -/
 /-- The values held by the leaves of a FRED tree, left to right. -/
 def fredLeaves : Neuna.FRED.Tree α → List α
   | .leaf x => [x]
@@ -62,26 +61,30 @@ def fredLeaves : Neuna.FRED.Tree α → List α
 
 /-! ### R1: the curls
 
-`Curl` is the negative crossing and `CurlB` the positive one; `Ω1b` is the first and `Ω1a` the
-second. The letters are crosswise: the book's `A` is `adjacentB` here, which is why `Ω1a`'s
-circle-closing smoothing is the second one.
+`Curl` is `Ω1b`'s right-hand side, whose kink (`2`--`3`) is the overpass; `CurlB` is `Ω1a`'s, whose
+kink (`1`--`2`) is under. So the two fixtures close at *different* joints and the letters are
+crosswise: `A` is `adjacentA` for the first and `adjacentB` for the second.
+
+These four lines are the whole convention in one place. They choose `A` and `B` through
+`TraceSmoothing.a`/`b` of each fixture's own over bit -- never by spelling the geometry -- so a
+mistake in the assignment shows up as the wrong string rather than being absorbed by the test.
 -/
 
 -- `Ω1b` at its smoothed crossing, `A`: the kink closes into a counterclockwise circle.
-#guard printMarkCode (((TangleTrace.root Curl.diagram).smooth 0 .adjacentA rfl).toMarkCode
-      (fun _ => true)) = "[[ba],[+]]"
+#guard printMarkCode (((Curl.original).smooth 0 (.a (Curl.overChoice 0)) rfl).toMarkCode
+      Curl.overChoice) = "[[ba],[+]]"
 
 -- `Ω1b` at its smoothed crossing, `B`: the strand stays open and the collision is recorded.
-#guard printMarkCode (((TangleTrace.root Curl.diagram).smooth 0 .adjacentB rfl).toMarkCode
-      (fun _ => true)) = "[[b●○a]]"
+#guard printMarkCode (((Curl.original).smooth 0 (.b (Curl.overChoice 0)) rfl).toMarkCode
+      Curl.overChoice) = "[[b●○a]]"
 
--- `Ω1a` at its smoothed crossing, `B`: the kink closes into a clockwise circle.
-#guard printMarkCode (((TangleTrace.root CurlB.diagram).smooth 0 .adjacentB rfl).toMarkCode
-      (fun _ => true)) = "[[ab],[-]]"
+-- `Ω1a` at its smoothed crossing, `A`: the kink closes into a clockwise circle.
+#guard printMarkCode (((CurlB.original).smooth 0 (.a (CurlB.overChoice 0)) rfl).toMarkCode
+      CurlB.overChoice) = "[[ab],[-]]"
 
--- `Ω1a` at its smoothed crossing, `A`: the collision is black first, then white.
-#guard printMarkCode (((TangleTrace.root CurlB.diagram).smooth 0 .adjacentA rfl).toMarkCode
-      (fun _ => true)) = "[[a●○b]]"
+-- `Ω1a` at its smoothed crossing, `B`: the collision is black first, then white.
+#guard printMarkCode (((CurlB.original).smooth 0 (.b (CurlB.overChoice 0)) rfl).toMarkCode
+      CurlB.overChoice) = "[[a●○b]]"
 
 /-! ### Round-trip
 

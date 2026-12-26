@@ -27,29 +27,43 @@ in the trace's source parameter, including at conflicting smoothing joints.
 namespace Neuna.Representations
 open Neuna.CombinatorialMaps
 
-/-- A partial smoothing state over one retained decorated source tangle. -/
+/-- A partial smoothing state over one retained decorated source tangle, together with the over
+assignment it is read under.
+
+The assignment is part of the trace and not of the source, because a `Tangle` stores no over/under
+data: the same disk with the same arrows is two different diagrams read under the two assignments.
+It is what decides which of the two joints at a crossing is `A` (`TraceSmoothing.a`), so a trace
+that did not carry it could not name its own states. -/
 structure TangleTrace {n m : ℕ} (source : Tangle n m) where
   /-- None retains an original crossing; some selects an adjacent interior pairing. -/
   choice : Fin n → Option TraceSmoothing
+  /-- Which passage is over at each crossing: `true` puts the overpass on ports `0` and `2`.
+  Not named `over`: that is a parser keyword once this module's imports are in scope. -/
+  overChoice : Fin n → Bool
 
 /-- A dart lies on the over passage of its crossing when its port has the parity the crossing's
 over bit selects. Ports 0 and 2 are over when the bit is set, 1 and 3 otherwise. -/
 def IsOverDart (overChoice : Fin n → Bool) (d : Dart n) : Bool :=
-  (d.2.val % 2 == 0) == overChoice d.1
+  IsOverPort (overChoice d.1) d.2
 
 /-- Both smoothings pair an even port with an odd one. -/
 theorem over_flip_A : ∀ (ov : Bool) (p : ZMod 4),
-    (((1 - p).val % 2 == 0) == ov) = !((p.val % 2 == 0) == ov) := by decide
+    IsOverPort ov (1 - p) = !IsOverPort ov p := by decide
 
 /-- Both smoothings pair an even port with an odd one. -/
 theorem over_flip_B : ∀ (ov : Bool) (p : ZMod 4),
-    (((3 - p).val % 2 == 0) == ov) = !((p.val % 2 == 0) == ov) := by decide
+    IsOverPort ov (3 - p) = !IsOverPort ov p := by decide
 
 namespace TangleTrace
 variable {n m : ℕ} {S : Tangle n m}
 
-/-- The original diagram, with no smoothed interior crossing. -/
-def root (S : Tangle n m) : TangleTrace S := ⟨fun _ => none⟩
+/-- The original diagram, with no smoothed interior crossing.
+
+The over assignment defaults to the importer's convention, which is the one a code read off the page
+implies; a fixture with the other assignment says so by passing its own. -/
+def root (S : Tangle n m) (overChoice : Fin n → Bool := Tangle.importedOverChoice) :
+    TangleTrace S :=
+  ⟨fun _ => none, overChoice⟩
 
 /-- Interior strand pairing, the same operation the link layer uses, stated on the
 interior darts of a decorated disk. The work is the shared core's. -/
@@ -137,18 +151,23 @@ occupies. -/
 abbrev IsDiagram (T : TangleTrace S) : Prop := TraceCore.IsDiagram T.choice
 
 /-- Every tangle trace starts as its diagram. -/
-@[simp] theorem isDiagram_root (S : Tangle n m) : (root S).IsDiagram := fun _ => rfl
+@[simp] theorem isDiagram_root (S : Tangle n m)
+    (overChoice : Fin n → Bool := Tangle.importedOverChoice) :
+    (root S overChoice).IsDiagram := fun _ => rfl
 
-/-- A tangle trace that is a diagram is the root. -/
-theorem eq_root_of_isDiagram (T : TangleTrace S) (h : T.IsDiagram) : T = root S := by
+/-- A tangle trace that is a diagram is the root read under its own over assignment.
+
+The assignment is carried through the statement: two traces with the same choices and different over
+bits are different diagrams, so a uniqueness claim that dropped it would be false. -/
+theorem eq_root_of_isDiagram (T : TangleTrace S) (h : T.IsDiagram) :
+    T = root S T.overChoice := by
   cases T with
-  | mk c => exact congrArg TangleTrace.mk (funext h)
+  | mk c ov => exact congrArg₂ TangleTrace.mk (funext h) rfl
 
-/-- Diagrams over a fixed decorated source are unique. -/
-theorem diagram_unique (S : Tangle n m) (T : { T : TangleTrace S // T.IsDiagram }) :
-    T = ⟨root S, isDiagram_root S⟩ := by
-  obtain ⟨T, hT⟩ := T
-  exact Subtype.ext (eq_root_of_isDiagram T hT)
+/-- Diagrams over a fixed decorated source and over assignment are unique. -/
+theorem diagram_unique (T T' : TangleTrace S) (h : T.IsDiagram) (h' : T'.IsDiagram)
+    (hov : T.overChoice = T'.overChoice) : T = T' := by
+  rw [eq_root_of_isDiagram T h, eq_root_of_isDiagram T' h', hov]
 
 /-- A diagram pairs opposite ports at every interior crossing. -/
 theorem localPairing_of_isDiagram (T : TangleTrace S) (h : T.IsDiagram) (d : Dart n) :
@@ -156,7 +175,7 @@ theorem localPairing_of_isDiagram (T : TangleTrace S) (h : T.IsDiagram) (d : Dar
 
 /-- Apply one smoothing to an unsmoothed interior crossing, retaining its source. -/
 def smooth (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
-    (_h : T.choice v = none) : TangleTrace S := ⟨TraceCore.smooth T.choice v s⟩
+    (_h : T.choice v = none) : TangleTrace S := ⟨TraceCore.smooth T.choice v s, T.overChoice⟩
 
 /-- The selected interior crossing receives exactly the requested pairing. -/
 @[simp] theorem smooth_choice_self (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
@@ -179,9 +198,10 @@ theorem smooth_commute (T : TangleTrace S) (v w : Fin n) (s t : TraceSmoothing)
     (hv : T.choice v = none) (hw : T.choice w = none) (hne : v ≠ w) :
     (T.smooth v s hv).smooth w t (by simpa [smooth, hne.symm] using hw) =
       (T.smooth w t hw).smooth v s (by simpa [smooth, hne] using hv) := by
-  change (⟨TraceCore.smooth (TraceCore.smooth T.choice v s) w t⟩ : TangleTrace S) =
-    ⟨TraceCore.smooth (TraceCore.smooth T.choice w t) v s⟩
-  exact congrArg TangleTrace.mk (TraceCore.smooth_commute T.choice v w s t hne)
+  change (⟨TraceCore.smooth (TraceCore.smooth T.choice v s) w t, T.overChoice⟩ :
+      TangleTrace S) =
+    ⟨TraceCore.smooth (TraceCore.smooth T.choice w t) v s, T.overChoice⟩
+  exact congrArg₂ TangleTrace.mk (TraceCore.smooth_commute T.choice v w s t hne) rfl
 
 /-- A conflicting adjacent joint has equal inherited arrows at its original ports.
 The tangle layer passes the inherited arrow restricted to interior ports. -/

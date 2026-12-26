@@ -290,8 +290,13 @@ Partly settled, and not a grammar of independent data.
   `Tests/TraceCode.lean`. Only the syntax layer: nothing ties a parsed code to a
   `TangleTrace` yet. **[settled]**
 - A trace is **over a source plus a state**: the source is a tangle code, the state is
-  `A`, `B` or untouched at each crossing. `A` pairs the upper ports and the lower
-  ports; `B` pairs upper to lower. **[settled]**
+  `A`, `B` or untouched at each crossing, and the state is read under the source's
+  over assignment. `A` sends each overport to `p + 1` and each underport to `p - 1`;
+  `B` does the reverse. Which *geometry* that is depends on the crossing: with the
+  overpass on ports `0`/`2`, `A` pairs `0`-`1` and `2`-`3`; with it on `1`/`3`, `A`
+  pairs `0`-`3` and `1`-`2`. `Neuna/Trace/Core` proves this as `TraceSmoothing.a_port`.
+  The pre-2026 gloss "`A` pairs the upper ports and the lower ports" is only true
+  under one of the two assignments, and it was retired. **[settled]**
 - **[open]** How a trace code is bound to its source: a header carrying `n`, `m` and
   the state, or a trace code that is only meaningful as an argument to a tangle code.
 - **[open]** Whether the trace code records free-circle directions, which the source

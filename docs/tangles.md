@@ -25,13 +25,19 @@ model, the Python fixtures and the book cannot drift apart.
 - **Free circles** is the name for the crossing-free source components, in Lean
   (`freeCircles`, `FreeCircleDecoration`), in the book and in prose. Circles
   created by smoothing are ordinary strand components, not free circles.
-- **Smoothing vocabulary is `A` and `B`.** `A` pairs the two upper ports and the
-  two lower ports; `B` pairs upper to lower. In a downward picture these are the
-  horizontal and vertical smoothings; that description is a gloss, not a second
-  set of names. `adjacentA` / `adjacentB` in the code are these two, and the
-  older `H` / `V` letters in the book and in `r3_trace_codes.py` have been
-  retired. Note the letters were crosswise: the old `H` is `A`, the old `V` is
-  `B`.
+- **Smoothing vocabulary is `A` and `B`, and it depends on which strand is over.**
+  Ports are numbered in the cyclic order `0 1 2 3`. Under an overpass on ports
+  `0`/`2`, `A` is the pairing `p ↦ 1 - p` (ports `0`-`1` and `2`-`3`) and `B` is
+  `p ↦ 3 - p` (ports `0`-`3` and `1`-`2`); under an overpass on `1`/`3` the two
+  swap. In one sentence: **`A` sends each overport to `p + 1` and each underport
+  to `p - 1`.** `TraceSmoothing.a`/`b` in `Neuna/Representations/Trace/Core.lean`
+  are these two weights and `TraceSmoothing.a_port` is that sentence as a
+  theorem; the constructors `adjacentA`/`adjacentB` name the *geometry* and
+  neither of them can be called `A` on its own.
+- A picture gloss ("`A` is horizontal, `B` is vertical", or "`A` joins the upper
+  ports") is only true for one of the two over assignments. The old `H`/`V`
+  letters in the book and in `r3_trace_codes.py` were also crosswise with these:
+  the old `H` is the `1 - p` pairing, the old `V` the `3 - p` one.
 - **Geometric tiles are not branch instructions.** The standalone
   `book/code/r3_trace_codes.py` now selects the through and cup-cap tiles
   as `I` and `E`. Its located-joint trace words are unchanged. This avoids

@@ -387,7 +387,8 @@ def closedTangle : Tangle 1 0 :=
   Tangle.ofTraceSource closedSource
 
 /-- An incompatible closed smoothing, retaining two conflict joints and source circles. -/
-def closedState : TangleTrace closedTangle := ⟨fun _ => some .adjacentB⟩
+def closedState : TangleTrace closedTangle :=
+  ⟨fun _ => some .adjacentB, Tangle.importedOverChoice⟩
 
 -- The same decoration on the tangle side: the outer circle positive, the inner one not. This is a
 -- kernel check rather than a runtime guard, because `Tangle.ofTraceSource` has no native code.
@@ -418,7 +419,16 @@ theorem closed_zero_boundary : closedState.openComponentCount = 0 := by decide +
 theorem closed_collision_multiset : closedState.collisionMultiset =
     (([0, 0, 2] : List Nat) : Multiset Nat) := by decide +kernel
 
-theorem curl_over_preserved : Examples.Tangles.Curl.overChoice 0 = false := by decide
+/-- The kink of `Curl` is its `2`--`3` passage, and that passage is the overpass: `Ω1b`. -/
+theorem curl_over_preserved : Examples.Tangles.Curl.overChoice 0 = true := by decide
+
+/-- The kink of `CurlB` is its `1`--`2` passage, and that passage is under: `Ω1a`. -/
+theorem curlb_over_preserved : Examples.Tangles.CurlB.overChoice 0 = false := by decide
+
+/-- The letters are crosswise: `Curl` closes at `adjacentA`, `CurlB` at `adjacentB`. -/
+theorem curls_close_at_different_joints :
+    Examples.Tangles.Curl.smoothedA.choice 0 = some .adjacentA ∧
+      Examples.Tangles.CurlB.smoothedA.choice 0 = some .adjacentB := by decide
 
 /-! ### Crossing signs computed from the local arrows
 

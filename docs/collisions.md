@@ -53,6 +53,31 @@ Both go through `TraceCore.senseOfWalk`, which also holds the collision rule: an
 the sense unreportable, so the walk reports its words instead. The two layers still compute the sum
 differently, which is recorded as an open item below.
 
+## Which joint is `A`, and which is `B`
+
+`A` is not a picture. It is fixed by the over strand: `A` sends each overport one step up the port
+rotation (`p ↦ p + 1`) and each under-port one step down, and `B` does the reverse. So with the
+overpass on ports `0`/`2` the `A` joint is the one pairing `0`-`1` and `2`-`3` (`adjacentA`), and
+with it on ports `1`/`3` the `A` joint is the one pairing `0`-`3` and `1`-`2` (`adjacentB`).
+
+`TraceSmoothing.a`/`b` in `Neuna/Representations/Trace/Core.lean` are that rule, `TraceSmoothing.a_port`
+is the theorem, and `TraceSmoothing.a_ne_b`/`a_or_b` say the two letters name the two joints and
+nothing else. Everything that prints a letter -- the tree's node addresses, the choice columns, the
+FRED reports -- goes through them, and the trace carries the assignment (`TangleTrace.overChoice`)
+so a node can name its own state.
+
+The two curls are the case that catches the mistake, because their kinks sit on different passages:
+
+| fixture | kink | over on | `A` is | `A` gives |
+| --- | --- | --- | --- | --- |
+| `Curl` (`Ω1b`) | `2`-`3` | `0`/`2` | `adjacentA` | `[[ba],[+]]` |
+| `CurlB` (`Ω1a`) | `1`-`2` | `1`/`3` | `adjacentB` | `[[ab],[-]]` |
+
+Both `A` rows close the kink, which is the property `R1` requires of them; a test that spelled
+`adjacentA` instead of `.a` would pass for one curl and fail for the other, which is why
+`Tests/Collisions.lean` chooses the letter through `TraceSmoothing.a`/`b` and each fixture's own
+assignment.
+
 ## The R1 table
 
 Both curls, at both smoothings, with `over` imported onto ports 0 and 2:

@@ -118,6 +118,12 @@ the interior, so the word starts here. `incoming` is vertex-relative everywhere;
 the disk-relative reading of the same datum, and the two differ by negation only. -/
 def strandEntersDisk (T : Tangle n m) (b : Fin (2 * m)) : Bool := !T.incoming (.inr b)
 
+/-- The over assignment the importer installs: at every imported crossing the incoming overpass is
+interior port zero, so ports zero and two are over. `Tangle` stores no over/under data, so readers
+that need an assignment (`signOf`, `toCode`, the smoothing tree) take this one for an imported
+tangle. It is what `TangleTrace.root` installs, not a statement about tangles in general. -/
+def importedOverChoice {n : Nat} : Fin n → Bool := fun _ => true
+
 /-- The vertex-relative and disk-relative readings differ by negation and nothing else. -/
 @[simp] theorem not_strandEntersDisk (T : Tangle n m) (b : Fin (2 * m)) :
     !T.strandEntersDisk b = T.incoming (.inr b) := by simp [strandEntersDisk]

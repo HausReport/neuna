@@ -10,7 +10,7 @@ omega_1a_left = { code = "[[ab]]", description = "Left side of omega 1a rule" }
 omega_1a_right = { code = "[[aO1+U1+b]]", description = "Right side of omega 1a rule" }
 
 omega_1b_left = { code = "[[ba]]", description = "Left side of omega 1b rule" }
-omega_1b_right = { code = "[[bU1-U1-a]]", description = "Right side of omega 1b rule" }
+omega_1b_right = { code = "[[bU1-O1-a]]", description = "Right side of omega 1b rule" }
 
 omega_2a_left = { code = "[[da],[cb]]", description = "Left side of omega 2a rule" }
 omega_2a_right = { code = "[[dO1+O2-a],[cU1+U2-b]]", description = "Right side of omega 2b rule" }

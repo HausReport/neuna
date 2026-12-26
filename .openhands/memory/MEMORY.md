@@ -74,6 +74,16 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
   3-crossing tree), `countLeaves` (8), `countBelowRoot` (14, structural not a fold). `Tree.fold`
   visits root + internal + leaves, so a "node counter" is 15, never 14.
 
+## A/B smoothings
+- `A` sends an overport `p` to `p + 1`, an underport to `p - 1`; `B` the reverse. So `A` is
+  `adjacentA` when the overpass is on ports 0/2 and `adjacentB` when it is on 1/3. Use
+  `TraceSmoothing.a`/`b` with the crossing's over bit (`TraceSmoothing.a_port` is the theorem);
+  never spell a geometry where a weight is meant. `TangleTrace` carries `overChoice`.
+- `over` is a **parser keyword** under `Tangle.Basic`'s imports; a field or binder named `over`
+  fails to parse there.
+- The tangle `sense` rule is the *fixed* 0/2 crossing sum, not the assignment's sign; deliberately
+  so (it is what reproduces the R1 table). See `2026-12-25.md`.
+
 ## Codes
 - Bracket rule (user ruling): outer brackets are the code, inner ones the components, ALWAYS —
   a knot is `[[O1+…]]`, never `[O1+…]`. `printCode`, `printTangleCode` and the FRED print visitor
