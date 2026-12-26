@@ -103,9 +103,9 @@ def storedSource : Option (TraceSource 0) :=
   | some [a, b] => a = .directed true && b = .directed false
   | _ => false)
 
--- Closing it gives one circle colliding at both joints: one black, one white.
+-- Closing it gives one circle colliding at both joints: one black, one white, in that order.
 #guard (match cutSenses false false with
-  | some [.collided 2, .collided 2] => true
+  | some [.collided [.black, .white], .collided [.black, .white]] => true
   | _ => false)
 
 -- The mirror swaps which smoothing cuts and which closes, and swaps which cap carries which sign.
@@ -115,7 +115,7 @@ def storedSource : Option (TraceSource 0) :=
   | _ => false)
 
 #guard (match cutSenses true true with
-  | some [.collided 2, .collided 2] => true
+  | some [.collided [.black, .white], .collided [.black, .white]] => true
   | _ => false)
 
 -- The collision count of a closed kink agrees with the trace's own joint count, which is the number

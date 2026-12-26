@@ -168,9 +168,10 @@ def kinkSense {n m : ℕ} (T : Tangle n m) (d : Dart n) : Sense :=
   | none => .unoriented
   | some c =>
     let s : TraceSmoothing := if d.2.val % 2 = 0 then .adjacentA else .adjacentB
-    if (s.collisionPorts fun p => T.incoming (.inl (d.1, p))).card = 0 then
-      .directed (c == Neuna.Clean.Circle.positive)
-    else .collided 1
+    match ([0, 1, 2, 3] : List (ZMod 4)).find? fun p =>
+        decide (T.incoming (.inl (d.1, s.port p)) = T.incoming (.inl (d.1, p))) with
+    | none => .directed (c == Neuna.Clean.Circle.positive)
+    | some p => .collided [TraceCore.holeOfIncoming (T.incoming (.inl (d.1, p)))]
 
 /-- The direction a code writes for a smoothed kink: counterclockwise is `true`. A kink that
 closes at a conflicting smoothing writes no direction, since it has none to write. -/

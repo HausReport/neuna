@@ -184,10 +184,12 @@ def orbitFrom (T : TangleTrace S) (start : Dart n) : ℕ → Dart n → Option (
 def strandDarts (T : TangleTrace S) (start : Dart n) : Option (List (Dart n)) :=
   T.orbitFrom start (4 * n) start
 
-/-- The sense a closed strand of a tangle carries. -/
-def sense (T : TangleTrace S) (start : Dart n) (orbit : List (Dart n)) : Sense :=
-  Sense.ofStrand T.collisionJoints
-    (orbit ++ orbit.map (T.localPairing)).toFinset (S.incoming (.inl start))
+/-- The sense a closed strand of a tangle carries: the word its walk meets, plus the arrow at the
+dart the walk starts from. A collided strand keeps the word, in traversal order. -/
+def sense (T : TangleTrace S) (_start : Dart n) (orbit : List (Dart n)) : Sense :=
+  let sign := (orbit.map fun d =>
+    crossingSignWeight (fun e => S.incoming (.inl e)) d.1).sum
+  TraceCore.senseOfWalk (T.walkWord orbit) sign
 
 /-- The closed words of the strands that do not meet the boundary. -/
 def closedWords (T : TangleTrace S) (visited : List (Dart n)) : List (Dart n) → List TraceWord

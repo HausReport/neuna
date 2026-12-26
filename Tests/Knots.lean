@@ -124,7 +124,7 @@ A collided circle stays collided under mirroring: the collision is not quietly r
 into a sense that the diagram never had, and `?` is not rewritten as a bare marker.
 -/
 theorem directed_mirror_collision :
-    (DirectedDiagram.mirror ⟨[], [Circle.collided 0]⟩).dirs = [Circle.collided 0] := by decide
+    (DirectedDiagram.mirror ⟨[], [Circle.collided []]⟩).dirs = [Circle.collided []] := by decide
 
 /--
 Reversing a directed diagram carries its circle sense along with the code.

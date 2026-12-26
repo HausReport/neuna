@@ -225,6 +225,46 @@ theorem black_hole_partner (T : TangleTrace S) (d : Dart n) (h : T.BlackHole d) 
 theorem white_hole_partner (T : TangleTrace S) (d : Dart n) (h : T.WhiteHole d) :
     S.incoming (.inl (T.localPairing d)) = false := h.1.2.trans h.2
 
+/-- The hole this trace makes at one interior visit, if the visit collides.
+
+A visit is the joint `{d, localPairing d}`, and its colour is the direction both darts share: both
+into the crossing is a black hole (`●`), both away from it a white hole (`○`). -/
+abbrev visitHole (T : TangleTrace S) (d : Dart n) : Option Hole :=
+  TraceCore.collisionHole T.choice (fun d => S.incoming (.inl d)) d
+
+/-- The visit at `d` is black exactly when it is a black hole. -/
+theorem visitHole_eq_black_iff (T : TangleTrace S) (d : Dart n) :
+    T.visitHole d = some .black ↔ T.BlackHole d :=
+  TraceCore.collisionHole_eq_black_iff T.choice (fun d => S.incoming (.inl d)) d
+
+/-- The visit at `d` is white exactly when it is a white hole. -/
+theorem visitHole_eq_white_iff (T : TangleTrace S) (d : Dart n) :
+    T.visitHole d = some .white ↔ T.WhiteHole d :=
+  TraceCore.collisionHole_eq_white_iff T.choice (fun d => S.incoming (.inl d)) d
+
+/-- The collisions of a walk in traversal order: the word a strand piece carries. -/
+def walkWord (T : TangleTrace S) (ds : List (Dart n)) : HoleWord :=
+  TraceCore.collisionWordOf T.choice (fun d => S.incoming (.inl d)) ds
+
+/-- The interior darts of the closed walk from `start`, in traversal order.
+
+The walk crosses a joint and then an edge, and stops when it comes back to the joint it was cut at:
+a joint is one visit, so the two darts of a joint are not two steps. A strand that reaches the
+boundary is not closed, and the list is then only the prefix walked before the boundary.
+-/
+def orbitVisits (T : TangleTrace S) (start : Dart n) : ℕ → Dart n → List (Dart n)
+  | 0, _ => []
+  | fuel + 1, d =>
+    match S.edge (.inl (T.localPairing d)) with
+    | .inr _ => [d]
+    | .inl next =>
+      if next = start ∨ next = T.localPairing start then [d]
+      else d :: T.orbitVisits start fuel next
+
+/-- The word of the closed strand through `start`, walked from `start`. -/
+def orbitWord (T : TangleTrace S) (start : Dart n) : HoleWord :=
+  T.walkWord (T.orbitVisits start (4 * n) start)
+
 /-- An adjacent pairing never uses the opposite port. -/
 theorem adjacentA_ne_opposite_port : ∀ q : ZMod 4, (1 - q : ZMod 4) ≠ q + 2 := by decide
 

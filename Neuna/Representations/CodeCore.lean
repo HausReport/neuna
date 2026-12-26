@@ -5,6 +5,8 @@ Authors: T.J. Willis
 -/
 module
 
+public import Neuna.Representations.Hole
+
 /-!
 # Lexical pieces shared by the code grammars
 
@@ -22,6 +24,27 @@ to the parser that needs it.
 @[expose] public section
 
 namespace Neuna.Representations
+
+/-- Read a run of collision letters: `●` for a black hole, `○` for a white one.
+
+Nothing between the letters, exactly as they are written: the word is the order, so a separator
+would be noise. -/
+def readHoles : List Char → HoleWord × List Char
+  | '●' :: cs =>
+    let (w, r) := readHoles cs
+    (Hole.black :: w, r)
+  | '○' :: cs =>
+    let (w, r) := readHoles cs
+    (Hole.white :: w, r)
+  | cs => ([], cs)
+
+/-- The word a run of collision letters spells, checked against `Hole.spell`. -/
+theorem readHoles_cons_black (cs : List Char) :
+    (readHoles ('●' :: cs)).1 = Hole.black :: (readHoles cs).1 := rfl
+
+/-- A run of white letters starts with a white hole. -/
+theorem readHoles_cons_white (cs : List Char) :
+    (readHoles ('○' :: cs)).1 = Hole.white :: (readHoles cs).1 := rfl
 
 /-- Recognize ASCII decimal digits only. Unicode numeric characters do not qualify. -/
 def digit (c : Char) : Bool := '0' ≤ c && c ≤ '9'

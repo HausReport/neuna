@@ -91,6 +91,16 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
   dump/describe helpers in a client.
 - The library returns `String`/`Except String _` and never prints; `main` owns stdout and exit codes.
 
+## Collisions and marked codes
+- A smoothing's joint is `●` (both darts in) or `○` (both out) or nothing; the word is the walk's
+  order. `Hole`, `holeOfIncoming`, `TraceCore.senseOfWalk`, `Trace/ToMark.lean`, `CodeMark.lean`.
+- Marked arcs report from the **entering** end (`strandEntersDisk`), which is what makes the R1
+  strings come out; a tangle circle's sense is the **crossing-sign sum**; the link still uses signed
+  visits — the two rules differ on a kink (open item, `docs/collisions.md`).
+- `?` = word not recorded (`Circle.collided []`), `?n` retired and rejected.
+- `by decide` on `print = "literal"` does **not** reduce inside a `module` file: use `#guard`. A
+  docstring before `#guard` is an error. `Tree` inside `namespace Neuna.FRED` = deprecated core `Tree`.
+
 ## Pointers
 - `saveme/` is outside every `lean_lib`: `lake build`/`lake test` never build it.
 - See `2026-12-25.md` for the FRED smoothing-tree scaffold and its proof design.

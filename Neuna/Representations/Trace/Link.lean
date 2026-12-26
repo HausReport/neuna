@@ -235,6 +235,56 @@ theorem collisionJoints_subset_smooth (T : LinkTrace S) (v : Fin n)
 theorem incoming_edge (_T : LinkTrace S) (d : Dart n) :
     S.incoming (S.map.edge d) = !S.incoming d := S.consistent.1 d
 
+/-- One step along a strand: cross the joint, then the original edge. -/
+def strandStep (T : LinkTrace S) (d : Dart n) : Dart n := S.map.edge (T.localPairing d)
+
+/-- Whether the two darts of a visit point the same way: the arrows agree exactly when the joint is
+a collision. -/
+def visitCollides (T : LinkTrace S) (d : Dart n) : Bool :=
+  S.incoming d == S.incoming (T.localPairing d)
+
+/-- The hole this trace makes at one visit, if the visit collides.
+
+A visit is the joint `{d, localPairing d}`. Both darts pointing into the crossing gives a black
+hole, both pointing away a white hole, and arrows that disagree are no hole at all. -/
+abbrev visitHole (T : LinkTrace S) (d : Dart n) : Option Hole :=
+  TraceCore.collisionHole T.choice S.incoming d
+
+/-- The visit at `d` is black exactly when it is a black hole. -/
+theorem visitHole_eq_black_iff (T : LinkTrace S) (d : Dart n) :
+    T.visitHole d = some .black ↔ T.CollisionAt d ∧ S.incoming d = true :=
+  TraceCore.collisionHole_eq_black_iff T.choice S.incoming d
+
+/-- The visit at `d` is white exactly when it is a white hole. -/
+theorem visitHole_eq_white_iff (T : LinkTrace S) (d : Dart n) :
+    T.visitHole d = some .white ↔ T.CollisionAt d ∧ S.incoming d = false :=
+  TraceCore.collisionHole_eq_white_iff T.choice S.incoming d
+
+/-- The visits of the strand through `start`, in walk order, one dart per joint.
+
+The walk stops when the next visit is `start`'s own joint, because a joint is what a strand visits:
+`localPairing` sends a dart to its partner, so the two darts of a joint are one visit. The walk is a
+computation, not a choice of direction: `strandStep` is a bijection (`localPairing` and `map.edge`
+are involutions), so it always terminates and never misses a visit. It never consults an arrow,
+which is why a collided strand is walked exactly like a directed one. -/
+def visitDarts (T : LinkTrace S) (start : Dart n) : ℕ → Dart n → List (Dart n)
+  | 0, _ => []
+  | fuel + 1, d =>
+    let next := T.strandStep d
+    if next = start ∨ next = T.localPairing start then [d]
+    else d :: T.visitDarts start fuel next
+
+/-- The visits of the strand through `start`. A strand visits at most `4 * n` joints. -/
+def strandVisits (T : LinkTrace S) (start : Dart n) : List (Dart n) :=
+  T.visitDarts start (4 * n) start
+
+/-- The collisions of the strand through `start` in traversal order: the word the strand carries.
+
+This is the ordered record a sense keeps: `visitHole` says whether a visit contributes, and the
+walk says in which order the contributions come. -/
+def visitWord (T : LinkTrace S) (start : Dart n) : HoleWord :=
+  (T.strandVisits start).filterMap (T.visitHole)
+
 /-- Forgetting all smoothing choices restores the retained original oriented universe. -/
 def originalSource (_T : LinkTrace S) : TraceSource n := S
 

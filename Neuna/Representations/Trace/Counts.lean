@@ -89,51 +89,9 @@ def freeCircleComponents {n : ℕ} {S : TraceSource n} (T : LinkTrace S) :
 def repDart {n : ℕ} (C : Finset (Dart n)) : Option (Dart n) :=
   (allDarts n).find? fun d => decide (d ∈ C)
 
-/-- One step along a strand: cross the joint, then the original edge. -/
-def strandStep {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (d : Dart n) : Dart n :=
-  S.map.edge (T.localPairing d)
-
-/-- The visits of the strand through `start`, in walk order, one dart per joint.
-
-The walk stops when the next visit is `start`'s own joint, because a joint is what a strand visits:
-`localPairing` sends a dart to its partner, so the two darts of a joint are one visit. The walk is a
-computation, not a choice of direction: `strandStep` is a bijection (`localPairing` and `map.edge`
-are involutions), so it always terminates and never misses a visit. It never consults an arrow,
-which is why a collided strand is walked exactly like a directed one. -/
-def visitDarts {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (start : Dart n) :
-    ℕ → Dart n → List (Dart n)
-  | 0, _ => []
-  | fuel + 1, d =>
-    let next := strandStep T d
-    if next = start ∨ next = T.localPairing start then [d]
-    else d :: visitDarts T start fuel next
-
-/-- The visits of the strand through `start`. A strand visits at most `4 * n` joints. -/
-def strandVisits {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (start : Dart n) :
-    List (Dart n) :=
-  visitDarts T start (4 * n) start
-
-/-- Whether the two darts of a visit point the same way. Then the strand's arrows conflict there:
-both into the joint is a black hole, both away from it a white hole. -/
-def visitCollides {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (d : Dart n) : Bool :=
-  S.incoming d == S.incoming (T.localPairing d)
-
-/-- Whether a dart sits on the overpass. Over and under are not stored on a source, they are the
-port parity: ports `0` and `2` are over, `1` and `3` under. -/
-def visitOver {n : ℕ} (d : Dart n) : Bool := d.2 == 0 || d.2 == 2
-
-/-- The signed contribution of one visit to the circle it belongs to.
-
-A visit joins two adjacent ports, one over and one under, so the circle turns from one strand of the
-crossing onto the other and the sign of that turn is the crossing's sign. Taking the joint from its
-underport to its overport sees the same crossing from the other strand, so it takes the opposite
-sign. A passage joins opposite ports instead: nothing is turned, and a strand that has not been
-smoothed there is not a circle, so a passage contributes nothing. -/
+/-- The signed contribution of one visit to the circle it belongs to. -/
 def visitSign {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (d : Dart n) : Int :=
-  let p := (T.localPairing d).2
-  if p = d.2 + 2 then 0
-  else if visitOver d then crossingSignWeight S.incoming d.1
-  else -crossingSignWeight S.incoming d.1
+  TraceCore.visitSignAt S.incoming T.localPairing d
 
 /-- The sense of the strand through `start`, walking from an arrival.
 
@@ -146,12 +104,7 @@ direction without any dart standing for the whole circle.
   sign of its visits, with `directed true` for `1` and `false` for `-1`. A strand whose visits
   carry both signs nets no sign and is reported `unoriented` rather than guessed. -/
 def strandSense {n : ℕ} {S : TraceSource n} (T : LinkTrace S) (start : Dart n) : Sense :=
-  let vs := strandVisits T start
-  let collisions := vs.countP (visitCollides T)
-  if collisions = 0 then
-    let sign := (vs.map (visitSign T)).sum
-    if sign = 0 then .unoriented else .directed (0 < sign)
-  else .collided collisions
+  TraceCore.senseOfWalk (T.visitWord start) ((T.strandVisits start).map (visitSign T)).sum
 
 /-- The sense of a free circle, walked from one of its darts that the source's arrows point into.
 A circle with a directed visit always has one; when every visit collides the walk starts anywhere,

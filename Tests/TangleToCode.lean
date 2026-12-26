@@ -119,17 +119,18 @@ def smoothedCurl : Tangle 0 1 where
 
 -- A circle whose arrows conflict writes `?`: it has no sense to write, and that is a
 -- different statement from having none supplied.
-#guard printTangleCode [.closed (Circle.collided 0) []] = "[[?]]"
+#guard printTangleCode [.closed (Circle.collided []) []] = "[[?]]"
 
 -- The two spellings are not interchangeable, and the parser keeps them apart.
-#guard printTangleCode [.closed Circle.unoriented [], .closed (Circle.collided 0) []]
+#guard printTangleCode [.closed Circle.unoriented [], .closed (Circle.collided []) []]
   = "[[],[?]]"
 #guard (match parseTangleCode "[[?]]" with
-        | .ok [w] => w.circle.sense == Sense.collided 0
+        | .ok [w] => w.circle.sense == Sense.collided []
         | _ => false)
 
 -- A collided circle writes `?` and its count, so the count survives the round trip.
-#guard printTangleCode [.closed (Circle.collided 2) []] = "[[?2]]"
-#guard Circle.spell (Circle.collided 7) = "?7"
+#guard printTangleCode [.closed (Circle.collided [.black, .white]) []] = "[[●○]]"
+#guard Circle.spell (Circle.collided [.black, .white, .black, .white, .black, .white, .black])
+  = "●○●○●○●"
 
 end Tests.TangleToCode

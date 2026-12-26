@@ -177,42 +177,71 @@ dart-pair index. The component is supplied rather than looked up, so a dart that
 strand piece cannot silently read as directed.
 -/
 
+/-- Every dart of a crossing, in a fixed order: by crossing, then by port. -/
+def dartsOf (n : ℕ) : List (Dart n) :=
+  (List.finRange n).flatMap fun v =>
+    ([0, 1, 2, 3] : List ℕ).map fun p => (v, ((p : ℕ) : ZMod 4))
+
+/-- The interior dart a strand piece is walked from: the first one in the fixed dart order.
+
+A piece with no interior dart has no joints, so it has no collisions and nothing to walk. -/
+def componentStart (C : Finset (TangleDart n m)) : Option (Dart n) :=
+  (dartsOf n).find? fun d => decide ((Sum.inl d : TangleDart n m) ∈ C)
+
+/--
+The collision word of a strand piece, walked from one of its own interior darts.
+
+Which dart reports a closed piece is a choice, so the word is a rotation of the piece's own word;
+`Trace/ToCode.lean` makes the same choice when it writes the piece into a code, so the word a sense
+keeps and the word a code prints are the same letters. A piece that reaches the boundary is walked
+only as far as the boundary.
+-/
+def componentWord (T : TangleTrace S) (C : Finset (TangleDart n m)) : HoleWord :=
+  match componentStart C with
+  | none => []
+  | some d => T.orbitWord d
+
 /--
 The orientation of a strand piece of a tangle trace, from the arrow its traversal is
 reported with.
 
-The joints of a tangle trace live on interior darts, so they are carried into the
-`TangleDart` index before the filter. A piece with a collision joint has no sense to report
-and keeps the count. A piece with none is directed, and `positive` records whether its
-arrows run with the reported traversal.
+A piece with a collided joint has no sense to report and keeps the word, in traversal order. A
+piece with none is directed, and `positive` records whether its arrows run with the reported
+traversal.
 
 This does not claim the piece is a component of the closed link, and it says nothing about
 the plane.
 -/
 def senseOfComponent (T : TangleTrace S) (component : Finset (TangleDart n m))
     (positive : Bool) : Sense :=
-  Sense.ofStrand (T.collisionJoints.image (Finset.image Sum.inl)) component positive
+  Sense.ofWord (T.componentWord component) positive
 
-/-- A strand piece is directed exactly when no collision joint lies inside it. -/
+/-- A strand piece is directed exactly when its walk meets no collided joint. -/
 theorem senseOfComponent_isDirected_iff (T : TangleTrace S)
     (component : Finset (TangleDart n m)) (positive : Bool) :
-    (T.senseOfComponent component positive).IsDirected ↔
-      collisionCountOn (T.collisionJoints.image (Finset.image Sum.inl)) component = 0 :=
-  Sense.ofStrand_isDirected _ _ _
+    (T.senseOfComponent component positive).IsDirected ↔ T.componentWord component = [] :=
+  Sense.ofWord_isDirected _ _
 
-/-- A collided piece reports the number of collision joints inside it. -/
+/-- A collided piece reports the collided joints it walked through, in traversal order. -/
+theorem senseOfComponent_collisionWord (T : TangleTrace S)
+    (component : Finset (TangleDart n m)) (positive : Bool) :
+    (T.senseOfComponent component positive).collisionWord =
+      if (T.componentWord component).isEmpty then [] else T.componentWord component := by
+  unfold senseOfComponent Sense.ofWord senseOf
+  split <;> simp_all
+
+/-- A collided piece reports the number of collided joints inside it. -/
 theorem senseOfComponent_collisionCount (T : TangleTrace S)
     (component : Finset (TangleDart n m)) (positive : Bool) :
     (T.senseOfComponent component positive).collisionCount =
-      if collisionCountOn (T.collisionJoints.image (Finset.image Sum.inl)) component = 0 then 0
-      else collisionCountOn (T.collisionJoints.image (Finset.image Sum.inl)) component := by
-  unfold senseOfComponent Sense.ofStrand senseOf
+      if (T.componentWord component).isEmpty then 0 else (T.componentWord component).length := by
+  unfold senseOfComponent Sense.ofWord senseOf
   split <;> simp_all
 
 /-- No piece of an oriented tangle trace is reported as unoriented. -/
 theorem senseOfComponent_ne_unoriented (T : TangleTrace S)
     (component : Finset (TangleDart n m)) (positive : Bool) :
     T.senseOfComponent component positive ≠ .unoriented :=
-  senseOf_ne_unoriented _ _
+  senseOf_ne_unoriented (T.componentWord component) positive
 
 end Neuna.Representations.TangleTrace

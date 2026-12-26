@@ -266,50 +266,34 @@ it needs, the strand's dart set and the arrow at the dart its traversal is repor
 /--
 The orientation of the strand through `d`, reported from `d`.
 
-The traversal reported from `d` leaves `d` along its own original edge, so the strand's
-arrows run with that traversal exactly when the arrow at `d` points out of its crossing,
-that is when `S.incoming d` is false. If any collision joint lies on the strand there is no
-sense to report, and the number of those joints is kept instead.
+The traversal reported from `d` leaves `d` along its own original edge, so the strand's arrows run
+with that traversal exactly when the arrow at `d` points out of its crossing, that is when
+`S.incoming d` is false. Every collided joint the strand walks through is kept, in traversal order,
+and a strand with one has no sense to report.
 
-This is a statement about one strand's agreement with the source's orientation. It does not
-claim the strand realizes a circle, and it does not decide anything about the plane.
+This is a statement about one strand's agreement with the source's orientation. It does not claim
+the strand realizes a circle, and it does not decide anything about the plane.
 -/
 def senseAt (T : LinkTrace S) (d : Dart n) : Sense :=
-  Sense.ofStrand T.collisionJoints (T.componentOf d) (!S.incoming d)
+  Sense.ofWord (T.visitWord d) (!S.incoming d)
 
-/-- The strand through `d` is directed exactly when no collision joint lies on it. -/
+/-- The strand through `d` is directed exactly when its walk meets no collided joint. -/
 theorem senseAt_isDirected_iff (T : LinkTrace S) (d : Dart n) :
-    (T.senseAt d).IsDirected ↔
-      collisionCountOn T.collisionJoints (T.componentOf d) = 0 :=
-  Sense.ofStrand_isDirected _ _ _
+    (T.senseAt d).IsDirected ↔ T.visitWord d = [] :=
+  Sense.ofWord_isDirected _ _
 
-/-- A collided strand reports the number of collision joints lying on it. -/
-theorem senseAt_collisionCount (T : LinkTrace S) (d : Dart n) :
-    (T.senseAt d).collisionCount =
-      if collisionCountOn T.collisionJoints (T.componentOf d) = 0 then 0
-      else collisionCountOn T.collisionJoints (T.componentOf d) := by
-  unfold senseAt Sense.ofStrand senseOf
+/-- A collided strand reports the joints it walked through, in traversal order. -/
+theorem senseAt_collisionWord (T : LinkTrace S) (d : Dart n) :
+    (T.senseAt d).collisionWord = if (T.visitWord d).isEmpty then [] else T.visitWord d := by
+  unfold senseAt Sense.ofWord senseOf
   split <;> simp_all
 
-/--
-Reporting the same strand from the dart at its other end flips the sense and changes nothing
-else.
-
-This is the check that the reporting dart, not the strand, is what a sense is relative to: the
-opposite dart of the same crossing has the opposite arrow, so the traversal reported from it
-runs the other way. A collided strand stays collided with the same count, since reversing a
-traversal does not repair a conflict.
--/
-theorem senseAt_edge (T : LinkTrace S) (d : Dart n) :
-    T.senseAt (S.map.edge d) = (T.senseAt d).flip := by
-  have hcomp : T.componentOf (S.map.edge d) = T.componentOf d := by
-    unfold componentOf
-    rw [S.map.edge_involutive]
-    exact Finset.union_comm _ _
-  rw [senseAt, senseAt, hcomp, T.incoming_edge d]
-  simp only [Sense.ofStrand]
-  simpa [Bool.not_not] using
-    senseOf_flip (collisionCountOn T.collisionJoints (T.componentOf d)) (!S.incoming d)
+/-- A collided strand reports the number of collided joints lying on it. -/
+theorem senseAt_collisionCount (T : LinkTrace S) (d : Dart n) :
+    (T.senseAt d).collisionCount =
+      if (T.visitWord d).isEmpty then 0 else (T.visitWord d).length := by
+  unfold senseAt Sense.ofWord senseOf
+  split <;> simp_all
 
 /--
 The count a strand reports is one of the per-strand counts the trace keeps in
@@ -330,25 +314,10 @@ theorem collisionCountOn_componentOf_mem_collisionMultiset (T : LinkTrace S) (d 
   refine Multiset.mem_add.mpr (Or.inl ?_)
   exact Multiset.mem_map.mpr ⟨T.componentOf d, hmem, rfl⟩
 
-/-- What a strand reports for its count is one of the multiset's per-strand counts, whether
-or not the strand is collided. The zero branch is the multiset's own zero for that strand. -/
-theorem senseAt_collisionCount_mem_collisionMultiset (T : LinkTrace S) (d : Dart n) :
-    (T.senseAt d).collisionCount ∈ T.collisionMultiset := by
-  have hc : (T.senseAt d).collisionCount
-      = collisionCountOn T.collisionJoints (T.componentOf d) := by
-    unfold senseAt Sense.ofStrand senseOf
-    split
-    · next hk =>
-      change (0 : ℕ) = collisionCountOn T.collisionJoints (T.componentOf d)
-      rw [hk]
-    · rfl
-  rw [hc]
-  exact collisionCountOn_componentOf_mem_collisionMultiset T d
-
 /-- No strand of an oriented trace is reported as unoriented: that value belongs to sources
 that carry no arrows at all. -/
 theorem senseAt_ne_unoriented (T : LinkTrace S) (d : Dart n) :
     T.senseAt d ≠ .unoriented :=
-  senseOf_ne_unoriented _ _
+  senseOf_ne_unoriented (T.visitWord d) (!S.incoming d)
 
 end Neuna.Representations.LinkTrace

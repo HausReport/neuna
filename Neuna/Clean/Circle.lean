@@ -22,7 +22,7 @@ A circle is in exactly one of four states:
   no sense to report and the count of conflicts is kept instead.
 
 This is the single implementation. It keeps the parts that were useful in the older records: the
-four-state sense with a collision count (`Sense`), the optional label
+four-state sense with a collision word (`Sense`), the optional label
 (`FreeCircleDecoration`), and the code spelling `+` / `-` / `?` / nothing (`Marker`).
 
 ## What is not here
@@ -35,6 +35,8 @@ Containment, nesting and the plane regions of a set of circles are open.
 @[expose] public section
 
 namespace Neuna.Clean
+
+open Neuna.Representations
 
 /-- A crossing-free unknot: a label and an orientation state, and nothing else. -/
 structure Circle where
@@ -55,8 +57,8 @@ def positive : Circle := ⟨none, .directed true⟩
 /-- A negatively oriented circle, orientation `-1`. -/
 def negative : Circle := ⟨none, .directed false⟩
 
-/-- A circle whose arrows conflict at `count` joints. -/
-def collided (count : Nat) : Circle := ⟨none, .collided count⟩
+/-- A circle whose arrows conflict at the joints the word records, in order. -/
+def collided (word : HoleWord) : Circle := ⟨none, .collided word⟩
 
 /-- A circle carries a sense exactly when its state is directed. -/
 abbrev IsDirected (c : Circle) : Prop := c.sense.IsDirected
@@ -69,37 +71,44 @@ def signed (c : Circle) : ℤ := c.sense.toInt
 /-- The number of conflict joints, zero unless the state is `collided`. -/
 def collisionCount (c : Circle) : Nat := c.sense.collisionCount
 
+/-- The ordered conflict word, empty unless the state is `collided`. -/
+def collisionWord (c : Circle) : HoleWord := c.sense.collisionWord
+
 /-- Whether the circle reports the positive sense. -/
 def isPositive (c : Circle) : Bool := c.sense.toOption == some true
 
 /-- Whether the circle reports the negative sense. -/
 def isNegative (c : Circle) : Bool := c.sense.toOption == some false
 
-/-- The code spelling: `+`, `-`, `?` followed by the conflict count, and nothing for an
-unoriented circle. This spelling is lossless, so a code can carry every state. -/
+/-- The code spelling: `+` counterclockwise, `-` clockwise, the ordered conflict word
+(`●○●`) for a collided circle, and nothing for an unoriented one. A collided word is the whole
+record, so this spelling is lossless: the letters say how many conflicts there are and in which
+order, which `?` and `?n` could not. -/
 def spell (c : Circle) : String :=
   match c.sense with
   | .unoriented => ""
-  | .collided 0 => "?"
-  | .collided k => "?" ++ toString k
+  | .collided [] => "?"
+  | .collided word => HoleWord.spell word
   | .directed true => "+"
   | .directed false => "-"
 
-/-- The circle a code supplies: an optional direction bit and an optional conflict count. A count
+/-- The circle a code supplies: an optional direction bit and an optional conflict word. A word
 wins over a direction, because a collided circle has no sense to report. -/
-def ofCode (dir : Option Bool) (collisions : Option Nat) : Circle :=
+def ofCode (dir : Option Bool) (collisions : Option HoleWord) : Circle :=
   match collisions with
-  | some k => collided k
+  | some word => collided word
   | none =>
     match dir with
     | some true => positive
     | some false => negative
     | none => unoriented
 
-/-- Mirroring a circle reverses its sense and keeps its conflicts. -/
+/-- Mirroring a circle reverses its sense and interchanges its conflict colours: a black hole's
+two arrows point in, and a mirror reverses both, so it reads white. The order is untouched. -/
 def flip (c : Circle) : Circle :=
   match c.sense with
   | .directed b => ⟨c.label, .directed (!b)⟩
+  | .collided word => ⟨c.label, .collided (HoleWord.swap word)⟩
   | _ => c
 
 /-- Flipping twice is the identity. -/
@@ -108,7 +117,9 @@ def flip (c : Circle) : Circle :=
   | mk label sense =>
     cases sense with
     | unoriented => rfl
-    | collided k => rfl
+    | collided word =>
+      simp only [flip]
+      exact congrArg (fun s => Circle.mk label (.collided s)) (HoleWord.swap_swap word)
     | directed b => cases b <;> rfl
 
 /-- The four spellings a code can write. -/
@@ -119,9 +130,6 @@ def flip (c : Circle) : Circle :=
 
 /-- A negative circle spells `-`. -/
 @[simp] theorem spell_negative : spell negative = "-" := rfl
-
-/-- A zero-count conflict spells a bare `?`, so a code that wrote `[?]` round-trips. -/
-theorem spell_collided_zero : spell (collided 0) = "?" := rfl
 
 /-- Every circle is in one of the four states. -/
 theorem sense_cases (c : Circle) :
@@ -144,7 +152,16 @@ theorem sense_cases (c : Circle) :
 @[simp] theorem signed_unoriented : signed unoriented = 0 := rfl
 
 /-- A collided circle reports its conflicts and no sign. -/
-@[simp] theorem collisionCount_collided (k : Nat) : collisionCount (collided k) = k := rfl
+@[simp] theorem collisionCount_collided (word : HoleWord) :
+    collisionCount (collided word) = word.length := rfl
+
+/-- A collided circle keeps its ordered word. -/
+@[simp] theorem collisionWord_collided (word : HoleWord) :
+    collisionWord (collided word) = word := rfl
+
+/-- Mirroring a collided circle interchanges the colours of its word and keeps the order. -/
+@[simp] theorem flip_collided (word : HoleWord) :
+    (collided word).flip = collided (HoleWord.swap word) := rfl
 
 end Circle
 

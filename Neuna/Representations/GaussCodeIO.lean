@@ -254,12 +254,14 @@ def Internal.componentD :
   | _+1, ']' :: cs => .ok ([], [Circle.unoriented], cs)
   | _+1, '+' :: ']' :: cs => .ok ([], [Circle.positive], cs)
   | _+1, '-' :: ']' :: cs => .ok ([], [Circle.negative], cs)
-  | _+1, '?' :: ']' :: cs => .ok ([], [Circle.collided 0], cs)
-  | _+1, '?' :: cs => do
-    let (k, rest) := readDigits 0 cs
+  | _+1, '?' :: ']' :: cs => .ok ([], [Circle.collided []], cs)
+  | _+1, '?' :: _ :: _ =>
+    throw "a counted conflict is superseded by its word: write the letters ● and ○ in order"
+  | _+1, cs@('●' :: _) | _+1, cs@('○' :: _) => do
+    let (word, rest) := readHoles cs
     match rest with
-    | ']' :: cs' => .ok ([], [Circle.collided k], cs')
-    | _ => throw "expected closing bracket after a conflict count"
+    | ']' :: cs' => .ok ([], [Circle.collided word], cs')
+    | _ => throw "expected closing bracket after a collision word"
   | fuel+1, p :: cs => do
     let strand ← if p == 'O' then pure Strand.over else if p == 'U' then pure Strand.under
       else throw "expected O or U encounter"

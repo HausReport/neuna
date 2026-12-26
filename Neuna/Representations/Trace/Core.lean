@@ -6,6 +6,9 @@ Authors: T.J. Willis
 module
 
 public import Neuna.CombinatorialMaps.Basic
+public import Neuna.Representations.Hole
+public import Neuna.Representations.Sense
+public import Neuna.Representations.CrossingSign
 
 /-!
 # The shared trace core
@@ -190,6 +193,74 @@ abbrev collisionJoints (c : Choice n) (incoming : Dart n → Bool) :
 /-- Total collision joints, rather than their twice-counted port incidences. -/
 abbrev collisionCount (c : Choice n) (incoming : Dart n → Bool) : ℕ :=
   (collisionJoints c incoming).card
+
+/-- The colour two equal arrows give a joint: both in is black, both out is white. -/
+def holeOfIncoming (b : Bool) : Hole := if b then .black else .white
+
+/-- A joint whose arrows both point in is black. -/
+@[simp] theorem holeOfIncoming_black_iff (b : Bool) : holeOfIncoming b = .black ↔ b = true := by
+  cases b <;> simp [holeOfIncoming]
+
+/-- A joint whose arrows both point out is white. -/
+@[simp] theorem holeOfIncoming_white_iff (b : Bool) : holeOfIncoming b = .white ↔ b = false := by
+  cases b <;> simp [holeOfIncoming]
+
+/-- The colour of the collision at one dart, when its joint collides.
+
+Both darts of a collided joint point the same way, so the joint has one colour: `black` when both
+point into the crossing, `white` when both point away from it. A joint that does not collide has
+no colour, which is why this is an `Option`. -/
+abbrev collisionHole (c : Choice n) (incoming : Dart n → Bool) (d : Dart n) : Option Hole :=
+  if CollisionAt c incoming d then some (holeOfIncoming (incoming d)) else none
+
+/-- The collisions of a walk, in traversal order: one letter per collided visit. -/
+def collisionWordOf (c : Choice n) (incoming : Dart n → Bool) (ds : List (Dart n)) :
+    HoleWord :=
+  ds.filterMap (collisionHole c incoming)
+
+/-- A visit is a black hole exactly when its joint collides with both arrows pointing in. -/
+theorem collisionHole_eq_black_iff (c : Choice n) (incoming : Dart n → Bool) (d : Dart n) :
+    collisionHole c incoming d = some .black ↔ CollisionAt c incoming d ∧ incoming d = true := by
+  unfold collisionHole
+  by_cases h : CollisionAt c incoming d <;> simp [h]
+
+/-- A visit is a white hole exactly when its joint collides with both arrows pointing out. -/
+theorem collisionHole_eq_white_iff (c : Choice n) (incoming : Dart n → Bool) (d : Dart n) :
+    collisionHole c incoming d = some .white ↔ CollisionAt c incoming d ∧ incoming d = false := by
+  unfold collisionHole
+  by_cases h : CollisionAt c incoming d <;> simp [h]
+
+/-- Whether a dart sits on the overpass. Over and under are not stored on a source, they are the
+port parity: ports `0` and `2` over, `1` and `3` under. -/
+def overDart (d : Dart n) : Bool := d.2 == 0 || d.2 == 2
+
+/-- The signed contribution of one visit to the strand it belongs to.
+
+A visit joins two adjacent ports, one over and one under, so the strand turns from one strand of the
+crossing onto the other and the sign of that turn is the crossing's sign. Taking the joint from its
+underport to its overport sees the same crossing from the other strand, so it takes the opposite
+sign. A passage joins opposite ports instead: nothing is turned, and a strand that has not been
+smoothed there is not a circle, so a passage contributes nothing. -/
+def visitSignAt (incoming : Dart n → Bool) (pair : Dart n → Dart n) (d : Dart n) : Int :=
+  let p := (pair d).2
+  if p = d.2 + 2 then 0
+  else if overDart d then crossingSignWeight incoming d.1
+  else -crossingSignWeight incoming d.1
+
+/-- The sense a walk carries.
+
+Any collision makes the strand's sense unreportable, so the walk reports its collisions, in the
+order it met them. A walk that meets none is a circle, and its sense is the net sign of its visits,
+with `unoriented` when the visits carry both signs and cancel.
+
+The two layers share this rule: `●`/`○` letters are the same letters whether the strand closes
+inside a disk or returns to its boundary, and a circle's orientation is the same rotation number
+whether the source is a link or a tangle.
+-/
+def senseOfWalk (word : HoleWord) (sign : Int) : Sense :=
+  if word.isEmpty then
+    if sign = 0 then .unoriented else .directed (0 < sign)
+  else .collided word
 
 /-- A diagram has no collisions: a collision requires a smoothed crossing. -/
 theorem not_collisionAt_of_isDiagram (c : Choice n) (incoming : Dart n → Bool)

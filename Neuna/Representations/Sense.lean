@@ -6,6 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Mathlib.Data.Finset.Card
+public import Neuna.Representations.Hole
 
 /-!
 # The orientation a strand carries
@@ -15,14 +16,33 @@ reasons, and those reasons must not be confused:
 
 * `unoriented` -- nothing ever supplied an orientation. This is a statement about the
   source, not about the strand.
-* `collided n` -- the source *is* oriented, and the strand's inherited arrows contradict it
-  at `n` joints. The jointly read orientation is `0`, and `n` records the damage.
+* `collided word` -- the source *is* oriented, and the strand's inherited arrows contradict it
+  at the joints `word` records, in traversal order. The jointly read orientation is `0`, and the
+  word is the damage: one `black` (`●`) letter where both darts of a joint point into the
+  crossing, one `white` (`○`) letter where both point away from it.
 * `directed p` -- the source is oriented and the whole strand follows it, `p` giving which
   of the two senses the traversal reports.
 
-`toInt` reads this as the signed number `-1`, `0`, `+1`; the count is recovered separately.
+`toInt` reads this as the signed number `-1`, `0`, `+1`; the word is recovered separately.
 So the numeric reading is lossy in one direction only: `toInt = 0` says "no sense", and
 `collisionCount` says which of the two reasons applies.
+
+## The word, and the two reversals
+
+A collision belongs to a *joint*, and a joint is one visit of a strand, so the word is ordered by
+the traversal and carries exactly one letter per collided joint. It carries no crossing labels:
+which crossing a joint came from is the trace's business, not the orientation's.
+
+Two different operations must not be confused:
+
+* `Sense.flip` reports the same strand from its other end. The word is read backwards and every
+  letter keeps its colour, because a joint is black or white whichever end of the strand reports
+  it.
+* `Hole.swap` mirrors the source. Both arrows of every joint reverse, so black becomes white and
+  white becomes black, and the order is untouched.
+
+`HoleWord` is the alphabet of a rendered strand: `●` and `○`, which is what a code writes where a
+collided joint used to be invisible.
 
 Nothing here decides whether a strand *realizes* a circle, and nothing here is a claim
 about the plane. The per-trace functions live with the traces that own the arrow data.
@@ -41,8 +61,9 @@ and the strand contradicts it.
 inductive Sense where
   /-- No orientation was supplied, so none is being withheld. -/
   | unoriented
-  /-- The source is oriented, but the strand's arrows conflict with it at `count` joints. -/
-  | collided (count : ℕ)
+  /-- The source is oriented, but the strand's arrows conflict with it at the joints this word
+  records, in traversal order. -/
+  | collided (word : HoleWord)
   /-- The source is oriented and the strand follows it; `positive` picks the sense. -/
   | directed (positive : Bool)
   deriving DecidableEq, Repr
@@ -62,8 +83,13 @@ instance (s : Sense) : Decidable s.IsDirected := by
 orientation. Zero when no orientation was supplied, because then nothing can conflict. -/
 def collisionCount : Sense → ℕ
   | unoriented => 0
-  | collided n => n
+  | collided word => word.length
   | directed _ => 0
+
+/-- The ordered collision word a collided strand carries; empty when it carries none. -/
+def collisionWord : Sense → HoleWord
+  | collided word => word
+  | _ => []
 
 /--
 The signed reading: `-1` or `+1` for a directed strand, `0` otherwise.
@@ -80,7 +106,7 @@ def toInt : Sense → ℤ
 @[simp] theorem toInt_directed (p : Bool) : (directed p).toInt = if p then 1 else -1 := rfl
 
 /-- A collided strand reads as zero. -/
-@[simp] theorem toInt_collided (n : ℕ) : (collided n).toInt = 0 := rfl
+@[simp] theorem toInt_collided (word : HoleWord) : (collided word).toInt = 0 := rfl
 
 /-- An unoriented strand reads as zero. -/
 @[simp] theorem toInt_unoriented : unoriented.toInt = 0 := rfl
@@ -88,30 +114,45 @@ def toInt : Sense → ℤ
 /--
 Reporting the same strand from its other end.
 
-A directed strand seen from the opposite dart runs the other way, so its sense flips. A
-collided strand stays collided and keeps its count, and an unoriented one stays unoriented;
-neither has a sense to flip.
+A directed strand seen from the opposite dart runs the other way, so its sense flips. A collided
+strand stays collided and its word is read backwards with every letter unchanged: a joint is
+black or white whichever end of the strand reports it. An unoriented one stays unoriented; it has
+no sense to flip.
 -/
 def flip : Sense → Sense
   | unoriented => unoriented
-  | collided n => collided n
+  | collided word => collided word.reverse
   | directed p => directed (!p)
 
 /-- Flipping the report dart negates the signed reading, and zero stays zero. -/
 theorem toInt_flip (s : Sense) : s.flip.toInt = -s.toInt := by
   cases s with
   | unoriented => simp [flip, toInt]
-  | collided n => simp [flip, toInt]
+  | collided word => simp [flip, toInt]
   | directed p => cases p <;> simp [flip, toInt]
 
 /-- Reporting from the other end twice returns the original report. -/
 @[simp] theorem flip_flip (s : Sense) : s.flip.flip = s := by
   cases s with
   | unoriented => rfl
-  | collided n => rfl
+  | collided word => simp [flip]
   | directed p => cases p <;> rfl
 
+/-- Flipping the report dart keeps the collision count, because the same joints are on the
+strand. -/
+@[simp] theorem collisionCount_flip (s : Sense) : s.flip.collisionCount = s.collisionCount := by
+  cases s with
+  | unoriented => rfl
+  | collided word => simp [flip, collisionCount]
+  | directed p => cases p <;> rfl
 
+/-- Flipping the report dart reverses the collision word and changes no letter's colour. -/
+@[simp] theorem collisionWord_flip (s : Sense) :
+    s.flip.collisionWord = s.collisionWord.reverse := by
+  cases s with
+  | unoriented => rfl
+  | collided word => simp [flip, collisionWord]
+  | directed p => cases p <;> rfl
 
 /--
 The plain direction, when there is one.
@@ -128,14 +169,14 @@ def toOption : Sense → Option Bool
 theorem toOption_eq_none_iff (s : Sense) : s.toOption = none ↔ ¬ s.IsDirected := by
   cases s with
   | unoriented => simp [toOption, IsDirected]
-  | collided n => simp [toOption, IsDirected]
+  | collided word => simp [toOption, IsDirected]
   | directed p => cases p <;> simp [toOption, IsDirected]
 
 /-- The numeric reading is always one of `-1`, `0`, `1`. -/
 theorem toInt_mem (s : Sense) : s.toInt = -1 ∨ s.toInt = 0 ∨ s.toInt = 1 := by
   cases s with
   | unoriented => exact Or.inr (Or.inl rfl)
-  | collided n => exact Or.inr (Or.inl rfl)
+  | collided word => exact Or.inr (Or.inl rfl)
   | directed p => cases p <;> simp
 
 /-- Reading zero is the same as having no sense. Which reason applies is what
@@ -143,15 +184,15 @@ theorem toInt_mem (s : Sense) : s.toInt = -1 ∨ s.toInt = 0 ∨ s.toInt = 1 := 
 theorem toInt_eq_zero_iff (s : Sense) : s.toInt = 0 ↔ ¬ s.IsDirected := by
   cases s with
   | unoriented => simp [IsDirected, toInt]
-  | collided n => simp [IsDirected, toInt]
+  | collided word => simp [IsDirected, toInt]
   | directed p => cases p <;> simp [IsDirected, toInt]
 
 /-- A strand with no sense has no sense for one of the two stated reasons. -/
 theorem eq_unoriented_or_collided {s : Sense} (h : ¬ s.IsDirected) :
-    s = unoriented ∨ ∃ n, s = collided n := by
+    s = unoriented ∨ ∃ word, s = collided word := by
   cases s with
   | unoriented => exact Or.inl rfl
-  | collided n => exact Or.inr ⟨n, rfl⟩
+  | collided word => exact Or.inr ⟨word, rfl⟩
   | directed _ => exact absurd trivial h
 
 /-- An unoriented strand has no conflicts, because nothing was supplied to conflict. -/
@@ -160,61 +201,73 @@ theorem eq_unoriented_or_collided {s : Sense} (h : ¬ s.IsDirected) :
 /-- A directed strand has no conflicts either. -/
 @[simp] theorem collisionCount_directed (p : Bool) : (directed p).collisionCount = 0 := rfl
 
-/-- A collided strand reports the conflicts it has. -/
-@[simp] theorem collisionCount_collided (n : ℕ) : (collided n).collisionCount = n := rfl
+/-- A collided strand reports the conflicts it has, which is the length of its word. -/
+@[simp] theorem collisionCount_collided (word : HoleWord) :
+    (collided word).collisionCount = word.length := rfl
+
+/-- A collided strand returns the word it carries. -/
+@[simp] theorem collisionWord_collided (word : HoleWord) :
+    (collided word).collisionWord = word := rfl
+
+/-- A directed strand carries no collision word. -/
+@[simp] theorem collisionWord_directed (p : Bool) : (directed p).collisionWord = [] := rfl
+
+/-- An unoriented strand carries no collision word. -/
+@[simp] theorem collisionWord_unoriented : unoriented.collisionWord = [] := rfl
 
 end Sense
-
 
 open Sense
 
 /--
-The sense of a strand from its collision count and the arrow at the dart its traversal is
+The sense of a strand from its ordered collision word and the arrow at the dart its traversal is
 reported from.
 
-A strand with no conflicts is directed, and `positive` says whether its arrows run with
-the reported traversal. A strand with conflicts is collided and keeps the count; there is
-no sense to report, since every sense would contradict the arrows somewhere.
+A strand with no collisions is directed, and `positive` says whether its arrows run with the
+reported traversal. A strand with collisions is collided and keeps the word: there is no sense to
+report, since every sense would contradict the arrows somewhere.
 
 This is the form both trace layers use, so that the case analysis is written once.
 -/
-def senseOf (count : ℕ) (positive : Bool) : Sense :=
-  if count = 0 then .directed positive else .collided count
+def senseOf (word : HoleWord) (positive : Bool) : Sense :=
+  if word.isEmpty then .directed positive else .collided word
 
-/-- A strand is directed exactly when its conflict count vanishes. -/
-theorem senseOf_isDirected (count : ℕ) (positive : Bool) :
-    (senseOf count positive).IsDirected ↔ count = 0 := by
+/-- A strand is directed exactly when its collision word is empty. -/
+theorem senseOf_isDirected (word : HoleWord) (positive : Bool) :
+    (senseOf word positive).IsDirected ↔ word = [] := by
   unfold senseOf
   split <;> simp_all [Sense.IsDirected]
 
-/-- A directed strand with no conflicts reads as its signed sense. -/
+/-- A strand with no collisions reads as its signed sense. -/
 theorem senseOf_zero (positive : Bool) :
-    senseOf 0 positive = .directed positive := by
+    senseOf [] positive = .directed positive := by
   simp [senseOf]
 
-/-- A strand with conflicts is collided, and reports how many. -/
-theorem senseOf_pos {count : ℕ} (h : count ≠ 0) (positive : Bool) :
-    senseOf count positive = .collided count := by
+/-- A strand with collisions is collided, and keeps the word. -/
+theorem senseOf_pos {word : HoleWord} (h : word ≠ []) (positive : Bool) :
+    senseOf word positive = .collided word := by
   simp [senseOf, h]
 
-/-- Reading the report dart from the other end flips the sense and leaves the collision
-analysis untouched: a conflict on the strand is a conflict whichever end reports it. -/
-theorem senseOf_flip (count : ℕ) (positive : Bool) :
-    senseOf count (!positive) = (senseOf count positive).flip := by
-  unfold senseOf Sense.flip
-  by_cases h : count = 0 <;> simp [h]
+/-- Reading the report dart from the other end flips the sense and reverses the word: the same
+joints are on the strand, so no letter changes colour. -/
+theorem senseOf_flip (word : HoleWord) (positive : Bool) :
+    senseOf word.reverse (!positive) = (senseOf word positive).flip := by
+  cases word with
+  | nil => simp [senseOf, Sense.flip]
+  | cons hd tl => simp [senseOf, Sense.flip]
 
 /-- The sense of a strand never claims to be unoriented: this function is only reached
 with an oriented source in hand. -/
-theorem senseOf_ne_unoriented (count : ℕ) (positive : Bool) :
-    senseOf count positive ≠ .unoriented := by
+theorem senseOf_ne_unoriented (word : HoleWord) (positive : Bool) :
+    senseOf word positive ≠ .unoriented := by
   unfold senseOf
   split <;> simp
 
 /--
 The number of recorded collision joints that lie wholly inside a strand.
 
-Both trace layers keep their joints the same way, so this filter is written once.
+Both trace layers keep their joints the same way, so this filter is written once. It counts
+joints; the ordered word a strand reports comes from walking it, which is where the order lives.
 -/
 def collisionCountOn {α : Type*} [DecidableEq α] (joints : Finset (Finset α))
     (strand : Finset α) : ℕ :=
@@ -226,28 +279,28 @@ def collisionCountOn {α : Type*} [DecidableEq α] (joints : Finset (Finset α))
   simp [collisionCountOn]
 
 /--
-The sense of a strand from the joints recorded in the trace, the strand's own dart set,
-and the arrow at the dart its traversal is reported from.
+The sense of a strand from its ordered collision word and the arrow at the dart its traversal is
+reported from.
 
-Neither layer has to repeat the case analysis: they supply the three data and read off the
-orientation, including the count of conflicts when there is none to report.
+The traces supply the word they walked and the arrow they started from; the case analysis lives
+here once.
 -/
-def Sense.ofStrand {α : Type*} [DecidableEq α] (joints : Finset (Finset α))
-    (strand : Finset α) (positive : Bool) : Sense :=
-  senseOf (collisionCountOn joints strand) positive
+def Sense.ofWord (word : HoleWord) (positive : Bool) : Sense :=
+  senseOf word positive
 
-/-- A strand is directed exactly when no recorded joint lies inside it. -/
-@[simp] theorem Sense.ofStrand_isDirected {α : Type*} [DecidableEq α]
-    (joints : Finset (Finset α)) (strand : Finset α) (positive : Bool) :
-    (Sense.ofStrand joints strand positive).IsDirected ↔
-      collisionCountOn joints strand = 0 :=
-  senseOf_isDirected _ _
+/-- A strand is directed exactly when its word is empty. -/
+@[simp] theorem Sense.ofWord_isDirected (word : HoleWord) (positive : Bool) :
+    (Sense.ofWord word positive).IsDirected ↔ word = [] :=
+  senseOf_isDirected word positive
 
-/-- A strand with no interior joints is directed and reads as its signed sense. -/
-theorem Sense.ofStrand_zero {α : Type*} [DecidableEq α]
-    (joints : Finset (Finset α)) (strand : Finset α) (positive : Bool)
-    (h : collisionCountOn joints strand = 0) :
-    Sense.ofStrand joints strand positive = .directed positive := by
-  simp [Sense.ofStrand, senseOf, h]
+/-- A strand with no collisions is directed and reads as its signed sense. -/
+theorem Sense.ofWord_zero (positive : Bool) :
+    Sense.ofWord [] positive = .directed positive :=
+  senseOf_zero positive
+
+/-- A collided strand keeps its word. -/
+theorem Sense.ofWord_word (word : HoleWord) (positive : Bool) (h : word ≠ []) :
+    Sense.ofWord word positive = .collided word :=
+  senseOf_pos h positive
 
 end Neuna.Representations

@@ -911,11 +911,13 @@ theorem circle_dir_distinguishes :
 /-- A collided circle is not the same as a bare one: `?` writes a conflict, nothing writes no
 sense, and the two states stay apart. -/
 theorem collided_is_not_bare :
-    (⟨[], [Circle.collided 0]⟩ : DirectedDiagram) ≠ ⟨[], [Circle.unoriented]⟩ := by
+    (⟨[], [Circle.collided []]⟩ : DirectedDiagram) ≠ ⟨[], [Circle.unoriented]⟩ := by
   simp [Circle.collided, Circle.unoriented]
 
-/-- Mirroring a collided circle leaves it collided rather than inventing a sense. -/
+/-- Mirroring a collided circle leaves it collided rather than inventing a sense, and interchanges
+the colours of its word: a black hole's two arrows point in, and a mirror reverses both. -/
 @[simp] theorem mirror_collided :
-    (DirectedDiagram.mirror ⟨[], [Circle.collided 0]⟩).dirs = [Circle.collided 0] := by decide
+    (DirectedDiagram.mirror ⟨[], [Circle.collided [Hole.black]]⟩).dirs =
+      [Circle.collided [Hole.white]] := by decide
 
 end Neuna.Representations

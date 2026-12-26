@@ -218,8 +218,14 @@ def parseStrand (cs : List Char) : Except String (TangleStrand × List Char) :=
   | '?' :: rest => do
     let (vs, r) ← parseVisits rest
     match r with
-    | ']' :: r' => return (.closed (Circle.collided 0) vs, r')
+    | ']' :: r' => return (.closed (Circle.collided []) vs, r')
     | _ => .error "expected ']' after a strand"
+  | '●' :: _ | '○' :: _ => do
+    let (word, r) := readHoles cs
+    let (vs, r') ← parseVisits r
+    match r' with
+    | ']' :: r'' => return (.closed (Circle.collided word) vs, r'')
+    | _ => .error "expected ']' after a collision word"
   | 'O' :: _ | 'U' :: _ => do
     let (vs, r) ← parseVisits cs
     match r with

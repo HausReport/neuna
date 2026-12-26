@@ -52,7 +52,7 @@ def mixedSource : TraceSource 0 where
       incoming := incoming
       consistent := orientation
       circles := [{ label := some "ccw", sense := .directed true },
-        { label := some "conflict", sense := .collided 2 },
+        { label := some "conflict", sense := .collided [.black, .white] },
         { label := some "bare", sense := .unoriented }] }
 
 def state0 : LinkTrace source :=
@@ -107,15 +107,18 @@ theorem senses_survive_the_wrapper :
 
 /-- A circle recorded as collided carries no sense, so a code writes no marker for it. -/
 theorem collided_circle_writes_nothing :
-    ({ sense := .collided 3 } : FreeCircleDecoration).sense.toOption = none := by decide
+    ({ sense := .collided [.black] } : FreeCircleDecoration).sense.toOption
+      = none := by decide
 
 /-- A collided circle is not directed, so `IsDirected` is not what a bare print has to mean. -/
 theorem collided_circle_not_directed :
-    ¬ FreeCircleDecoration.IsDirected { sense := .collided 3 } := by decide
+    ¬ FreeCircleDecoration.IsDirected { sense := .collided [.black] } := by
+  decide
 
 /-- An unoriented circle and a collided one print the same and mean different things. -/
 theorem unoriented_and_collided_print_alike :
     ({ sense := .unoriented } : FreeCircleDecoration).sense.toOption
-      = ({ sense := .collided 3 } : FreeCircleDecoration).sense.toOption := by decide
+      = ({ sense := .collided [.black] } : FreeCircleDecoration).sense.toOption := by
+  decide
 
 end Tests.LinkTrace.TwoFreeCircles

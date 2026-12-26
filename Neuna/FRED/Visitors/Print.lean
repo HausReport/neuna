@@ -10,6 +10,7 @@ public import Neuna.FRED.Tangle
 public import Neuna.FRED.Visitors.Basic
 public import Neuna.Representations.Tangle.OfCode
 public import Neuna.Representations.Trace.ToGauss
+public import Neuna.Representations.Trace.ToMark
 
 /-!
 # The print visitor: one line of code per node
@@ -21,10 +22,14 @@ root included, because it is the only way in.
 Each node contributes one line: its path (`root` at depth zero), then the code of the trace it
 holds. The renderer then indents by four spaces per level, so the layout is the tree's shape.
 
-The code is a Gauss or tangle code — `Neuna.Representations.toGaussCode`, printed by
-`printTangleCode`: encounters at crossings that are still crossings, nothing where a crossing has
-been smoothed, boundary labels on a tangle's arcs, and `+`/`-`/`?`/nothing for a strand with no
-crossings left. At the root that reproduces the source code; at a leaf only the words remain.
+The code is a marked code — `Neuna.Representations.toMarkCode`, printed by `printMarkCode`:
+encounters at crossings that are still crossings, a `●` or `○` where a smoothing has made the strand
+collide, boundary labels on a tangle's arcs, and `+`/`-`/`?`/nothing for a strand with no crossings
+left. At the root that reproduces the source code; at a leaf only the words remain.
+
+Marked codes are what the reports print, because a count alone does not say *which* strand carried
+the collision. A Gauss code (`toGaussCode`) reports a collision as a bare `?`, which cannot
+distinguish two colliding strands from one that collided twice.
 -/
 
 set_option linter.missingDocs true
@@ -67,7 +72,7 @@ The assignment is an argument because a `Tangle` stores no over/under data; a li
 need one, since its imports put the overpass on ports 0 and 2. -/
 def printTangleCodes {n m : Nat} {S : Tangle n m} (overChoice : Fin n → Bool)
     (t : Tree (SmoothingNode (TangleTrace S) Obs)) : String :=
-  printCodes (fun T => printTangleCode (T.toGaussCode overChoice)) t
+  printCodes (fun T => printMarkCode (T.toMarkCode overChoice)) t
 
 /-! ## Observation reports
 
