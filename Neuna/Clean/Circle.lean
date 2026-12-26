@@ -1,0 +1,157 @@
+/-
+Copyright (c) 2026 T.J. Willis. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: T.J. Willis
+-/
+module
+
+public import Neuna.Representations.Sense
+
+/-!
+# Circles
+
+A circle is an unknot with no crossings. It has no darts, no crossing structure and no boundary, so
+the only thing left to record is its orientation state, and that is all this module records.
+
+A circle is in exactly one of four states:
+
+* `unoriented` — nothing supplied a sense;
+* positive — orientation `+1`;
+* negative — orientation `-1`;
+* `collided n` — a sense was supplied and the circle's arrows conflict at `n` joints, so there is
+  no sense to report and the count of conflicts is kept instead.
+
+This is the single implementation. It keeps the parts that were useful in the older records: the
+four-state sense with a collision count (`Sense`), the optional label
+(`FreeCircleDecoration`), and the code spelling `+` / `-` / `?` / nothing (`Marker`).
+
+## What is not here
+
+Placement — which circle lies inside which — is not recorded. No existing representation records
+it, and adding a field before the input language can express the difference would be guessing.
+Containment, nesting and the plane regions of a set of circles are open.
+-/
+
+@[expose] public section
+
+namespace Neuna.Clean
+
+/-- A crossing-free unknot: a label and an orientation state, and nothing else. -/
+structure Circle where
+  /-- A name, when one is known. A circle's position in a list remains its identity. -/
+  label : Option String := none
+  /-- The orientation state; `unoriented` when nothing supplied one. -/
+  sense : Neuna.Representations.Sense := .unoriented
+  deriving DecidableEq, Repr
+
+namespace Circle
+
+/-- The circle with no orientation recorded. -/
+def unoriented : Circle := {}
+
+/-- A positively oriented circle, orientation `+1`. -/
+def positive : Circle := ⟨none, .directed true⟩
+
+/-- A negatively oriented circle, orientation `-1`. -/
+def negative : Circle := ⟨none, .directed false⟩
+
+/-- A circle whose arrows conflict at `count` joints. -/
+def collided (count : Nat) : Circle := ⟨none, .collided count⟩
+
+/-- A circle carries a sense exactly when its state is directed. -/
+abbrev IsDirected (c : Circle) : Prop := c.sense.IsDirected
+
+instance (c : Circle) : Decidable c.IsDirected := inferInstance
+
+/-- The signed reading: `+1`, `-1`, or `0` when no sense is reported. -/
+def signed (c : Circle) : ℤ := c.sense.toInt
+
+/-- The number of conflict joints, zero unless the state is `collided`. -/
+def collisionCount (c : Circle) : Nat := c.sense.collisionCount
+
+/-- Whether the circle reports the positive sense. -/
+def isPositive (c : Circle) : Bool := c.sense.toOption == some true
+
+/-- Whether the circle reports the negative sense. -/
+def isNegative (c : Circle) : Bool := c.sense.toOption == some false
+
+/-- The code spelling: `+`, `-`, `?` followed by the conflict count, and nothing for an
+unoriented circle. This spelling is lossless, so a code can carry every state. -/
+def spell (c : Circle) : String :=
+  match c.sense with
+  | .unoriented => ""
+  | .collided 0 => "?"
+  | .collided k => "?" ++ toString k
+  | .directed true => "+"
+  | .directed false => "-"
+
+/-- The circle a code supplies: an optional direction bit and an optional conflict count. A count
+wins over a direction, because a collided circle has no sense to report. -/
+def ofCode (dir : Option Bool) (collisions : Option Nat) : Circle :=
+  match collisions with
+  | some k => collided k
+  | none =>
+    match dir with
+    | some true => positive
+    | some false => negative
+    | none => unoriented
+
+/-- Mirroring a circle reverses its sense and keeps its conflicts. -/
+def flip (c : Circle) : Circle :=
+  match c.sense with
+  | .directed b => ⟨c.label, .directed (!b)⟩
+  | _ => c
+
+/-- Flipping twice is the identity. -/
+@[simp] theorem flip_flip (c : Circle) : c.flip.flip = c := by
+  cases c with
+  | mk label sense =>
+    cases sense with
+    | unoriented => rfl
+    | collided k => rfl
+    | directed b => cases b <;> rfl
+
+/-- The four spellings a code can write. -/
+@[simp] theorem spell_unoriented : spell unoriented = "" := rfl
+
+/-- A positive circle spells `+`. -/
+@[simp] theorem spell_positive : spell positive = "+" := rfl
+
+/-- A negative circle spells `-`. -/
+@[simp] theorem spell_negative : spell negative = "-" := rfl
+
+/-- A zero-count conflict spells a bare `?`, so a code that wrote `[?]` round-trips. -/
+theorem spell_collided_zero : spell (collided 0) = "?" := rfl
+
+/-- Every circle is in one of the four states. -/
+theorem sense_cases (c : Circle) :
+    c.sense = .unoriented ∨ c.sense = .directed true ∨ c.sense = .directed false
+      ∨ ∃ k, c.sense = .collided k := by
+  cases c.sense with
+  | unoriented => exact Or.inl rfl
+  | collided k => exact Or.inr (Or.inr (Or.inr ⟨k, rfl⟩))
+  | directed b => cases b with
+    | true => exact Or.inr (Or.inl rfl)
+    | false => exact Or.inr (Or.inr (Or.inl rfl))
+
+/-- A directed circle signs as `+1` or `-1`, never as anything else. -/
+@[simp] theorem signed_positive : signed positive = 1 := rfl
+
+/-- The negative circle signs as `-1`. -/
+@[simp] theorem signed_negative : signed negative = -1 := rfl
+
+/-- An unoriented circle signs as `0`. -/
+@[simp] theorem signed_unoriented : signed unoriented = 0 := rfl
+
+/-- A collided circle reports its conflicts and no sign. -/
+@[simp] theorem collisionCount_collided (k : Nat) : collisionCount (collided k) = k := rfl
+
+end Circle
+
+/-- `n` circles with no label and no sense: the shape a bare circle count used to have. -/
+def Circle.ofCount (n : Nat) : List Circle := List.replicate n .unoriented
+
+/-- The number of circles in a list. -/
+def Circle.count (cs : List Circle) : Nat := cs.length
+
+end Neuna.Clean
