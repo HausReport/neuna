@@ -29,6 +29,12 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
   `TraceSource.ofOrientedDiagram`; success ⟺ `WellFormed D`. Imported trees match the Python
   trefoil fixture only up to the **global A/B swap** — compare accordingly.
 
+## Over/under convention
+- The link side stores no over bit: the importer puts the overpass on ports 0 and 2, so
+  `GaussDart.isOver d = d.2 == 0 || d.2 == 2` and `crossingSign` is fixed at the port-0 entry.
+  `Tangle.over` is a real field (a rotation fixes only the cyclic port order, not the diagonal).
+  Removed from `OrientedDiagram`/`TraceSource` in 607362d; do not reintroduce it there.
+
 ## FRED order
 - `FRED d (order : List Nat := List.range (crossingCount root))`; the class is
   `split : List Nat → τ → τ × τ`. The list is a *priority* consulted per node (skip out-of-range
