@@ -86,3 +86,16 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
 ## Pointers
 - `saveme/` is outside every `lean_lib`: `lake build`/`lake test` never build it.
 - See `2026-12-25.md` for the FRED smoothing-tree scaffold and its proof design.
+## Circles (free circles a smoothing makes)
+- A circle is **walked, never sampled**: `strandStep = map.edge ∘ localPairing` (both involutions) is
+  a bijection, so the walk always terminates, always reaches every dart, and never consults an arrow —
+  that is why a collided strand walks like a directed one. `strandVisits` gives one dart per joint.
+- A visit (joint) whose two darts **agree** is a collision: both point in = black hole, both away =
+  white hole. A visit that disagrees runs from its arrival into its departure.
+- The sense is the **crossing sign** (writhe rule: stand on the overpass, look along the arrow,
+  understrand left = +1): `traceCrossingSign`, negated when the visit is entered from the underport.
+  cw/ccw are synthetic — never reintroduce them. `Sense.directed`'s Bool IS that sign.
+- `componentSense` walks from an **arrival** (`incoming = true`); arrivals of a strand are exactly one
+  of its two walk halves. `ToCode`/`ToGauss` print through the same function.
+- `Tests/Circles.lean`: 3 stored circles keep +,−,+; `[[O1+U1+]]` cut gives +1/−1 and closed gives
+  `collided 2`; the mirror negates. Details in `2026-12-25.md`.
