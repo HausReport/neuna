@@ -24,9 +24,11 @@ decorations, so the senses have to survive untouched: positive, negative, positi
 The second does break one. `[[O1+U1+]]` is a single strand through one crossing, so smoothing it
 either cuts the kink into two circles or closes it into one. The two circles of the cut are caps of
 the kink on opposite sides, so their signs are opposite: one takes the crossing from its overport to
-its underport, the other from its underport to its overport. The closed one collides at both of its
-joints, once black and once white, and the mirror swaps which smoothing does which. These are the
-checks that would catch a sense taken from an arbitrary dart.
+its underport, the other from its underport to its overport. That makes the pair `+1` and `-1` in
+either drawing, so a cut kink always leaves one positive circle and one negative circle; what the
+mirror changes is which smoothing cuts and which cap carries which of the two signs. The closed one
+collides at both of its joints, once black and once white, and the mirror swaps which smoothing does
+which. These are the checks that would catch a sense taken from an arbitrary dart.
 
 The crossing sign itself is checked against the signs the codes are written with: `+` in
 `[[O1±U1±]]`, and every crossing of the right trefoil and the Hopf link.
@@ -109,7 +111,8 @@ def storedSource : Option (TraceSource 0) :=
   | some [.collided 2, .collided 2] => true
   | _ => false)
 
--- The mirror swaps which smoothing cuts and which closes, and negates the two signs.
+-- The mirror swaps which smoothing cuts and which closes, and swaps which cap carries which sign.
+-- Both cuts leave two circles, one stored positive and one negative: the pair is not negated.
 #guard (match cutSenses false true with
   | some [a, b] => a = .directed false && b = .directed true
   | _ => false)

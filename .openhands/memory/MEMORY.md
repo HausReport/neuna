@@ -98,4 +98,6 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
 - `componentSense` walks from an **arrival** (`incoming = true`); arrivals of a strand are exactly one
   of its two walk halves. `ToCode`/`ToGauss` print through the same function.
 - `Tests/Circles.lean`: 3 stored circles keep +,−,+; `[[O1+U1+]]` cut gives +1/−1 and closed gives
-  `collided 2`; the mirror negates. Details in `2026-12-25.md`.
+  `collided 2`. The mirror is NOT a sign negation of the pair: a cut kink always leaves exactly one
+  `+1` and one `-1` circle in either drawing; the mirror swaps which smoothing cuts and which cap
+  carries which sign. Details in `2026-12-25.md`.
