@@ -30,10 +30,14 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
   trefoil fixture only up to the **global A/B swap** — compare accordingly.
 
 ## Over/under convention
-- The link side stores no over bit: the importer puts the overpass on ports 0 and 2, so
-  `GaussDart.isOver d = d.2 == 0 || d.2 == 2` and `crossingSign` is fixed at the port-0 entry.
-  `Tangle.over` is a real field (a rotation fixes only the cyclic port order, not the diagonal).
-  Removed from `OrientedDiagram`/`TraceSource` in 607362d; do not reintroduce it there.
+- No structure stores an over bit any more (removed 607362d link side, 8d933ce tangle side).
+  The link side puts the overpass on ports 0/2 at import, so `isOver d = d.2 == 0 || d.2 == 2`.
+  On the tangle side a rotation fixes only the cyclic port order, so the assignment is real
+  data; it is passed explicitly as `overChoice` to `signOf`, `IsOverDart`, `toCode`,
+  the tangle `visitEncounter` and `printTangleCodes`. `Tangle` = arrowed source + `diskPlanar`.
+- `over` is a reserved token: `def over` and `(T : X) (over : Fin n → Bool)` are syntax errors
+  ("unexpected token 'over'"), though a lone first binder `(over : Nat)` parses. Use
+  `overChoice`, or `«over»` for structure fields.
 
 ## FRED order
 - `FRED d (order : List Nat := List.range (crossingCount root))`; the class is
