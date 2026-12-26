@@ -23,9 +23,9 @@ circles]`.
 so folding a tree with `baz` totals each statistic over every node.
 
 `foo` puts them together: it builds the tree once, visits it with `bar`, folds it with `baz`, and
-appends the linking number of the original object to the resulting list. The linking number is
-appended at the end rather than carried on the nodes, because it belongs to the original link and
-not to any smoothing state.
+appends a linking number to the resulting list. The number is a parameter rather than something
+`foo` looks up: it belongs to the original link and not to any smoothing state, and not every trace
+has one (a tangle has none), so the caller supplies the function that computes it.
 
 The nesting statistic is not defined yet; `bar` reports `0` for it, as agreed.
 
@@ -59,11 +59,12 @@ def baz (node left right : List ℤ) : List ℤ :=
   List.zipWith (· + ·) (List.zipWith (· + ·) node left) right
 
 /-- The visitor: build the tree of an object once, read every node's statistics with `bar`, total
-them with `baz`, and append the object's linking number. -/
-def foo {τ σ : Type} [Smoothable τ τ σ] [HasLinkingNumber τ]
+them with `baz`, and append a supplied linking number. -/
+def foo {τ σ : Type} [Smoothable τ τ σ]
     [StrandCount τ] [CollisionCount τ] [PositiveFreeCircles τ]
-    [CollidedFreeCircles τ] [NegativeFreeCircles τ] (thing : τ) : List ℤ :=
+    [CollidedFreeCircles τ] [NegativeFreeCircles τ]
+    (linkNumber : τ → ℤ) (thing : τ) : List ℤ :=
   let numbers : Tree (List ℤ) := FRED.visitNodes bar (FRED thing)
-  numbers.fold id baz ++ [linkingNumberOf thing]
+  numbers.fold id baz ++ [linkNumber thing]
 
 end Neuna.FRED

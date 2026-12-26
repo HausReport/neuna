@@ -383,7 +383,7 @@ def closedSource : TraceSource 1 where
 
 /-- The old source enters the new model only with an explicit disk certificate. -/
 def closedTangle : Tangle 1 0 :=
-  Tangle.ofTraceSource closedSource (by decide +kernel)
+  Tangle.ofTraceSource closedSource
 
 /-- An incompatible closed smoothing, retaining two conflict joints and source circles. -/
 def closedState : TangleTrace closedTangle := ⟨fun _ => some .adjacentB⟩

@@ -183,18 +183,21 @@ instance (S : Tangle n m) : Decidable S.EveryComponentMeetsBoundary :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- A boundary-connected disk tangle with n crossings and 2m ends has n+m+1 interior faces.
-The stated hypothesis excludes detached occupied components and source circles,
-so separate exterior boundary walks require no geometric merger in this case. -/
+The boundary hypothesis excludes detached occupied components and source circles, so separate
+exterior boundary walks require no geometric merger in this case. Disk-ness is a hypothesis:
+the tangle structure does not store it. -/
 theorem interior_faces_card (S : Tangle n m) (hm : 0 < m)
-    (hb : S.EveryComponentMeetsBoundary) : (S.interiorFaces hm).card = n + m + 1 := by
+    (hPlanar : S.toTangleMap.IsDiskPlanar) (hb : S.EveryComponentMeetsBoundary) :
+    (S.interiorFaces hm).card = n + m + 1 := by
   rw [interiorFaces, TangleBoundary.interior_faces_card, TangleBoundary.cap_rotate]
-  exact S.toTangleMap.cap_face_count hm S.diskPlanar hb.2
+  exact S.toTangleMap.cap_face_count hm hPlanar hb.2
 
 /-- Adding the temporary circumference gives the ordinary augmented face count n+m+2. -/
 theorem augmented_face_count (S : Tangle n m) (hm : 0 < m)
-    (hb : S.EveryComponentMeetsBoundary) : S.augmentedMap.faceCount = n + m + 2 := by
+    (hPlanar : S.toTangleMap.IsDiskPlanar) (hb : S.EveryComponentMeetsBoundary) :
+    S.augmentedMap.faceCount = n + m + 2 := by
   rw [augmentedMap, TangleBoundary.augmentation_face_count, TangleBoundary.cap_rotate,
-    S.toTangleMap.cap_face_count hm S.diskPlanar hb.2]
+    S.toTangleMap.cap_face_count hm hPlanar hb.2]
   omega
 
 end Tangle

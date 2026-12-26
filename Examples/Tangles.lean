@@ -48,7 +48,6 @@ def overChoice : Fin 0 → Bool := fun _ => true
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 0 1 where
   toTangleMap := map
-  diskPlanar := by decide +kernel
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
@@ -98,7 +97,6 @@ def overChoice : Fin 1 → Bool := fun _ => true
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 1 2 where
   toTangleMap := map
-  diskPlanar := by decide +kernel
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
@@ -148,7 +146,6 @@ def overChoice : Fin 1 → Bool := fun _ => false
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 1 1 where
   toTangleMap := map
-  diskPlanar := by decide +kernel
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
@@ -201,7 +198,6 @@ def overChoice : Fin 1 → Bool := fun _ => false
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 1 1 where
   toTangleMap := map
-  diskPlanar := by decide +kernel
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
@@ -287,7 +283,6 @@ def overChoice : Fin 3 → Bool := fun _ => true
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 3 3 where
   toTangleMap := map
-  diskPlanar := by decide +kernel
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
@@ -382,7 +377,6 @@ def overChoice : Fin 3 → Bool := fun i => i.val != 1
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 3 3 where
   toTangleMap := map
-  diskPlanar := by decide +kernel
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide

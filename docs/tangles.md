@@ -240,11 +240,12 @@ number of collisions cannot simply be applied to open strands.
 trip on an existing Map4 is proved to be the identity. `Tangle.toTraceSource`
 preserves source arrows and all circle metadata.
 
-`Tangle.ofTraceSource` requires the capped disk certificate; arbitrary-surface
-maps are not silently completed. `Tangle.ofOrientedDiagram` is a convenience adapter
-with the same certificate requirement. A general equivalence between the old
-Map4 planarity predicate and the capped zero-boundary predicate has not yet
-been added; the current adapter states exactly the certificate it consumes.
+`Tangle.ofTraceSource` and `Tangle.ofOrientedDiagram` are total: a decorated source and an
+oriented diagram convert without conditions, since `Tangle` stores no planarity certificate.
+Disk-ness is `TangleMap.IsDiskPlanar`, decidable on finite incidence tables; a theorem that
+needs it takes it as a hypothesis (`Tangle.interior_faces_card` does), so constructions stay
+obligation-free. A general equivalence between the old Map4 planarity predicate and the capped
+zero-boundary predicate has not been added.
 
 `TangleTrace.toClosedTrace` retains choices and local pairings literally.
 General compatibility theorems preserve the complete set of collision identities
@@ -254,7 +255,7 @@ wrapper is left for subsequent work; concrete closed regressions check it here.
 ## Working examples and validation
 
 `Examples/Tangles.lean` contains `Arc`, `Crossing`, and `Curl`, with valid edge
-involutions, inherited orientations and kernel-checked disk certificates. The
+involutions and inherited orientations. The
 crossing and curl each expose `original`, `smoothedA`, and `smoothedB`.
 The tables and finite observations use the Python tangle examples' conventions.
 

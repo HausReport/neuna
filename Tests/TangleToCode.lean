@@ -95,7 +95,6 @@ def smoothedCurl : Tangle 0 1 where
   edge := { toFun := arcEdge, invFun := arcEdge, left_inv := by decide, right_inv := by decide }
   edge_involutive := by change ∀ d, arcEdge (arcEdge d) = d; decide
   edge_no_fixed := by decide
-  diskPlanar := by decide +kernel
   incoming := fun d => match d with
     | .inl v => v.1.elim0
     | .inr b => b.val = 0
