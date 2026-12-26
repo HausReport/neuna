@@ -47,8 +47,6 @@ structure TraceSource (n : ℕ) where
   incoming : Dart n → Bool
   /-- The original assignment is consistent across edges and opposite ports. -/
   consistent : IsOrientation map incoming
-  /-- Optional over-pair bits in the existing Lean polarity. -/
-  «over» : Option (Fin n → Bool) := none
   /-- The free circles without darts, in order. Their count is the list's length. -/
   circles : List FreeCircleDecoration := []
 
@@ -60,7 +58,6 @@ def TraceSource.ofOrientedDiagram (D : OrientedDiagram n) : TraceSource n where
   map := D.toMap4
   incoming := D.incoming
   consistent := D.consistent
-  «over» := some D.over
   circles := D.circles
 
 /-- Read a source back as the oriented diagram it came from: the original link, with no smoothing
@@ -69,12 +66,10 @@ applied.
 **Explicitly lossy.** `OrientedDiagram` records only the *number* of crossing-free circles, so
 `S.circles` — and with it every sense — is dropped, and `ofOrientedDiagram` restores the circles
 as `unoriented`. Round-tripping a source through this pair therefore loses the direction of every
-crossing-free circle, which is exactly the data a geometric orientation test needs. The over bits
-are also defaulted: a source that recorded none is read as over-at-port-zero. Use a
+crossing-free circle, which is exactly the data a geometric orientation test needs. Use a
 decoration-preserving bridge wherever the sense matters. -/
 def TraceSource.toOrientedDiagram (S : TraceSource n) : OrientedDiagram n where
   toMap4 := S.map
-  «over» := S.over.getD (fun _ => true)
   incoming := S.incoming
   consistent := S.consistent
   circles := S.circles

@@ -30,10 +30,6 @@ def source : TraceSource 2 where
   incoming := incoming
   consistent := orientation
   circles := Neuna.Clean.Circle.ofCount 0
-  «over» := some (fun v => match v.val with
-    | 0 => true
-    | 1 => true
-    | _ => false)
 def state0 : LinkTrace source :=
   ⟨fun v => match v.val with
     | 0 => none

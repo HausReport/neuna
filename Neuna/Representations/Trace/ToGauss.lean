@@ -65,21 +65,14 @@ namespace Neuna.Representations
 
 open Neuna.CombinatorialMaps
 
-/-- The over bit a source carries; absent means under, matching the default polarity. -/
-def TraceSource.overBit (S : TraceSource n) (v : Fin n) : Bool :=
-  match S.«over» with
-  | some f => f v
-  | none => false
-
 /-- Travel direction through the passage using ports `p` and `p + 2`, from the source's arrows. -/
 def TraceSource.travelDir (S : TraceSource n) (v : Fin n) (p : ZMod 4) : Int × Int :=
   if S.incoming (v, p) then (-(portPos p).1, -(portPos p).2) else portPos p
 
 /-- The oriented crossing sign of a source, computed exactly as `signOf` does for a tangle. -/
 def TraceSource.crossingSign (S : TraceSource n) (v : Fin n) : Bool :=
-  let q : ZMod 4 := if S.overBit v then 0 else 1
-  let a := S.travelDir v q
-  let b := S.travelDir v (q + 1)
+  let a := S.travelDir v 0
+  let b := S.travelDir v 1
   0 < a.1 * b.2 - a.2 * b.1
 
 namespace LinkTrace
@@ -90,8 +83,7 @@ variable {n : ℕ} {S : TraceSource n}
 def visitEncounter (T : LinkTrace S) (d : Dart n) : Option Encounter :=
   match T.choice d.1 with
   | none =>
-    some (Encounter.ofOver ((d.2.val % 2 == 0) == S.overBit d.1) (d.1.val + 1)
-      (S.crossingSign d.1))
+    some (Encounter.ofOver (d.2.val % 2 == 0) (d.1.val + 1) (S.crossingSign d.1))
   | some _ => none
 
 /-- The encounters along one strand, in walk order. -/

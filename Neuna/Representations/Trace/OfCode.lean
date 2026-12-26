@@ -25,8 +25,8 @@ Failure behaviour is the importer's, not a new one: `none` means the code is not
 partial source is returned and no table is repaired silently. `ofDiagram_some_iff` states the two
 notions coincide, so callers can prove success from `WellFormed` instead of computing.
 
-The imported source's `«over»` bit is the importer's canonical `some (fun _ => true)`; the
-per-encounter over/under information lives in the code and in the ports, not in this field.
+The source carries no over/under field: the importer puts the overpass on ports 0 and 2, so the
+per-encounter over/under information lives in the code and in the port assignment.
 
 ## Convention: `A` and `B` are a global choice
 

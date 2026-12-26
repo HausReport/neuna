@@ -73,11 +73,8 @@ theorem mem_visits {d : Dart n} : d ∈ visits D ↔ D.incoming d = true := by
       simp [enter_opposite, pair]
 
 theorem pair_strands (v : Fin n) :
-    isOver D (enter D (v, 0)) = D.over v ∧
-    isOver D (enter D (v, 1)) = !D.over v := by
-  unfold enter
-  split <;> split <;> cases h : D.over v <;>
-    simp only [isOver, opposite, h] <;> decide
+    isOver D (enter D (v, 0)) = true ∧ isOver D (enter D (v, 1)) = false := by
+  constructor <;> unfold enter <;> split <;> simp only [isOver, opposite] <;> decide
 
 theorem visits_nodup : (visits D).Nodup := by
   rw [visits_eq, List.nodup_flatMap]
@@ -87,7 +84,7 @@ theorem visits_nodup : (visits D).Nodup := by
       intro he
       have hh := congrArg (isOver D) he
       rw [(pair_strands D v).1, (pair_strands D v).2] at hh
-      cases hv : D.over v <;> simp [hv] at hh
+      simp at hh
     simp [pair, h]
   · apply (List.nodup_finRange n).imp
     intro a b hab d ha hb
@@ -145,10 +142,8 @@ theorem read_pair (v : Fin n) :
     ((pair D v).map (withDefaultBases D).read).Perm
       [⟨v.val + 1, .over, crossingSign D v⟩, ⟨v.val + 1, .under, crossingSign D v⟩] := by
   simp only [pair, List.map_cons, List.map_nil, BasedDiagram.read, withDefaultBases,
-    enter_vertex, (pair_strands D v).1, (pair_strands D v).2]
-  cases D.over v
-  · exact List.Perm.swap _ _ _
-  · exact List.Perm.refl _
+    enter_vertex, (pair_strands D v).1, (pair_strands D v).2, Bool.false_eq_true, ↓reduceIte]
+  exact List.Perm.refl _
 
 def vertexCode (v : Fin n) : Component :=
   [⟨v.val + 1, .over, crossingSign D v⟩, ⟨v.val + 1, .under, crossingSign D v⟩]

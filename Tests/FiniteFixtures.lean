@@ -286,11 +286,7 @@ def diagram : Neuna.Clean.OrientedDiagram 1 where
   toMap4 := map
   incoming := incoming
   consistent := orientation
-  «over» := fun v => match v.val with
-    | 0 => true
-    | _ => false
   circles := []
-theorem over_0 : diagram.over 0 = true := by decide
 end R1
 
 namespace Hopf
@@ -342,13 +338,7 @@ def diagram : Neuna.Clean.OrientedDiagram 2 where
   toMap4 := map
   incoming := incoming
   consistent := orientation
-  «over» := fun v => match v.val with
-    | 0 => true
-    | 1 => true
-    | _ => false
   circles := []
-theorem over_0 : diagram.over 0 = true := by decide
-theorem over_1 : diagram.over 1 = true := by decide
 end Hopf
 
 namespace Interlaced

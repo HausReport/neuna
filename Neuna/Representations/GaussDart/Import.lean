@@ -119,7 +119,7 @@ private theorem transversal (hw : WellFormed X) (hl : Function.Injective L)
 
 private theorem read_located (hw : WellFormed X) (hl : Function.Injective L)
     (hg : ∀ e ∈ encounters X, L (g e).1 = e.crossing ∧ (g e).2 = port e)
-    (D : OrientedDiagram n) (ho : ∀ v, D.over v = true)
+    (D : OrientedDiagram n)
     (hi : ∀ d, D.incoming d = true ↔ d ∈ (encounters X).map g)
     (slots : List (Option (Traversal n))) (e : Encounter) (he : e ∈ encounters X) :
     (BasedDiagram.mk n D L slots).read (g e) = e := by
@@ -130,10 +130,10 @@ private theorem read_located (hw : WellFormed X) (hl : Function.Injective L)
     simpa using (hp.mem_iff (a := ((g e).1, j)))
   have hz := (hm 0).mpr (Or.inl rfl)
   have hsign : crossingSign D (g e).1 = e.sign := by
-    simp only [crossingSign, ho, ↓reduceIte, hz, rotate, zero_add, hm]
+    simp only [crossingSign, ↓reduceIte, hz, zero_add, hm]
     cases e.sign <;> rfl
   have hrole : (if isOver D (g e) then Strand.over else .under) = e.strand := by
-    rw [isOver, ho, (hg e he).2]
+    rw [isOver, (hg e he).2]
     rcases e with ⟨k, s, t⟩
     cases s <;> cases t <;> rfl
   simp only [BasedDiagram.read, (hg e he).1, hrole, hsign]
@@ -146,8 +146,7 @@ private theorem reconstruct (hw : WellFormed X) (hl : Function.Injective L)
   let cs := X.map (List.map g)
   have ht := transversal hw hl hg hs
   obtain ⟨D, ha, hedge⟩ := assemble_exists ht
-  have hfields : (∀ v, D.over v = true) ∧
-      ∀ d, D.incoming d = true ↔ d ∈ (encounters X).map g := by
+  have hfields : ∀ d, D.incoming d = true ↔ d ∈ (encounters X).map g := by
     unfold assemble at ha
     dsimp only at ha
     split at ha
@@ -179,7 +178,7 @@ private theorem reconstruct (hw : WellFormed X) (hl : Function.Injective L)
     rw [hwlk, ← List.map_cons, List.map_map]
     conv => rhs; rw [← List.map_id (e :: es)]
     exact List.map_inj_left.mpr (fun a ha' =>
-      read_located hw hl hg D hfields.1 hfields.2 _ a (List.mem_flatten.mpr ⟨_, hc, ha'⟩))
+      read_located hw hl hg D hfields _ a (List.mem_flatten.mpr ⟨_, hc, ha'⟩))
 
 end Gauss
 private theorem candidate_complete {X : Diagram} (hw : WellFormed X)

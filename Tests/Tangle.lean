@@ -379,12 +379,11 @@ def closedSource : TraceSource 1 where
   map := Tests.FiniteFixtures.R1.map
   incoming := Tests.FiniteFixtures.R1.incoming
   consistent := Tests.FiniteFixtures.R1.orientation
-  «over» := some (fun _ => true)
   circles := [⟨some "outer", .directed true⟩, ⟨some "inner", .directed false⟩]
 
 /-- The old source enters the new model only with an explicit disk certificate. -/
 def closedTangle : Tangle 1 0 :=
-  Tangle.ofTraceSource closedSource (fun _ => true) rfl (by decide +kernel)
+  Tangle.ofTraceSource closedSource (fun _ => true) (by decide +kernel)
 
 /-- An incompatible closed smoothing, retaining two conflict joints and source circles. -/
 def closedState : TangleTrace closedTangle := ⟨fun _ => some .adjacentB⟩

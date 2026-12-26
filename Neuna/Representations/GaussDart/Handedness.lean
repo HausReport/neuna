@@ -43,28 +43,34 @@ def tangent (i : ZMod 4) : ℤ × ℤ :=
 def determinant (a b : ZMod 4) : ℤ :=
   (tangent a).1 * (tangent b).2 - (tangent a).2 * (tangent b).1
 
+/-- The integer reading of a sign agrees with the sign comparison in `crossingSign_det`. -/
+private theorem sign_ite (x : Bool) :
+    (if x = true then (-1 : ℤ) else 1) =
+      if (if x = true then Sign.negative else Sign.positive) = Sign.positive then 1 else -1 := by
+  cases x <;> rfl
+
 /-- Independently check every local frame, including odd overpasses. -/
 theorem crossingSign_det (D : OrientedDiagram n) (v : Fin n) (a b : ZMod 4)
     (ha : D.incoming (v, a) = true) (hb : D.incoming (v, b) = true)
     (ho : isOver D (v, a) = true) (hu : isOver D (v, b) = false) :
     determinant a b = if crossingSign D v = .positive then 1 else -1 := by
   let f := fun i => D.incoming (v, i)
-  have h : ∀ (g : ZMod 4 → Bool) (o : Bool) (x y : ZMod 4),
+  have h : ∀ (g : ZMod 4 → Bool) (x y : ZMod 4),
       (∀ i, g (i + 2) = !g i) → g x = true → g y = true →
-      (o == (x == 0 || x == 2)) = true → (o == (y == 0 || y == 2)) = false →
-      (let p : ZMod 4 := if o then 0 else 1
-       let q := if g p then p else p + 2
+      (x == 0 || x == 2) = true → (y == 0 || y == 2) = false →
+      (let q : ZMod 4 := if g 0 then 0 else 2
        determinant x y = if g (q + 1) then -1 else 1) := by
     decide +kernel
-  have he := h f (D.over v) a b (fun i => D.consistent.2 (v, i)) ha hb ho hu
+  have he := h f a b (fun i => D.consistent.2 (v, i)) ha hb ho hu
   unfold crossingSign
   dsimp only
-  split <;> split <;> split <;> simp_all [f, rotate, opposite]
+  rw [he]
+  simp only [f] at he ⊢
+  exact sign_ite _
 
 /-- Explicit wiring (0,1) and (2,3), incoming north and west. -/
 def positiveCurl : OrientedDiagram 1 where
   toMap4 := adjacentAMap 1
-  «over» _ := true
   incoming d := d.2 == 0 || d.2 == 3
   consistent := by unfold IsOrientation; decide
   circles := []
@@ -72,7 +78,6 @@ def positiveCurl : OrientedDiagram 1 where
 /-- Explicit wiring (0,3) and (1,2), incoming north and east. -/
 def negativeCurl : OrientedDiagram 1 where
   toMap4 := adjacentBMap 1
-  «over» _ := true
   incoming d := d.2 == 0 || d.2 == 1
   consistent := by unfold IsOrientation; decide
   circles := []

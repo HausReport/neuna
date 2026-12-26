@@ -87,12 +87,11 @@ def toTraceSource (S : Tangle n 0) : TraceSource n where
     change S.incoming (.inl (S.toTangleMap.toMap4.edge d)) = !S.incoming (.inl d)
     rw [S.toTangleMap.to_map4_edge_inl]
     exact S.incoming_edge (.inl d), S.incoming_opposite⟩
-  «over» := some S.over
   circles := S.circles
 
 /-- Admit a closed decorated source only with known over data and a disk certificate. -/
 def ofTraceSource (S : TraceSource n) (overChoice : Fin n → Bool)
-    (_hOver : S.over = some overChoice) (hPlanar : (TangleMap.ofMap4 S.map).IsDiskPlanar) :
+    (hPlanar : (TangleMap.ofMap4 S.map).IsDiskPlanar) :
     Tangle n 0 where
   toTangleMap := TangleMap.ofMap4 S.map
   diskPlanar := hPlanar
@@ -106,15 +105,10 @@ def ofTraceSource (S : TraceSource n) (overChoice : Fin n → Bool)
   incoming_opposite := S.consistent.2
   circles := S.circles
 
-/-- The closed-source adapter preserves the supplied known crossing assignment. -/
-theorem of_trace_source_over (S : TraceSource n) (overChoice : Fin n → Bool)
-    (hOver : S.over = some overChoice) (hPlanar : (TangleMap.ofMap4 S.map).IsDiskPlanar) :
-    (ofTraceSource S overChoice hOver hPlanar).toTraceSource.over = S.over := hOver.symm
-
 /-- Adapt an existing oriented diagram with an explicit capped disk certificate. -/
-def ofOrientedDiagram (D : OrientedDiagram n)
+def ofOrientedDiagram (D : OrientedDiagram n) (overChoice : Fin n → Bool)
     (hPlanar : (TangleMap.ofMap4 D.toMap4).IsDiskPlanar) : Tangle n 0 :=
-  ofTraceSource (TraceSource.ofOrientedDiagram D) D.over rfl hPlanar
+  ofTraceSource (TraceSource.ofOrientedDiagram D) overChoice hPlanar
 
 end Tangle
 

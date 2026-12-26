@@ -22,6 +22,13 @@ def rotate (d : Dart n) : Dart n :=
 def rotateBack (d : Dart n) : Dart n :=
   (d.1, d.2 - 1)
 
+@[simp] theorem rotate_zero (v : Fin n) : rotate (v, 0) = (v, 1) := by
+  simp [rotate]
+
+@[simp] theorem rotate_two (v : Fin n) : rotate (v, 2) = (v, 3) := by
+  simp only [rotate]
+  rw [show (2 : ZMod 4) + 1 = 3 from by decide]
+
 /-- Return the opposite dart at the same vertex. -/
 def opposite (d : Dart n) : Dart n :=
   (d.1, d.2 + 2)

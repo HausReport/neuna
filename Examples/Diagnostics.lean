@@ -50,7 +50,7 @@ private def matchesCurl (s : Sign) (expected : OrientedDiagram 1) : Bool := Id.r
   if h : B.n = 1 then
     let D : OrientedDiagram 1 := h ▸ B.diagram
     return decide (∀ d : Dart 1, D.edge d = expected.edge d ∧
-      D.incoming d = expected.incoming d ∧ D.over d.1 = expected.over d.1)
+      D.incoming d = expected.incoming d)
   return false
 
 #guard matchesCurl .positive positiveCurl

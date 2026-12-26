@@ -71,33 +71,18 @@ private theorem sign_at {A : OrientedDiagram n} (d : Dart n)
     (hi : A.incoming d = true) (ho : isOver A d = true) :
     crossingSign A d.1 = if A.incoming (rotate d) then .negative else .positive := by
   obtain ⟨v, i⟩ := d
-  have hall : ∀ j : ZMod 4, j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 := by decide
-  rcases hall i with rfl | rfl | rfl | rfl
-  · have h : A.over v = true := by simpa [isOver] using ho
-    simp [crossingSign, hi, h]
-  · have h : A.over v = false := by
-      cases he : A.over v <;> first | rfl | simp only [isOver, he] at ho; contradiction
-    simp [crossingSign, hi, h]
-  · have h : A.over v = true := by simpa [isOver] using ho
-    have hz : A.incoming (v, 0) = false := by
+  have hi02all : ∀ j : ZMod 4, (j == 0 || j == 2) = true → j = 0 ∨ j = 2 := by decide
+  have hi02 : i = 0 ∨ i = 2 := hi02all i (by simpa [isOver] using ho)
+  rcases hi02 with rfl | rfl
+  · simp [crossingSign, hi]
+  · have hz : A.incoming (v, 0) = false := by
       change A.incoming (opposite (v, 0)) = true at hi
       simpa [A.consistent.2] using hi
-    simp only [crossingSign, h, hz, ↓reduceIte, Bool.false_eq_true]
-    rfl
-  · have h : A.over v = false := by
-      cases he : A.over v <;> first | rfl | simp only [isOver, he] at ho; contradiction
-    have hz : A.incoming (v, 1) = false := by
-      change A.incoming (opposite (v, 1)) = true at hi
-      simpa [A.consistent.2] using hi
-    simp only [crossingSign, h, hz, ↓reduceIte, Bool.false_eq_true]
-    rfl
+    simp [crossingSign, hz, rotate_two, show (2 : ZMod 4) + 1 = 3 from by decide]
 
 theorem sign (d : Dart n) : crossingSign D d.1 = crossingSign E (f.darts d).1 := by
   obtain ⟨a, hv, hi, ho⟩ : ∃ a : Dart n, a.1 = d.1 ∧ D.incoming a = true ∧ isOver D a = true := by
-    rcases pair_strands D d.1 with ⟨h₀, h₁⟩
-    cases h : D.over d.1
-    · exact ⟨_, enter_vertex D (d.1, 1), enter_incoming D _, h₁.trans (by rw [h]; rfl)⟩
-    · exact ⟨_, enter_vertex D (d.1, 0), enter_incoming D _, h₀.trans h⟩
+    exact ⟨_, enter_vertex D (d.1, 0), enter_incoming D _, (pair_strands D d.1).1⟩
   have he : (f.darts d).1 = (f.darts a).1 := by rw [f.vertex d, f.vertex a, hv]
   rw [he, ← hv, sign_at a hi ho, sign_at (f.darts a) ((f.orientation a).symm.trans hi)
     ((f.strand a).symm.trans ho), f.orientation, f.rotation]
