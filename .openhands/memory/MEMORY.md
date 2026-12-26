@@ -39,6 +39,19 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
   ("unexpected token 'over'"), though a lone first binder `(over : Nat)` parses. Use
   `overChoice`, or `«over»` for structure fields.
 
+## Nothing stores a certificate or dispatches by type
+- `Tangle` has no `diskPlanar` field (7bf6d35): no theorem needs a stored certificate, so
+  `TangleMap.IsDiskPlanar` is a decidable predicate and the two face-count theorems take it as a
+  hypothesis. `Tangle.ofTraceSource` / `ofOrientedDiagram` are total, so a parser can build a
+  `Tangle` — and `Tangle n m` is now exactly the arrowed source, which is why no separate
+  `Source n m` type is needed.
+- `HasLinkingNumber` is gone (same commit): the linking number is `linkLinkingNumber` on a
+  `LinkTrace`, and `Neuna.FRED.Visitors.foo` takes a `τ → ℤ` argument. The class existed only to
+  make one demo function typecheck over four types, and its `LinkDiagram` instance was a reason
+  for the sigma-with-nonemptiness-witness `GaussDart.LinkDiagram` to exist.
+- Classes in the library are down to 6: `Smoothable` and the five counting ones in
+  `Trace/Counts.lean`, which are one method each over the same `τ` and are the next thing to fold.
+
 ## FRED order
 - `FRED d (order : List Nat := List.range (crossingCount root))`; the class is
   `split : List Nat → τ → τ × τ`. The list is a *priority* consulted per node (skip out-of-range
