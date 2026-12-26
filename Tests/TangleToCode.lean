@@ -36,18 +36,25 @@ open Neuna
 open Neuna.Clean
 open Neuna.Representations
 
-#guard printTangleCode (toCode Examples.Tangles.R3aHigh.diagram) =
-  "[[a'O1+O2-d'],[bU1+O3+e],[c'U2-U3+f']]"
+/-- The code of the high Polyak drawing. -/
+abbrev r3aHighCode :=
+  toCode Examples.Tangles.R3aHigh.diagram Examples.Tangles.R3aHigh.overChoice
 
-#guard printTangleCode (toCode Examples.Tangles.R3aLow.diagram) =
-  "[[a'O3-O2+d'],[bO1+U2+e],[c'U1+U3-f']]"
+/-- The code of the low Polyak drawing. -/
+abbrev r3aLowCode :=
+  toCode Examples.Tangles.R3aLow.diagram Examples.Tangles.R3aLow.overChoice
+
+#guard printTangleCode r3aHighCode = "[[a'O1+O2-d'],[bU1+O3+e],[c'U2-U3+f']]"
+
+#guard printTangleCode r3aLowCode = "[[a'O3-O2+d'],[bO1+U2+e],[c'U1+U3-f']]"
 
 -- The printed code of an example parses again, so the two directions meet.
-#guard (parseTangleCode (printTangleCode (toCode Examples.Tangles.R3aHigh.diagram))).isOk
-#guard (parseTangleCode (printTangleCode (toCode Examples.Tangles.R3aLow.diagram))).isOk
+#guard (parseTangleCode (printTangleCode r3aHighCode)).isOk
+#guard (parseTangleCode (printTangleCode r3aLowCode)).isOk
 
 -- The other curl: kink between ports 1 and 2, positive where `Curl` is negative.
-#guard printTangleCode (toCode Examples.Tangles.CurlB.diagram) = "[[aU1+O1+b]]"
+#guard printTangleCode
+  (toCode Examples.Tangles.CurlB.diagram Examples.Tangles.CurlB.overChoice) = "[[aU1+O1+b]]"
 
 /-! ### One code, two walks
 
@@ -56,14 +63,15 @@ smoothed, so the root trace *is* the tangle and the two must print the same stri
 separate walks over the same data, so this is a check on both. -/
 
 /-- The two walks agree on a tangle. -/
-def agrees {n m : ℕ} (S : Tangle n m) : Bool :=
-  printTangleCode (toCode S) == printTangleCode (TangleTrace.root S).toGaussCode
+def agrees {n m : ℕ} (S : Tangle n m) (overChoice : Fin n → Bool) : Bool :=
+  printTangleCode (toCode S overChoice) ==
+    printTangleCode ((TangleTrace.root S).toGaussCode overChoice)
 
-#guard agrees Examples.Tangles.Crossing.diagram
-#guard agrees Examples.Tangles.Curl.diagram
-#guard agrees Examples.Tangles.CurlB.diagram
-#guard agrees Examples.Tangles.R3aHigh.diagram
-#guard agrees Examples.Tangles.R3aLow.diagram
+#guard agrees Examples.Tangles.Crossing.diagram Examples.Tangles.Crossing.overChoice
+#guard agrees Examples.Tangles.Curl.diagram Examples.Tangles.Curl.overChoice
+#guard agrees Examples.Tangles.CurlB.diagram Examples.Tangles.CurlB.overChoice
+#guard agrees Examples.Tangles.R3aHigh.diagram Examples.Tangles.R3aHigh.overChoice
+#guard agrees Examples.Tangles.R3aLow.diagram Examples.Tangles.R3aLow.overChoice
 
 /-! ### Circle rotation
 
@@ -88,7 +96,6 @@ def smoothedCurl : Tangle 0 1 where
   edge_involutive := by change ∀ d, arcEdge (arcEdge d) = d; decide
   edge_no_fixed := by decide
   diskPlanar := by decide +kernel
-  «over» := fun v => v.elim0
   incoming := fun d => match d with
     | .inl v => v.1.elim0
     | .inr b => b.val = 0
@@ -105,7 +112,7 @@ def smoothedCurl : Tangle 0 1 where
 -- `TraceSmoothing.collisionPorts_card`.
 #guard kinkSense Examples.Tangles.Curl.diagram (0, 2) == .directed true
 
-#guard printTangleCode (toCode smoothedCurl) = "[[a'b'],[+]]"
+#guard printTangleCode (toCode smoothedCurl (fun _ => true)) = "[[a'b'],[+]]"
 
 -- A free circle with no sense supplied prints with no marker, which says that nothing was
 -- recorded rather than guessing a direction.

@@ -203,9 +203,9 @@ theorem r3a_high_boundary_arrows :
 
 /-- All three crossings put the even ports on top. -/
 theorem r3a_high_over :
-    Examples.Tangles.R3aHigh.diagram.over 0 = true ∧
-    Examples.Tangles.R3aHigh.diagram.over 1 = true ∧
-    Examples.Tangles.R3aHigh.diagram.over 2 = true := by
+    Examples.Tangles.R3aHigh.overChoice 0 = true ∧
+    Examples.Tangles.R3aHigh.overChoice 1 = true ∧
+    Examples.Tangles.R3aHigh.overChoice 2 = true := by
   decide
 
 /-! ### The black smoothing at crossing 1 of `R3aHigh` -/
@@ -288,8 +288,8 @@ theorem r3a_high_kww_holes_paired :
 
 /-- Crossing 1 puts ports 0 and 2 over, so its black hole joins an over end to an under end. -/
 theorem r3a_high_kww_joint_over_under :
-    IsOverDart Examples.Tangles.R3aHigh.diagram (0, 0) = true ∧
-    IsOverDart Examples.Tangles.R3aHigh.diagram (0, 3) = false := by
+    IsOverDart Examples.Tangles.R3aHigh.overChoice (0, 0) = true ∧
+    IsOverDart Examples.Tangles.R3aHigh.overChoice (0, 3) = false := by
   decide
 
 /-- An unsmoothed crossing is never a collision site. -/
@@ -336,9 +336,9 @@ theorem boundary_arrows :
 
 /-- Crossing 2 puts the odd ports on top; crossings 1 and 3 the even ports. -/
 theorem over_bits :
-    Examples.Tangles.R3aLow.diagram.over 0 = true ∧
-    Examples.Tangles.R3aLow.diagram.over 1 = false ∧
-    Examples.Tangles.R3aLow.diagram.over 2 = true := by
+    Examples.Tangles.R3aLow.overChoice 0 = true ∧
+    Examples.Tangles.R3aLow.overChoice 1 = false ∧
+    Examples.Tangles.R3aLow.overChoice 2 = true := by
   decide
 
 /-- The signs carried by the code are `+ + -`. -/
@@ -383,7 +383,7 @@ def closedSource : TraceSource 1 where
 
 /-- The old source enters the new model only with an explicit disk certificate. -/
 def closedTangle : Tangle 1 0 :=
-  Tangle.ofTraceSource closedSource (fun _ => true) (by decide +kernel)
+  Tangle.ofTraceSource closedSource (by decide +kernel)
 
 /-- An incompatible closed smoothing, retaining two conflict joints and source circles. -/
 def closedState : TangleTrace closedTangle := ⟨fun _ => some .adjacentB⟩
@@ -414,7 +414,7 @@ theorem closed_zero_boundary : closedState.openComponentCount = 0 := by decide +
 theorem closed_collision_multiset : closedState.collisionMultiset =
     (([0, 0, 2] : List Nat) : Multiset Nat) := by decide +kernel
 
-theorem curl_over_preserved : Examples.Tangles.Curl.diagram.over 0 = false := by decide
+theorem curl_over_preserved : Examples.Tangles.Curl.overChoice 0 = false := by decide
 
 /-! ### Crossing signs computed from the local arrows
 
@@ -424,12 +424,14 @@ drawings, `+ - +` and `+ + -`. -/
 
 theorem r3aHigh_computed_signs :
     ∀ v : Fin 3,
-      Examples.Tangles.R3aHigh.signs v = signOf Examples.Tangles.R3aHigh.diagram v := by
+      Examples.Tangles.R3aHigh.signs v =
+        signOf Examples.Tangles.R3aHigh.diagram Examples.Tangles.R3aHigh.overChoice v := by
   decide +kernel
 
 theorem r3aLow_computed_signs :
     ∀ v : Fin 3,
-      Examples.Tangles.R3aLow.signs v = signOf Examples.Tangles.R3aLow.diagram v := by
+      Examples.Tangles.R3aLow.signs v =
+        signOf Examples.Tangles.R3aLow.diagram Examples.Tangles.R3aLow.overChoice v := by
   decide +kernel
 
 end Tests.Tangle

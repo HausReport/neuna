@@ -165,10 +165,11 @@ private def dumpCode (title : String) (D : Diagram) (order? : Option (List Nat) 
 private def dumpLinkCodes {n : ℕ} (title : String) (S : TraceSource n) : String :=
   "== " ++ title ++ " (codes) ==\n" ++ Neuna.FRED.Visitors.printLinkCodes (FRED (LinkTrace.root S))
 
-/-- The trace code at every node of a tangle tree. -/
-private def dumpTangleCodes {n m : ℕ} (title : String) (S : Tangle n m) : String :=
+/-- The trace code at every node of a tangle tree, under an explicit over assignment. -/
+private def dumpTangleCodes {n m : ℕ} (title : String) (S : Tangle n m)
+    (overChoice : Fin n → Bool) : String :=
   "== " ++ title ++ " (codes) ==\n"
-    ++ Neuna.FRED.Visitors.printTangleCodes (FRED (TangleTrace.root S))
+    ++ Neuna.FRED.Visitors.printTangleCodes overChoice (FRED (TangleTrace.root S))
 
 /-- The codes of a tree read off a signed Gauss code, when the importer accepts it. -/
 private def dumpCodeTree (title : String) (D : Diagram) : String :=
@@ -186,7 +187,8 @@ def run : IO UInt32 := do
   IO.print (dumpCode "unknot" Neuna.unknot)
   IO.print (dumpCode "right trefoil" Neuna.trefoilRight (some [2, 1, 0]))
   IO.print (dumpLinkCodes "curl" curlSource)
-  IO.print (dumpTangleCodes "one-crossing tangle" Examples.Tangles.Crossing.diagram)
+  IO.print (dumpTangleCodes "one-crossing tangle" Examples.Tangles.Crossing.diagram
+    Examples.Tangles.Crossing.overChoice)
   IO.print (dumpCodeTree "right trefoil" Neuna.trefoilRight)
   return 0
 

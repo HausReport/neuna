@@ -42,11 +42,13 @@ def incoming (d : TangleDart 0 1) : Bool :=
     | 0 => true
     | 1 => false
     | _ => false
+/-- The over assignment: `true` puts the overpass on interior ports 0 and 2. -/
+def overChoice : Fin 0 → Bool := fun _ => true
+
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 0 1 where
   toTangleMap := map
   diskPlanar := by decide +kernel
-  «over» := fun _ => true
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
@@ -90,11 +92,13 @@ def incoming (d : TangleDart 1 2) : Bool :=
     | 2 => true
     | 3 => true
     | _ => false
+/-- The over assignment: `true` puts the overpass on interior ports 0 and 2. -/
+def overChoice : Fin 1 → Bool := fun _ => true
+
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 1 2 where
   toTangleMap := map
   diskPlanar := by decide +kernel
-  «over» := fun _ => true
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
@@ -138,11 +142,13 @@ def incoming (d : TangleDart 1 1) : Bool :=
     | 0 => true
     | 1 => false
     | _ => false
+/-- The over assignment: `true` puts the overpass on interior ports 0 and 2. -/
+def overChoice : Fin 1 → Bool := fun _ => false
+
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 1 1 where
   toTangleMap := map
   diskPlanar := by decide +kernel
-  «over» := fun _ => false
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
@@ -189,11 +195,13 @@ def incoming (d : TangleDart 1 1) : Bool :=
   | .inr b => match b.val with
     | 0 => false
     | _ => true
+/-- The over assignment: `true` puts the overpass on interior ports 0 and 2. -/
+def overChoice : Fin 1 → Bool := fun _ => false
+
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 1 1 where
   toTangleMap := map
   diskPlanar := by decide +kernel
-  «over» := fun _ => false
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
@@ -273,11 +281,13 @@ def incoming (d : TangleDart 3 3) : Bool :=
     | 4 => true
     | 5 => false
     | _ => false
+/-- The over assignment: `true` puts the overpass on interior ports 0 and 2. -/
+def overChoice : Fin 3 → Bool := fun _ => true
+
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 3 3 where
   toTangleMap := map
   diskPlanar := by decide +kernel
-  «over» := fun _ => true
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide
@@ -366,11 +376,13 @@ def incoming (d : TangleDart 3 3) : Bool :=
     | 4 => true
     | 5 => false
     | _ => false
+/-- The over assignment: `true` puts the overpass on interior ports 0 and 2. -/
+def overChoice : Fin 3 → Bool := fun i => i.val != 1
+
 /-- The oriented source, including its checked disk-admissibility certificate. -/
 def diagram : Tangle 3 3 where
   toTangleMap := map
   diskPlanar := by decide +kernel
-  «over» := fun i => i.val != 1
   incoming := incoming
   incoming_edge := by decide
   incoming_opposite := by decide

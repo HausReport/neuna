@@ -154,10 +154,12 @@ No geometric realization theorem is being claimed for this certificate. No
 nesting placement, exterior-region merging, or analytic disk embedding is stored.
 An eventual adapter may supply that additional realization information.
 
-`Tangle` also requires known over bits, inherited incoming arrows, their edge
-and opposite-port laws, and optional labels/reference directions for each
-free circle. Over=true selects ports 0/2, exactly as in
-`OrientedDiagram`. `incoming d` is vertex-relative: the strand points toward `d`'s
+`Tangle` also requires inherited incoming arrows, their edge and opposite-port
+laws, and optional labels/reference directions for each free circle. It stores no
+over/under field: the interior rotation fixes only the cyclic port order, so which
+passage is the overpass is extra data and the readers that need it (`signOf`,
+`toCode`, `IsOverDart`) take it as an explicit assignment argument. True selects
+ports 0/2 as over, the same polarity the importer uses on the link side. `incoming d` is vertex-relative: the strand points toward `d`'s
 vertex. At an interior port the strand enters the crossing; a boundary pseudo-vertex
 sits on the rim, so the same rule makes the strand point *out of the disk*.
 `strandEntersDisk b` is the disk-relative reading — true when the strand leaves the
@@ -177,8 +179,8 @@ A trace assigns `Option TraceSmoothing` at each interior crossing. None keeps
 the original opposite pairing; adjacentA and adjacentB reuse the existing
 four-port operations. Boundary endpoints cannot be smoothing targets.
 
-The entire decorated source is retained as a type parameter: arrows, over bits,
-original edge wiring and individually indexed circles survive every update.
+The entire decorated source is retained as a type parameter: arrows, original
+edge wiring and individually indexed circles survive every update.
 `localPairing` is a total involution without fixed points on interior darts. `dartPairing` returns
 an optional original tangle dart, with no value at a boundary. `nextDart` first
 crosses the original edge and then applies this optional continuation.
@@ -236,11 +238,10 @@ number of collisions cannot simply be applied to open strands.
 
 `TangleMap.ofMap4` and `toMap4` bridge zero-boundary incidence data. Their round
 trip on an existing Map4 is proved to be the identity. `Tangle.toTraceSource`
-preserves source arrows, known over data and all circle metadata.
+preserves source arrows and all circle metadata.
 
-`Tangle.ofTraceSource` requires an explicitly known over assignment and the
-capped disk certificate; unknown crossing data or arbitrary-surface maps are
-not silently completed. `Tangle.ofOrientedDiagram` is a convenience adapter
+`Tangle.ofTraceSource` requires the capped disk certificate; arbitrary-surface
+maps are not silently completed. `Tangle.ofOrientedDiagram` is a convenience adapter
 with the same certificate requirement. A general equivalence between the old
 Map4 planarity predicate and the capped zero-boundary predicate has not yet
 been added; the current adapter states exactly the certificate it consumes.

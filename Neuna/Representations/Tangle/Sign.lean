@@ -48,13 +48,14 @@ exit, so the strand moves outward at `p`.
 def travelDir {n m : ℕ} (T : Tangle n m) (v : Fin n) (p : ZMod 4) : Int × Int :=
   if T.incoming (.inl (v, p)) then (-(portPos p).1, -(portPos p).2) else portPos p
 
-/-- The oriented crossing sign, computed from the over choice and the inherited arrows.
+/-- The oriented crossing sign, computed from an over assignment and the inherited arrows.
 
 `over v` selects the over passage, whose ports are `0`/`2` when true and `1`/`3` when
-false; the other passage is under.
+false; the other passage is under. The assignment is an argument because a `Tangle`
+stores no over/under data: the rotation fixes only the cyclic port order.
 -/
-def signOf {n m : ℕ} (T : Tangle n m) (v : Fin n) : Bool :=
-  let q : ZMod 4 := if T.over v then 0 else 1
+def signOf {n m : ℕ} (T : Tangle n m) (overChoice : Fin n → Bool) (v : Fin n) : Bool :=
+  let q : ZMod 4 := if overChoice v then 0 else 1
   let a := travelDir T v q
   let b := travelDir T v (q + 1)
   0 < a.1 * b.2 - a.2 * b.1

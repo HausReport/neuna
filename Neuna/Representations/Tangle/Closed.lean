@@ -79,7 +79,7 @@ namespace Tangle
 variable {n : ℕ}
 
 /-- Forget only the disk certificate and empty-boundary type wrapper.
-All source arrows, known over bits and circle metadata survive. -/
+All source arrows and circle metadata survive. -/
 def toTraceSource (S : Tangle n 0) : TraceSource n where
   map := S.toTangleMap.toMap4
   incoming := fun d => S.incoming (.inl d)
@@ -89,13 +89,11 @@ def toTraceSource (S : Tangle n 0) : TraceSource n where
     exact S.incoming_edge (.inl d), S.incoming_opposite⟩
   circles := S.circles
 
-/-- Admit a closed decorated source only with known over data and a disk certificate. -/
-def ofTraceSource (S : TraceSource n) (overChoice : Fin n → Bool)
-    (hPlanar : (TangleMap.ofMap4 S.map).IsDiskPlanar) :
+/-- Admit a closed decorated source only with a disk certificate. -/
+def ofTraceSource (S : TraceSource n) (hPlanar : (TangleMap.ofMap4 S.map).IsDiskPlanar) :
     Tangle n 0 where
   toTangleMap := TangleMap.ofMap4 S.map
   diskPlanar := hPlanar
-  «over» := overChoice
   incoming := Sum.elim S.incoming Fin.elim0
   incoming_edge := by
     intro d
@@ -106,9 +104,9 @@ def ofTraceSource (S : TraceSource n) (overChoice : Fin n → Bool)
   circles := S.circles
 
 /-- Adapt an existing oriented diagram with an explicit capped disk certificate. -/
-def ofOrientedDiagram (D : OrientedDiagram n) (overChoice : Fin n → Bool)
+def ofOrientedDiagram (D : OrientedDiagram n)
     (hPlanar : (TangleMap.ofMap4 D.toMap4).IsDiskPlanar) : Tangle n 0 :=
-  ofTraceSource (TraceSource.ofOrientedDiagram D) overChoice hPlanar
+  ofTraceSource (TraceSource.ofOrientedDiagram D) hPlanar
 
 end Tangle
 

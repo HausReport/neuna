@@ -34,8 +34,8 @@ structure TangleTrace {n m : ℕ} (source : Tangle n m) where
 
 /-- A dart lies on the over passage of its crossing when its port has the parity the crossing's
 over bit selects. Ports 0 and 2 are over when the bit is set, 1 and 3 otherwise. -/
-def IsOverDart (S : Tangle n m) (d : Dart n) : Bool :=
-  (d.2.val % 2 == 0) == S.over d.1
+def IsOverDart (overChoice : Fin n → Bool) (d : Dart n) : Bool :=
+  (d.2.val % 2 == 0) == overChoice d.1
 
 /-- Both smoothings pair an even port with an odd one. -/
 theorem over_flip_A : ∀ (ov : Bool) (p : ZMod 4),
@@ -260,17 +260,18 @@ theorem zmod4_three_sub_add_two (p : ZMod 4) : (3 : ZMod 4) - (p + 2) = (3 - p) 
 
 The diagram loses the crossing when it is smoothed, but the over/under distinction survives: each
 joint has one over end and one under end, so it can be carried down the smoothing tree. -/
-theorem joint_flips_over (T : TangleTrace S) (d : Dart n) (h : T.choice d.1 ≠ none) :
-    IsOverDart S (T.localPairing d) = !IsOverDart S d := by
+theorem joint_flips_over (T : TangleTrace S) (overChoice : Fin n → Bool) (d : Dart n)
+    (h : T.choice d.1 ≠ none) :
+    IsOverDart overChoice (T.localPairing d) = !IsOverDart overChoice d := by
   obtain ⟨v, p⟩ := d
   cases hc : T.choice v with
   | none => exact absurd hc h
   | some s =>
     cases s with
     | adjacentA =>
-      simpa [IsOverDart, localPairing, hc, adjacentA] using over_flip_A (S.over v) p
+      simpa [IsOverDart, localPairing, hc, adjacentA] using over_flip_A (overChoice v) p
     | adjacentB =>
-      simpa [IsOverDart, localPairing, hc, adjacentB] using over_flip_B (S.over v) p
+      simpa [IsOverDart, localPairing, hc, adjacentB] using over_flip_B (overChoice v) p
 
 /-- A crossing cannot host a single hole: two ports away from a black hole sits a white one.
 

@@ -87,12 +87,14 @@ end TangleMap
 
 /-- An oriented combinatorial disk tangle with n crossings and 2m boundary ends.
 The planarity certificate constrains the original source only. Smoothing traces
-retain its decorations without requiring their inherited arrows to be compatible. -/
+retain its decorations without requiring their inherited arrows to be compatible.
+
+Over and under are not stored. The interior rotation fixes only the cyclic port order, so
+which passage is the overpass is extra data; the readers that need it (`signOf`, `toCode`)
+take it as an explicit assignment of interior crossings. -/
 structure Tangle (n m : ℕ) extends TangleMap n m where
   /-- Euler certificate for the original capped map, not a geometric realization. -/
   diskPlanar : toTangleMap.IsDiskPlanar
-  /-- True selects interior ports 0/2 over, as in OrientedDiagram. -/
-  «over» : Fin n → Bool
   /-- The strand points toward the incident vertex. An interior port is entered by the
   strand; a boundary pseudo-vertex sits on the rim, so the same rule makes the strand
   point out of the disk. `strandEntersDisk` is the disk-relative reading. -/

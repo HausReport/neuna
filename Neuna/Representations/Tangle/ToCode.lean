@@ -16,6 +16,9 @@ opposite to `parseTangleCode`.  A strand is an orbit of `d ↦ opposite (edge d)
 interior darts, so walking is: from a boundary end take the edge inwards, and from an
 interior dart cross the passage to the opposite port and then take the edge.
 
+The over/under letters and the crossing signs come from an explicit over assignment, since a
+`Tangle` does not store one.
+
 Three things come out of it beyond the code itself.  It derives the codes of the examples
 instead of taking them on trust.  It discharges the parity argument of §3 of
 `docs/tangle-code-grammar.md`: the arrow at the far boundary end is always the negation of
@@ -113,18 +116,18 @@ def startEnd {n m : ℕ} (T : Tangle n m) (b : Fin (2 * m)) : End :=
 def finishEnd {n m : ℕ} (T : Tangle n m) (b : Fin (2 * m)) : End :=
   ⟨labelOfIndex m b, !T.incoming (.inr b)⟩
 
-/-- The crossing visit recorded at an interior dart. -/
-def visitAt {n m : ℕ} (T : Tangle n m) (d : Dart n) : Encounter :=
-  Encounter.ofOver ((d.2.val % 2 == 0) == T.over d.1) (d.1.val + 1) (signOf T d.1)
+/-- The crossing visit recorded at an interior dart, under an explicit over assignment. -/
+def visitAt {n m : ℕ} (T : Tangle n m) (overChoice : Fin n → Bool) (d : Dart n) : Encounter :=
+  Encounter.ofOver ((d.2.val % 2 == 0) == overChoice d.1) (d.1.val + 1) (signOf T overChoice d.1)
 
 /-- The open words of a tangle, one per strand, each reported from its lower endpoint. -/
-def openWords {n m : ℕ} (T : Tangle n m) : List TangleStrand :=
+def openWords {n m : ℕ} (T : Tangle n m) (overChoice : Fin n → Bool) : List TangleStrand :=
   (List.finRange (2 * m)).filterMap fun b =>
     match (walk T (4 * n + 2 * m + 1) (.inr b)).2 with
     | .inr b' =>
       if b.val < b'.val then
         some (.arc (startEnd T b) (finishEnd T b')
-          ((walk T (4 * n + 2 * m + 1) (.inr b)).1.map (visitAt T)))
+          ((walk T (4 * n + 2 * m + 1) (.inr b)).1.map (visitAt T overChoice)))
       else none
     | .inl _ => none
 
@@ -205,25 +208,26 @@ def arcDarts {n m : ℕ} (T : Tangle n m) : List (Dart n) :=
     | .inl _ => []
 
 /-- The closed strands: the words of the strands that never reach the boundary. -/
-def closedWords {n m : ℕ} (T : Tangle n m) (visited : List (Dart n)) :
+def closedWords {n m : ℕ} (T : Tangle n m) (overChoice : Fin n → Bool) (visited : List (Dart n)) :
     List (Dart n) → List TangleStrand
   | [] => []
   | d :: ds =>
-    if d ∈ visited then closedWords T visited ds
+    if d ∈ visited then closedWords T overChoice visited ds
     else
       match closedOrbit T d (4 * n) d with
-      | none => closedWords T visited ds
+      | none => closedWords T overChoice visited ds
       | some orbit =>
-        .closed Circle.unoriented (orbit.map (visitAt T))
-          :: closedWords T (visited ++ orbit ++ orbit.map (opposite)) ds
+        .closed Circle.unoriented (orbit.map (visitAt T overChoice))
+          :: closedWords T overChoice (visited ++ orbit ++ orbit.map (opposite)) ds
 
 /-- The code of a tangle: its open strands, its closed strands, and its free circles.
 
 Ports are the source's own rather than canonical in the sense of §6. The closed strands are the
 strands that never reach the boundary; at a tangle every crossing is still a crossing, so those
 words carry encounters and no marker. -/
-def toCode {n m : ℕ} (T : Tangle n m) : TangleCode :=
-  openWords T ++ closedWords T (arcDarts T) (interiorDarts n) ++ freeCircleWords T
+def toCode {n m : ℕ} (T : Tangle n m) (overChoice : Fin n → Bool) : TangleCode :=
+  openWords T overChoice ++ closedWords T overChoice (arcDarts T) (interiorDarts n)
+    ++ freeCircleWords T
 
 /-- The two primes of an open word agree, which is the parity argument of §3. -/
 theorem openWord_primes_agree {n m : ℕ} (T : Tangle n m) (b b' : Fin (2 * m))

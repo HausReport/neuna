@@ -55,40 +55,17 @@ rendered with four spaces per level. -/
 def printCodes (print : τ → String) (t : Tree (SmoothingNode τ σ)) : String :=
   renderFrom 0 (FRED.visitNodes (codeLine print) t)
 
-/-- A trace that can write its own code.
-
-There are two traces in the library — a `LinkTrace` and a `TangleTrace` — and a *diagram* is not a
-third thing: it is the same trace at the root, so `LinkTrace.root S` and `TangleTrace.root S` are
-covered by these two instances without any instance of their own. That is why one function serves
-all four cases.
-
-A class is open, so this does not *restrict* a caller to these two; it only records that both
-supply a code. Closing the set would need a sum type over the sources and would buy nothing. -/
-class StrandCode (τ : Type) where
-  /-- The Gauss or tangle code of one trace. -/
-  code : τ → Code Encounter
-
-/-- The link instance. -/
-instance instStrandCodeLink {n : Nat} {S : TraceSource n} : StrandCode (LinkTrace S) :=
-  ⟨LinkTrace.toGaussCode⟩
-
-/-- The tangle instance. -/
-instance instStrandCodeTangle {n m : Nat} {S : Tangle n m} : StrandCode (TangleTrace S) :=
-  ⟨TangleTrace.toGaussCode⟩
-
-/-- The code of every node of any tree whose trace has one: one function for both layers, and for
-their diagrams, which are the roots. -/
-def printTraceCodes {τ σ : Type} [StrandCode τ] (t : Tree (SmoothingNode τ σ)) : String :=
-  printCodes (fun T => printTangleCode (StrandCode.code T)) t
-
 /-- The code of every node of a link tree. -/
 def printLinkCodes {n : Nat} {S : TraceSource n}
     (t : Tree (SmoothingNode (LinkTrace S) Obs)) : String :=
-  printTraceCodes t
+  printCodes (fun T => printTangleCode (LinkTrace.toGaussCode T)) t
 
-/-- The code of every node of a tangle tree. -/
-def printTangleCodes {n m : Nat} {S : Tangle n m}
+/-- The code of every node of a tangle tree, under an explicit over assignment.
+
+The assignment is an argument because a `Tangle` stores no over/under data; a link trace does not
+need one, since its imports put the overpass on ports 0 and 2. -/
+def printTangleCodes {n m : Nat} {S : Tangle n m} (overChoice : Fin n → Bool)
     (t : Tree (SmoothingNode (TangleTrace S) Obs)) : String :=
-  printTraceCodes t
+  printCodes (fun T => printTangleCode (T.toGaussCode overChoice)) t
 
 end Neuna.FRED.Visitors

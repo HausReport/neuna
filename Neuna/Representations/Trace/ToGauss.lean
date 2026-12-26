@@ -115,43 +115,47 @@ namespace TangleTrace
 variable {n m : ℕ} {S : Tangle n m}
 
 /-- The encounter this trace writes at one interior visit, or nothing when it is smoothed. -/
-def visitEncounter (T : TangleTrace S) (d : Dart n) : Option Encounter :=
+def visitEncounter (T : TangleTrace S) (overChoice : Fin n → Bool) (d : Dart n) :
+    Option Encounter :=
   match T.choice d.1 with
   | none =>
-    some (Encounter.ofOver ((d.2.val % 2 == 0) == S.over d.1) (d.1.val + 1) (signOf S d.1))
+    some (Encounter.ofOver ((d.2.val % 2 == 0) == overChoice d.1) (d.1.val + 1)
+      (signOf S overChoice d.1))
   | some _ => none
 
 /-- The open words: the encounters along each strand between two boundary ends. -/
-def gaussArcWords (T : TangleTrace S) : List (CodeWord Encounter) :=
+def gaussArcWords (T : TangleTrace S) (overChoice : Fin n → Bool) : List (CodeWord Encounter) :=
   (List.finRange (2 * m)).filterMap fun b =>
     match (T.walkFrom (fuel n m) (.inr b)).2 with
     | .inr b' =>
       if b.val < b'.val then
         some (.arc (startEnd S b) (finishEnd S b')
-          (((T.walkFrom (fuel n m) (.inr b)).1.filterMap (T.visitEncounter))))
+          (((T.walkFrom (fuel n m) (.inr b)).1.filterMap (T.visitEncounter overChoice))))
       else none
     | .inl _ => none
 
 /-- The closed words of the strands that do not meet the boundary. -/
-def gaussClosedWords (T : TangleTrace S) (visited : List (Dart n)) :
+def gaussClosedWords (T : TangleTrace S) (overChoice : Fin n → Bool)
+    (visited : List (Dart n)) :
     List (Dart n) → List (CodeWord Encounter)
   | [] => []
   | d :: ds =>
-    if d ∈ visited then T.gaussClosedWords visited ds
+    if d ∈ visited then T.gaussClosedWords overChoice visited ds
     else
       match T.strandDarts d with
-      | none => T.gaussClosedWords visited ds
+      | none => T.gaussClosedWords overChoice visited ds
       | some orbit =>
         .closed (CodeWord.closedCircle (T.sense d orbit)
-            (orbit.filterMap (T.visitEncounter))) (orbit.filterMap (T.visitEncounter))
-          :: T.gaussClosedWords (visited ++ orbit ++ orbit.map (T.localPairing)) ds
+            (orbit.filterMap (T.visitEncounter overChoice)))
+            (orbit.filterMap (T.visitEncounter overChoice))
+          :: T.gaussClosedWords overChoice (visited ++ orbit ++ orbit.map (T.localPairing)) ds
 
 /-- The code of a partial tangle: open words, then closed strands, then free circles.
 
 Words come out in walk order; `printTangleCode` sorts them when printing. -/
-def toGaussCode (T : TangleTrace S) : Code Encounter :=
-  T.gaussArcWords
-    ++ T.gaussClosedWords (T.arcDarts) (interiorDarts n)
+def toGaussCode (T : TangleTrace S) (overChoice : Fin n → Bool) : Code Encounter :=
+  T.gaussArcWords overChoice
+    ++ T.gaussClosedWords overChoice (T.arcDarts) (interiorDarts n)
     ++ (List.finRange S.freeCircles).map fun i =>
       .closed (⟨(S.circles.get i).label, (S.circles.get i).sense⟩) []
 
