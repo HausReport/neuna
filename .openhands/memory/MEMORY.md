@@ -112,20 +112,19 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
   docstring before `#guard` is an error. `Tree` inside `namespace Neuna.FRED` = deprecated core `Tree`.
 
 ## Pointers
-- `saveme/` is outside every `lean_lib`: `lake build`/`lake test` never build it.
-- See `2026-12-25.md` for the FRED smoothing-tree scaffold and its proof design.
-## Circles (free circles a smoothing makes)
-- A circle is **walked, never sampled**: `strandStep = map.edge ∘ localPairing` (both involutions) is
-  a bijection, so the walk always terminates, always reaches every dart, and never consults an arrow —
-  that is why a collided strand walks like a directed one. `strandVisits` gives one dart per joint.
-- A visit (joint) whose two darts **agree** is a collision: both point in = black hole, both away =
-  white hole. A visit that disagrees runs from its arrival into its departure.
-- The sense is the **crossing sign** (writhe rule: stand on the overpass, look along the arrow,
-  understrand left = +1): `traceCrossingSign`, negated when the visit is entered from the underport.
-  cw/ccw are synthetic — never reintroduce them. `Sense.directed`'s Bool IS that sign.
-- `componentSense` walks from an **arrival** (`incoming = true`); arrivals of a strand are exactly one
-  of its two walk halves. `ToCode`/`ToGauss` print through the same function.
-- `Tests/Circles.lean`: 3 stored circles keep +,−,+; `[[O1+U1+]]` cut gives +1/−1 and closed gives
-  `collided 2`. The mirror is NOT a sign negation of the pair: a cut kink always leaves exactly one
-  `+1` and one `-1` circle in either drawing; the mirror swaps which smoothing cuts and which cap
-  carries which sign. Details in `2026-12-25.md`.
+- An unreferenced checkerboard cluster exists: `Tangle/{Boundary,Faces,Checkerboard,DiskCount}` +
+  `CombinatorialMaps/Finite{Checkerboard,Counts}` — compiled by the glob, nothing imports it.
+- `Neuna/Representations/TODO.md` sits in the library tree and is linked from `docs/`.
+- Untracked `Neuna/Algebra/Basic.lean` is the user's scratch; never commit it.
+- `saveme/` is outside every `lean_lib`, and now holds the archived `Examples/exp` and `pipeline.html`.
+
+## Free circles a smoothing makes
+- Walked, never sampled: `strandStep = map.edge ∘ localPairing`; a joint whose two darts agree is a
+  collision (`●` both in / `○` both out), otherwise the visit runs arrival → departure.
+- Five unreconciled senses: link `visitSignAt`/`strandSense`/`componentSense` (crossing sign ×
+  over-port parity, walked from an arrival), tangle `sense` (crossing-sign sum, `Trace/ToCode.lean`),
+  `repPositive`+`senseOfComponent` (one dart's arrow), `kinkRotation`/`kinkSense` (source kink), and
+  `senseAt`. They disagree on CurlB — see `2026-12-25.md`.
+- `turnSign` (`Tangle/Closed.lean`) is the per-visit port-rotation turn; its sum is a **disk**
+  quantity. The code-order agreement rule for links was designed and **dropped**; the next attempt is
+  checkerboard-based. cw/ccw wording is synthetic — do not reintroduce it.
