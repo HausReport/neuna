@@ -43,10 +43,9 @@ jobs:
           args: -gg -file-line-error -interaction=nonstopmode -halt-on-error
 
       - name: Prepare Pages site
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         run: |
           mkdir -p _site
-          cp book/site/index.html _site/index.html
+          cp -R book/site/. _site/
           cp book/main.pdf _site/book.pdf
 
       - name: Upload Pages artifact
