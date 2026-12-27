@@ -36,3 +36,5 @@ public import Tests.OfCode
 public import Tests.FRED
 
 public import Tests.DiagramLoading
+
+public import Tests.CollisionAccounting

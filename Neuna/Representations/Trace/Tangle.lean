@@ -425,6 +425,17 @@ abbrev collisionJoints (T : TangleTrace S) : Finset (Finset (Dart n)) :=
 abbrev collisionCount (T : TangleTrace S) : ℕ :=
   TraceCore.collisionCount T.choice (fun d => S.incoming (.inl d))
 
+/-- Collision occurrences inherited on the source's original dart-free circles. -/
+abbrev inheritedCollisionCount (_T : TangleTrace S) : Nat := S.inheritedCollisionCount
+
+/-- Generated collision joints plus inherited occurrences on original circles. -/
+def totalCollisionCount (T : TangleTrace S) : Nat :=
+  T.collisionCount + T.inheritedCollisionCount
+
+/-- The combined count retains the generated and inherited contributions separately. -/
+theorem total_collision_count_eq (T : TangleTrace S) :
+    T.totalCollisionCount = T.collisionCount + T.inheritedCollisionCount := rfl
+
 /-- A diagram carries no collision joints. -/
 theorem collisionCount_eq_zero_of_isDiagram (T : TangleTrace S) (h : T.IsDiagram) :
     T.collisionCount = 0 :=

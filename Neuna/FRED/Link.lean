@@ -14,8 +14,9 @@ public import Neuna.Representations.Trace.Counts
 # FRED over link traces
 
 The link instance: nodes hold `LinkTrace`s, the crossing order is the least unsmoothed crossing,
-and the statistics are the counts of the partial trace: strands, graphs, collisions, and its free
-circles partitioned by sense.
+and the statistics count strands, graphs, generated collision joints, and classified free
+circles. Inherited word lengths are separate from `Obs.collisions`; unknown or absent senses
+need not enter any of the three circle categories.
 
 ## Why the input is a trace, not a source
 

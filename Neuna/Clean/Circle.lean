@@ -6,6 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.Representations.Sense
+public import Mathlib.Algebra.BigOperators.Group.Multiset.Basic
 
 /-!
 # Circles
@@ -18,8 +19,13 @@ A circle is in exactly one of four states:
 * `unoriented` — nothing supplied a sense;
 * positive — orientation `+1`;
 * negative — orientation `-1`;
-* `collided n` — a sense was supplied and the circle's arrows conflict at `n` joints, so there is
-  no sense to report and the count of conflicts is kept instead.
+* `collided word` — an ordered inherited conflict decoration, with no directed sense reported.
+  Its word length is the number of recorded occurrences; the permitted empty word records none.
+
+These original circles have no darts. Their inherited letters are not smoothing-generated
+joints of a containing trace. `collisionSum` and `collisionMultiset` account for the decorations
+without inventing dart incidences. The empty collided word is retained for the `?` marker; it
+remains distinct from `unoriented`, despite both having recorded count zero.
 
 This is the single implementation. It keeps the parts that were useful in the older records: the
 four-state sense with a collision word (`Sense`), the optional label
@@ -68,8 +74,22 @@ instance (c : Circle) : Decidable c.IsDirected := inferInstance
 /-- The signed reading: `+1`, `-1`, or `0` when no sense is reported. -/
 def signed (c : Circle) : ℤ := c.sense.toInt
 
-/-- The number of conflict joints, zero unless the state is `collided`. -/
+/-- Recorded inherited conflict occurrences, zero unless the state is `collided`.
+The length is not a count of newly created smoothing joints. -/
 def collisionCount (c : Circle) : Nat := c.sense.collisionCount
+
+/-- One inherited collision-word length per original circle, including zero entries.
+These are decorations without source darts, not smoothing-generated joints. -/
+def collisionMultiset (circles : List Circle) : Multiset Nat :=
+  (circles.map collisionCount : List Nat)
+
+/-- Inherited collision occurrences recorded by a list of original circles. -/
+def collisionSum (circles : List Circle) : Nat := (collisionMultiset circles).sum
+
+/-- Every original circle contributes exactly one entry, even if its word is empty. -/
+@[simp] theorem collisionMultiset_card (circles : List Circle) :
+    (collisionMultiset circles).card = circles.length := by
+  simp [collisionMultiset]
 
 /-- The ordered conflict word, empty unless the state is `collided`. -/
 def collisionWord (c : Circle) : HoleWord := c.sense.collisionWord

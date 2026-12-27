@@ -7,6 +7,7 @@ module
 
 public import Neuna.Representations.Trace.Link
 public import Neuna.Representations.Sense
+public import Neuna.Representations.Trace.CollisionAccounting
 public import Neuna.CombinatorialMaps.RotationMapSearch
 public import Neuna.CombinatorialMaps.Map4Adapter
 
@@ -76,11 +77,55 @@ def strandComponentCount (T : LinkTrace S) : ℕ :=
 def graphComponentCount (T : LinkTrace S) : ℕ :=
   T.graphDartComponents.card + S.freeCircles
 
-/-- Per-strand collision counts; zero entries for free circles are retained. -/
-def collisionMultiset (T : LinkTrace S) : Multiset ℕ :=
-  T.strandDartComponents.val.map (fun component =>
-    (T.collisionJoints.filter (fun joint => joint ⊆ component)).card) +
-      Multiset.replicate S.freeCircles 0
+/-- Generated collision joints per strand. Original dart-free circles contribute zeros,
+regardless of the collision words they inherit. This preserves the original distribution. -/
+def collisionMultiset (T : LinkTrace S) : Multiset Nat :=
+  CollisionAccounting.componentCounts T.strandDartComponents T.collisionJoints id +
+    Multiset.replicate S.freeCircles 0
+
+/-- All collision occurrences per strand: occupied components count their generated joints,
+while each original circle contributes its inherited word length instead of a zero. -/
+def totalCollisionMultiset (T : LinkTrace S) : Multiset Nat :=
+  CollisionAccounting.componentCounts T.strandDartComponents T.collisionJoints id +
+    Neuna.Clean.Circle.collisionMultiset S.circles
+
+/-- The old distribution has one entry per strand, including original circles with zero joints. -/
+theorem collision_multiset_card (T : LinkTrace S) :
+    T.collisionMultiset.card = T.strandComponentCount := by
+  simp [collisionMultiset, strandComponentCount]
+
+/-- Combined accounting changes the entries for original circles, never the component count. -/
+theorem total_collision_multiset_card (T : LinkTrace S) :
+    T.totalCollisionMultiset.card = T.strandComponentCount := by
+  simp [totalCollisionMultiset, strandComponentCount, TraceSource.freeCircles,
+    Neuna.Clean.Circle.count]
+
+/-- Every generated joint is charged to exactly one strand, including on partial traces.
+This uses only the certified component partition, not planarity or arrow compatibility. -/
+theorem collision_multiset_sum (T : LinkTrace S) :
+    T.collisionMultiset.sum = T.collisionCount := by
+  have hcounts := CollisionAccounting.componentCounts_sum T.strandMap T.collisionJoints
+    (id) T.localPairing (by
+      intro joint hj
+      change joint ∈ T.collisionDarts.image (fun d => {d, T.localPairing d}) at hj
+      obtain ⟨d, _, rfl⟩ := Finset.mem_image.mp hj
+      exact ⟨d, rfl⟩) (by
+      intro d
+      exact .rel _ _ (Or.inr rfl))
+  change _ = T.collisionJoints.card
+  simpa [collisionMultiset, strandDartComponents] using hcounts
+
+/-- The combined per-component entries sum to generated plus inherited collision occurrences.
+An original circle is counted once even when its inherited word has several letters. -/
+theorem total_collision_multiset_sum (T : LinkTrace S) :
+    T.totalCollisionMultiset.sum = T.totalCollisionCount := by
+  have hgenerated :
+      (CollisionAccounting.componentCounts T.strandDartComponents T.collisionJoints
+        (id)).sum = T.collisionCount := by
+    simpa [collisionMultiset] using T.collision_multiset_sum
+  simpa [totalCollisionMultiset, totalCollisionCount, inheritedCollisionCount,
+    TraceSource.inheritedCollisionCount, Neuna.Clean.Circle.collisionSum]
+    using congrArg (fun k => k + Neuna.Clean.Circle.collisionSum S.circles) hgenerated
 
 /-- A directed traversal orbit on the original dart set. -/
 def pathOf (T : LinkTrace S) (d : Dart n) : Finset (Dart n) :=
@@ -310,9 +355,9 @@ theorem collisionCountOn_componentOf_mem_collisionMultiset (T : LinkTrace S) (d 
     rw [Finset.mem_val]
     unfold strandDartComponents RotationMap.Search.components
     exact Finset.mem_image.mpr ⟨d, Finset.mem_univ _, T.strand_close_eq_componentOf d⟩
-  unfold collisionMultiset collisionCountOn
+  unfold collisionMultiset CollisionAccounting.componentCounts collisionCountOn
   refine Multiset.mem_add.mpr (Or.inl ?_)
-  exact Multiset.mem_map.mpr ⟨T.componentOf d, hmem, rfl⟩
+  exact Multiset.mem_map.mpr ⟨T.componentOf d, hmem, by simp⟩
 
 /-- No strand of an oriented trace is reported as unoriented: that value belongs to sources
 that carry no arrows at all. -/

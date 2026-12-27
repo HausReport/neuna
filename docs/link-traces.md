@@ -55,3 +55,15 @@ component count and collision multiset against Python observations. They are
 finite kernel checks, alongside the general Lean theorems described above.
 Neither these records nor their theorems claim geometric nesting, trace
 isomorphism classification, Reidemeister invariance, or link equivalence.
+
+## Generated, inherited, and total collisions
+
+`collisionCount` and `collisionMultiset` retain their generated-joint meaning.
+An original dart-free circle contributes a zero entry to `collisionMultiset`,
+even if its decoration is `Sense.collided word`.
+`inheritedCollisionCount` sums the original circles' recorded word lengths;
+`totalCollisionCount` adds it to the generated count. `totalCollisionMultiset`
+replaces the original-circle zeros by those word lengths, preserving the
+number of strand components. These APIs and the general sum/cardinality
+proofs are shared with tangle accounting. See [collision-accounting.md](collision-accounting.md)
+for the distinction from collided-circle counts and the empty-word sentinel.

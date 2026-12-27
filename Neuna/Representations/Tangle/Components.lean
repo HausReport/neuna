@@ -7,6 +7,7 @@ module
 
 public import Neuna.Representations.Trace.Tangle
 public import Neuna.Representations.Sense
+public import Neuna.Representations.Trace.CollisionAccounting
 
 /-!
 # Components and boundary connectivity of tangle traces
@@ -138,11 +139,55 @@ theorem strand_component_count_eq_open_add_closed (T : TangleTrace S) :
   simp only [strandComponentCount, openComponentCount, closedComponentCount]
   omega
 
-/-- Per-strand collision multiplicities, including zero entries for source circles. -/
-def collisionMultiset (T : TangleTrace S) : Multiset ℕ :=
-  T.strandDartComponents.val.map (fun component =>
-    (T.collisionJoints.filter (fun joint => joint.image Sum.inl ⊆ component)).card) +
-      Multiset.replicate S.freeCircles 0
+/-- Generated collision joints per strand. Original dart-free circles contribute zeros,
+regardless of the collision words they inherit. This preserves the original distribution. -/
+def collisionMultiset (T : TangleTrace S) : Multiset Nat :=
+  CollisionAccounting.componentCounts T.strandDartComponents T.collisionJoints Sum.inl +
+    Multiset.replicate S.freeCircles 0
+
+/-- All collision occurrences per strand: occupied components count their generated joints,
+while each original circle contributes its inherited word length instead of a zero. -/
+def totalCollisionMultiset (T : TangleTrace S) : Multiset Nat :=
+  CollisionAccounting.componentCounts T.strandDartComponents T.collisionJoints Sum.inl +
+    Neuna.Clean.Circle.collisionMultiset S.circles
+
+/-- The old distribution has one entry per strand, including original circles with zero joints. -/
+theorem collision_multiset_card (T : TangleTrace S) :
+    T.collisionMultiset.card = T.strandComponentCount := by
+  simp [collisionMultiset, strandComponentCount]
+
+/-- Combined accounting changes the entries for original circles, never the component count. -/
+theorem total_collision_multiset_card (T : TangleTrace S) :
+    T.totalCollisionMultiset.card = T.strandComponentCount := by
+  simp [totalCollisionMultiset, strandComponentCount, Tangle.freeCircles,
+    Neuna.Clean.Circle.count]
+
+/-- Every generated joint is charged to exactly one strand, including on partial traces.
+This uses only the certified component partition, not planarity or arrow compatibility. -/
+theorem collision_multiset_sum (T : TangleTrace S) :
+    T.collisionMultiset.sum = T.collisionCount := by
+  have hcounts := CollisionAccounting.componentCounts_sum T.strandMap T.collisionJoints
+    (Sum.inl) T.localPairing (by
+      intro joint hj
+      change joint ∈ T.collisionDarts.image (fun d => {d, T.localPairing d}) at hj
+      obtain ⟨d, _, rfl⟩ := Finset.mem_image.mp hj
+      exact ⟨d, rfl⟩) (by
+      intro d
+      exact .rel _ _ (Or.inr rfl))
+  change _ = T.collisionJoints.card
+  simpa [collisionMultiset, strandDartComponents] using hcounts
+
+/-- The combined per-component entries sum to generated plus inherited collision occurrences.
+An original circle is counted once even when its inherited word has several letters. -/
+theorem total_collision_multiset_sum (T : TangleTrace S) :
+    T.totalCollisionMultiset.sum = T.totalCollisionCount := by
+  have hgenerated :
+      (CollisionAccounting.componentCounts T.strandDartComponents T.collisionJoints
+        (Sum.inl)).sum = T.collisionCount := by
+    simpa [collisionMultiset] using T.collision_multiset_sum
+  simpa [totalCollisionMultiset, totalCollisionCount, inheritedCollisionCount,
+    Tangle.inheritedCollisionCount, Neuna.Clean.Circle.collisionSum]
+    using congrArg (fun k => k + Neuna.Clean.Circle.collisionSum S.circles) hgenerated
 
 /-- In complete traces the graph and strand interior rotations coincide. -/
 theorem graph_interior_perm_eq_of_complete (T : TangleTrace S) (h : T.Complete) :

@@ -15,9 +15,10 @@ public import Neuna.Representations.Trace.Counts
 
 The tangle instance: nodes hold `TangleTrace`s of one decorated disk, the crossing order is the
 least unsmoothed interior crossing, and the statistics are the counts of the partial trace —
-strands, graphs, collisions, and its free circles partitioned by sense. Open strands end at
+strands, graphs, generated collision joints, and free-circle classifications. Open strands end at
 boundary pseudo-vertices, which the trace layer already accounts for, so nothing here
-distinguishes boundary from closed components.
+distinguishes boundary from closed components. `Obs.collisions` excludes inherited source-circle
+words, and the three circle categories need not cover unknown or absent senses.
 
 The crossing order is a priority list of interior crossing indices, exactly as in the link layer:
 `splitTangle` resolves the first index still unsmoothed, skips out-of-range indices and resolved

@@ -80,6 +80,11 @@ abbrev toOrientedDiagram (S : TraceSource n) : OrientedDiagram n := S.diagram
 /-- The number of free circles: the length of the circle list. -/
 def freeCircles (S : TraceSource n) : ℕ := Neuna.Clean.Circle.count S.circles
 
+/-- Inherited collision-word occurrences on original dart-free circles. No smoothing joint
+contributes here; this count is constant throughout a trace tree. -/
+def inheritedCollisionCount (S : TraceSource n) : Nat :=
+  Neuna.Clean.Circle.collisionSum S.circles
+
 /-- Take a diagram as the source of a trace. No data moves and none is invented, so a decorated free
 circle keeps its sense and its label here. -/
 def ofOrientedDiagram (D : OrientedDiagram n) : TraceSource n := ⟨D⟩
@@ -204,6 +209,17 @@ abbrev collisionJoints (T : LinkTrace S) : Finset (Finset (Dart n)) :=
 
 /-- Total number of retained collision joints, not a quotient by collision cancellation. -/
 abbrev collisionCount (T : LinkTrace S) : ℕ := TraceCore.collisionCount T.choice S.incoming
+
+/-- Collision occurrences inherited on original dart-free circles, independent of smoothing. -/
+abbrev inheritedCollisionCount (_T : LinkTrace S) : Nat := S.inheritedCollisionCount
+
+/-- Generated collision joints plus inherited occurrences on original circles. -/
+def totalCollisionCount (T : LinkTrace S) : Nat :=
+  T.collisionCount + T.inheritedCollisionCount
+
+/-- The combined count retains the generated and inherited contributions separately. -/
+theorem total_collision_count_eq (T : LinkTrace S) :
+    T.totalCollisionCount = T.collisionCount + T.inheritedCollisionCount := rfl
 
 /-- A diagram carries no collision joints. -/
 @[simp] theorem collisionCount_eq_zero_of_isDiagram (T : LinkTrace S) (h : T.IsDiagram) :

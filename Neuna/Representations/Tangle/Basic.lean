@@ -113,6 +113,11 @@ variable {n m : ℕ}
 /-- The number of free circles: the length of the circle list. -/
 def freeCircles (T : Tangle n m) : ℕ := Neuna.Clean.Circle.count T.circles
 
+/-- Inherited collision-word occurrences on original dart-free circles. Boundary and interior
+smoothing joints contribute nothing to this source-only count. -/
+def inheritedCollisionCount (T : Tangle n m) : Nat :=
+  Neuna.Clean.Circle.collisionSum T.circles
+
 /-- The strand enters the disk at this boundary end: true when it leaves the rim toward
 the interior, so the word starts here. `incoming` is vertex-relative everywhere; this is
 the disk-relative reading of the same datum, and the two differ by negation only. -/

@@ -24,8 +24,13 @@ reasons, and those reasons must not be confused:
   of the two senses the traversal reports.
 
 `toInt` reads this as the signed number `-1`, `0`, `+1`; the word is recovered separately.
-So the numeric reading is lossy in one direction only: `toInt = 0` says "no sense", and
-`collisionCount` says which of the two reasons applies.
+The numeric reading is lossy: `toInt = 0` says "no directed sense". Inspect the constructor
+for its reason. `collisionCount` reads only the recorded word length: `collided []` is permitted
+and has count zero, just like `unoriented`, while remaining a different value. Parsers retain
+this empty-word case for the `?` marker; trace-generated `senseOf []` is directed instead.
+
+A word can be inherited on an original dart-free circle or reported from a trace walk. It is
+not, by itself, the containing trace's count of smoothing-generated collision joints.
 
 ## The word, and the two reversals
 
@@ -94,8 +99,8 @@ def collisionWord : Sense → HoleWord
 /--
 The signed reading: `-1` or `+1` for a directed strand, `0` otherwise.
 
-This is lossy on purpose. A `0` means "no sense", and `collisionCount` distinguishes "no
-sense because none was given" from "no sense because the arrows conflict".
+This is lossy on purpose. A `0` means "no directed sense"; inspect the constructor to
+distinguish the reasons. The word length alone cannot distinguish `collided []` from `unoriented`.
 -/
 def toInt : Sense → ℤ
   | unoriented => 0
@@ -179,8 +184,8 @@ theorem toInt_mem (s : Sense) : s.toInt = -1 ∨ s.toInt = 0 ∨ s.toInt = 1 := 
   | collided word => exact Or.inr (Or.inl rfl)
   | directed p => cases p <;> simp
 
-/-- Reading zero is the same as having no sense. Which reason applies is what
-`collisionCount` reports, not what `toInt` reports. -/
+/-- Reading zero is the same as having no directed sense. The constructor, rather than
+its collision count, distinguishes `unoriented` from the permitted `collided []`. -/
 theorem toInt_eq_zero_iff (s : Sense) : s.toInt = 0 ↔ ¬ s.IsDirected := by
   cases s with
   | unoriented => simp [IsDirected, toInt]

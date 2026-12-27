@@ -109,9 +109,10 @@ model, the Python fixtures and the book cannot drift apart.
   joints with opposite arrows, so the Seifert state has no collisions and is the origin of
   the book's state hypercube. In marker terms `R3aHigh` is all white and `R3aLow` all black,
   which is a fact about those two drawings, not about Seifert states.
-- **Edge circles versus free circles.** A leaf's closed components are *edge circles*: they
-  are built from darts, so they appear only after smoothing. A *free circle* has no darts
-  at all and comes from the source, so a leaf of a source with no free circles has none.
+- **Original circles versus generated edge circles.** Original source circles have no darts;
+  their inherited decorations remain separate from smoothing-generated joints. Generated edge
+  circles retain original darts. The state-level free-circle counters in `Trace/Counts.lean`
+  include both original circles and closed dart components with every crossing resolved.
   `R3aLow`'s Seifert leaf is three short strands `a-f`, `b-c`, `d-e` and one edge circle of
   six darts. Closing that tangle along the leaf's own boundary pairing would turn each
   short strand into a circle, giving four circles in total; the model does not close the
@@ -227,7 +228,11 @@ and strand counts can differ before all crossings have been smoothed.
 `strandDartComponents` and `graphDartComponents` are computed finite dart sets.
 Their count methods add `source.freeCircles`. `openComponentCount` filters for
 components with boundary endpoints; `closedComponentCount` includes source
-circles. `collisionMultiset` records one multiplicity per strand, including zeros.
+circles. `collisionMultiset` records smoothing-generated joints per strand,
+including zero for every original circle regardless of its inherited decoration.
+`inheritedCollisionCount` reads the original circle words; `totalCollisionCount`
+and `totalCollisionMultiset` include both contributions. Their sum and cardinality
+identities hold for partial tangles too. See [collision-accounting.md](collision-accounting.md).
 
 `boundaryConnected` is executable and proved equivalent to the underlying
 mathematical connectivity relation. `boundaryBlocks` records nonempty endpoint

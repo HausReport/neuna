@@ -16,10 +16,13 @@ A trace is a crossing structure with a pairing at each crossing, so its strands 
 of the resulting one-manifold: the orbits of "pair the ports, then cross the edge". A strand is
 counted once, and a dart-free circle is counted once, because it is a strand with nothing on it.
 
-Both layers already compute the strand and collision counts — `LinkTrace.strandComponentCount` and
-`TangleTrace.strandComponentCount`, each a component count plus `freeCircles`, and the same for
-collisions. This module adds the one observation they do not compute: the partition of the free
-circles by the sense they report. `Neuna.FRED.Observations` records all of it, once per node.
+Both layers compute strand counts including original dart-free circles. Their existing
+`collisionCount` and `collisionMultiset` count only smoothing-generated joints: original circles
+contribute zero to that distribution even when they carry inherited conflict words.
+`inheritedCollisionCount` counts those original word lengths. `totalCollisionCount` adds the two
+contributions, and `totalCollisionMultiset` substitutes each original circle's inherited count
+for its former zero entry. Neither operation changes the number of strand components.
+`Neuna.FRED.Observations.collisions` retains the generated-only meaning.
 
 A collision is the other thing a trace records. At a smoothed crossing the pairing joins two ports;
 when the two darts at that joint agree about whether they point into the crossing, the strand's
@@ -39,9 +42,10 @@ of the crossing's darts. A component that still passes through an unresolved cro
 circle, because it is not yet a circle. A tangle's open strands are not free circles either,
 because they meet the disk boundary.
 
-So `positiveFreeCircles`, `negativeFreeCircles` and `collidedFreeCircles` do depend on the trace:
-they partition the free circles of the state, and different nodes of one tree generally answer
-differently.
+The signed-circle counts and positive-collision-circle count depend on the state. A collided
+circle count counts circles with at least one recorded occurrence, not occurrences or joints.
+These counts need not cover every free circle: original `unoriented` and `collided []` circles
+belong to none of the three categories. The representation and that behavior are unchanged.
 
 ## The sense of a created circle is not geometric
 
@@ -56,9 +60,10 @@ the source's own circles carry a geometric direction, through their `FreeCircleD
 ## What is not claimed
 
 These count the trace as a pairing structure. They are not claims that either number is a link
-invariant, and they do not check that the trace's smoothing history is admissible. A collision count
-is a property of the *state*, not of the diagram: the root has none, because no crossing is smoothed
-yet.
+invariant, and they do not check that the trace's smoothing history is admissible.
+The generated collision count
+is a property of the state: the root has no generated joints, but may have inherited decorations
+and a nonzero total collision count.
 -/
 
 @[expose] public section
