@@ -1,13 +1,18 @@
+> **Archived.** These experiments were archived from `Examples/exp/` because they no longer
+> elaborate: they name `Neuna.Clean.OrientedDiagram` fields (`freeCircles`, `over`) that the
+> library has since removed. The commands below are kept as a record of how the experiment was
+> driven; they do not run against the current library. `Tests/` and the library supersede it.
+
 # Dart traces and smoothing experiments
 
 From the Neuna project root, run
 
 ```sh
-lake build Examples.exp.Experiment
-lake env lean --run Examples/exp/Experiment.lean
-lake env lean --run Examples/exp/Experiment.lean left 2
-lake env lean --run Examples/exp/Experiment.lean hopf 1
-lake env lean --run Examples/exp/Experiment.lean '[[O7+U7+],[]]' 7
+lake build Examples.exp.Experiment   # no longer buildable; kept for the record
+lake env lean --run saveme/exp/Experiment.lean
+lake env lean --run saveme/exp/Experiment.lean left 2
+lake env lean --run saveme/exp/Experiment.lean hopf 1
+lake env lean --run saveme/exp/Experiment.lean '[[O7+U7+],[]]' 7
 ```
 
 The first argument selects right, left, hopf or a signed Gauss code.
@@ -17,8 +22,8 @@ Use small inputs because the experiment enumerates alternative parents.
 ## Persistent resolutions
 
 ```sh
-lake env lean --run Examples/exp/Experiment.lean left trace 2A 1B 3A undo 3B
-lake env lean --run Examples/exp/Experiment.lean hopf trace 2B 1A
+lake env lean --run saveme/exp/Experiment.lean left trace 2A 1B 3A undo 3B
+lake env lean --run saveme/exp/Experiment.lean hopf trace 2B 1A
 ```
 
 After `trace`, give a crossing label followed by A or B for each step.

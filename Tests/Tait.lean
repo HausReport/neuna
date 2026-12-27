@@ -53,7 +53,7 @@ theorem dual_rotation_0 (d : TaitDart map coloring 0) :
 theorem tait_vertices_1 : (taitMap map coloring checkerboard 1).vertexCount = 3 := by
   decide
 theorem tait_edges_1 : (taitMap map coloring checkerboard 1).edgeCount = 3 := by decide
-theorem dual_rotation_1 (d : TaitDart map coloring 1) :
+theorem dual_rotation_2 (d : TaitDart map coloring 1) :
     taitColorChange map coloring checkerboard 1
       ((taitMap map coloring checkerboard 1).dual.rotation d) =
     (taitMap map coloring checkerboard (1 - 1)).rotation.symm

@@ -129,5 +129,21 @@ def toClosedTrace (T : TangleTrace S) : LinkTrace S.toTraceSource := ⟨T.choice
 @[simp] theorem to_closed_trace_collision_count (T : TangleTrace S) :
     T.toClosedTrace.collisionCount = T.collisionCount := rfl
 
+/-- The signed turn at one visit: `+1` when the visit's departure port is one step up the port
+rotation from its arrival port, `-1` one step down, and `0` when it is the opposite port, which is a
+passage and turns nothing.
+
+`incoming` locates the visit's arrival dart, so the sign does not depend on which of the two darts
+of the visit it is read from. Summed over the visits of a circle it is that circle's turn total in
+the port frame, which is a quantity of a disk (tangles); it is not a statement about a link, where
+no side of the plane is given. -/
+def turnSign (incoming : Dart n → Bool)
+    (pair : Dart n → Dart n) (d : Dart n) : Int :=
+  let i := if incoming d then d else pair d
+  let o := pair i
+  if o.2 = i.2 + 1 then 1
+  else if o.2 = i.2 + 3 then -1
+  else 0
+
 end TangleTrace
 end Neuna.Representations

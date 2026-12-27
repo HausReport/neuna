@@ -32,6 +32,7 @@ executable and establishes selected results formally in Lean.
 | Enumeration | Universe construction, canonical representations, symmetry |
 | Knot representations | Signed Gauss codes, crossing assignments, oriented diagrams |
 | Knot invariants | Writhe, linking calculations, Kauffman bracket, Jones polynomial |
+| Smoothing trees | Trace states, free circles, collision joints, FRED expansion |
 | Algebra | Exact sparse Laurent-polynomial arithmetic |
 | Verification | Executable checking of submitted smoothing expansions |
 
@@ -125,6 +126,7 @@ lake env lean Quickstart.lean
 | [`book/`](book/) | LaTeX source for the companion book |
 | [`docs/`](docs/) | Supplementary mathematical and technical documentation |
 | [`docbuild/`](docbuild/) | Optional HTML API documentation |
+| [`saveme/`](saveme/) | Scratch material, outside every build target |
 
 The public library is re-exported through [`Neuna.lean`](Neuna.lean).
 
@@ -162,6 +164,26 @@ lake exe verify-expansion problem.json submission.json
 ```
 
 See [`Neuna/Verifier.lean`](Neuna/Verifier.lean) for the verification API.
+
+## Smoothing-tree demo
+
+The smoothing-tree (FRED) machinery is exercised by a demo that reads entries of the
+library's tangle catalog:
+
+```bash
+lake exe fred-demo
+lake exe fred-demo omega_1a_left omega_1a_right
+```
+
+It prints one line per node of each tangle's tree, with the counts and free-circle
+directions of that partial trace.
+
+Two smaller launchers print what they are given and nothing else:
+
+```bash
+lake env lean --run CLI/DiagnosticsDemo.lean
+lake env lean --run CLI/BracketSolutionDemo.lean
+```
 
 ## Scope and limitations
 

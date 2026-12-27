@@ -1,5 +1,12 @@
 # A/B smoothing convention audit
 
+**Status.** This audit is the case for the change that commit `f2ea550` made, and the
+findings it lists below have been applied: `TraceSmoothing.a`/`b` are the over-aware
+adapter, `TangleTrace` carries `overChoice`, the tree, the printer and the reports route
+through them, and the guidance and fixtures it names were corrected. The line numbers and
+file states it quotes are the ones it saw, so read them as history, not as the current
+tree; the two `Examples/exp` paths now live under `saveme/exp/`.
+
 The reference convention is the user's over-strand rule, with ports numbered
 clockwise. Choose either over-port `o`. A joins `o` to `o+1` and `o+2` to
 `o-1`; B joins `o` to `o-1` and `o+2` to `o+1`, modulo four. Choosing the
@@ -65,10 +72,10 @@ do not prove correctness of the old global Gauss splicing algorithm.
 - `docs/gauss-code-contract.tex:164-185` fixes the overpass before giving its
   pairings. Its positive/A and negative/B traversal-compatibility table
   agrees with the reference convention.
-- `Examples/exp/Trace.lean:110-115` contains the correct conditional swap
+- `saveme/exp/Trace.lean` (archived from `Examples/exp/`) contains the correct conditional swap
   using the overpass bit. It is historical experimental code, not a reason
   to copy its surrounding implementation into the current trace core.
-- `Examples/exp/README.md:45-46` limits its fixed 01/23 A description to
+- `saveme/exp/README.md` limits its fixed 01/23 A description to
   imported codes whose port zero is the incoming overpass.
 - `book/code/r3_trace_codes.py:22-32` now uses geometric I/E tiles and
   explicitly says that an A/B adapter must account for the crossing frame.
