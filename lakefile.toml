@@ -29,9 +29,11 @@ roots = ["Neuna.FRED"]
 
 [[lean_lib]]
 name = "Tests"
+leanOptions = { weak.linter.hashCommand = false }
 
 [[lean_lib]]
 name = "Examples"
+leanOptions = { weak.linter.hashCommand = false }
 
 [[lean_exe]]
 name = "verify-expansion"

@@ -58,6 +58,10 @@ something is a defect.
 - Code that runs under `lean --run` or in runtime guards needs `meta import`.
 - In a `module` file with no imports, write `Nat`, not `ℕ`; Lean silently auto-binds `ℕ`.
 - Tests and examples use targeted `import all`. Do not export library internals to avoid it.
+- The `Tests` and `Examples` libraries disable `linter.hashCommand` in `lakefile.toml`, because
+  their `#guard` and runtime `#eval` checks are the point. Do not re-add per-file `set_option`s, and
+  do not add the option to the `Neuna` library: intentional `#`-commands there are rare enough to
+  justify the notice.
 
 ## Validate
 

@@ -18,7 +18,6 @@ These runtime checks compare every intermediate value with the existing exact
 calculator. They are finite regressions, not general rewrite-soundness proofs.
 -/
 
-set_option linter.hashCommand false
 @[expose] public section
 namespace Tests.BracketSolution
 open Neuna

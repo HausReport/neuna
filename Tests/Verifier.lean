@@ -17,7 +17,6 @@ public meta import Neuna.Verifier
 @[expose] public section
 
 -- Runtime regression commands are intentional in this test/fixture module.
-set_option linter.hashCommand false
 
 set_option maxRecDepth 100000 in
 section

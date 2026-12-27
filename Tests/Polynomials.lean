@@ -144,7 +144,6 @@ theorem cancelled_odd_exponents_allowed :
       (fun p => p.inSqrtT.terms)) = some [(0, 3)] := by decide +kernel
 
 -- Formatting is runtime-tested because dependency string conversions have opaque bodies.
-set_option linter.hashCommand false
 
 #guard (match jonesPolynomial? (unlink 2) with
   | .error _ => false

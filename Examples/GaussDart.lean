@@ -32,7 +32,6 @@ public def checkImport (D : Diagram) (vertices strands faces : ℕ) : Bool :=
     faceCount B.diagram.toMap4 == faces && wellFormedCheck (toGaussCode B.diagram)
 
 -- These executable checks use the interpreter to evaluate finite dart permutations.
-set_option linter.hashCommand false
 #guard checkImport trefoilRight 3 1 5
 #guard checkImport trefoilLeft 3 1 5
 #guard checkImport hopf 2 2 4

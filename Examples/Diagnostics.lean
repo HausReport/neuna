@@ -34,7 +34,6 @@ private def values (D : OrientedDiagram n) : Option (ℤ × String × String) :=
   return (inv.writhe, inv.bracket.format, inv.jones.format)
 
 -- Run concrete polynomial examples through Neuna's executable evaluator.
-set_option linter.hashCommand false
 
 #guard values positiveCurl == some (1, "-A^(3)", "1")
 #guard values negativeCurl == some (-1, "-A^(-3)", "1")

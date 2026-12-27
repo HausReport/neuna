@@ -105,6 +105,17 @@ def CodeWord.isClosed : CodeWord α → Bool
 /-- A word with no boundary ends and no declared state: what a link component is. -/
 def CodeWord.closedBare (xs : List α) : CodeWord α := .closed Circle.unoriented xs
 
+/-- Transform a word's payload, keeping its envelope and the circle it carries. -/
+def CodeWord.map (f : α → β) : CodeWord α → CodeWord β
+  | .arc a b xs => .arc a b (xs.map f)
+  | .closed c xs => .closed c (xs.map f)
+
+/-- Transform every word's payload, keeping each envelope and circle.
+
+Not called `Code.map`: `Code` is an abbreviation for a list, so a `map` there would take over
+`.map` by dot notation and change what `code.map CodeWord.payload` means. -/
+def Code.mapPayload (f : α → β) (code : Code α) : Code β := List.map (CodeWord.map f) code
+
 /-- A bare closed word carries exactly the payload it was given. -/
 theorem CodeWord.closedBare_payload (xs : List α) : (closedBare xs).payload = xs := rfl
 

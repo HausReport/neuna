@@ -16,7 +16,6 @@ meta import Neuna.CombinatorialMaps.Component
 
 open Neuna.KnotUniverses Neuna.CombinatorialMaps Neuna.CombinatorialMaps.Traversal
 
-set_option linter.hashCommand false
 #guard faceDegreesSorted (bicycleUniverse 1) == [1, 1, 2]
 #guard faceDegreesSorted (bicycleUniverse 2) == [2, 2, 2, 2]
 #guard faceDegreesSorted (bicycleUniverse 3) == [2, 2, 2, 3, 3]

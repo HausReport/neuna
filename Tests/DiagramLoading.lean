@@ -19,7 +19,6 @@ public meta import Neuna.Representations.Tangle.ToCode
 @[expose] public section
 
 -- These commands intentionally exercise parser and constructor execution.
-set_option linter.hashCommand false
 
 namespace Tests.DiagramLoading
 open Neuna.Clean Neuna.Representations Neuna.CombinatorialMaps

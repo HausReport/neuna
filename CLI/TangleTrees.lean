@@ -31,12 +31,6 @@ public section
 
 open Neuna.Representations Neuna.FRED
 
-/-- Preserve the envelope and decorations while transforming each word's payload. -/
-private def mapWords {α β : Type} (f : α → β) (code : Code α) : Code β :=
-  code.map fun
-    | .arc a b payload => .arc a b (payload.map f)
-    | .closed circle payload => .closed circle (payload.map f)
-
 /-- Build and render one checked catalog tangle using the existing tree and print visitors. -/
 private def renderEntry (table : Lake.Toml.Table) (name : String) (joints : Bool) :
     Except String String := do
@@ -49,10 +43,10 @@ private def renderEntry (table : Lake.Toml.Table) (name : String) (joints : Bool
   let tree := FRED (TangleTrace.root source) order
   let printTrace := fun T : TangleTrace source =>
     if joints then
-      printTraceCode (mapWords (fun j => { j with crossing := originalLabel j.crossing })
+      printTraceCode (Code.mapPayload (fun j => { j with crossing := originalLabel j.crossing })
         T.toTraceCode)
     else
-      printTangleCode (mapWords (relabelEncounter originalLabel)
+      printTangleCode (Code.mapPayload (relabelEncounter originalLabel)
         (T.toGaussCode (fun _ => true)))
   let lines := FRED.visitNodes (fun nd => printTrace nd.trace) tree
   return s!"== {name} ({n} crossings, {tree.size} traces) ==\n" ++

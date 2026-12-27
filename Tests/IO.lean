@@ -21,7 +21,6 @@ public meta import Examples.SmoothingExpansionExamples
 @[expose] public section
 
 -- Runtime regression commands are intentional in this test/fixture module.
-set_option linter.hashCommand false
 
 namespace Tests.IO
 open Neuna

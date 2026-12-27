@@ -12,8 +12,6 @@ meta import Neuna.KnotUniverses.Universes
 
 open Neuna.KnotUniverses Neuna.CombinatorialMaps
 
-set_option linter.hashCommand false
-
 #guard levelStats [figureEight] == (1, 2, true)
 #guard levelStats (nextLevel [figureEight]) == (3, 9, true)
 #guard levelStats (nextLevel (nextLevel [figureEight])) == (7, 54, true)
