@@ -84,7 +84,20 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
 - The tangle `sense` rule is the *fixed* 0/2 crossing sum, not the assignment's sign; deliberately
   so (it is what reproduces the R1 table). See `2026-12-25.md`.
 
+## Checkerboards
+- Canonical: `CombinatorialMaps/Checkerboard.lean` — `Map4` carrier, `C2 M = Face M → ZMod 2`,
+  `Map4.Checkerboard` bundle, `blackEven` (sectors at ports 0/2 black), `Map4.checkerboard?`
+  (search returning `C2 M`, with `_valid` and `_none_iff`). The black smoothing is `adjacentB`
+  iff `blackEven` — still prose, no region model.
+- `FiniteCheckerboard.lean` = the same predicate on `RotationMap` with `Bool`, for capped tangles;
+  `isCheckerboard_toRotationMap_iff` is the bridge. `Representations/Tangle/Checkerboard.lean` is
+  relative (boundary) and unreferenced.
+- `planning/checkerboard.md` holds the survey and the open decisions.
+
 ## Lakefile and linters
+- The `Neuna` library needs `globs = ["Neuna", "Neuna.+"]`; without it only modules reached from
+  the `Neuna` root are built and unreferenced ones rot silently. Lake hashes content, so `touch`
+  does not trigger a rebuild.
 - Five demos are `[[lean_exe]]`s in `defaultTargets` (`fred-demo`, `load-diagram`, `tangle-trees`,
   `diagnostics-demo`, `bracket-solution-demo`); a launcher outside `defaultTargets` rots silently.
 - `weak.linter.mathlibStandardSet` already enables `linter.missingDocs`: never write
