@@ -104,20 +104,23 @@ knot each time the catalog is read.
 `OrientedDiagram.summary` and `Tangle.summary` are the one-line dimension reports a loader's
 caller usually wants; they read the constructed model. A smoothing tree over a loaded source is
 rendered by `Neuna.FRED.Visitors` — `reportLink`, `reportTangle`, `reportLinkCodes`,
-`reportTangleCodes` — so a client never folds over a tree or formats a node itself.
+`reportTangleCodes`, `reportTangleTurns` — so a client never folds over a tree or formats a node
+itself.
 
-Run the concrete consumers from the checkout:
+Run the concrete consumers from the checkout, after `lake build`:
 
 ```sh
-lake env lean --run CLI/LoadDiagram.lean knot 3at_1
-lake env lean --run CLI/LoadDiagram.lean tangle arc_and_circle
-lake env lean --run CLI/FREDDemo.lean omega_3a_left
+lake exe load-diagram knot 3at_1
+lake exe load-diagram tangle arc_and_circle
+lake exe fred-demo omega_3a_left
+lake exe tangle-trees omega_3a_left
 ```
 
 `LoadDiagram` reports dimensions read from the constructed models; `FREDDemo` prints the smoothing
-tree and then the code at each of its nodes, for the named tangles. Exit codes are 0 for success,
-1 for load/validation failure and 2 for command-line usage errors. Both files are thin clients:
-they name entries, print strings the library returned, and choose an exit code.
+tree with its partial-trace counts and then the free circles' turns; `TangleTrees` prints the code
+at each node, relabelled to the catalog's own crossing labels. All four are thin clients: they name
+entries, print strings the library returned, and choose an exit code — 0 for success and 1 for a
+load or validation failure, plus 2 in `LoadDiagram` and `VerifyExpansion` for a usage error.
 Pure regressions live in `Tests/DiagramLoading.lean`, including kernel checks
 of the edge wiring and boundary arrows on a crossing-free arc and its reverse,
 and runtime checks that the shipped catalogs exist and load by name.

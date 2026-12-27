@@ -175,10 +175,10 @@ lake exe fred-demo
 lake exe fred-demo omega_1a_left omega_1a_right
 ```
 
-It prints one line per node of each tangle's tree, with the counts and free-circle
-directions of that partial trace.
+It prints one line per node of each tangle's tree, with the counts of that partial trace and
+its free circles, then one block per node listing each free circle's visits and turn signs.
 
-Three smaller launchers print what they are given and nothing else:
+Four smaller launchers print what they are given and nothing else:
 
 ```bash
 lake exe load-diagram knot 3at_1
