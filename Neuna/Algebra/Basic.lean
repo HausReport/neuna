@@ -40,10 +40,16 @@ infixl:70 " ⋆ " => SmoothingAlgebra.star
 
 variable {X : Type*} [SmoothingAlgebra X]
 
+/-- The medial identity at a particular quadruple
+of elements of a smoothing algebra. -/
+def MedialAt (a b c d : X) : Prop :=
+  (a ⋆ b) ⋆ (c ⋆ d) =
+  (a ⋆ c) ⋆ (b ⋆ d)
+
+/-- A smoothing algebra is medial if the medial
+identity holds at every quadruple. -/
 def Medial (X : Type*) [SmoothingAlgebra X] : Prop :=
-  ∀ a b c d : X,
-    (a ⋆ b) ⋆ (c ⋆ d) =
-    (a ⋆ c) ⋆ (b ⋆ d)
+  ∀ a b c d : X, MedialAt a b c d
 
 def Quasigroup (X : Type*) [SmoothingAlgebra X] : Prop :=
   (∀ a b : X, ∃!  x : X, a ⋆ x = b) ∧
