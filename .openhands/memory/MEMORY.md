@@ -84,6 +84,21 @@ Index of durable facts. Working detail lives in the daily logs (`YYYY-MM-DD.md`)
 - The tangle `sense` rule is the *fixed* 0/2 crossing sum, not the assignment's sign; deliberately
   so (it is what reproduces the R1 table). See `2026-12-25.md`.
 
+## Lakefile and linters
+- Five demos are `[[lean_exe]]`s in `defaultTargets` (`fred-demo`, `load-diagram`, `tangle-trees`,
+  `diagnostics-demo`, `bracket-solution-demo`); a launcher outside `defaultTargets` rots silently.
+- `weak.linter.mathlibStandardSet` already enables `linter.missingDocs`: never write
+  `set_option linter.missingDocs true` in a file. `linter.hashCommand` is off for the `Tests` and
+  `Examples` libraries via `weak.linter.hashCommand = false` (bare option names are rejected in a
+  library `-D`; `weak.` is the conditional form).
+- Naming a def `Code.map` is a trap: `Code` is an abbrev for a list, so `.map` on a code starts
+  resolving to it. Use `Code.mapPayload` (`CodeWord.map` is fine).
+
+## Reports
+- `Neuna/FRED/Visitors/Print.lean` owns every report: `reportLink`/`reportTangle`,
+  `...Codes`, `reportTangleTurns`. All take `overChoice` and `order`, so a client never builds a
+  tree or formats a node.
+
 ## Codes
 - Bracket rule (user ruling): outer brackets are the code, inner ones the components, ALWAYS —
   a knot is `[[O1+…]]`, never `[O1+…]`. `printCode`, `printTangleCode` and the FRED print visitor
