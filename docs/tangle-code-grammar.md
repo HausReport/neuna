@@ -6,7 +6,7 @@ and one binding remain, listed in §10.
 
 Companion documents: `docs/tangles.md` (conventions the model and the book share),
 `book/code/r3_trace_codes.py` (the trace notation, and 32 golden traces to test
-against), `Neuna/Representations/TODO.md` (what is outstanding).
+against), `planning/todo-representations.md` (what is outstanding).
 
 ## 0. Layers
 
@@ -255,7 +255,7 @@ strand* but not which port it enters, so the sign is the one local bit the cross
 supplies beyond strand data.  It is data in the code, not a quantity derived from an
 arbitrary port convention.  The source-level statement `sign v = f (over v, incoming v)`
 is a different claim at a different layer, about darts the code does not carry.  Both
-can be true; `Neuna/Representations/TODO.md` records the source-level one as unproved.
+can be true; `planning/todo-representations.md` records the source-level one as unproved.
 
 ## 7. Boundary layout
 

@@ -31,8 +31,6 @@ cannot reconstruct information already lost upstream. Pure conversions return
 exercise these operations without constituting general serialization proofs.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Bracket

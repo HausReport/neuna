@@ -21,8 +21,6 @@ mapping preserve the specified mathematical value. They are algebraic refinement
 results, independent of smoothing correctness or geometric knot invariance.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Algebra

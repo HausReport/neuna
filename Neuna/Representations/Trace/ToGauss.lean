@@ -57,8 +57,6 @@ The walk is not proved to visit every visit once, nor is the printed code proved
 concrete nodes, including that a complete state's code has no encounters left.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Representations

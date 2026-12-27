@@ -31,8 +31,6 @@ three arguments exposed, for a caller pointing at another catalog. Errors are va
 prints, and a name the catalog does not have is reported with what the catalog does have.
 -/
 
-set_option linter.missingDocs true
-
 public section
 namespace Neuna.IO.DiagramCatalog
 

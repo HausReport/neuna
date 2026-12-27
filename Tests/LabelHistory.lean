@@ -18,8 +18,6 @@ proofs in `Neuna.Representations.LabelHistory`; they do not implement insertion 
 an external allocation history.
 -/
 
-set_option linter.missingDocs true
-
 public section
 
 namespace Tests.LabelHistory

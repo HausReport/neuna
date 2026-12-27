@@ -22,8 +22,6 @@ collection are separate operations. This pedagogical syntax carries no claim of
 formal rewrite soundness or geometric knot invariance.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Bracket

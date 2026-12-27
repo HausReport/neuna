@@ -22,9 +22,9 @@ the perfect three-crossing tree with exactly one collision-free leaf. The tree f
 evaluated by the interpreter, like the other runtime checks, because kernel reduction of the
 component counts is what makes the link-trace regression suite expensive.
 
-Nothing here proves the imported source agrees node-for-node with the hand-written trefoil fixture
-in `Tests/LinkTrace/Trefoil`: their canonical port assignments differ by the global `A`/`B`
-exchange, so the comparison is a relabelling statement, not an identity.
+Nothing here compares the imported source with the Python harness's partial traces: these checks
+are the catalog's own, and reproducing a hand-written fixture node for node would first have to
+agree with it on the over ports, which is what fixes `A` and `B` at each crossing.
 -/
 
 public section

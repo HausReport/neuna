@@ -49,8 +49,6 @@ count, or that parsing the printed code returns the same code. Those are the nat
 and they are checked on concrete states in `Tests/FRED.lean`; the general statements are open.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Representations

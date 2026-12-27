@@ -57,7 +57,7 @@ do not prove correctness of the old global Gauss splicing algorithm.
    the over assignment at each crossing. Facts about the resulting port
    pairings may remain true while their A/B descriptions are wrong.
 
-4. **Historical TODO.** `Neuna/Representations/TODO.md:43-48` describes the
+4. **Historical TODO.** `planning/todo-representations.md` describes the
    curl-letter discrepancy as an unresolved house convention. The overpass
    table resolves which geometric operation is A/B; it is not an arbitrary
    global interchange of the letters.

@@ -17,8 +17,6 @@ not a geometric classification or separation theorem for arbitrary diagrams.
 The general Gauss-code model does not depend on this named family.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna

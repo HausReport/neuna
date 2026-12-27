@@ -28,8 +28,6 @@ on an oriented diagram, `Metrics.crossingSignInt` reads the same value as a numb
 but no stored signs, which is why they read the sign here instead of keeping a copy of the rule.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Representations

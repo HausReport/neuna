@@ -22,8 +22,6 @@ not prove geometric R1/R2/R3 invariance or supply a planar-realizability test.
 The documented positive curl has bracket `-A^3` and normalizes to one.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Metrics

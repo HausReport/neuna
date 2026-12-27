@@ -15,9 +15,9 @@ meta import Neuna.FRED.Visitors.Print
 
 Run from the repository root:
 
-    lake env lean --run CLI/TangleTrees.lean
-    lake env lean --run CLI/TangleTrees.lean --joints
-    lake env lean --run CLI/TangleTrees.lean Neuna/data/Tangles.toml omega_3a_left omega_3a_right
+    lake exe tangle-trees
+    lake exe tangle-trees --joints
+    lake exe tangle-trees Neuna/data/Tangles.toml omega_3a_left omega_3a_right
 
 Default entries are omega_3a_left and omega_3a_right in the catalog's [tangles] table.
 Each entry is parsed into a disk-checked Tangle; its FRED tree is built once. The existing

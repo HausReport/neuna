@@ -27,8 +27,6 @@ outputs. Concrete regressions live in `Examples`; general structural preservatio
 endpoint/geometric correctness, and polynomial invariance remain unproved here.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Bracket

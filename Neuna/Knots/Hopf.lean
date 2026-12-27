@@ -17,8 +17,6 @@ planar embedding or prove a geometric link classification. Import this module wh
 code is needed, rather than coupling the general model to it.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna

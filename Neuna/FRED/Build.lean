@@ -44,8 +44,6 @@ adds no information to `path`. That identification is not proved here; it needs
 a fold over `String.toList`.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna

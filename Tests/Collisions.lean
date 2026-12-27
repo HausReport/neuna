@@ -44,8 +44,6 @@ The words are checked against the *printed* code, so the test also pins the rend
 is checked on every string the suite produces, which is what makes a rendered code a code.
 -/
 
-set_option linter.missingDocs true
-
 open Neuna Neuna.Representations Neuna.Clean
 
 @[expose] public section

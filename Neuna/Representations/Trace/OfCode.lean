@@ -28,17 +28,14 @@ notions coincide, so callers can prove success from `WellFormed` instead of comp
 The source carries no over/under field: the importer puts the overpass on ports 0 and 2, so the
 per-encounter over/under information lives in the code and in the port assignment.
 
-## Convention: `A` and `B` are a global choice
+## Convention: the imported over assignment
 
-The importer's canonical port assignment is not the one the hand-written trefoil fixture
-(`Tests/LinkTrace/Trefoil`) uses. On the right trefoil, every node of the imported tree agrees with
-that fixture's expectations after exchanging `A` and `B` at every crossing: 14 of the 15 nodes are
-comparable, and the node the fixture omits is the collision-free state. So the two trees are
-related by the same global colour swap that `docs/tangles.md` records for channel markers, not by
-an identity, and comparing an imported tree against that fixture means exchanging `A` and `B`.
+The importer puts every overpass on ports `0` and `2`. That fixes `Tangle.importedOverChoice` —
+which port of each crossing is over — so `A` and `B` at an imported crossing are read off its over
+strand, not chosen by a global letter convention. A tree built on another source can therefore be
+compared with an imported one only after the two agree on their over ports; the letters alone do
+not identify a smoothing.
 -/
-
-set_option linter.missingDocs true
 
 @[expose] public section
 

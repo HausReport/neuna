@@ -8,7 +8,17 @@ module
 public import Neuna.IO.DiagramCatalog
 meta import Neuna.IO.DiagramCatalog
 
-/-! Runnable catalog consumer: the report is read from the constructed dart model, not from the code. -/
+/-!
+# Catalog dimensions
+
+Run from the repository root, after a build:
+
+    lake exe load-diagram knot 3at_1
+    lake exe load-diagram tangle omega_3a_left
+
+The report is read from the constructed dart model, not from the code. Every name is an entry of the
+library's catalog; `Neuna.IO.DiagramCatalog` does the reading.
+-/
 
 public section
 

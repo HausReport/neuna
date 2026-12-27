@@ -24,8 +24,6 @@ invariance theorem is asserted, and a sign change under mirroring is not by itse
 separation of knot types.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Metrics

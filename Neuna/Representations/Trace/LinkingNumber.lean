@@ -20,8 +20,6 @@ There is no class here. The number belongs to the link, so a trace reads it off 
 tangle has no linking number to report: a caller that wants zero in that case writes zero.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Representations

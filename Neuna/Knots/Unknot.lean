@@ -17,8 +17,6 @@ in `Tests.Knots`. The representation and general algorithms live in
 `Neuna.Representations.GaussCode`, which does not depend on this catalog entry.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna

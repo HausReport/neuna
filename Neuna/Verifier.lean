@@ -32,8 +32,6 @@ does not invoke Python, serialize data, spawn subprocesses, or access files; onl
 `verifyFile` adds a read effect, and explicit encoders produce diagnostics.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna

@@ -17,8 +17,6 @@ general cyclic-invariance theorem. General preservation proofs belong to
 `Neuna.Representations.GaussCode`; named knot codes belong to `Neuna.Knots`.
 -/
 
-set_option linter.missingDocs true
-
 public section
 
 namespace Tests.GaussCode

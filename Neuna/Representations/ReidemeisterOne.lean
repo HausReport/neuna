@@ -25,8 +25,6 @@ and exact component/encounter/crossing counts. There is no geometric isotopy
 formalization or bracket-polynomial invariance theorem in this module.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Representations

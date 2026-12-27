@@ -33,8 +33,6 @@ cannot recover token spelling or keys already collapsed upstream. Native JSON
 operations have runtime guards, not universal formal parser/serialization proofs.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Representations

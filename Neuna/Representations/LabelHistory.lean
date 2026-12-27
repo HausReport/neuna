@@ -22,8 +22,6 @@ They do not authenticate past allocations, implement R1 insertion, or establish
 any geometric correctness claim.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Representations

@@ -31,8 +31,6 @@ fuel and leaf condition are `Neuna.FRED.Fuel`'s, and the validity argument is
 `Neuna.FRED.buildAux_fold_of_decreasing`; this module only supplies the split and the counts.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.FRED.Tangle

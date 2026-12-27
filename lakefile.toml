@@ -2,7 +2,8 @@ name = "neuna"
 version = "0.1.0"
 license = "MIT"
 keywords = ["math", "knot-theory", "formal-verification"]
-defaultTargets = ["Neuna", "FRED", "verify-expansion", "fred-demo", "Examples"]
+defaultTargets = ["Neuna", "FRED", "verify-expansion", "fred-demo", "load-diagram",
+  "tangle-trees", "diagnostics-demo", "bracket-solution-demo", "Examples"]
 testDriver = "Tests"
 
 [leanOptions]
@@ -39,6 +40,22 @@ root = "CLI.VerifyExpansion"
 [[lean_exe]]
 name = "fred-demo"
 root = "CLI.FREDDemo"
+
+[[lean_exe]]
+name = "load-diagram"
+root = "CLI.LoadDiagram"
+
+[[lean_exe]]
+name = "tangle-trees"
+root = "CLI.TangleTrees"
+
+[[lean_exe]]
+name = "diagnostics-demo"
+root = "CLI.DiagnosticsDemo"
+
+[[lean_exe]]
+name = "bracket-solution-demo"
+root = "CLI.BracketSolutionDemo"
 
 [[lean_exe]]
 name = "book"

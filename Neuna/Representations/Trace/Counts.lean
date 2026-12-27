@@ -61,8 +61,6 @@ is a property of the *state*, not of the diagram: the root has none, because no 
 yet.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Representations

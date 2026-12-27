@@ -8,6 +8,7 @@ module
 public import Neuna.FRED.Link
 public import Neuna.FRED.Tangle
 public import Neuna.FRED.Visitors.Basic
+public import Neuna.Representations.Tangle.Closed
 public import Neuna.Representations.Tangle.OfCode
 public import Neuna.Representations.Trace.ToGauss
 public import Neuna.Representations.Trace.ToMark
@@ -31,8 +32,6 @@ Marked codes are what the reports print, because a count alone does not say *whi
 the collision. A Gauss code (`toGaussCode`) reports a collision as a bare `?`, which cannot
 distinguish two colliding strands from one that collided twice.
 -/
-
-set_option linter.missingDocs true
 
 @[expose] public section
 
@@ -119,6 +118,38 @@ def observeTangle {n m : Nat} {S : Tangle n m}
     (fun nd => observationLine nd.address
       (choiceString nd.trace.overChoice nd.trace.choice) nd.statistics) t)
 
+/-- What one node contributes about its free circles: where it sits, which crossings it resolved,
+and each circle's visits with their turn signs and crossing labels.
+
+The walk of each created circle is read as it stands -- one step per joint, so two joints at the
+same crossing stay two entries -- and nothing is recomputed: no turn is summed and no sense is
+read. A source circle with no darts has an empty turn list. -/
+def circleTurnLine {n m : Nat} {S : Tangle n m}
+    (nd : SmoothingNode (TangleTrace S) Obs) : String :=
+  let T := nd.trace
+  let choices := (choiceString T.overChoice T.choice).toList.zipIdx |>.map
+    (fun (choice, index) => s!"{index}:{choice}")
+  let heading := s!"{label nd.address} choices=[{String.intercalate ", " choices}]"
+  let representatives := (tangleFreeCircleComponents T).image TangleTrace.componentStart
+  let starts := (TangleTrace.dartsOf n).filter fun d => decide (some d ∈ representatives)
+  let created := starts.zipIdx |>.map fun (start, index) =>
+    let visits := T.orbitVisits start (4 * n) start
+    let turns := visits.map fun d =>
+      (d.1.val, TangleTrace.turnSign (fun e => S.incoming (.inl e)) T.localPairing d)
+    s!"{heading} circle={index} start=({start.1.val},{start.2.val}) " ++
+      s!"turns={reprStr turns} collisions={(T.walkWord visits).length}"
+  let original := (List.finRange S.freeCircles).map fun i =>
+    s!"{heading} source-circle={i.val} turns=[] " ++
+      s!"collisions={(S.circles.get i).sense.collisionCount}"
+  let rows := created ++ original
+  if rows.isEmpty then s!"{heading} free-circles=0"
+  else String.intercalate ("\n" ++ indent nd.address.row) rows
+
+/-- One block per node of a tangle tree: the circles the node created, then its source circles. -/
+def observeTangleTurns {n m : Nat} {S : Tangle n m}
+    (t : Tree (SmoothingNode (TangleTrace S) Obs)) : String :=
+  renderFrom 0 (FRED.visitNodes circleTurnLine t)
+
 /-- The heading of a report: its title, what the source is, and the tree's shape counts. -/
 def heading {α : Type} (title source : String) (t : Tree α) : String :=
   "== " ++ title ++ " (" ++ source ++ ", " ++ toString t.size ++ " nodes, "
@@ -154,5 +185,16 @@ def reportTangleCodes {n m : Nat} (title : String) (S : Tangle n m)
     (order : List Nat := List.range n) : String :=
   "== " ++ title ++ " (codes) ==\n"
     ++ printTangleCodes (FRED (TangleTrace.root S overChoice) order)
+
+/-- A titled report of the free circles of a tangle's smoothing tree, root first: which circles
+each node created and how each of their visits turns. The over assignment and the crossing priority
+are arguments for the same reason they are in `reportTangle`: they decide the tree's shape. -/
+def reportTangleTurns {n m : Nat} (title : String) (S : Tangle n m)
+    (overChoice : Fin n → Bool := Tangle.importedOverChoice)
+    (order : List Nat := List.range n) : String :=
+  let t := FRED (TangleTrace.root S overChoice) order
+  heading title
+      (toString n ++ " crossings, " ++ toString m ++ " boundary arcs, free-circle turns") t
+    ++ observeTangleTurns t ++ "\n"
 
 end Neuna.FRED.Visitors

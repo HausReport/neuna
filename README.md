@@ -178,11 +178,13 @@ lake exe fred-demo omega_1a_left omega_1a_right
 It prints one line per node of each tangle's tree, with the counts and free-circle
 directions of that partial trace.
 
-Two smaller launchers print what they are given and nothing else:
+Three smaller launchers print what they are given and nothing else:
 
 ```bash
-lake env lean --run CLI/DiagnosticsDemo.lean
-lake env lean --run CLI/BracketSolutionDemo.lean
+lake exe load-diagram knot 3at_1
+lake exe tangle-trees
+lake exe diagnostics-demo
+lake exe bracket-solution-demo
 ```
 
 ## Scope and limitations

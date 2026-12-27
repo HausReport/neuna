@@ -20,8 +20,6 @@ what lets `Neuna.FRED.buildAux_fold_of_decreasing` conclude that every leaf of a
 fully smoothed.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.FRED.Fuel

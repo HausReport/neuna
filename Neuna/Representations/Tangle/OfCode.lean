@@ -27,8 +27,6 @@ rejected explicitly instead of silently losing them. Crossing labels are importe
 order and become `Fin n` vertices; original external numbers are presentation coordinates.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 namespace Neuna.Internal.TangleImport
 

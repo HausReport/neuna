@@ -64,8 +64,6 @@ after some start position and renaming -- a decision about signed words, not abo
 and no claim about planar realization.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Representations

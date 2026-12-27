@@ -41,8 +41,6 @@ choice a trace holds and which counts a link node reports. The root of the tree 
 the fully smoothed state at the other.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.FRED.Link

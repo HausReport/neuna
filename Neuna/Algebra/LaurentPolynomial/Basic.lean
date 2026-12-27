@@ -20,8 +20,6 @@ Import `Neuna.Algebra.LaurentPolynomial.Mathlib` for the noncomputable interpret
 arithmetic-refinement theorems, or `Neuna.Algebra.LaurentPolynomial` for both layers.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Algebra

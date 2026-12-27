@@ -37,8 +37,6 @@ Nothing here encodes the list as a number: the result is the statistics themselv
 can be read off directly.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.FRED

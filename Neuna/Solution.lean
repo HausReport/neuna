@@ -17,8 +17,6 @@ renderer escapes table separators and keeps each logical row on one source line.
 These are presentation records, not Lean equality proofs or proof certificates.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna

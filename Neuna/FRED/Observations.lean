@@ -15,8 +15,6 @@ numbers without recomputing anything. A node therefore stores everything the sta
 reports; no visitor derives a count of its own.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.FRED

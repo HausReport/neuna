@@ -20,8 +20,6 @@ code or a traversal presentation. Crossing count is packaged because it is deter
 Euler equality using the executable graph search. Neither function records circle nesting.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 namespace Neuna.Clean.OrientedDiagram
 

@@ -6,14 +6,13 @@ Authors: T.J. Willis
 module
 
 public import Examples.Diagnostics
-meta import Examples.Diagnostics
 
 /-!
 # Diagnostics demo
 
 Run from the repository root, after a build:
 
-    lake env lean --run CLI/DiagnosticsDemo.lean
+    lake exe diagnostics-demo
 
 Reads every catalog entry once and prints the diagnostics the library derives from its code. The
 work is in `Neuna` and `Examples.Diagnostics`; this file loops and prints.

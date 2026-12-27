@@ -29,8 +29,6 @@ structural. `countBelowRoot_add_one` states the relation exactly.
 visitor reading and the shape reading are proved to be the same count.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.FRED.Visitors

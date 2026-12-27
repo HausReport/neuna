@@ -26,8 +26,6 @@ They are teaching records, not machine-verified proofs of rewrite soundness or
 geometric invariance. Markdown presentation is separate from trace generation.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Bracket

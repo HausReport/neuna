@@ -23,8 +23,6 @@ smoothing algorithm, schedule independence, and geometric invariance are separat
 mathematical questions, not established by this evaluator.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Metrics

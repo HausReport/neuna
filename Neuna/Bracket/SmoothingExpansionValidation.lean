@@ -21,8 +21,6 @@ particular, a structurally admissible incorrect terminal state can pass. Use the
 trusted verifier to establish agreement with a computed reference.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Bracket

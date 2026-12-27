@@ -5,20 +5,18 @@ Authors: T.J. Willis
 -/
 module
 
-public import Neuna
 public import Neuna.Bracket.BracketSolution
-meta import Neuna
-meta import Neuna.Bracket.BracketSolution
+public import Neuna.Knots
 
 /-!
 # Bracket solution demo
 
 Run from the repository root, after a build:
 
-    lake env lean --run CLI/BracketSolutionDemo.lean
+    lake exe bracket-solution-demo
 
-Prints the pedagogical bracket solution of `Neuna.trefoilRight` as Markdown. The solution is built by
-`Neuna.Bracket.bracketSolution?`; this file prints it and nothing else.
+Prints the pedagogical bracket solution of `Neuna.trefoilRight` as Markdown. The solution is built
+by `Neuna.Bracket.bracketSolution?`; this file prints it and nothing else.
 -/
 
 public section

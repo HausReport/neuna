@@ -22,8 +22,6 @@ classification. General normalization and mirror operations remain in
 Concrete regression tests live in `Tests.Knots`.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna

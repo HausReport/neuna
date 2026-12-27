@@ -27,8 +27,6 @@ are checked in `Examples`; there is no universal expansion-correctness theorem,
 proof of geometric smoothing, or bracket-invariance result in this module.
 -/
 
-set_option linter.missingDocs true
-
 @[expose] public section
 
 namespace Neuna.Bracket
