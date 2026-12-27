@@ -15,6 +15,10 @@ Search enumerates 2^f assignments for f face orbits in a supplied dart ordering,
 not 2^d assignments to darts. Completeness requires that ordering to cover every
 dart. This finite procedure targets small examples; a polynomial-time algorithm
 and a general planar-existence theorem are not asserted by these definitions.
+
+`Bool` is a search vehicle here, not a second notion of checkerboard: on a `Map4` this predicate
+is the `ZMod 2` one of `Neuna.CombinatorialMaps.Checkerboard` read through `false ↦ 0`,
+`true ↦ 1` (`isCheckerboard_toRotationMap_iff`).
 -/
 
 @[expose] public section
@@ -39,7 +43,7 @@ theorem exists_agree (xs : List A) (target : A → Bool) :
     refine ⟨Function.update c a (target a), ?_, ?_⟩
     · apply List.mem_flatMap.mpr
       refine ⟨c, hc, ?_⟩
-      cases h : target a <;> simp [h]
+      cases target a <;> simp
     · intro x hx
       by_cases h : x = a
       · subst x; simp
@@ -107,7 +111,7 @@ theorem checkerboard_none_iff (M : RotationMap D) (darts : List D) (hd : ∀ d, 
 theorem checkerboard_complement (M : RotationMap D) {c : M.Face → Bool}
     (hc : M.IsCheckerboard c) : M.IsCheckerboard (fun f => !c f) := by
   intro d
-  change !c (M.faceIndex (M.edge d)) = !!c (M.faceIndex d)
+  change (!c (M.faceIndex (M.edge d))) = !(!c (M.faceIndex d))
   rw [hc d]
 
 end RotationMap

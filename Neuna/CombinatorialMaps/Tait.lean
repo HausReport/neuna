@@ -25,25 +25,6 @@ namespace Neuna.CombinatorialMaps
 
 variable {n : ℕ} (M : Map4 n) (c : Face M → ZMod 2)
 
-/-- Face color changes on rotating one port, under a checkerboard coloring. -/
-theorem checkerboard_color_rotate (hc : IsCheckerboard M c) (d : Dart n) :
-    c (faceIndex M (rotate d)) = 1 - c (faceIndex M d) := by
-  rw [faceIndex_rotate]
-  have h := hc d
-  linear_combination h
-
-/-- Two successive rotations are the original opposite-port involution. -/
-theorem rotate_rotate (d : Dart n) : rotate (rotate d) = opposite d := by
-  rcases d with ⟨v, p⟩
-  simp only [rotate, opposite, Prod.mk.injEq, true_and]
-  ring
-
-/-- Opposite face corners have the same color, including repeated faces. -/
-theorem checkerboard_color_opposite (hc : IsCheckerboard M c) (d : Dart n) :
-    c (faceIndex M (opposite d)) = c (faceIndex M d) := by
-  rw [← rotate_rotate, checkerboard_color_rotate M c hc, checkerboard_color_rotate M c hc]
-  ring
-
 /-- Sector colors alternate in their original port-indexed order. -/
 theorem Map4.sectorFaces_color_next (hc : IsCheckerboard M c) (v : Fin n) (p : ZMod 4) :
     c (M.sectorFaces v (p + 1)) = 1 - c (M.sectorFaces v p) := by

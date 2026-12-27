@@ -21,6 +21,7 @@ public import Tests.FiniteFixtures
 
 public import Tests.RotationMap
 
+public import Tests.Checkerboard
 public import Tests.Tait
 public import Tests.LinkTrace
 public import Tests.Tangle

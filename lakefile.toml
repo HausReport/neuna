@@ -22,6 +22,7 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "Neuna"
+globs = ["Neuna", "Neuna.+"]
 
 [[lean_lib]]
 name = "FRED"

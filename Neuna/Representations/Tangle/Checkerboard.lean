@@ -29,7 +29,7 @@ variable {n m : ℕ}
 /-- Canonical original dart ordering: crossing-major ports, then CCW boundary indices. -/
 def originalDarts (n m : ℕ) : List (TangleDart n m) :=
   (List.finRange n).flatMap (fun v =>
-    (List.finRange 4).map (fun p => Sum.inl (v, p))) ++
+    (List.finRange 4).map (fun p => Sum.inl (v, (p.val : ZMod 4)))) ++
       (List.finRange (2 * m)).map Sum.inr
 
 /-- The canonical ordering includes every original incidence. -/
@@ -37,8 +37,9 @@ theorem mem_original_darts (d : TangleDart n m) : d ∈ originalDarts n m := by
   cases d with
   | inl d =>
     apply List.mem_append_left
-    apply List.mem_flatMap.mpr
-    exact ⟨d.1, by simp, List.mem_map.mpr ⟨d.2, by simp, rfl⟩⟩
+    refine List.mem_flatMap.mpr ⟨d.1, by simp, ?_⟩
+    refine List.mem_map.mpr ⟨⟨d.2.val, ZMod.val_lt d.2⟩, by simp, ?_⟩
+    simp
   | inr b =>
     apply List.mem_append_right
     exact List.mem_map.mpr ⟨b, by simp, rfl⟩
@@ -62,7 +63,7 @@ theorem lift_coloring_original (M : TangleMap n m) (R : Equiv.Perm (Dart n))
     liftColoring M R c (original d) = c ((cap M R).faceIndex d) := by
   have hm : (cap M R).faceOf d ∈ (cap M R).faces :=
     Finset.mem_image_of_mem _ (Finset.mem_univ d)
-  simp only [liftColoring, original, faceProjection, dif_pos hm]
+  simp only [liftColoring, original, faceProjection, dite_eq_left hm]
   rfl
 
 /-- Capped checkerboards induce valid relative checkerboards on augmented boundary walks. -/
