@@ -741,4 +741,76 @@ theorem regionOfFace_smooth_eq_iff_affected
   rw [(T.smooth v s h).regionOfFace_eq_iff_regionEquiv hA]
   exact T.regionEquiv_smooth_first_iff_affected v s h F
 
+/-- Removing the merged region after smoothing gives
+exactly the same partition as removing both selected
+regions before smoothing. -/
+theorem regions_erase_smooth
+    (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
+    (h : T.choice v = none) :
+    (T.smooth v s h).regions.erase
+      ((T.smooth v s h).regionOfFace
+        (S.smoothingFacePair v s).1) =
+    (T.regions.erase
+      (T.regionOfFace (S.smoothingFacePair v s).1)).erase
+      (T.regionOfFace (S.smoothingFacePair v s).2) := by
+  obtain ⟨hA, hB⟩ := smoothingFacePair_mem_originalFaces S v s
+  ext R
+  simp only [Finset.mem_erase, regions, Finset.mem_image]
+  constructor
+  · rintro ⟨hne, F, hF, rfl⟩
+    have hu : ¬ T.Affected v s F := by
+      intro ha
+      exact hne
+        ((T.regionOfFace_smooth_eq_iff_affected v s h F).mpr ha)
+    rw [T.regionOfFace_smooth_eq_of_not_affected v s h hu]
+    refine ⟨?_, ?_, F, hF, rfl⟩
+    · intro heq
+      exact hu (Or.inr
+        ((T.regionOfFace_eq_iff_regionEquiv hB).mp heq))
+    · intro heq
+      exact hu (Or.inl
+        ((T.regionOfFace_eq_iff_regionEquiv hA).mp heq))
+  · rintro ⟨hneB, hneA, F, hF, rfl⟩
+    have hu : ¬ T.Affected v s F := by
+      rintro (ha | hb)
+      · exact hneA (T.regionOfFace_eq_of_regionEquiv ha)
+      · exact hneB (T.regionOfFace_eq_of_regionEquiv hb)
+    have he :=
+      T.regionOfFace_smooth_eq_of_not_affected v s h hu
+    refine ⟨?_, F, hF, he⟩
+    rw [← he]
+    intro heq
+    exact hu
+      ((T.regionOfFace_smooth_eq_iff_affected v s h F).mp heq)
+
+/-- Smoothing two previously inequivalent faces
+decreases the number of regions by exactly one. -/
+theorem regionCount_smooth_add_one_of_not_equiv
+    (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
+    (h : T.choice v = none)
+    (hp : ¬ T.RegionEquiv
+      (S.smoothingFacePair v s).1
+      (S.smoothingFacePair v s).2) :
+    (T.smooth v s h).regionCount + 1 = T.regionCount := by
+  obtain ⟨hA, hB⟩ := smoothingFacePair_mem_originalFaces S v s
+  have hRA := T.regionOfFace_mem_regions hA
+  have hRB := T.regionOfFace_mem_regions hB
+  have hRC := (T.smooth v s h).regionOfFace_mem_regions hA
+  have hne :
+      T.regionOfFace (S.smoothingFacePair v s).2 ≠
+      T.regionOfFace (S.smoothingFacePair v s).1 := by
+    intro heq
+    exact hp ((T.regionOfFace_eq_iff_regionEquiv hB).mp heq.symm)
+  have hRB' := Finset.mem_erase.mpr ⟨hne, hRB⟩
+  have h₁ := Finset.card_erase_add_one hRA
+  have h₂ := Finset.card_erase_add_one hRB'
+  have h₃ := Finset.card_erase_add_one hRC
+  rw [T.regions_erase_smooth v s h] at h₃
+  unfold regionCount
+  omega
+
+
+
+
+
 end Neuna.Representations.TangleTrace

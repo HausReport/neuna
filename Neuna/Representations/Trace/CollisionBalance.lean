@@ -333,6 +333,30 @@ def whiteCollisionJoints (T : LinkTrace S) (d : Dart n) :
   T.collisionJoints.filter fun J =>
     J ⊆ T.whiteCollisionDarts d
 
+/-- The collision joints of a strand component are exactly its black and white joints;
+monochromaticity ensures that every retained joint belongs to one of these families. -/
+theorem collisionJoints_componentOf_eq_union
+    (T : LinkTrace S) (d : Dart n) :
+    (T.collisionJoints.filter (fun J => J ⊆ T.componentOf d)) =
+      T.blackCollisionJoints d ∪ T.whiteCollisionJoints d := by
+  ext J
+  simp only [blackCollisionJoints, whiteCollisionJoints,
+    Finset.mem_union, Finset.mem_filter]
+  constructor
+  · rintro ⟨hJ, hcomponent⟩
+    rcases T.collisionJoint_monochromatic J hJ with hblack | hwhite
+    · exact Or.inl ⟨hJ, fun x hx =>
+        (T.mem_blackCollisionDarts_iff_visitHole d x).mpr
+          ⟨hcomponent hx, hblack x hx⟩⟩
+    · exact Or.inr ⟨hJ, fun x hx =>
+        (T.mem_whiteCollisionDarts_iff_visitHole d x).mpr
+          ⟨hcomponent hx, hwhite x hx⟩⟩
+  · rintro (⟨hJ, hblack⟩ | ⟨hJ, hwhite⟩)
+    · exact ⟨hJ, fun x hx =>
+        ((T.mem_blackCollisionDarts_iff_visitHole d x).mp (hblack hx)).1⟩
+    · exact ⟨hJ, fun x hx =>
+        ((T.mem_whiteCollisionDarts_iff_visitHole d x).mp (hwhite hx)).1⟩
+
 theorem blackCollisionDarts_local_closed
     (T : LinkTrace S) (d x : Dart n)
     (hx : x ∈ T.blackCollisionDarts d) :
@@ -470,7 +494,78 @@ theorem blackCollisionJoints_card_eq_whiteCollisionJoints_card
       T.whiteCollisionDarts_card d] at h
   omega
 
+/-- A collision joint cannot belong to both colour families: its two darts cannot
+be simultaneously incoming and outgoing. -/
+theorem blackCollisionJoints_disjoint_whiteCollisionJoints
+    (T : LinkTrace S) (d : Dart n) :
+    Disjoint (T.blackCollisionJoints d) (T.whiteCollisionJoints d) := by
+  rw [Finset.disjoint_left]
+  intro J hblack hwhite
+  obtain ⟨hJ, hblack⟩ := Finset.mem_filter.mp hblack
+  have hwhite := (Finset.mem_filter.mp hwhite).2
+  have hcard := T.collisionJoint_card J hJ
+  obtain ⟨x, hx⟩ := Finset.card_pos.mp (show 0 < J.card by omega)
+  have hb := ((T.mem_blackCollisionDarts_iff d x).mp (hblack hx)).2.2
+  have hw := ((T.mem_whiteCollisionDarts_iff d x).mp (hwhite hx)).2.2
+  exact Bool.noConfusion (hb.symm.trans hw)
 
+/-- The generated collision count on a strand component is twice its black-joint count,
+because its black and white joint families are disjoint and have equal cardinalities. -/
+theorem collisionCountOn_eq_two_mul_black
+    (T : LinkTrace S) (d : Dart n) :
+    collisionCountOn T.collisionJoints (T.componentOf d) =
+      2 * (T.blackCollisionJoints d).card := by
+  unfold collisionCountOn
+  rw [T.collisionJoints_componentOf_eq_union d,
+    Finset.card_union_of_disjoint (T.blackCollisionJoints_disjoint_whiteCollisionJoints d),
+    ← T.blackCollisionJoints_card_eq_whiteCollisionJoints_card d]
+  omega
 
+/-- Every dart-bearing strand component of a link trace
+contains an even number of generated collision joints. -/
+theorem collisionCountOn_even
+    (T : LinkTrace S) (d : Dart n) :
+    Even (collisionCountOn T.collisionJoints (T.componentOf d)) := by
+  rw [T.collisionCountOn_eq_two_mul_black d]
+  exact ⟨(T.blackCollisionJoints d).card, by rw [two_mul]⟩
+
+/-- Every dart-bearing strand component is the component
+of some representative dart. -/
+theorem exists_componentOf_of_mem_strandDartComponents
+    (T : LinkTrace S) {C : Finset (Dart n)}
+    (hC : C ∈ T.strandDartComponents) :
+    ∃ d : Dart n, T.componentOf d = C := by
+  unfold strandDartComponents RotationMap.Search.components at hC
+  obtain ⟨d, _, hd⟩ := Finset.mem_image.mp hC
+  exact ⟨d, (T.strand_close_eq_componentOf d).symm.trans hd⟩
+
+/-- Every member of the dart-bearing strand partition
+has an even generated collision count. -/
+theorem collisionCountOn_even_of_mem_strandDartComponents
+    (T : LinkTrace S) {C : Finset (Dart n)}
+    (hC : C ∈ T.strandDartComponents) :
+    Even (collisionCountOn T.collisionJoints C) := by
+  obtain ⟨d, rfl⟩ :=
+    T.exists_componentOf_of_mem_strandDartComponents hC
+  exact T.collisionCountOn_even d
+
+/-- Every entry of the generated collision multiset
+of a link trace is even. Original dart-free circles
+contribute zero generated collisions. -/
+theorem even_of_mem_collisionMultiset
+    (T : LinkTrace S) {k : ℕ}
+    (hk : k ∈ T.collisionMultiset) :
+    Even k := by
+  unfold collisionMultiset at hk
+  rcases Multiset.mem_add.mp hk with hc | hz
+  · unfold CollisionAccounting.componentCounts at hc
+    obtain ⟨C, hC, rfl⟩ := Multiset.mem_map.mp hc
+    rw [Finset.mem_val] at hC
+    have he :=
+      T.collisionCountOn_even_of_mem_strandDartComponents hC
+    simpa [collisionCountOn] using he
+  · have hzero : k = 0 := Multiset.eq_of_mem_replicate hz
+    rw [hzero]
+    exact (0,rfl)
 
 end Neuna.Representations.LinkTrace
