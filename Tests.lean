@@ -27,6 +27,7 @@ public import Tests.LinkTrace
 public import Tests.Tangle
 public import Tests.TangleCode
 public import Tests.TangleToCode
+public import Tests.TangleMarkCode
 public import Tests.TraceCode
 public import Tests.Circles
 public import Tests.Collisions

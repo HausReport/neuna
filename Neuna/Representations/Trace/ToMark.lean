@@ -91,19 +91,19 @@ def walkMarkWord (T : TangleTrace S) (overChoice : Fin n → Bool) (ds : List (D
   ds.filterMap (T.visitMark overChoice)
 
 /--
-The open marked words: one per strand between two boundary ends, each reported from the end the
-strand enters the disk at.
-
-Reporting from the entering end is what makes the word read along the arrows, so neither end needs
-a prime: the arrows decide the direction, not the labels. A strand that enters at `b` is written
-`b … a`, and the same strand seen from the outside is the same word reversed, which is why
-`[a●○●○b]` and `[b○●○●a]` are two spellings of one strand.
+The open marked words, one per boundary-connected strand. When exactly one endpoint originally
+enters the disk, report from that end. When both enter or both leave, report from the lower
+boundary index. This retains entering-first traversal where possible without duplicating or
+omitting strands after incompatible smoothing. The existing walk and endpoint constructors
+retain the physical collision colours, crossing data and endpoint primes.
 -/
 def markArcWords (T : TangleTrace S) (overChoice : Fin n → Bool) : List MarkWord :=
   (List.finRange (2 * m)).filterMap fun b =>
     match (T.walkFrom (fuel n m) (.inr b)).2 with
     | .inr b' =>
-      if S.strandEntersDisk b then
+      if (if S.strandEntersDisk b == S.strandEntersDisk b' then
+            decide (b.val < b'.val)
+          else S.strandEntersDisk b) then
         some (.arc (startEnd S b) (finishEnd S b')
           (T.walkMarkWord overChoice (T.walkFrom (fuel n m) (.inr b)).1))
       else none
