@@ -50,15 +50,11 @@ def observe (T : TangleTrace S) : Obs :=
     Neuna.Representations.tangleFreeCircleCollisionCount T,
     Neuna.Representations.tangleFreeCircleSenseCount T false⟩
 
-/-- Split at one interior crossing, both ways, `A` first.
-
-`A` and `B` here are the bracket's weights, so which joint is first depends on the crossing: under
-an overpass on ports `0`/`2` it is `adjacentA`, under one on `1`/`3` it is `adjacentB`. The tree
-enumerates the same states either way -- what the assignment decides is which branch is called `A`,
-and that is what the node addresses and the choice columns print. -/
+/-- Split at one interior crossing, A first. Both layers use the fixed branch names
+`TraceSmoothing.a` and `TraceSmoothing.b`; over/under data does not change their order. -/
 def splitAt (T : TangleTrace S) (v : Fin n) (hv : T.choice v = none) :
     TangleTrace S × TangleTrace S :=
-  (T.smooth v (.a (T.overChoice v)) hv, T.smooth v (.b (T.overChoice v)) hv)
+  (T.smooth v .a hv, T.smooth v .b hv)
 
 /-- Resolve the least unsmoothed interior crossing, `A` first (in the sense of `splitAt`): the
 fallback when an order runs out.

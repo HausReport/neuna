@@ -106,9 +106,10 @@ something is a defect.
 
 - Smoothings are `A` and `B` only. Channel markers `k`/`w` are not smoothings and depend on a
   named reference face (see `docs/tangles.md`).
-- `A`/`B` depend on which strand is over: `A` sends each overport to `p + 1`. Use
-  `TraceSmoothing.a`/`b` with the crossing's over bit; never spell `adjacentA`/`adjacentB` where a
-  weight is meant, and never describe `A` as horizontal.
+- A/B use fixed cyclic ports, independently of over/under data: A swaps 3/0 and 1/2
+  (`adjacentB`); B swaps 3/2 and 0/1 (`adjacentA`). Use `TraceSmoothing.a`/`b` from
+  `Trace/Core.lean` for branch names in trees, printers and examples. Geometric constructor
+  suffixes are not the A/B labels. Leave the legacy Gauss-code smoothing implementation alone.
 - Printing order of port names is not their cyclic order. Always convert through
   `PortBridge.toZMod4`.
 - `incoming` is vertex-relative, so at a boundary pseudo-vertex a strand points out of the

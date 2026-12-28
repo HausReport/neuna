@@ -79,17 +79,13 @@ def printTangleCodes {n m : Nat} {S : Tangle n m}
 `codeLine` prints the code a node holds; the reports below print what the partial trace *counts*.
 Both are the same visit-and-render, so a client never folds over a tree itself. -/
 
-/-- Which smoothing each crossing carries: `-` unsmoothed, `A` or `B` once resolved.
-
-The letter is the bracket weight and not the geometry, so the same joint prints differently at two
-crossings: it is `A` when it is `TraceSmoothing.a` of that crossing's over bit, which is `adjacentA`
-under an overpass on ports `0`/`2` and `adjacentB` under one on `1`/`3`. -/
-def choiceString {n : Nat} (overChoice : Fin n → Bool)
-    (ch : Fin n → Option TraceSmoothing) : String :=
+/-- Which fixed smoothing each crossing carries: `-` unsmoothed, `A` or `B` once
+resolved. The names use `TraceSmoothing.a`/`b` and do not depend on over/under data. -/
+def choiceString {n : Nat} (ch : Fin n → Option TraceSmoothing) : String :=
   String.ofList ((List.finRange n).map fun v =>
     match ch v with
     | none => '-'
-    | some s => if s = .a (overChoice v) then 'A' else 'B')
+    | some s => if s = .a then 'A' else 'B')
 
 /-- What one node contributes: where it sits, which crossings it resolved, what it counts. -/
 def observationLine (address : Address) (choices : String) (obs : Obs) : String :=
@@ -101,22 +97,19 @@ def observationLine (address : Address) (choices : String) (obs : Obs) : String 
     ++ "/-" ++ toString obs.negativeCircles
     ++ "/?" ++ toString obs.collidedCircles
 
-/-- One line per node of a link tree: its address, its choices, its counts.
-
-A link trace has no over assignment of its own -- its imports put the overpass on ports `0` and `2`
--- so the columns are labelled with that one. -/
+/-- One line per node of a link tree: its address, its fixed A/B choices, its counts. -/
 def observeLink {n : Nat} {S : TraceSource n}
     (t : Tree (SmoothingNode (LinkTrace S) Obs)) : String :=
   renderFrom 0 (FRED.visitNodes
     (fun nd => observationLine nd.address
-      (choiceString (fun _ => true) nd.trace.choice) nd.statistics) t)
+      (choiceString nd.trace.choice) nd.statistics) t)
 
 /-- One line per node of a tangle tree: its address, its choices, its counts. -/
 def observeTangle {n m : Nat} {S : Tangle n m}
     (t : Tree (SmoothingNode (TangleTrace S) Obs)) : String :=
   renderFrom 0 (FRED.visitNodes
     (fun nd => observationLine nd.address
-      (choiceString nd.trace.overChoice nd.trace.choice) nd.statistics) t)
+      (choiceString nd.trace.choice) nd.statistics) t)
 
 /-- What one node contributes about its free circles: where it sits, which crossings it resolved,
 and each circle's visits with their turn signs and crossing labels.
@@ -127,7 +120,7 @@ read. A source circle with no darts has an empty turn list. -/
 def circleTurnLine {n m : Nat} {S : Tangle n m}
     (nd : SmoothingNode (TangleTrace S) Obs) : String :=
   let T := nd.trace
-  let choices := (choiceString T.overChoice T.choice).toList.zipIdx |>.map
+  let choices := (choiceString T.choice).toList.zipIdx |>.map
     (fun (choice, index) => s!"{index}:{choice}")
   let heading := s!"{label nd.address} choices=[{String.intercalate ", " choices}]"
   let representatives := (tangleFreeCircleComponents T).image TangleTrace.componentStart

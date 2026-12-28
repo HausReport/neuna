@@ -58,32 +58,32 @@ theorem crossing_smoothed_a_strand_component_count :
 theorem crossing_smoothed_a_graph_component_count :
     Examples.Tangles.Crossing.smoothedA.graphComponentCount = 2 := by decide +kernel
 theorem crossing_smoothed_a_collision_count :
-    Examples.Tangles.Crossing.smoothedA.collisionCount = 2 := by decide +kernel
+    Examples.Tangles.Crossing.smoothedA.collisionCount = 0 := by decide +kernel
 theorem crossing_smoothed_a_open_component_count :
     Examples.Tangles.Crossing.smoothedA.openComponentCount = 2 := by decide +kernel
 theorem crossing_smoothed_a_closed_component_count :
     Examples.Tangles.Crossing.smoothedA.closedComponentCount = 0 := by decide +kernel
 theorem crossing_smoothed_a_collision_multiset :
     Examples.Tangles.Crossing.smoothedA.collisionMultiset =
-    (([1, 1] : List Nat) : Multiset Nat) := by decide +kernel
+    (([0, 0] : List Nat) : Multiset Nat) := by decide +kernel
 theorem crossing_smoothed_a_boundary_blocks : Examples.Tangles.Crossing.smoothedA.boundaryBlocks =
-    ({{2, 3}, {0, 1}} : Finset (Finset (Fin 4))) := by decide +kernel
+    ({{0, 3}, {1, 2}} : Finset (Finset (Fin 4))) := by decide +kernel
 
 theorem crossing_smoothed_b_strand_component_count :
     Examples.Tangles.Crossing.smoothedB.strandComponentCount = 2 := by decide +kernel
 theorem crossing_smoothed_b_graph_component_count :
     Examples.Tangles.Crossing.smoothedB.graphComponentCount = 2 := by decide +kernel
 theorem crossing_smoothed_b_collision_count :
-    Examples.Tangles.Crossing.smoothedB.collisionCount = 0 := by decide +kernel
+    Examples.Tangles.Crossing.smoothedB.collisionCount = 2 := by decide +kernel
 theorem crossing_smoothed_b_open_component_count :
     Examples.Tangles.Crossing.smoothedB.openComponentCount = 2 := by decide +kernel
 theorem crossing_smoothed_b_closed_component_count :
     Examples.Tangles.Crossing.smoothedB.closedComponentCount = 0 := by decide +kernel
 theorem crossing_smoothed_b_collision_multiset :
     Examples.Tangles.Crossing.smoothedB.collisionMultiset =
-    (([0, 0] : List Nat) : Multiset Nat) := by decide +kernel
+    (([1, 1] : List Nat) : Multiset Nat) := by decide +kernel
 theorem crossing_smoothed_b_boundary_blocks : Examples.Tangles.Crossing.smoothedB.boundaryBlocks =
-    ({{0, 3}, {1, 2}} : Finset (Finset (Fin 4))) := by decide +kernel
+    ({{2, 3}, {0, 1}} : Finset (Finset (Fin 4))) := by decide +kernel
 
 theorem curl_original_strand_component_count :
     Examples.Tangles.Curl.original.strandComponentCount = 1 := by decide +kernel
@@ -101,32 +101,32 @@ theorem curl_original_boundary_blocks : Examples.Tangles.Curl.original.boundaryB
     ({{0, 1}} : Finset (Finset (Fin 2))) := by decide +kernel
 
 theorem curl_smoothed_a_strand_component_count :
-    Examples.Tangles.Curl.smoothedA.strandComponentCount = 2 := by decide +kernel
+    Examples.Tangles.Curl.smoothedA.strandComponentCount = 1 := by decide +kernel
 theorem curl_smoothed_a_graph_component_count :
-    Examples.Tangles.Curl.smoothedA.graphComponentCount = 2 := by decide +kernel
+    Examples.Tangles.Curl.smoothedA.graphComponentCount = 1 := by decide +kernel
 theorem curl_smoothed_a_collision_count :
-    Examples.Tangles.Curl.smoothedA.collisionCount = 0 := by decide +kernel
+    Examples.Tangles.Curl.smoothedA.collisionCount = 2 := by decide +kernel
 theorem curl_smoothed_a_open_component_count :
     Examples.Tangles.Curl.smoothedA.openComponentCount = 1 := by decide +kernel
 theorem curl_smoothed_a_closed_component_count :
-    Examples.Tangles.Curl.smoothedA.closedComponentCount = 1 := by decide +kernel
+    Examples.Tangles.Curl.smoothedA.closedComponentCount = 0 := by decide +kernel
 theorem curl_smoothed_a_collision_multiset : Examples.Tangles.Curl.smoothedA.collisionMultiset =
-    (([0, 0] : List Nat) : Multiset Nat) := by decide +kernel
+    (([2] : List Nat) : Multiset Nat) := by decide +kernel
 theorem curl_smoothed_a_boundary_blocks : Examples.Tangles.Curl.smoothedA.boundaryBlocks =
     ({{0, 1}} : Finset (Finset (Fin 2))) := by decide +kernel
 
 theorem curl_smoothed_b_strand_component_count :
-    Examples.Tangles.Curl.smoothedB.strandComponentCount = 1 := by decide +kernel
+    Examples.Tangles.Curl.smoothedB.strandComponentCount = 2 := by decide +kernel
 theorem curl_smoothed_b_graph_component_count :
-    Examples.Tangles.Curl.smoothedB.graphComponentCount = 1 := by decide +kernel
+    Examples.Tangles.Curl.smoothedB.graphComponentCount = 2 := by decide +kernel
 theorem curl_smoothed_b_collision_count :
-    Examples.Tangles.Curl.smoothedB.collisionCount = 2 := by decide +kernel
+    Examples.Tangles.Curl.smoothedB.collisionCount = 0 := by decide +kernel
 theorem curl_smoothed_b_open_component_count :
     Examples.Tangles.Curl.smoothedB.openComponentCount = 1 := by decide +kernel
 theorem curl_smoothed_b_closed_component_count :
-    Examples.Tangles.Curl.smoothedB.closedComponentCount = 0 := by decide +kernel
+    Examples.Tangles.Curl.smoothedB.closedComponentCount = 1 := by decide +kernel
 theorem curl_smoothed_b_collision_multiset : Examples.Tangles.Curl.smoothedB.collisionMultiset =
-    (([2] : List Nat) : Multiset Nat) := by decide +kernel
+    (([0, 0] : List Nat) : Multiset Nat) := by decide +kernel
 theorem curl_smoothed_b_boundary_blocks : Examples.Tangles.Curl.smoothedB.boundaryBlocks =
     ({{0, 1}} : Finset (Finset (Fin 2))) := by decide +kernel
 
@@ -425,9 +425,9 @@ theorem curl_over_preserved : Examples.Tangles.Curl.overChoice 0 = true := by de
 /-- The kink of `CurlB` is its `1`--`2` passage, and that passage is under: `Ω1a`. -/
 theorem curlb_over_preserved : Examples.Tangles.CurlB.overChoice 0 = false := by decide
 
-/-- The letters are crosswise: `Curl` closes at `adjacentA`, `CurlB` at `adjacentB`. -/
+/-- The curls close at different fixed branches: B for `Curl`, A for `CurlB`. -/
 theorem curls_close_at_different_joints :
-    Examples.Tangles.Curl.smoothedA.choice 0 = some .adjacentA ∧
+    Examples.Tangles.Curl.smoothedB.choice 0 = some .adjacentA ∧
       Examples.Tangles.CurlB.smoothedA.choice 0 = some .adjacentB := by decide
 
 /-! ### Crossing signs computed from the local arrows

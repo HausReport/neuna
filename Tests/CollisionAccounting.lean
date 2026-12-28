@@ -93,7 +93,7 @@ theorem tangle_mixed_counts :
 def openSource : Tangle 1 2 := { Examples.Tangles.Crossing.diagram with circles := circles }
 
 def openMixed : TangleTrace openSource :=
-  ⟨Examples.Tangles.Crossing.smoothedA.choice, Examples.Tangles.Crossing.overChoice⟩
+  ⟨Examples.Tangles.Crossing.smoothedB.choice, Examples.Tangles.Crossing.overChoice⟩
 
 theorem open_tangle_counts :
     openMixed.totalCollisionMultiset = ([1, 1, 3, 0, 0] : Multiset Nat) ∧

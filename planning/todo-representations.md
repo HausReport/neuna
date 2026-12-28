@@ -42,11 +42,11 @@ evaluates. The kernel-checked content is the general theorem in `ToCode.lean`.
 **Circle rotation.** **Open, and the reason for the decision of 2026-12-25.** `kinkForward`
 and `turnSign` both compute a rotation from arrows and the port frame, and they disagree on
 CurlB: `kinkForward` gives `+` for both example curls, the turn sum gives `-` for the one whose
-lower kink port points outward. The A/B question this item used to raise is settled elsewhere —
-`A` is `TraceSmoothing.a` of the crossing's over bit, so `Curl` is `overChoice = true` and its
-`smoothedA` is `adjacentA` — but the rotation itself is not. A plane reading (inside/outside,
+lower kink port points outward. The A/B convention is now fixed independently of over data: A is
+`TraceSmoothing.a` (`adjacentB`), B is `TraceSmoothing.b` (`adjacentA`), so `Curl`
+closes at B. The rotation question itself is unchanged. A plane reading (inside/outside,
 clockwise/counterclockwise) was rejected for knots and links; the next attempt is
-checkerboard-based. See `docs/reviews/ab-smoothing-audit.md` for the A/B half.
+checkerboard-based. See `docs/reviews/ab-smoothing-audit.md` for the A/B migration.
 
 **Knot and link code.** Implemented and covers the `[+]`/`[-]`/`[]` circle markers, but
 nothing there knows about boundary ends, primes, or strands: see the deferred surgery

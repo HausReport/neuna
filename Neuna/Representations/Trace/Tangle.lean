@@ -32,8 +32,8 @@ assignment it is read under.
 
 The assignment is part of the trace and not of the source, because a `Tangle` stores no over/under
 data: the same disk with the same arrows is two different diagrams read under the two assignments.
-It is what decides which of the two joints at a crossing is `A` (`TraceSmoothing.a`), so a trace
-that did not carry it could not name its own states. -/
+The assignment is retained for diagram codes and crossing-sensitive observations. The fixed
+A/B smoothing names do not depend on it. -/
 structure TangleTrace {n m : ℕ} (source : Tangle n m) where
   /-- None retains an original crossing; some selects an adjacent interior pairing. -/
   choice : Fin n → Option TraceSmoothing

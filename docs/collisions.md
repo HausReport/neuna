@@ -55,43 +55,30 @@ differently, which is recorded as an open item below.
 
 ## Which joint is `A`, and which is `B`
 
-`A` is not a picture. It is fixed by the over strand: `A` sends each overport one step up the port
-rotation (`p ↦ p + 1`) and each under-port one step down, and `B` does the reverse. So with the
-overpass on ports `0`/`2` the `A` joint is the one pairing `0`-`1` and `2`-`3` (`adjacentA`), and
-with it on ports `1`/`3` the `A` joint is the one pairing `0`-`3` and `1`-`2` (`adjacentB`).
+The branch names use the fixed cyclic port frame: A swaps `3`/`0` and `1`/`2`
+(`adjacentB`); B swaps `3`/`2` and `0`/`1` (`adjacentA`). Over/under data does not
+select the branch name. `TraceSmoothing.a`/`b` in
+`Neuna/Representations/Trace/Core.lean` define this once; trees, printers and
+examples reuse those names. The port formulas are `a_port` and `b_port`.
 
-`TraceSmoothing.a`/`b` in `Neuna/Representations/Trace/Core.lean` are that rule, `TraceSmoothing.a_port`
-is the theorem, and `TraceSmoothing.a_ne_b`/`a_or_b` say the two letters name the two joints and
-nothing else. Everything that prints a letter -- the tree's node addresses, the choice columns, the
-FRED reports -- goes through them, and the trace carries the assignment (`TangleTrace.overChoice`)
-so a node can name its own state.
+The fixture kinks occupy different joints, so different letters close them:
 
-The two curls are the case that catches the mistake, because their kinks sit on different passages:
-
-| fixture | kink | over on | `A` is | `A` gives |
+| fixture | kink | over on | circle-closing smoothing | marked result |
 | --- | --- | --- | --- | --- |
-| `Curl` (`Ω1b`) | `2`-`3` | `0`/`2` | `adjacentA` | `[[ba],[+]]` |
-| `CurlB` (`Ω1a`) | `1`-`2` | `1`/`3` | `adjacentB` | `[[ab],[-]]` |
-
-Both `A` rows close the kink, which is the property `R1` requires of them; a test that spelled
-`adjacentA` instead of `.a` would pass for one curl and fail for the other, which is why
-`Tests/Collisions.lean` chooses the letter through `TraceSmoothing.a`/`b` and each fixture's own
-assignment.
+| `Curl` (`Ω1b`) | `2`-`3` | `0`/`2` | B (`adjacentA`) | `[[ba],[+]]` |
+| `CurlB` (`Ω1a`) | `1`-`2` | `1`/`3` | A (`adjacentB`) | `[[ab],[-]]` |
 
 ## The R1 table
 
-Both curls, at both smoothings, with `over` imported onto ports 0 and 2:
+With the fixtures' stored port frames and over assignments:
 
 ```
-CurlB  [[aO1-U1-b]]   A -> [[a●○b]]     B -> [[ab],[-]]
-Curl   [[aO1+U1+b]]   A -> [[ba],[+]]   B -> [[b●○a]]
+CurlB  A -> [[ab],[-]]   B -> [[a●○b]]
+Curl   A -> [[b●○a]]     B -> [[ba],[+]]
 ```
 
-Note the letters are **crosswise**: `Ω1a`'s circle-closing smoothing is `adjacentB` and `Ω1b`'s is
-`adjacentA`. A kink's circle carries the sign of its crossing, which is why the two curls differ in
-marker while looking alike.
-
-These four strings are pinned in `Tests/Collisions.lean`, together with their round-trip.
+`Tests/Collisions.lean` pins all four marked strings and their round-trip.
+Relabelling A/B does not change the underlying joints, collision words or circle senses.
 
 ## The clean-leaf rule
 

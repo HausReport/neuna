@@ -59,29 +59,25 @@ def fredLeaves : Neuna.FRED.Tree α → List α
 
 /-! ### R1: the curls
 
-`Curl` is `Ω1b`'s right-hand side, whose kink (`2`--`3`) is the overpass; `CurlB` is `Ω1a`'s, whose
-kink (`1`--`2`) is under. So the two fixtures close at *different* joints and the letters are
-crosswise: `A` is `adjacentA` for the first and `adjacentB` for the second.
-
-These four lines are the whole convention in one place. They choose `A` and `B` through
-`TraceSmoothing.a`/`b` of each fixture's own over bit -- never by spelling the geometry -- so a
-mistake in the assignment shows up as the wrong string rather than being absorbed by the test.
+`Curl` closes at B (`adjacentA`), while `CurlB` closes at A (`adjacentB`).
+The fixed names come from `TraceSmoothing.a`/`b`, regardless of each fixture's over bit.
+The expected marked strings check the resulting geometry and collisions independently.
 -/
 
--- `Ω1b` at its smoothed crossing, `A`: the kink closes into a counterclockwise circle.
-#guard printMarkCode (((Curl.original).smooth 0 (.a (Curl.overChoice 0)) rfl).toMarkCode
-      Curl.overChoice) = "[[ba],[+]]"
-
--- `Ω1b` at its smoothed crossing, `B`: the strand stays open and the collision is recorded.
-#guard printMarkCode (((Curl.original).smooth 0 (.b (Curl.overChoice 0)) rfl).toMarkCode
+-- `Ω1b` at A: the strand stays open and the collisions are recorded.
+#guard printMarkCode (((Curl.original).smooth 0 .a rfl).toMarkCode
       Curl.overChoice) = "[[b●○a]]"
 
+-- `Ω1b` at B: the kink closes into a counterclockwise circle.
+#guard printMarkCode (((Curl.original).smooth 0 .b rfl).toMarkCode
+      Curl.overChoice) = "[[ba],[+]]"
+
 -- `Ω1a` at its smoothed crossing, `A`: the kink closes into a clockwise circle.
-#guard printMarkCode (((CurlB.original).smooth 0 (.a (CurlB.overChoice 0)) rfl).toMarkCode
+#guard printMarkCode (((CurlB.original).smooth 0 .a rfl).toMarkCode
       CurlB.overChoice) = "[[ab],[-]]"
 
 -- `Ω1a` at its smoothed crossing, `B`: the collision is black first, then white.
-#guard printMarkCode (((CurlB.original).smooth 0 (.b (CurlB.overChoice 0)) rfl).toMarkCode
+#guard printMarkCode (((CurlB.original).smooth 0 .b rfl).toMarkCode
       CurlB.overChoice) = "[[a●○b]]"
 
 /-! ### Round-trip

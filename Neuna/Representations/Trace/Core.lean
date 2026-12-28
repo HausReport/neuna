@@ -28,10 +28,9 @@ boundary injection, which is the whole difference between the two.
 namespace Neuna.Representations
 open Neuna.CombinatorialMaps
 
-/-- Adjacent local pairings. The constructors name the *geometry* -- which ports a joint joins --
-and not the bracket's `A`/`B` weights: which of the two is `A` depends on which passage is over at
-that crossing. `TraceSmoothing.a` and `TraceSmoothing.b` are the weights, and `a_port` is the
-theorem that says so. -/
+/-- Adjacent local pairings in the fixed cyclic port frame. The constructor suffixes
+name geometric pairings; the A/B branch names are defined once by `TraceSmoothing.a`
+and `TraceSmoothing.b`, with A = adjacentB and B = adjacentA. -/
 inductive TraceSmoothing where
   /-- Ports (0,1) and (2,3). -/
   | adjacentA
@@ -48,54 +47,36 @@ def IsOverPort (overEven : Bool) (p : ZMod 4) : Bool := (p.val % 2 == 0) == over
 
 namespace TraceSmoothing
 
-/-- Port pairing independent of original vertex labels. -/
+/-- Port pairing delegated to the existing dart-level geometric primitives. -/
 def port (s : TraceSmoothing) (p : ZMod 4) : ZMod 4 :=
   match s with
-  | .adjacentA => 1 - p
-  | .adjacentB => 3 - p
+  | .adjacentA => (Neuna.CombinatorialMaps.adjacentA (n := 1) (0, p)).2
+  | .adjacentB => (Neuna.CombinatorialMaps.adjacentB (n := 1) (0, p)).2
 
-/-- The `A` smoothing at a crossing, from which passage is over.
+/-- Fixed A smoothing: swap ports 3/0 and 1/2, independently of over/under data. -/
+def a : TraceSmoothing := .adjacentB
 
-`A` joins the two ports that sit next to each other *clockwise from the overpass*: it sends the
-overport `p` to `p + 1` and the underport to `p - 1`. With the overpass on ports `0`/`2` that
-pairing is `adjacentA`; with the overpass on `1`/`3` it is `adjacentB`. Crosswise, which is why
-neither constructor can be called `A`. -/
-def a (overEven : Bool) : TraceSmoothing := if overEven then .adjacentA else .adjacentB
+/-- Fixed B smoothing: swap ports 3/2 and 0/1, independently of over/under data. -/
+def b : TraceSmoothing := .adjacentA
 
-/-- The `B` smoothing at a crossing: the other one. It sends the overport `p` to `p - 1`. -/
-def b (overEven : Bool) : TraceSmoothing := if overEven then .adjacentB else .adjacentA
+/-- The A branch uses the second adjacent geometric pairing. -/
+@[simp] theorem a_eq_adjacentB : a = .adjacentB := rfl
 
-@[simp] theorem a_true : a true = .adjacentA := rfl
+/-- The B branch uses the first adjacent geometric pairing. -/
+@[simp] theorem b_eq_adjacentA : b = .adjacentA := rfl
 
-@[simp] theorem a_false : a false = .adjacentB := rfl
+/-- The two branch names select different local pairings. -/
+theorem a_ne_b : a ≠ b := by decide
 
-@[simp] theorem b_true : b true = .adjacentB := rfl
+/-- Every resolved local pairing is exactly one of the two named smoothings. -/
+theorem a_or_b (s : TraceSmoothing) : s = a ∨ s = b := by
+  cases s <;> simp [a, b]
 
-@[simp] theorem b_false : b false = .adjacentA := rfl
+/-- The fixed A smoothing swaps ports 3/0 and 1/2. -/
+theorem a_port (p : ZMod 4) : a.port p = 3 - p := rfl
 
-/-- The two weights are different smoothings, so a letter always names one of them. -/
-theorem a_ne_b (overEven : Bool) : a overEven ≠ b overEven := by cases overEven <;> decide
-
-/-- The weights exhaust the smoothings: `A` and `B` are the two joints at the crossing. -/
-theorem a_or_b (overEven : Bool) (s : TraceSmoothing) : s = a overEven ∨ s = b overEven := by
-  cases s <;> cases overEven <;> simp
-
-/--
-The convention: at a crossing, `A` sends an overport one step up the port rotation and an underport
-one step down, and `B` does the reverse.
-
-This is the statement of the rule the tree and the printer rely on, and it is the only place either
-letter is given a meaning. `TraceSmoothing.a`/`b` were *defined* to make it true, so it is a
-kernel-checked identity rather than a convention recorded in prose.
--/
-theorem a_port (overEven : Bool) (p : ZMod 4) :
-    (a overEven).port p = if IsOverPort overEven p then p + 1 else p - 1 := by
-  cases overEven <;> fin_cases p <;> decide
-
-/-- `B` is `A` read the other way round. -/
-theorem b_port (overEven : Bool) (p : ZMod 4) :
-    (b overEven).port p = if IsOverPort overEven p then p - 1 else p + 1 := by
-  cases overEven <;> fin_cases p <;> decide
+/-- The fixed B smoothing swaps ports 3/2 and 0/1. -/
+theorem b_port (p : ZMod 4) : b.port p = 1 - p := rfl
 
 /-- Compatibility is a property of inherited arrows, not topological orientability. -/
 def Compatible (s : TraceSmoothing) (incoming : ZMod 4 → Bool) : Prop :=

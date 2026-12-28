@@ -6,6 +6,7 @@ Authors: T.J. Willis
 module
 
 public import Neuna.FRED.Link
+public import Neuna.FRED.Tangle
 public import Neuna.Knots
 public import Neuna.FRED.Visitors
 public import Neuna.FRED.Visitors.Print
@@ -14,7 +15,10 @@ public import Neuna.Representations.Trace.ToCode
 public import Neuna.Representations.Trace.ToGauss
 public import Neuna.Representations.Trace.Counts
 public import Examples.Tangles
+import all Neuna.CombinatorialMaps.Basic
+import all Neuna.Representations.Trace.Core
 public meta import Neuna.FRED.Link
+public meta import Neuna.FRED.Tangle
 public meta import Neuna.FRED.Visitors
 public meta import Neuna.Knots
 public meta import Neuna.Representations.Trace.OfCode
@@ -194,8 +198,8 @@ def trefoilStrandTable : List (String × Nat) :=
 
 #guard trefoilStrandTable.length = 15
 #guard (trefoilStrandTable.filter (fun e => e.1 = "")).map (fun e => e.2) = [1]
-#guard (trefoilStrandTable.filter (fun e => e.1 = "AAA")).map (fun e => e.2) = [2]
-#guard (trefoilStrandTable.filter (fun e => e.1 = "BBB")).map (fun e => e.2) = [3]
+#guard (trefoilStrandTable.filter (fun e => e.1 = "BBB")).map (fun e => e.2) = [2]
+#guard (trefoilStrandTable.filter (fun e => e.1 = "AAA")).map (fun e => e.2) = [3]
 
 /-- The count agrees with the number of words in the code, at every node. -/
 def strandCountMatchesCode : Bool :=
@@ -228,9 +232,9 @@ def trefoilCollisionTable : List (String × Nat) :=
 
 #guard trefoilCollisionTable.length = 15
 #guard (trefoilCollisionTable.filter (fun e => e.1 = "")).map (fun e => e.2) = [0]
-#guard (trefoilCollisionTable.filter (fun e => e.1 = "AAA")).map (fun e => e.2) = [0]
-#guard (trefoilCollisionTable.filter (fun e => e.1 = "AAB")).map (fun e => e.2) = [2]
-#guard (trefoilCollisionTable.filter (fun e => e.1 = "BBB")).map (fun e => e.2) = [6]
+#guard (trefoilCollisionTable.filter (fun e => e.1 = "BBB")).map (fun e => e.2) = [0]
+#guard (trefoilCollisionTable.filter (fun e => e.1 = "BBA")).map (fun e => e.2) = [2]
+#guard (trefoilCollisionTable.filter (fun e => e.1 = "AAA")).map (fun e => e.2) = [6]
 
 -- The count is even at every node, since a colliding crossing contributes both its joints.
 #guard trefoilCollisionTable.all fun e => e.2 % 2 = 0
@@ -253,5 +257,41 @@ def printedLines : List String :=
 
 #guard (printedLines.filter (fun l => !l.isEmpty)).length = 15
 #guard (printedLines.head?.getD "").startsWith "root  [["
+
+/-! ## Fixed A/B names shared by trees and reports -/
+
+/-- Both link children use the shared fixed branch definitions for every source and crossing. -/
+theorem link_split_names {n : Nat} {S : TraceSource n} (T : LinkTrace S)
+    (v : Fin n) (hv : T.choice v = none) :
+    (Link.splitAt T v hv).1.choice v = some TraceSmoothing.a ∧
+      (Link.splitAt T v hv).2.choice v = some TraceSmoothing.b := by
+  exact ⟨TraceCore.smooth_choice_self T.choice v .a,
+    TraceCore.smooth_choice_self T.choice v .b⟩
+
+/-- Tangle branches use the same fixed names, for every retained over assignment. -/
+theorem tangle_split_names {n m : Nat} {S : Neuna.Representations.Tangle n m}
+    (T : TangleTrace S) (v : Fin n) (hv : T.choice v = none) :
+    (Tangle.splitAt T v hv).1.choice v = some TraceSmoothing.a ∧
+      (Tangle.splitAt T v hv).2.choice v = some TraceSmoothing.b := by
+  exact ⟨TraceCore.smooth_choice_self T.choice v .a,
+    TraceCore.smooth_choice_self T.choice v .b⟩
+
+-- Explicit port tables pin the convention independently of constructor suffixes.
+example : (List.finRange 4).map (fun p => (TraceSmoothing.a.port (p.val : ZMod 4)).val) =
+    [3, 2, 1, 0] := by decide
+example : (List.finRange 4).map (fun p => (TraceSmoothing.b.port (p.val : ZMod 4)).val) =
+    [1, 0, 3, 2] := by decide
+
+-- The reporter agrees with both fixed branch names and preserves unresolved columns.
+#guard choiceString (fun i : Fin 3 =>
+    if i = 0 then none else if i = 1 then some .a else some .b) = "-AB"
+
+-- Flipping the over assignment changes neither branch's port pairing nor printed name.
+#guard [true, false].all fun ov =>
+  let T := TangleTrace.root Examples.Tangles.Crossing.diagram (fun _ => ov)
+  let children := Tangle.splitAt T 0 rfl
+  children.1.localPairing (0, 0) == (0, 3) &&
+    children.2.localPairing (0, 0) == (0, 1) &&
+    choiceString children.1.choice == "A" && choiceString children.2.choice == "B"
 
 end Tests.FRED

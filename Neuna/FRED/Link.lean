@@ -63,7 +63,7 @@ def observe (T : LinkTrace S) : Obs :=
 /-- Split at one crossing, both ways, `A` first. -/
 def splitAt (T : LinkTrace S) (v : Fin n) (hv : T.choice v = none) :
     LinkTrace S × LinkTrace S :=
-  (T.smooth v .adjacentA hv, T.smooth v .adjacentB hv)
+  (T.smooth v .a hv, T.smooth v .b hv)
 
 /-- Resolve the least unsmoothed crossing, `A` first: the fallback when an order runs out.
 
@@ -120,8 +120,8 @@ theorem unsmoothed_splitLeast (T : LinkTrace S) :
   · have hv : T.choice ((Finset.univ.filter (fun v => T.choice v = none)).min' h) = none := by
       have hv' := Finset.min'_mem (Finset.univ.filter (fun v => T.choice v = none)) h
       simpa using (Finset.mem_filter.mp hv').2
-    simp only [splitLeast, h]
-    exact ⟨unsmoothed_smooth T _ .adjacentA hv, unsmoothed_smooth T _ .adjacentB hv⟩
+    simp only [splitLeast, h, splitAt]
+    exact ⟨unsmoothed_smooth T _ .a hv, unsmoothed_smooth T _ .b hv⟩
   · have hzero : unsmoothed T = 0 := by
       rw [unsmoothed, Fuel.unsmoothed, Finset.not_nonempty_iff_eq_empty.mp h, Finset.card_empty]
     simp only [splitLeast, h]
@@ -136,8 +136,8 @@ theorem unsmoothed_split (order : List Nat) (T : LinkTrace S) :
   | cons i rest ih =>
     by_cases hin : i < n
     · by_cases hnone : T.choice ⟨i, hin⟩ = none
-      · simp only [splitLink, dite_eq_left hin, dite_eq_left hnone]
-        exact ⟨unsmoothed_smooth T _ .adjacentA hnone, unsmoothed_smooth T _ .adjacentB hnone⟩
+      · simp only [splitLink, dite_eq_left hin, dite_eq_left hnone, splitAt]
+        exact ⟨unsmoothed_smooth T _ .a hnone, unsmoothed_smooth T _ .b hnone⟩
       · simp only [splitLink, dite_eq_left hin, dite_eq_right hnone]
         exact ih T
     · simp only [splitLink, dite_eq_right hin]

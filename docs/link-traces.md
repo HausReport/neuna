@@ -10,7 +10,10 @@ changing its APIs.
 
 A `LinkTrace source` assigns each original vertex either `none` (opposite
 ports, unsmoothed), `adjacentA`, or `adjacentB`. These are port pairings, not
-bracket weights or checkerboard color names. Every state retains the same
+bracket weights or checkerboard color names. The fixed branch names are
+`TraceSmoothing.a = adjacentB` and `TraceSmoothing.b = adjacentA`; both FRED
+trees and the choice printer use these definitions without an over assignment.
+Every state retains the same
 source and original dart set, including complete states. `smooth` requires a
 proof that its vertex is unsmoothed. Distinct such updates commute.
 
