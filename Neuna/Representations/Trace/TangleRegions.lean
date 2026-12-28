@@ -670,6 +670,75 @@ theorem regionCount_smooth_eq_of_equiv
   unfold regionCount
   rw [T.regions_smooth_eq_of_equiv v s h hp]
 
+/-- Both faces selected by a smoothing are original
+faces of the capped source tangle. -/
+theorem smoothingFacePair_mem_originalFaces
+    (S : Tangle n m) (v : Fin n) (s : TraceSmoothing) :
+    (S.smoothingFacePair v s).1 ∈ originalFaces S ∧
+    (S.smoothingFacePair v s).2 ∈ originalFaces S := by
+  have hm (p : ZMod 4) :
+      S.toTangleMap.capMap.faceOf (.inl (v, p)) ∈
+        originalFaces S := by
+    unfold originalFaces
+    exact Finset.mem_image.mpr
+      ⟨.inl (v, p), Finset.mem_univ _, rfl⟩
+  cases s with
+  | adjacentA => exact ⟨hm 0, hm 2⟩
+  | adjacentB => exact ⟨hm 1, hm 3⟩
 
+/-- The region containing any original face is a
+member of the current partition. -/
+theorem regionOfFace_mem_regions
+    (T : TangleTrace S) {F : OriginalFace n m}
+    (hF : F ∈ originalFaces S) :
+    T.regionOfFace F ∈ T.regions := by
+  unfold regions
+  exact Finset.mem_image.mpr ⟨F, hF, rfl⟩
+
+/-- Smoothing preserves the region of every face
+outside the two selected region classes. -/
+theorem regionOfFace_smooth_eq_of_not_affected
+    (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
+    (h : T.choice v = none)
+    {F : OriginalFace n m}
+    (hF : ¬ T.Affected v s F) :
+    (T.smooth v s h).regionOfFace F = T.regionOfFace F := by
+  ext G
+  rw [mem_regionOfFace_iff, mem_regionOfFace_iff,
+      T.regionEquiv_smooth_iff v s h]
+  simp [hF]
+/-- After smoothing, a face is equivalent to the first
+selected face exactly when it belonged to one of the
+two selected region classes. -/
+theorem regionEquiv_smooth_first_iff_affected
+    (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
+    (h : T.choice v = none)
+    (F : OriginalFace n m) :
+    (T.smooth v s h).RegionEquiv F
+      (S.smoothingFacePair v s).1 ↔
+      T.Affected v s F := by
+  constructor
+  · intro hF
+    rcases T.regionEquiv_smooth_cases v s h hF with
+      hold | ⟨ha, _⟩
+    · exact Or.inl hold
+    · exact ha
+  · intro hF
+    apply T.regionEquiv_smooth_of_affected v s h hF
+    exact Or.inl (T.regionEquiv_refl _)
+
+/-- An affected face lies in the merged region,
+and every face in the merged region was affected. -/
+theorem regionOfFace_smooth_eq_iff_affected
+    (T : TangleTrace S) (v : Fin n) (s : TraceSmoothing)
+    (h : T.choice v = none)
+    (F : OriginalFace n m) :
+    (T.smooth v s h).regionOfFace F =
+      (T.smooth v s h).regionOfFace
+        (S.smoothingFacePair v s).1 ↔
+      T.Affected v s F := by
+  have hA := (smoothingFacePair_mem_originalFaces S v s).1
+  rw [(T.smooth v s h).regionOfFace_eq_iff_regionEquiv hA]
+  exact T.regionEquiv_smooth_first_iff_affected v s h F
 
 end Neuna.Representations.TangleTrace
