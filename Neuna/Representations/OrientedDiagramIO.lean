@@ -18,6 +18,10 @@ Parsing is followed by the existing certified Gauss importer. The returned value
 code or a traversal presentation. Crossing count is packaged because it is determined by input.
 `parse` allows arbitrary orientable surfaces; `parsePlane` additionally checks componentwise
 Euler equality using the executable graph search. Neither function records circle nesting.
+The default exterior representative is the departing dart at the first written crossing
+occurrence, skipping crossing-free components; its face orbit is on the directed edge's
+left. A crossing-free input has no representative. Reassignment is diagram metadata and
+does not introduce any new Gauss-code syntax.
 -/
 
 @[expose] public section
@@ -25,13 +29,21 @@ namespace Neuna.Clean.OrientedDiagram
 
 open Neuna.Representations Neuna.CombinatorialMaps
 
-/-- Parse and certify the edge pairing and source arrows, retaining free-circle decorations.
+/-- Parse and certify the edge pairing and source arrows, retaining free-circle decorations
+and selecting the left face at the first written departure from a crossing.
 Failure returns a diagnostic and no partial diagram. Planarity is checked by `parsePlane`. -/
 def parse (text : String) : Except String (Σ n, OrientedDiagram n) := do
-  let code ← parseDirectedCode text
+  let written ← Internal.parseDirectedCodeInOrder text
+  let code := { written with diagram := normalize written.diagram }
   match GaussDart.DirectedDiagram.toOrientedDiagram? code with
   | none => throw "Gauss code did not determine consistent oriented dart wiring"
-  | some based => return ⟨based.n, based.diagram⟩
+  | some based =>
+    -- Keep the existing normalized map and crossing numbering, but locate the first
+    -- written encounter by its retained original label before choosing its departure.
+    let exterior := (encounters written.diagram).head?.bind fun e =>
+      ((List.finRange based.n).find? fun v => based.label v == e.crossing).map fun v =>
+        opposite (v, GaussDart.Gauss.port e)
+    return ⟨based.n, { based.diagram with exteriorDart := exterior }⟩
 
 /-- Construct a diagram only when its occupied ribbon graph has componentwise genus zero.
 This tests the finite combinatorial embedding, not nesting of separate circles. -/

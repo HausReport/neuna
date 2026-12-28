@@ -8,12 +8,14 @@ module
 public import Neuna.Clean.Circle
 
 public import Neuna.CombinatorialMaps.Orientation
+public import Neuna.CombinatorialMaps.Face
 
 /-!
 # Oriented diagrams on arbitrary orientable surfaces
 
 The underlying map records only components with crossings. No planarity
-or connectivity condition is imposed.
+or connectivity condition is imposed. An optional dart designates one local face
+orbit as exterior; it does not place disconnected components or crossing-free circles.
 -/
 
 @[expose] public section
@@ -31,8 +33,42 @@ structure OrientedDiagram (n : ℕ) extends Map4 n where
   /-- The crossing-free circles, in order. A circle with no direction and no label is
   `Neuna.Clean.Circle.unoriented`, so the list carries the count as well as the directions. -/
   circles : List Neuna.Clean.Circle := []
+  /-- Representative of the selected local exterior face orbit. Without written traversal
+  data, default to the departing dart at vertex zero on the port-0 passage: port zero if
+  outgoing, its opposite otherwise. No crossings means no dart and hence `none`.
+  This selection neither certifies planarity nor resolves disconnected-component placement. -/
+  exteriorDart : Option (Dart n) :=
+    if h : 0 < n then
+      let d : Dart n := (⟨0, h⟩, 0)
+      some (if incoming d then opposite d else d)
+    else none
 
 namespace OrientedDiagram
+
+/-- Select a different exterior face by any representative dart, preserving the map,
+source orientation and original circles. This only changes the selected local face orbit. -/
+def withExteriorDart (D : OrientedDiagram n) (d : Dart n) : OrientedDiagram n :=
+  { D with exteriorDart := some d }
+
+/-- The selected local face orbit, or `none` when no representative is selected.
+For a departing dart, `faceNext = rotate ∘ edge` with clockwise rotation follows the
+left side of the directed edge. Gauss import therefore selects the opposite of its first
+incoming occurrence, not that incoming dart itself. No disconnected face merging,
+circle placement, or planarity assertion is supplied by this accessor. -/
+def exteriorFace (D : OrientedDiagram n) : Option (Finset (Dart n)) :=
+  D.exteriorDart.map (faceOf D.toMap4)
+
+/-- Exterior reassignment leaves all original edge incidences unchanged. -/
+@[simp] theorem with_exterior_dart_to_map4 (D : OrientedDiagram n) (d : Dart n) :
+    (D.withExteriorDart d).toMap4 = D.toMap4 := rfl
+
+/-- Exterior reassignment retains every original orientation bit. -/
+@[simp] theorem with_exterior_dart_incoming (D : OrientedDiagram n) (d : Dart n) :
+    (D.withExteriorDart d).incoming = D.incoming := rfl
+
+/-- Exterior reassignment retains the original circle list and all its decorations. -/
+@[simp] theorem with_exterior_dart_circles (D : OrientedDiagram n) (d : Dart n) :
+    (D.withExteriorDart d).circles = D.circles := rfl
 
 /-- The number of crossing-free circles. -/
 def freeCircleTotal (D : OrientedDiagram n) : ℕ := Neuna.Clean.Circle.count D.circles

@@ -290,14 +290,10 @@ def Internal.componentsD :
     | _ => throw "expected component separator or outer closing bracket"
   | _, _ => .error "expected bracketed component"
 
-/--
-Parse a compact signed Gauss code together with the markers of its crossing-free
-components.  Accepts everything `parseCode` accepts, and additionally `[+]`, `[-]` and `[?]`
-as markers on isolated circles.  A `?` records that the circle's arrows conflict, not how
-many times; the code has nowhere to write a count.  Structural validity is checked as in
-`parseCode`; planar realization is not.
--/
-def parseDirectedCode (text : String) : Except String DirectedDiagram := do
+/-- Parse and validate directed code without rotating its written component starts.
+Importers that attach metadata to the first written encounter need this order; the
+ordinary `parseDirectedCode` still normalizes the resulting encounter lists. -/
+def Internal.parseDirectedCodeInOrder (text : String) : Except String DirectedDiagram := do
   let chars := text.toList
   let (D, dirs) ← match chars with
     | '[' :: '[' :: rest => Internal.componentsD (chars.length+1) ('[' :: rest)
@@ -307,7 +303,18 @@ def parseDirectedCode (text : String) : Except String DirectedDiagram := do
       pure ([c], ds)
     | _ => throw "expected bracketed code"
   unless wellFormedCheck D do throw "invalid crossing multiplicity, passage, sign or label"
-  return ⟨normalize D, dirs⟩
+  return ⟨D, dirs⟩
+
+/--
+Parse a compact signed Gauss code together with the markers of its crossing-free
+components.  Accepts everything `parseCode` accepts, and additionally `[+]`, `[-]` and `[?]`
+as markers on isolated circles.  A `?` records that the circle's arrows conflict, not how
+many times; the code has nowhere to write a count.  Structural validity is checked as in
+`parseCode`; planar realization is not.
+-/
+def parseDirectedCode (text : String) : Except String DirectedDiagram := do
+  let code ← Internal.parseDirectedCodeInOrder text
+  return { code with diagram := normalize code.diagram }
 
 /-- Render components, consuming one marker per crossing-free component. -/
 def Internal.renderComponents :

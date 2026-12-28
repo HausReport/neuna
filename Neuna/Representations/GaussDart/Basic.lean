@@ -19,6 +19,10 @@ negative one. This fixes a local frame without imposing planarity.
 
 The ordered traversal descriptions retain starting points and empty slots.
 Only the map supplies the successive encounters, their roles and signs.
+Import selects the local face to the left of the directed edge departing the
+first written crossing occurrence, skipping empty components. Since visits
+are incoming darts, its representative is the opposite of that first visit.
+This does not specify placement of disconnected components or certify planarity.
 -/
 
 @[expose] public section
@@ -205,6 +209,7 @@ def assemble (cs : List (List (Dart n))) : Option (OrientedDiagram n) :=
       incoming := incoming
       consistent := h.2.2
       circles := List.replicate (cs.count []) Neuna.Clean.Circle.unoriented
+      exteriorDart := cs.flatten.head?.map opposite
     }
   else none
 

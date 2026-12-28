@@ -24,6 +24,28 @@ its location and both arrows through the source. The local theorem establishes
 zero joints for the compatible choice and two for the incompatible choice.
 Previously introduced joints persist under subsequent smoothings.
 
+## Selected local exterior face
+
+`OrientedDiagram.exteriorDart` optionally designates a face by an original dart;
+`exteriorFace` returns its `Map4.faceOf` orbit. Gauss import selects the face
+immediately left of the directed edge departing the first written crossing
+occurrence, skipping crossing-free components. The importer records incoming
+visits, so the representative is the opposite of that first visit. Clockwise
+rotation after crossing an edge follows its left face from a departing dart.
+
+For a diagram constructed without written traversal data, the field defaults to
+the outgoing dart on the port-0 passage at vertex zero: port 0 when outgoing,
+otherwise port 2. Crossing-free diagrams have `none`; no darts are invented.
+`withExteriorDart` returns a diagram with another selected representative and
+preserves the underlying map, orientation and original circle decorations.
+
+This is one local face orbit, not a placement of disconnected components or
+circles, a containment tree, or a planarity certificate. The designation is
+not encoded in Gauss syntax; reimporting exported code chooses a new default.
+String import retains the existing normalized map and crossing numbering while
+using the first pre-normalization occurrence to choose the exterior. Existing
+structural diagram isomorphisms do not require preservation of this designation.
+
 ## Two kinds of components
 
 `strandDartComponents` follows original edges and the selected local pairing.

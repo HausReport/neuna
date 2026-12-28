@@ -35,6 +35,35 @@ open Neuna.Clean Neuna.Representations Neuna.CombinatorialMaps
 #guard (OrientedDiagram.parse "[O1+O2+U1+U2+]").isOk
 #guard !(OrientedDiagram.parsePlane "[O1+O2+U1+U2+]").isOk
 
+/-! ## Default and reassigned local exterior faces -/
+
+-- Skip the empty component. The first encounter is incoming under-port 3, so
+-- departure is port 1. Clockwise rotation after edge traversal fixes that dart:
+-- its singleton orbit is the left face, whereas departure at port 2 sees {0,2}.
+#guard match OrientedDiagram.parse "[[],[U1+O1+]]" with
+  | .ok ⟨1, d⟩ =>
+    let reassigned := d.withExteriorDart (0, 2)
+    d.incoming (0, 3) && !d.incoming (0, 1) &&
+      d.exteriorDart == some (0, 1) &&
+      d.exteriorFace == some ({(0, 1)} : Finset (Dart 1)) &&
+      reassigned.exteriorDart == some (0, 2) &&
+      reassigned.exteriorFace == some ({(0, 0), (0, 2)} : Finset (Dart 1)) &&
+      reassigned.circles == [Circle.unoriented]
+  | _ => false
+
+-- Changing the written starting occurrence changes the default on the same curl.
+#guard match OrientedDiagram.parse "[O1+U1+]" with
+  | .ok ⟨1, d⟩ => d.exteriorDart == some (0, 2)
+  | _ => false
+
+-- A directly constructed diagram uses its deterministic departing port-0 passage.
+#guard GaussDart.positiveCurl.exteriorDart == some (0, 2)
+
+-- No original dart exists on a crossing-free diagram, even with decorated circles.
+#guard match OrientedDiagram.parse "[[+],[-]]" with
+  | .ok ⟨0, d⟩ => d.exteriorDart.isNone && d.exteriorFace.isNone
+  | _ => false
+
 #guard match Tangle.parseDisk "[[ab]]" with
   | .ok ⟨n, m, t⟩ => n == 0 && m == 1 && t.freeCircles == 0
   | .error _ => false
