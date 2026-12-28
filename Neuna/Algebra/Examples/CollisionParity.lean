@@ -4,6 +4,7 @@ public import Neuna.Algebra.Smoothing
 public import Neuna.Algebra.Twist
 public import Neuna.Metrics.Writhe
 public import Neuna.Clean.OrientedDiagram
+public import Neuna.Representations.Trace.Link
 
 /-!
 # Collision parity
@@ -344,7 +345,7 @@ def diagramEval (D : ParityDiagram) : ℤ :=
     (List.finRange D.1) (fun _ => none)
 
 section SignAction
-
+variable {S : TraceSource n}
 --local instance : AddAction ℤ ℤ := signAction
 
 /-- Collision parity is the writhe twist of
@@ -379,5 +380,179 @@ theorem diagramEval_normalized :
     diagramWrithe (fun _ => (1 : ℤ))
 
 end SignAction
+
+/-- The smoothing-generated collision joints at
+a single crossing, expressed in local port coordinates. -/
+def localJointCount {n : ℕ} {S : TraceSource n}
+    (T : LinkTrace S) (v : Fin n) : ℕ :=
+  match T.choice v with
+  | none => 0
+  | some s =>
+    (s.collisionPorts (fun p => S.incoming (v, p))).card
+
+/-- Each crossing contributes either zero or
+two smoothing-generated collision joints. -/
+theorem localJointCount_zero_or_two
+    (T : LinkTrace S) (v : Fin n) :
+    localJointCount T v = 0 ∨
+    localJointCount T v = 2 := by
+  cases hv : T.choice v with
+  | none =>
+    simp [localJointCount, hv]
+  | some s =>
+    simp only [localJointCount, hv]
+    rw [LinkTrace.local_collision_count (S := S) v s]
+    split <;> simp
+
+/-- The local weight is negative two raised to
+half the local collision count. -/
+theorem localWeight_eq_pow_localJointCount
+    (T : LinkTrace S) (v : Fin n) :
+    localWeight
+      (TraceSmoothing.compatibleChoice
+        (fun p => S.incoming (v, p)))
+      (T.choice v) =
+    (-2 : ℤ) ^ (localJointCount T v / 2) := by
+  cases hv : T.choice v with
+  | none =>
+    simp [localWeight, localJointCount, hv]
+  | some s =>
+    simp only [localJointCount, hv]
+    rw [LinkTrace.local_collision_count (S := S) v s]
+    simp only [localWeight]
+    split <;> norm_num
+
+/-- Attach a crossing index to every port of
+a joint expressed in local coordinates. -/
+def liftJoint (v : Fin n) (J : Finset (ZMod 4)) :
+    Finset (Dart n) :=
+  J.image (fun p => (v, p))
+
+/-- Lifting a local joint preserves its identity. -/
+theorem liftJoint_injective (v : Fin n) :
+    Function.Injective (liftJoint v) := by
+  intro J K h
+  have hp := congrArg
+    (fun C : Finset (Dart n) => C.image Prod.snd) h
+  simpa [liftJoint, Finset.image_image,
+    Function.comp_def] using hp
+
+/-- The collision joints at a single crossing,
+expressed in global dart coordinates. -/
+def jointsAt {n : ℕ} {S : TraceSource n}
+    (T : LinkTrace S) (v : Fin n) :
+    Finset (Finset (Dart n)) :=
+  match T.choice v with
+  | none => ∅
+  | some s =>
+    (s.collisionPorts (fun p => S.incoming (v, p))).image
+      (liftJoint v)
+
+/-- Expressing local collision joints in global
+dart coordinates preserves their cardinality. -/
+theorem jointsAt_card (T : LinkTrace S) (v : Fin n) :
+    (jointsAt T v).card = localJointCount T v := by
+  unfold jointsAt localJointCount
+  cases T.choice v with
+  | none => rfl
+  | some s =>
+    exact Finset.card_image_of_injective _
+      (liftJoint_injective v)
+
+/-- Every dart of a lifted joint belongs to
+the crossing at which it was lifted. -/
+theorem fst_eq_of_mem_liftJoint
+    {v : Fin n}
+    {J : Finset (ZMod 4)}
+    {d : Dart n}
+    (hd : d ∈ liftJoint v J) :
+    d.1 = v := by
+  obtain ⟨p, _, rfl⟩ := Finset.mem_image.mp hd
+  rfl
+
+/-- Every dart of a collision joint at crossing
+v has crossing index v. -/
+theorem fst_eq_of_mem_jointsAt
+    (T : LinkTrace S)
+    {v : Fin n}
+    {J : Finset (Dart n)}
+    {d : Dart n}
+    (hJ : J ∈ jointsAt T v)
+    (hd : d ∈ J) :
+    d.1 = v := by
+    unfold jointsAt at hJ
+    cases hv : T.choice v with
+    | none =>
+      simp [hv] at hJ
+    | some s =>
+      rw [hv] at hJ
+      obtain ⟨K, _, rfl⟩ := Finset.mem_image.mp hJ
+      exact fst_eq_of_mem_liftJoint hd
+
+/-- Every collision joint at a crossing contains
+at least one dart. -/
+theorem nonempty_of_mem_jointsAt
+    (T : LinkTrace S)
+    {v : Fin n}
+    {J : Finset (Dart n)}
+    (hJ : J ∈ jointsAt T v) :
+    J.Nonempty := by
+  unfold jointsAt at hJ
+  cases hv : T.choice v with
+  | none =>
+    simp [hv] at hJ
+  | some s =>
+    rw [hv] at hJ
+    obtain ⟨K, hK, rfl⟩ := Finset.mem_image.mp hJ
+    unfold TraceSmoothing.collisionPorts at hK
+    obtain ⟨p, _, rfl⟩ := Finset.mem_image.mp hK
+    exact ⟨(v, p), Finset.mem_image.mpr
+      ⟨p, by simp, rfl⟩⟩
+
+/-- Distinct crossings contribute disjoint
+sets of collision joints. -/
+theorem jointsAt_disjoint
+    (T : LinkTrace S)
+    {v w : Fin n}
+    (hne : v ≠ w) :
+    Disjoint (jointsAt T v) (jointsAt T w) := by
+  apply Finset.disjoint_left.mpr
+  intro J hv hw
+  obtain ⟨d, hd⟩ := nonempty_of_mem_jointsAt T hv
+  have h₁ := fst_eq_of_mem_jointsAt T hv hd
+  have h₂ := fst_eq_of_mem_jointsAt T hw hd
+  exact hne (h₁.symm.trans h₂)
+
+/-- A joint belongs to the local collision set
+at crossing v exactly when it is generated by
+a colliding dart at that crossing. -/
+theorem mem_jointsAt_iff
+    (T : LinkTrace S)
+    (v : Fin n)
+    (J : Finset (Dart n)) :
+    J ∈ jointsAt T v ↔
+      ∃ p : ZMod 4,
+        T.CollisionAt (v, p) ∧
+        {(v, p), T.localPairing (v, p)} = J := by
+  cases hv : T.choice v with
+  | none =>
+    simp [jointsAt, hv, LinkTrace.CollisionAt,
+      TraceCore.CollisionAt]
+  | some s =>
+    have hp (p : ZMod 4) :=
+      T.localPairing_of_smoothed v p s hv
+    have hc (p : ZMod 4) :
+        T.CollisionAt (v, p) ↔
+        S.incoming (v, s.port p) = S.incoming (v, p) := by
+      change (T.choice v ≠ none ∧
+        S.incoming (T.localPairing (v, p)) =
+        S.incoming (v, p)) ↔ _
+      simp [hv, hp]
+    simp [jointsAt, hv, TraceSmoothing.collisionPorts,
+      Finset.image_image, Function.comp_def,
+      liftJoint, hc, hp]
+
+
+
 
 end Neuna.Algebra.Examples.CollisionParity

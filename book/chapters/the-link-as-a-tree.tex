@@ -1,32 +1,55 @@
 % !TeX root = ../main.tex
-
 \chapter{The Link as a Tree}
 \label{chap:the-link-as-a-tree}
-\epigraph{KNOTS ARE DECORATED FIBONACCI TREES.}{\textit{On Knots, Chapter VI, Section 8.} \\ Louis Kauffman}
 
-I've long been familiar with these words.  With the tree diagrams, and with the drawings of the happy little fellow walking along the
-image of a knot smoothed at a crossing.  He walks with arrows, he walks against arrows.  There are black holes,
-white holes, and stars.
+Take a link diagram and a crossing. There are two ways to smooth it. Smooth
+the first crossing both ways, then the next, and so on until none remain, and
+the result is a tree: a perfect binary tree whose root is the diagram, whose
+nodes are partially smoothed diagrams, and whose $2^n$ leaves are
+crossing-free collections of circles. This chapter is about that tree.
 
-It's quite perplexing, as your eyes follow the tree down, to try to imagine what sort of madman could have
-conjured the dweomercraft to fashion such a device.  One gets the feeling that information about the link in
-question is being preserved, while reducing its complexity by one step at each tier.  Regardless of one's own 
-understanding, it clearly works - we attach algebraic objects to the objects on the nodes and get invariants
-like the polynomials of Alexander, Conway, and Kauffman.
+The procedure for walking down it is mechanical, and it has a pleasant
+picture. Imagine a walker following a strand of the diagram. At a smoothed
+crossing the walker may continue along the arrow, or be turned against it.
+Where two strands meet head on there is a black hole, where they part
+there is a white hole. We will count these.
 
-The procedure for traveling down the tree is mechanical and has some pretty interpretations and diagrams.  "Ah!"
-you might exclaim, we're just combining faces.  Each smoothing removes one unsmoothed vertex and two reduced edges. It either merges two faces
-into one or splits a graph component while preserving the face count. The corresponding
-Tait-graph operations give another way to follow this change.
+The faces behave just as well. Each smoothing removes one vertex and two
+edges. In a connected plane diagram it merges two faces into one. If the
+smoothing disconnects the diagram, the combinatorial face count is unchanged
+instead. The corresponding Tait-graph operations (deletion and contraction)
+give a second way to follow the same change.
 
-Here, a change in perspective helps immensely - turn the tree upside down.
+Here a change of perspective helps: turn the tree upside down. Moving up the
+tree, we reconstruct the more complex diagram from the simpler ones. At the
+bottom there is almost nothing, circles and the empty diagram. What makes the
+climb possible is the \emph{decoration}: at each level we must know which arcs
+were rejoined and how. A leaf by itself forgets this, and the decorated tree
+remembers it. In this sense a link diagram is a decorated binary tree.
 
-The "Eureka!" moment is realizing that in many cases, you can move up the tree, reconstructing the more complex from
-the less.  Now, you have a recipe for constructing a link from a set of very basic objects, equivalent to permutations 
-of oriented circles and empty sets.  Or, more simply, "KNOTS ARE DECORATED FIBONACCI TREES."
+The Kauffman bracket, and through it the Jones polynomial, is computed by
+attaching a weight to each smoothing and a value to each leaf. Other
+classical invariants, such as the Conway and Alexander polynomials, use a
+related tree whose branches change a crossing instead of smoothing it. We
+will use the first kind, because every node has the same shape and the
+combinatorics is uniform.
 
-We know that information is customarily lost, because knot invariants aren't perfect.  But must the information
-be lost?  Why?  How much?  And in what cases?  Let us investigate, and...
+We assume as little as possible about the evaluation. In its simplest form,
+the value at a node is built from the values at its two children by a binary
+operation $\star$ on a set $X$, and nothing is required of $\star$: not
+associativity, not commutativity, not even a unit. A set with one binary
+operation and no axioms is a \emph{magma}, and it is the right setting here
+because the invariance requirements then become equations in the sense of
+universal algebra. Each Reidemeister move asks that two terms agree, and the
+most general invariant of this kind is the quotient of the free magma on the
+leaf values by the congruence those equations generate. Stronger structure,
+such as mediality, cancellation or a ring, is imposed only when the
+equations force it. The classical polynomials are the special case in which
+$X$ is a ring and $x \star y = Ax + A^{-1}y$.
+
+We know that information is customarily lost, because invariants are not
+complete. But must it be lost? Why? How much? In which cases? Let us
+investigate, and\ldots
 
 The game is afoot!
 
