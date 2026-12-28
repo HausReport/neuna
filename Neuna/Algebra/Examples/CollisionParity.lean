@@ -27,7 +27,6 @@ open Neuna.Metrics
 open Neuna.Representations
 open Neuna.Clean
 
-
 /-- Combine the evaluations of sibling states
 by integer addition. -/
 local instance : SmoothingAlgebra ℤ where
@@ -552,7 +551,143 @@ theorem mem_jointsAt_iff
       Finset.image_image, Function.comp_def,
       liftJoint, hc, hp]
 
+/-- The global collision joints are exactly the
+union of the collision joints at each crossing. -/
+theorem collisionJoints_eq_biUnion (T : LinkTrace S) :
+    T.collisionJoints = Finset.univ.biUnion (jointsAt T) := by
+  unfold LinkTrace.collisionJoints
+  ext J
+  constructor
+  · intro h
+    obtain ⟨⟨v, p⟩, hd, rfl⟩ := Finset.mem_image.mp h
+    apply Finset.mem_biUnion.mpr
+    refine ⟨v, Finset.mem_univ v, ?_⟩
+    apply (mem_jointsAt_iff T v _).mpr
+    exact ⟨p, (Finset.mem_filter.mp hd).2, rfl⟩
+  · intro h
+    obtain ⟨v, _, hv⟩ := Finset.mem_biUnion.mp h
+    obtain ⟨p, hp, rfl⟩ := (mem_jointsAt_iff T v J).mp hv
+    apply Finset.mem_image.mpr
+    exact ⟨(v, p), Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, hp⟩, rfl⟩
 
+/-- The total number of generated collision joints
+is the sum of the local collision counts. -/
+theorem collisionCount_eq_sum
+    (T : LinkTrace S) :
+    T.collisionCount =
+      ∑ v : Fin n, localJointCount T v := by
+  change T.collisionJoints.card = _
+  rw [collisionJoints_eq_biUnion]
+  rw [Finset.card_biUnion]
+  · exact Finset.sum_congr rfl
+      (fun v _ => jointsAt_card T v)
+  · intro v _ w _ hne
+    exact jointsAt_disjoint T hne
+
+/-- The number of ghost circles: pairs of generated
+collision joints sharing a crossing of origin. -/
+def ghostCount {n : ℕ} {S : TraceSource n}
+    (T : LinkTrace S) : ℕ :=
+  ∑ v : Fin n, localJointCount T v / 2
+
+/-- Each ghost circle accounts for exactly two
+generated collision joints. -/
+theorem collisionCount_eq_two_mul_ghostCount
+    (T : LinkTrace S) :
+    T.collisionCount = 2 * ghostCount T := by
+  rw [collisionCount_eq_sum, ghostCount, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro v _
+  rcases localJointCount_zero_or_two T v with h | h
+  · norm_num [h]
+  · norm_num [h]
+
+/-- The generated collision count is always even. -/
+theorem collisionCount_even
+    (T : LinkTrace S) :
+    Even T.collisionCount := by
+  exact ⟨ghostCount T, by
+    rw [collisionCount_eq_two_mul_ghostCount, two_mul]⟩
+
+/-- The collision parity primitive evaluated on
+an actual link trace using its source orientation. -/
+def tracePrimitive {n : ℕ} {S : TraceSource n}
+    (T : LinkTrace S) : ℤ :=
+  primitive (diagramGood ⟨n, S.diagram⟩) T.choice
+
+/-- Each ghost circle contributes a factor of
+negative two to the primitive evaluation. -/
+theorem tracePrimitive_eq_pow_ghostCount
+    {n : ℕ} {S : TraceSource n}
+    (T : LinkTrace S) :
+    tracePrimitive T = (-2 : ℤ) ^ ghostCount T := by
+  unfold tracePrimitive primitive ghostCount
+  calc
+    _ = ∏ v : Fin n,
+        (-2 : ℤ) ^ (localJointCount T v / 2) := by
+      apply Finset.prod_congr rfl
+      intro v _
+      exact localWeight_eq_pow_localJointCount T v
+    _ = _ := by
+      have aux (s : Finset (Fin n)) :
+          (∏ v ∈ s, (-2 : ℤ) ^ (localJointCount T v / 2)) =
+          (-2 : ℤ) ^ (∑ v ∈ s, localJointCount T v / 2) := by
+        induction s using Finset.induction_on with
+        | empty => simp
+        | @insert i s hi ih =>
+          rw [Finset.prod_insert hi, Finset.sum_insert hi,
+              ih, pow_add]
+      exact aux Finset.univ
+
+/-- The ghost count is half the generated
+collision count. -/
+theorem ghostCount_eq_half_collisionCount
+    (T : LinkTrace S) :
+    ghostCount T = T.collisionCount / 2 := by
+  have h := collisionCount_eq_two_mul_ghostCount T
+  omega
+
+
+
+/-- The collision parity primitive is negative two
+raised to half the actual generated collision count. -/
+theorem tracePrimitive_eq_pow_collisionCount
+    (T : LinkTrace S) :
+    tracePrimitive T =
+      (-2 : ℤ) ^ (T.collisionCount / 2) := by
+  rw [tracePrimitive_eq_pow_ghostCount,
+      ghostCount_eq_half_collisionCount]
+
+/-- A collision-free trace has primitive value one. -/
+theorem tracePrimitive_of_zero
+    (T : LinkTrace S)
+    (h : T.collisionCount = 0) :
+    tracePrimitive T = 1 := by
+  rw [tracePrimitive_eq_pow_collisionCount, h]
+  norm_num
+/-- A trace with exactly two generated collisions
+has primitive value negative two. -/
+theorem tracePrimitive_of_two
+    (T : LinkTrace S)
+    (h : T.collisionCount = 2) :
+    tracePrimitive T = -2 := by
+  rw [tracePrimitive_eq_pow_collisionCount, h]
+  norm_num
+
+/-- Collision parity distinguishes a two-collision
+trace from a collision-free trace, even across
+different source diagrams. -/
+theorem tracePrimitive_ne_of_two_of_zero
+    {m : ℕ} {S' : TraceSource m}
+    (T : LinkTrace S)
+    (U : LinkTrace S')
+    (hT : T.collisionCount = 2)
+    (hU : U.collisionCount = 0) :
+    tracePrimitive T ≠ tracePrimitive U := by
+  rw [tracePrimitive_of_two T hT,
+      tracePrimitive_of_zero U hU]
+  norm_num
 
 
 end Neuna.Algebra.Examples.CollisionParity
