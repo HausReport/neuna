@@ -125,6 +125,174 @@ returns empty output, and a singleton joint returns its reversed dart pair. -/
 def edgesOfJointVisits (visits : List (Dart n × Dart n)) : List (Dart n × Dart n) :=
   (visits.map Prod.snd).zip ((visits.rotate 1).map Prod.fst)
 
+/-- A cyclic list of joint visits determines exactly
+one original edge per joint. -/
+@[simp]
+theorem edgesOfJointVisits_length
+    (visits : List (Dart n × Dart n)) :
+    (edgesOfJointVisits visits).length = visits.length := by
+  simp [edgesOfJointVisits]
+
+/-- Rotating a cyclic list of joint visits rotates the
+recovered edge list by the same amount. -/
+theorem edgesOfJointVisits_rotate
+    (visits : List (Dart n × Dart n)) (k : ℕ) :
+    edgesOfJointVisits (visits.rotate k) =
+      (edgesOfJointVisits visits).rotate k := by
+  unfold edgesOfJointVisits List.zip
+  rw [List.zipWith_rotate_distrib _ _ _ _ (by simp)]
+  simp only [← List.map_rotate, List.rotate_rotate,
+    Nat.add_comm k 1]
+
+/-- Changing the starting joint of a cyclic traversal
+preserves the multiset of recovered edges. -/
+theorem edgesOfJointVisits_rotate_multiset
+    (visits : List (Dart n × Dart n)) (k : ℕ) :
+    (↑(edgesOfJointVisits (visits.rotate k)) :
+      Multiset (Dart n × Dart n)) =
+    ↑(edgesOfJointVisits visits) := by
+  rw [edgesOfJointVisits_rotate]
+  exact Multiset.coe_eq_coe.mpr (List.rotate_perm _ _)
+
+/-- Traverse the same cyclic joint list in the opposite
+direction, exchanging entry and exit at every joint. -/
+def reverseJointVisits
+    (visits : List (Dart n × Dart n)) :
+    List (Dart n × Dart n) :=
+  visits.reverse.map Prod.swap
+
+/-- Reversing traversal twice restores the original visits. -/
+@[simp]
+theorem reverseJointVisits_involutive
+    (visits : List (Dart n × Dart n)) :
+    reverseJointVisits (reverseJointVisits visits) = visits := by
+  simp [reverseJointVisits, List.map_reverse,
+    List.map_map, Function.comp_def]
+
+private theorem rotate_reverse_rotate_one
+    {α : Type*} (l : List α) :
+    ((l.rotate 1).reverse).rotate 1 = l.reverse := by
+  cases l with
+  | nil => simp
+  | cons a l =>
+    simp [List.rotate_cons_succ]
+
+/-- Reversing traversal reverses the recovered edge list,
+rotates it by one position, and exchanges the endpoints
+of every edge. -/
+theorem edgesOfJointVisits_reverse
+    (visits : List (Dart n × Dart n)) :
+    edgesOfJointVisits (reverseJointVisits visits) =
+      ((edgesOfJointVisits visits).reverse.rotate 1).map
+        Prod.swap := by
+  have hfst :
+      (edgesOfJointVisits visits).map Prod.fst =
+        visits.map Prod.snd := by
+    unfold edgesOfJointVisits
+    apply List.map_fst_zip
+    simp
+  have hsnd :
+      (edgesOfJointVisits visits).map Prod.snd =
+        (visits.rotate 1).map Prod.fst := by
+    unfold edgesOfJointVisits
+    apply List.map_snd_zip
+    simp
+  rw [← List.zip_unzip
+    ((edgesOfJointVisits visits).reverse.rotate 1)]
+  rw [List.unzip_eq_map, List.zip_swap]
+  simp only [List.map_rotate, List.map_reverse, hfst, hsnd]
+  unfold edgesOfJointVisits reverseJointVisits
+  simp [List.map_rotate, List.map_reverse, List.map_map,
+    Function.comp_def, rotate_reverse_rotate_one]
+
+/-- Forget the traversal direction of an edge. -/
+def unorderedEdge (e : Dart n × Dart n) :
+    Finset (Dart n) :=
+  {e.1, e.2}
+
+/-- Exchanging endpoints preserves an unordered edge. -/
+@[simp]
+theorem unorderedEdge_swap (e : Dart n × Dart n) :
+    unorderedEdge e.swap = unorderedEdge e := by
+  ext d
+  simp [unorderedEdge, or_comm]
+
+/-- The multiset of undirected original edges recovered
+from a cyclic list of joint visits. -/
+def edgeMultisetOfJointVisits
+    (visits : List (Dart n × Dart n)) :
+    Multiset (Finset (Dart n)) :=
+  ↑((edgesOfJointVisits visits).map unorderedEdge)
+
+/-- Reversing traversal preserves the multiset of
+recovered undirected edges. -/
+theorem edgeMultisetOfJointVisits_reverse
+    (visits : List (Dart n × Dart n)) :
+    edgeMultisetOfJointVisits (reverseJointVisits visits) =
+      edgeMultisetOfJointVisits visits := by
+  unfold edgeMultisetOfJointVisits
+  rw [edgesOfJointVisits_reverse, List.map_map]
+  have h :
+      unorderedEdge (n := n) ∘ Prod.swap =
+        unorderedEdge := by
+    funext e
+    exact unorderedEdge_swap e
+  rw [h]
+  apply Multiset.coe_eq_coe.mpr
+  exact ((List.rotate_perm _ 1).trans
+    (List.reverse_perm _)).map unorderedEdge
+
+/-- The multiset of undirected original edges recovered
+from a collection of cyclic joint traversals. -/
+def edgeMultisetOfCircles
+    (circles : List (List (Dart n × Dart n))) :
+    Multiset (Finset (Dart n)) :=
+  circles.foldr
+    (fun visits acc => edgeMultisetOfJointVisits visits + acc)
+    0
+
+/-- Permuting the circles preserves the multiset of
+recovered undirected edges. -/
+theorem edgeMultisetOfCircles_perm
+    {circles circles' : List (List (Dart n × Dart n))}
+    (h : circles.Perm circles') :
+    edgeMultisetOfCircles circles =
+      edgeMultisetOfCircles circles' := by
+  unfold edgeMultisetOfCircles
+  induction h with
+  | nil => rfl
+  | cons a h ih =>
+    simp only [List.foldr_cons, ih]
+  | swap a b l =>
+    simp only [List.foldr_cons]
+    exact add_left_comm _ _ _
+  | trans _ _ ih₁ ih₂ =>
+    exact ih₁.trans ih₂
+
+/-- A circle contributes exactly one recovered
+undirected edge per joint. -/
+@[simp]
+theorem edgeMultisetOfJointVisits_card
+    (visits : List (Dart n × Dart n)) :
+    (edgeMultisetOfJointVisits visits).card =
+      visits.length := by
+  simp [edgeMultisetOfJointVisits]
+
+/-- The number of recovered undirected edges equals
+the total number of joints across all circles. -/
+theorem edgeMultisetOfCircles_card
+    (circles : List (List (Dart n × Dart n))) :
+    (edgeMultisetOfCircles circles).card =
+      (circles.map List.length).sum := by
+  unfold edgeMultisetOfCircles
+  induction circles with
+  | nil => simp
+  | cons c cs ih =>
+    simp [ih]
+
+
+
+
 /-- Interior strand pairing, built from the four-port operations.  A retained crossing
 pairs opposite ports; a smoothed one pairs the adjacent ports its choice names. -/
 abbrev pairing (c : Choice n) (d : Dart n) : Dart n :=
