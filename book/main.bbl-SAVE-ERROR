@@ -1,0 +1,1047 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{biggs1976}{book}{}
+      \name{author}{3}{}{%
+        {{hash=228731a645f9b850179116825361b595}{%
+           family={Biggs},
+           familyi={B\bibinitperiod},
+           given={Norman\bibnamedelima L.},
+           giveni={N\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=1855713f34f2f59ca3e3f602d894ef02}{%
+           family={Lloyd},
+           familyi={L\bibinitperiod},
+           given={E.\bibnamedelimi Keith},
+           giveni={E\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=1fffd9c4b426ee03090529786201c20a}{%
+           family={Wilson},
+           familyi={W\bibinitperiod},
+           given={Robin\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Oxford}%
+      }
+      \list{publisher}{1}{%
+        {Clarendon Press}%
+      }
+      \strng{namehash}{d6cea65b903a8be5f78c520417ae063b}
+      \strng{fullhash}{d6cea65b903a8be5f78c520417ae063b}
+      \strng{bibnamehash}{d6cea65b903a8be5f78c520417ae063b}
+      \strng{authorbibnamehash}{d6cea65b903a8be5f78c520417ae063b}
+      \strng{authornamehash}{d6cea65b903a8be5f78c520417ae063b}
+      \strng{authorfullhash}{d6cea65b903a8be5f78c520417ae063b}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Graph Theory, 1736--1936}
+      \field{year}{1976}
+      \field{dateera}{ce}
+    \endentry
+    \entry{coquereauxzuber2016}{article}{}
+      \name{author}{2}{}{%
+        {{hash=1e8511cc18a4ee0a8bb40eff11a52375}{%
+           family={Coquereaux},
+           familyi={C\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod}}}%
+        {{hash=3c6444bd121689380497c0f7934049ea}{%
+           family={Zuber},
+           familyi={Z\bibinitperiod},
+           given={Jean-Bernard},
+           giveni={J\bibinithyphendelim B\bibinitperiod}}}%
+      }
+      \strng{namehash}{25f6ffefa2e00f6ed93bf14ae4e081bb}
+      \strng{fullhash}{25f6ffefa2e00f6ed93bf14ae4e081bb}
+      \strng{bibnamehash}{25f6ffefa2e00f6ed93bf14ae4e081bb}
+      \strng{authorbibnamehash}{25f6ffefa2e00f6ed93bf14ae4e081bb}
+      \strng{authornamehash}{25f6ffefa2e00f6ed93bf14ae4e081bb}
+      \strng{authorfullhash}{25f6ffefa2e00f6ed93bf14ae4e081bb}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{1650047}
+      \field{eprintclass}{math.CO}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{Journal of Knot Theory and Its Ramifications}
+      \field{title}{Maps, Immersions and Permutations}
+      \field{volume}{25}
+      \field{year}{2016}
+      \verb{doi}
+      \verb 10.1142/S0218216516500474
+      \endverb
+      \verb{eprint}
+      \verb 1507.03163
+      \endverb
+    \endentry
+    \entry{cori1992}{article}{}
+      \name{author}{2}{}{%
+        {{hash=98d3a6fba9fabf0f9763ee5dabec8c55}{%
+           family={Cori},
+           familyi={C\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod}}}%
+        {{hash=5d953c9421842090b00c2c59b5fd89bd}{%
+           family={Machì},
+           familyi={M\bibinitperiod},
+           given={Antonio},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{5e24ee42e2e7a41bb71d09232dde214c}
+      \strng{fullhash}{5e24ee42e2e7a41bb71d09232dde214c}
+      \strng{bibnamehash}{5e24ee42e2e7a41bb71d09232dde214c}
+      \strng{authorbibnamehash}{5e24ee42e2e7a41bb71d09232dde214c}
+      \strng{authornamehash}{5e24ee42e2e7a41bb71d09232dde214c}
+      \strng{authorfullhash}{5e24ee42e2e7a41bb71d09232dde214c}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Expositiones Mathematicae}
+      \field{title}{Maps, Hypermaps and Their Automorphisms: A Survey}
+      \field{volume}{10}
+      \field{year}{1992}
+      \field{pages}{403\bibrangedash 467}
+      \range{pages}{65}
+    \endentry
+    \entry{dowker1983}{article}{}
+      \name{author}{2}{}{%
+        {{hash=ca68f173b965d8a53546c62b2a45f5b2}{%
+           family={Dowker},
+           familyi={D\bibinitperiod},
+           given={C.\bibnamedelimi H.},
+           giveni={C\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=831c1b75c76753e15e1eeff7b8d16b72}{%
+           family={Thistlethwaite},
+           familyi={T\bibinitperiod},
+           given={M.\bibnamedelimi B.},
+           giveni={M\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \strng{namehash}{463359f11052f10bda0d0122456a4304}
+      \strng{fullhash}{463359f11052f10bda0d0122456a4304}
+      \strng{bibnamehash}{463359f11052f10bda0d0122456a4304}
+      \strng{authorbibnamehash}{463359f11052f10bda0d0122456a4304}
+      \strng{authornamehash}{463359f11052f10bda0d0122456a4304}
+      \strng{authorfullhash}{463359f11052f10bda0d0122456a4304}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Topology and its Applications}
+      \field{number}{1}
+      \field{title}{Classification of Knot Projections}
+      \field{volume}{16}
+      \field{year}{1983}
+      \field{pages}{19\bibrangedash 31}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1016/0166-8641(83)90004-4
+      \endverb
+    \endentry
+    \entry{dunfieldFriedlJackson2012twisted}{article}{}
+      \name{author}{3}{}{%
+        {{hash=82394d2e33c544b1daed6c16e35e9c74}{%
+           family={Dunfield},
+           familyi={D\bibinitperiod},
+           given={Nathan\bibnamedelima M.},
+           giveni={N\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=c0182e3ca05f616ad07de30fd83ff6ea}{%
+           family={Friedl},
+           familyi={F\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=69f59127aa332cd696e54c89ca431141}{%
+           family={Jackson},
+           familyi={J\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{318c8d7c4237eee8ecf85a1aa6fd31c2}
+      \strng{fullhash}{318c8d7c4237eee8ecf85a1aa6fd31c2}
+      \strng{bibnamehash}{318c8d7c4237eee8ecf85a1aa6fd31c2}
+      \strng{authorbibnamehash}{318c8d7c4237eee8ecf85a1aa6fd31c2}
+      \strng{authornamehash}{318c8d7c4237eee8ecf85a1aa6fd31c2}
+      \strng{authorfullhash}{318c8d7c4237eee8ecf85a1aa6fd31c2}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.GT}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{Experimental Mathematics}
+      \field{number}{4}
+      \field{title}{Twisted {A}lexander Polynomials of Hyperbolic Knots}
+      \field{volume}{21}
+      \field{year}{2012}
+      \field{pages}{329\bibrangedash 352}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.1080/10586458.2012.669268
+      \endverb
+      \verb{eprint}
+      \verb 1108.3045
+      \endverb
+    \endentry
+    \entry{edmonds1960}{thesis}{}
+      \name{author}{1}{}{%
+        {{hash=049961e56e6c2f82d70f120a44178cf8}{%
+           family={Edmonds},
+           familyi={E\bibinitperiod},
+           given={Jr.},
+           giveni={J\bibinitperiod},
+           suffix={John\bibnamedelima Robert},
+           suffixi={J\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {University of Maryland}%
+      }
+      \list{location}{1}{%
+        {College Park, Maryland}%
+      }
+      \strng{namehash}{049961e56e6c2f82d70f120a44178cf8}
+      \strng{fullhash}{049961e56e6c2f82d70f120a44178cf8}
+      \strng{bibnamehash}{049961e56e6c2f82d70f120a44178cf8}
+      \strng{authorbibnamehash}{049961e56e6c2f82d70f120a44178cf8}
+      \strng{authornamehash}{049961e56e6c2f82d70f120a44178cf8}
+      \strng{authorfullhash}{049961e56e6c2f82d70f120a44178cf8}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{A Combinatorial Representation for Oriented Polyhedral Surfaces}
+      \field{type}{Master's thesis}
+      \field{year}{1960}
+      \verb{urlraw}
+      \verb https://hdl.handle.net/1903/24820
+      \endverb
+      \verb{url}
+      \verb https://hdl.handle.net/1903/24820
+      \endverb
+    \endentry
+    \entry{epple1999}{incollection}{}
+      \name{author}{1}{}{%
+        {{hash=fec4d7512201c3012e7d96540d2b94f4}{%
+           family={Epple},
+           familyi={E\bibinitperiod},
+           given={Moritz},
+           giveni={M\bibinitperiod}}}%
+      }
+      \name{editor}{1}{}{%
+        {{hash=2f8c9d52a761091b27b9a31452618fad}{%
+           family={James},
+           familyi={J\bibinitperiod},
+           given={I.\bibnamedelimi M.},
+           giveni={I\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {North-Holland}%
+      }
+      \strng{namehash}{fec4d7512201c3012e7d96540d2b94f4}
+      \strng{fullhash}{fec4d7512201c3012e7d96540d2b94f4}
+      \strng{bibnamehash}{fec4d7512201c3012e7d96540d2b94f4}
+      \strng{authorbibnamehash}{fec4d7512201c3012e7d96540d2b94f4}
+      \strng{authornamehash}{fec4d7512201c3012e7d96540d2b94f4}
+      \strng{authorfullhash}{fec4d7512201c3012e7d96540d2b94f4}
+      \strng{editorbibnamehash}{2f8c9d52a761091b27b9a31452618fad}
+      \strng{editornamehash}{2f8c9d52a761091b27b9a31452618fad}
+      \strng{editorfullhash}{2f8c9d52a761091b27b9a31452618fad}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{History of Topology}
+      \field{title}{Geometric Aspects in the Development of Knot Theory}
+      \field{year}{1999}
+      \field{pages}{301\bibrangedash 357}
+      \range{pages}{57}
+      \verb{doi}
+      \verb 10.1016/B978-044482375-5/50012-2
+      \endverb
+    \endentry
+    \entry{erickson2019algorithms}{book}{}
+      \name{author}{1}{}{%
+        {{hash=5bc705fbb2f250ed1b9e6e0878e5c89f}{%
+           family={Erickson},
+           familyi={E\bibinitperiod},
+           given={Jeff},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Independently published}%
+      }
+      \strng{namehash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \strng{fullhash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \strng{bibnamehash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \strng{authorbibnamehash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \strng{authornamehash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \strng{authorfullhash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \field{extraname}{1}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{1}
+      \field{isbn}{9781792644832}
+      \field{title}{Algorithms}
+      \field{year}{2019}
+      \field{dateera}{ce}
+      \verb{urlraw}
+      \verb https://jeffe.cs.illinois.edu/teaching/algorithms/
+      \endverb
+      \verb{url}
+      \verb https://jeffe.cs.illinois.edu/teaching/algorithms/
+      \endverb
+    \endentry
+    \entry{erickson2020planargraphs}{online}{}
+      \name{author}{1}{}{%
+        {{hash=5bc705fbb2f250ed1b9e6e0878e5c89f}{%
+           family={Erickson},
+           familyi={E\bibinitperiod},
+           given={Jeff},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {CS 598 JGE, University of Illinois Urbana-Champaign}%
+      }
+      \strng{namehash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \strng{fullhash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \strng{bibnamehash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \strng{authorbibnamehash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \strng{authornamehash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \strng{authorfullhash}{5bc705fbb2f250ed1b9e6e0878e5c89f}
+      \field{extraname}{2}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Planar Graphs}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://jeffe.cs.illinois.edu/teaching/comptop/2020/notes/09-planar-graphs.html
+      \endverb
+      \verb{url}
+      \verb https://jeffe.cs.illinois.edu/teaching/comptop/2020/notes/09-planar-graphs.html
+      \endverb
+    \endentry
+    \entry{grosstucker1987}{book}{}
+      \name{author}{2}{}{%
+        {{hash=262a8003dfe3a21fdbc9d111fe8ed2c6}{%
+           family={Gross},
+           familyi={G\bibinitperiod},
+           given={Jonathan\bibnamedelima L.},
+           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=2cb825672754661b751f415596a2bd2d}{%
+           family={Tucker},
+           familyi={T\bibinitperiod},
+           given={Thomas\bibnamedelima W.},
+           giveni={T\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \list{publisher}{1}{%
+        {Wiley-Interscience}%
+      }
+      \strng{namehash}{ea64be328cc69011312d3dca7faf5572}
+      \strng{fullhash}{ea64be328cc69011312d3dca7faf5572}
+      \strng{bibnamehash}{ea64be328cc69011312d3dca7faf5572}
+      \strng{authorbibnamehash}{ea64be328cc69011312d3dca7faf5572}
+      \strng{authornamehash}{ea64be328cc69011312d3dca7faf5572}
+      \strng{authorfullhash}{ea64be328cc69011312d3dca7faf5572}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{9780471049265}
+      \field{title}{Topological Graph Theory}
+      \field{year}{1987}
+      \field{dateera}{ce}
+    \endentry
+    \entry{grothendieck1984}{incollection}{}
+      \name{author}{1}{}{%
+        {{hash=aa39afb043bb2b10255ad9e6efbd0775}{%
+           family={Grothendieck},
+           familyi={G\bibinitperiod},
+           given={Alexandre},
+           giveni={A\bibinitperiod}}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=12d98ed25ff1c2a607ec2671cc594d29}{%
+           family={Schneps},
+           familyi={S\bibinitperiod},
+           given={Leila},
+           giveni={L\bibinitperiod}}}%
+        {{hash=a2a91a6fb5e0589964389a2a1085142d}{%
+           family={Lochak},
+           familyi={L\bibinitperiod},
+           given={Pierre},
+           giveni={P\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Cambridge University Press}%
+      }
+      \strng{namehash}{aa39afb043bb2b10255ad9e6efbd0775}
+      \strng{fullhash}{aa39afb043bb2b10255ad9e6efbd0775}
+      \strng{bibnamehash}{aa39afb043bb2b10255ad9e6efbd0775}
+      \strng{authorbibnamehash}{aa39afb043bb2b10255ad9e6efbd0775}
+      \strng{authornamehash}{aa39afb043bb2b10255ad9e6efbd0775}
+      \strng{authorfullhash}{aa39afb043bb2b10255ad9e6efbd0775}
+      \strng{editorbibnamehash}{8c2c118cc8fcd8fa551f81459f527a07}
+      \strng{editornamehash}{8c2c118cc8fcd8fa551f81459f527a07}
+      \strng{editorfullhash}{8c2c118cc8fcd8fa551f81459f527a07}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Geometric Galois Actions, 1}
+      \field{note}{Written in 1984}
+      \field{number}{242}
+      \field{origyear}{1984}
+      \field{series}{London Mathematical Society Lecture Note Series}
+      \field{title}{Esquisse d'un programme}
+      \field{year}{1997}
+      \field{origdateera}{ce}
+      \field{pages}{5\bibrangedash 48}
+      \range{pages}{44}
+    \endentry
+    \entry{heffter1891}{article}{}
+      \name{author}{1}{}{%
+        {{hash=9b4471e8137339eba1a2343f9ca4fc85}{%
+           family={Heffter},
+           familyi={H\bibinitperiod},
+           given={Lothar},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{9b4471e8137339eba1a2343f9ca4fc85}
+      \strng{fullhash}{9b4471e8137339eba1a2343f9ca4fc85}
+      \strng{bibnamehash}{9b4471e8137339eba1a2343f9ca4fc85}
+      \strng{authorbibnamehash}{9b4471e8137339eba1a2343f9ca4fc85}
+      \strng{authornamehash}{9b4471e8137339eba1a2343f9ca4fc85}
+      \strng{authorfullhash}{9b4471e8137339eba1a2343f9ca4fc85}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematische Annalen}
+      \field{title}{Ueber das Problem der Nachbargebiete}
+      \field{volume}{38}
+      \field{year}{1891}
+      \field{pages}{477\bibrangedash 508}
+      \range{pages}{32}
+    \endentry
+    \entry{jacques1968}{article}{}
+      \name{author}{1}{}{%
+        {{hash=457dc171448256ba6ff7c9ec7055854b}{%
+           family={Jacques},
+           familyi={J\bibinitperiod},
+           given={Alain},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{457dc171448256ba6ff7c9ec7055854b}
+      \strng{fullhash}{457dc171448256ba6ff7c9ec7055854b}
+      \strng{bibnamehash}{457dc171448256ba6ff7c9ec7055854b}
+      \strng{authorbibnamehash}{457dc171448256ba6ff7c9ec7055854b}
+      \strng{authornamehash}{457dc171448256ba6ff7c9ec7055854b}
+      \strng{authorfullhash}{457dc171448256ba6ff7c9ec7055854b}
+      \field{extraname}{1}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Comptes rendus de l'Académie des sciences de Paris, Série A}
+      \field{title}{Sur le genre d'une paire de substitutions}
+      \field{volume}{267}
+      \field{year}{1968}
+      \field{pages}{625\bibrangedash 627}
+      \range{pages}{3}
+    \endentry
+    \entry{jacques1969}{thesis}{}
+      \name{author}{1}{}{%
+        {{hash=457dc171448256ba6ff7c9ec7055854b}{%
+           family={Jacques},
+           familyi={J\bibinitperiod},
+           given={Alain},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {University of Paris}%
+      }
+      \strng{namehash}{457dc171448256ba6ff7c9ec7055854b}
+      \strng{fullhash}{457dc171448256ba6ff7c9ec7055854b}
+      \strng{bibnamehash}{457dc171448256ba6ff7c9ec7055854b}
+      \strng{authorbibnamehash}{457dc171448256ba6ff7c9ec7055854b}
+      \strng{authornamehash}{457dc171448256ba6ff7c9ec7055854b}
+      \strng{authorfullhash}{457dc171448256ba6ff7c9ec7055854b}
+      \field{extraname}{2}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{french}
+      \field{title}{Constellations et propriétés algébriques des graphes topologiques}
+      \field{type}{phdthesis}
+      \field{year}{1969}
+    \endentry
+    \entry{kauffman1987}{book}{}
+      \name{author}{1}{}{%
+        {{hash=0e5e64c859b123143b26143f983bd33b}{%
+           family={Kauffman},
+           familyi={K\bibinitperiod},
+           given={Louis\bibnamedelima H.},
+           giveni={L\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Princeton University Press}%
+      }
+      \strng{namehash}{0e5e64c859b123143b26143f983bd33b}
+      \strng{fullhash}{0e5e64c859b123143b26143f983bd33b}
+      \strng{bibnamehash}{0e5e64c859b123143b26143f983bd33b}
+      \strng{authorbibnamehash}{0e5e64c859b123143b26143f983bd33b}
+      \strng{authornamehash}{0e5e64c859b123143b26143f983bd33b}
+      \strng{authorfullhash}{0e5e64c859b123143b26143f983bd33b}
+      \field{extraname}{1}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{9780691084350}
+      \field{series}{Annals of Mathematics Studies}
+      \field{title}{On Knots}
+      \field{year}{1987}
+      \field{dateera}{ce}
+    \endentry
+    \entry{kauffman1990regular}{article}{}
+      \name{author}{1}{}{%
+        {{hash=0e5e64c859b123143b26143f983bd33b}{%
+           family={Kauffman},
+           familyi={K\bibinitperiod},
+           given={Louis\bibnamedelima H.},
+           giveni={L\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{0e5e64c859b123143b26143f983bd33b}
+      \strng{fullhash}{0e5e64c859b123143b26143f983bd33b}
+      \strng{bibnamehash}{0e5e64c859b123143b26143f983bd33b}
+      \strng{authorbibnamehash}{0e5e64c859b123143b26143f983bd33b}
+      \strng{authornamehash}{0e5e64c859b123143b26143f983bd33b}
+      \strng{authorfullhash}{0e5e64c859b123143b26143f983bd33b}
+      \field{extraname}{2}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Transactions of the American Mathematical Society}
+      \field{number}{2}
+      \field{title}{An Invariant of Regular Isotopy}
+      \field{volume}{318}
+      \field{year}{1990}
+      \field{pages}{417\bibrangedash 471}
+      \range{pages}{55}
+      \verb{urlraw}
+      \verb https://homepages.math.uic.edu/~kauffman/IRH.pdf
+      \endverb
+      \verb{url}
+      \verb https://homepages.math.uic.edu/~kauffman/IRH.pdf
+      \endverb
+    \endentry
+    \entry{lando2004}{book}{}
+      \name{author}{2}{}{%
+        {{hash=68fac2fb8babdcebc07b115f97302446}{%
+           family={Lando},
+           familyi={L\bibinitperiod},
+           given={Sergei\bibnamedelima K.},
+           giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=bb2841a60360e32cb4e538332a7e3144}{%
+           family={Zvonkin},
+           familyi={Z\bibinitperiod},
+           given={Alexander\bibnamedelima K.},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin, Heidelberg}%
+      }
+      \list{publisher}{1}{%
+        {Springer-Verlag}%
+      }
+      \strng{namehash}{31e10e35de133cf18827a4a30853a29c}
+      \strng{fullhash}{31e10e35de133cf18827a4a30853a29c}
+      \strng{bibnamehash}{31e10e35de133cf18827a4a30853a29c}
+      \strng{authorbibnamehash}{31e10e35de133cf18827a4a30853a29c}
+      \strng{authornamehash}{31e10e35de133cf18827a4a30853a29c}
+      \strng{authorfullhash}{31e10e35de133cf18827a4a30853a29c}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-3-540-00203-1}
+      \field{series}{Encyclopaedia of Mathematical Sciences}
+      \field{title}{Graphs on Surfaces and Their Applications}
+      \field{volume}{141}
+      \field{year}{2004}
+      \verb{doi}
+      \verb 10.1007/978-3-540-38361-1
+      \endverb
+    \endentry
+    \entry{liskovets2000}{article}{}
+      \name{author}{1}{}{%
+        {{hash=49c6aa775970ac47578779ecb1325985}{%
+           family={Liskovets},
+           familyi={L\bibinitperiod},
+           given={Valery\bibnamedelima A.},
+           giveni={V\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{49c6aa775970ac47578779ecb1325985}
+      \strng{fullhash}{49c6aa775970ac47578779ecb1325985}
+      \strng{bibnamehash}{49c6aa775970ac47578779ecb1325985}
+      \strng{authorbibnamehash}{49c6aa775970ac47578779ecb1325985}
+      \strng{authornamehash}{49c6aa775970ac47578779ecb1325985}
+      \strng{authorfullhash}{49c6aa775970ac47578779ecb1325985}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{00.2.2}
+      \field{journaltitle}{Journal of Integer Sequences}
+      \field{title}{Some Easily Derivable Integer Sequences}
+      \field{volume}{3}
+      \field{year}{2000}
+      \verb{urlraw}
+      \verb https://cs.uwaterloo.ca/journals/JIS/VOL3/LISK/Derseq.html
+      \endverb
+      \verb{url}
+      \verb https://cs.uwaterloo.ca/journals/JIS/VOL3/LISK/Derseq.html
+      \endverb
+    \endentry
+    \entry{mckay1998}{article}{}
+      \name{author}{1}{}{%
+        {{hash=f4b53184c02d91105a428c12f3f437cc}{%
+           family={McKay},
+           familyi={M\bibinitperiod},
+           given={Brendan\bibnamedelima D.},
+           giveni={B\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \strng{namehash}{f4b53184c02d91105a428c12f3f437cc}
+      \strng{fullhash}{f4b53184c02d91105a428c12f3f437cc}
+      \strng{bibnamehash}{f4b53184c02d91105a428c12f3f437cc}
+      \strng{authorbibnamehash}{f4b53184c02d91105a428c12f3f437cc}
+      \strng{authornamehash}{f4b53184c02d91105a428c12f3f437cc}
+      \strng{authorfullhash}{f4b53184c02d91105a428c12f3f437cc}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Algorithms}
+      \field{number}{2}
+      \field{title}{Isomorph-Free Exhaustive Generation}
+      \field{volume}{26}
+      \field{year}{1998}
+      \field{pages}{306\bibrangedash 324}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1006/jagm.1997.0898
+      \endverb
+    \endentry
+    \entry{moharthomassen2001}{book}{}
+      \name{author}{2}{}{%
+        {{hash=984a9c4e45e3489881e4a5220c9d1254}{%
+           family={Mohar},
+           familyi={M\bibinitperiod},
+           given={Bojan},
+           giveni={B\bibinitperiod}}}%
+        {{hash=946998be3560a761b884674205be3f56}{%
+           family={Thomassen},
+           familyi={T\bibinitperiod},
+           given={Carsten},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Baltimore}%
+      }
+      \list{publisher}{1}{%
+        {Johns Hopkins University Press}%
+      }
+      \strng{namehash}{99d50e736492930e25aacdc4d46deabe}
+      \strng{fullhash}{99d50e736492930e25aacdc4d46deabe}
+      \strng{bibnamehash}{99d50e736492930e25aacdc4d46deabe}
+      \strng{authorbibnamehash}{99d50e736492930e25aacdc4d46deabe}
+      \strng{authornamehash}{99d50e736492930e25aacdc4d46deabe}
+      \strng{authorfullhash}{99d50e736492930e25aacdc4d46deabe}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{9780801866890}
+      \field{series}{Johns Hopkins Studies in the Mathematical Sciences}
+      \field{title}{Graphs on Surfaces}
+      \field{year}{2001}
+      \field{dateera}{ce}
+    \endentry
+    \entry{niebrzydowskiPrzytycki2013entropic}{article}{}
+      \name{author}{2}{}{%
+        {{hash=d0899efff62af84d6050e0d759a6011c}{%
+           family={Niebrzydowski},
+           familyi={N\bibinitperiod},
+           given={Maciej},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9993aead55f4f814704ad533ba6afef4}{%
+           family={Przytycki},
+           familyi={P\bibinitperiod},
+           given={Józef\bibnamedelima H.},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \strng{namehash}{99299a149d291c639c4c301d6aa9f505}
+      \strng{fullhash}{99299a149d291c639c4c301d6aa9f505}
+      \strng{bibnamehash}{99299a149d291c639c4c301d6aa9f505}
+      \strng{authorbibnamehash}{99299a149d291c639c4c301d6aa9f505}
+      \strng{authornamehash}{99299a149d291c639c4c301d6aa9f505}
+      \strng{authorfullhash}{99299a149d291c639c4c301d6aa9f505}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{Algebraic \& Geometric Topology}
+      \field{number}{6}
+      \field{title}{Entropic Magmas, Their Homology and Related Invariants of Links and Graphs}
+      \field{volume}{13}
+      \field{year}{2013}
+      \field{pages}{3223\bibrangedash 3243}
+      \range{pages}{21}
+      \verb{doi}
+      \verb 10.2140/agt.2013.13.3223
+      \endverb
+      \verb{eprint}
+      \verb 1211.2951
+      \endverb
+    \endentry
+    \entry{oeisA054935}{online}{}
+      \name{author}{1}{}{%
+        {{hash=d15e73d058a3f9fe1be220f9200b671a}{%
+           family={{OEIS Foundation Inc.}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{d15e73d058a3f9fe1be220f9200b671a}
+      \strng{fullhash}{d15e73d058a3f9fe1be220f9200b671a}
+      \strng{bibnamehash}{d15e73d058a3f9fe1be220f9200b671a}
+      \strng{authorbibnamehash}{d15e73d058a3f9fe1be220f9200b671a}
+      \strng{authornamehash}{d15e73d058a3f9fe1be220f9200b671a}
+      \strng{authorfullhash}{d15e73d058a3f9fe1be220f9200b671a}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{The On-Line Encyclopedia of Integer Sequences, A054935}
+      \field{urlday}{17}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://oeis.org/A054935
+      \endverb
+      \verb{url}
+      \verb https://oeis.org/A054935
+      \endverb
+    \endentry
+    \entry{polyak2010minimal}{article}{}
+      \name{author}{1}{}{%
+        {{hash=8b866f8766a1642003f95afd1e7f6334}{%
+           family={Polyak},
+           familyi={P\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{8b866f8766a1642003f95afd1e7f6334}
+      \strng{fullhash}{8b866f8766a1642003f95afd1e7f6334}
+      \strng{bibnamehash}{8b866f8766a1642003f95afd1e7f6334}
+      \strng{authorbibnamehash}{8b866f8766a1642003f95afd1e7f6334}
+      \strng{authornamehash}{8b866f8766a1642003f95afd1e7f6334}
+      \strng{authorfullhash}{8b866f8766a1642003f95afd1e7f6334}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.GT}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{Quantum Topology}
+      \field{number}{4}
+      \field{title}{Minimal Generating Sets of {R}eidemeister Moves}
+      \field{volume}{1}
+      \field{year}{2010}
+      \field{pages}{399\bibrangedash 411}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.4171/QT/10
+      \endverb
+      \verb{eprint}
+      \verb 0908.3127
+      \endverb
+    \endentry
+    \entry{reidemeister1927knoten}{article}{}
+      \name{author}{1}{}{%
+        {{hash=e32d57aefb047b80a7428197e6873b57}{%
+           family={Reidemeister},
+           familyi={R\bibinitperiod},
+           given={Kurt},
+           giveni={K\bibinitperiod}}}%
+      }
+      \strng{namehash}{e32d57aefb047b80a7428197e6873b57}
+      \strng{fullhash}{e32d57aefb047b80a7428197e6873b57}
+      \strng{bibnamehash}{e32d57aefb047b80a7428197e6873b57}
+      \strng{authorbibnamehash}{e32d57aefb047b80a7428197e6873b57}
+      \strng{authornamehash}{e32d57aefb047b80a7428197e6873b57}
+      \strng{authorfullhash}{e32d57aefb047b80a7428197e6873b57}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg}
+      \field{title}{Knoten und {G}ruppen}
+      \field{volume}{5}
+      \field{year}{1927}
+    \endentry
+    \entry{ringel1974}{book}{}
+      \name{author}{1}{}{%
+        {{hash=473e5de0e84ed4336dfbc8b5ece88190}{%
+           family={Ringel},
+           familyi={R\bibinitperiod},
+           given={Gerhard},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin, Heidelberg}%
+      }
+      \list{publisher}{1}{%
+        {Springer-Verlag}%
+      }
+      \strng{namehash}{473e5de0e84ed4336dfbc8b5ece88190}
+      \strng{fullhash}{473e5de0e84ed4336dfbc8b5ece88190}
+      \strng{bibnamehash}{473e5de0e84ed4336dfbc8b5ece88190}
+      \strng{authorbibnamehash}{473e5de0e84ed4336dfbc8b5ece88190}
+      \strng{authornamehash}{473e5de0e84ed4336dfbc8b5ece88190}
+      \strng{authorfullhash}{473e5de0e84ed4336dfbc8b5ece88190}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{series}{Grundlehren der mathematischen Wissenschaften}
+      \field{title}{Map Color Theorem}
+      \field{volume}{209}
+      \field{year}{1974}
+      \verb{doi}
+      \verb 10.1007/978-3-642-65759-7
+      \endverb
+    \endentry
+    \entry{ringelyoungs1968}{article}{}
+      \name{author}{2}{}{%
+        {{hash=473e5de0e84ed4336dfbc8b5ece88190}{%
+           family={Ringel},
+           familyi={R\bibinitperiod},
+           given={Gerhard},
+           giveni={G\bibinitperiod}}}%
+        {{hash=7ba55beafd25aec39737f59fbed63809}{%
+           family={Youngs},
+           familyi={Y\bibinitperiod},
+           given={J.\bibnamedelimi W.\bibnamedelimi T.},
+           giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \strng{namehash}{237c124f2ed39f599962baf695b7dd6d}
+      \strng{fullhash}{237c124f2ed39f599962baf695b7dd6d}
+      \strng{bibnamehash}{237c124f2ed39f599962baf695b7dd6d}
+      \strng{authorbibnamehash}{237c124f2ed39f599962baf695b7dd6d}
+      \strng{authornamehash}{237c124f2ed39f599962baf695b7dd6d}
+      \strng{authorfullhash}{237c124f2ed39f599962baf695b7dd6d}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the National Academy of Sciences}
+      \field{number}{2}
+      \field{title}{Solution of the {Heawood} Map-Coloring Problem}
+      \field{volume}{60}
+      \field{year}{1968}
+      \field{pages}{438\bibrangedash 445}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1073/pnas.60.2.438
+      \endverb
+    \endentry
+    \entry{schaeffer1997}{article}{}
+      \name{author}{1}{}{%
+        {{hash=0721027fed9a3efcd39dbe3ec0dab621}{%
+           family={Schaeffer},
+           familyi={S\bibinitperiod},
+           given={Gilles},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{0721027fed9a3efcd39dbe3ec0dab621}
+      \strng{fullhash}{0721027fed9a3efcd39dbe3ec0dab621}
+      \strng{bibnamehash}{0721027fed9a3efcd39dbe3ec0dab621}
+      \strng{authorbibnamehash}{0721027fed9a3efcd39dbe3ec0dab621}
+      \strng{authornamehash}{0721027fed9a3efcd39dbe3ec0dab621}
+      \strng{authorfullhash}{0721027fed9a3efcd39dbe3ec0dab621}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eid}{R20}
+      \field{journaltitle}{Electronic Journal of Combinatorics}
+      \field{number}{1}
+      \field{title}{Bijective Census and Random Generation of Eulerian Planar Maps with Prescribed Vertex Degrees}
+      \field{volume}{4}
+      \field{year}{1997}
+      \verb{doi}
+      \verb 10.37236/1305
+      \endverb
+    \endentry
+    \entry{suwara2017directed}{article}{}
+      \name{author}{1}{}{%
+        {{hash=d029a91e5b5db69ebbda709985912b8f}{%
+           family={Suwara},
+           familyi={S\bibinitperiod},
+           given={Piotr},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{d029a91e5b5db69ebbda709985912b8f}
+      \strng{fullhash}{d029a91e5b5db69ebbda709985912b8f}
+      \strng{bibnamehash}{d029a91e5b5db69ebbda709985912b8f}
+      \strng{authorbibnamehash}{d029a91e5b5db69ebbda709985912b8f}
+      \strng{authornamehash}{d029a91e5b5db69ebbda709985912b8f}
+      \strng{authorfullhash}{d029a91e5b5db69ebbda709985912b8f}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{math.GT}
+      \field{eprinttype}{arxiv}
+      \field{journaltitle}{Journal of Knot Theory and Its Ramifications}
+      \field{number}{4}
+      \field{title}{Minimal Generating Sets of Directed Oriented {R}eidemeister Moves}
+      \field{volume}{26}
+      \field{year}{2017}
+      \field{pages}{1750016}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1142/S021821651750016X
+      \endverb
+      \verb{eprint}
+      \verb 1601.00559
+      \endverb
+    \endentry
+    \entry{tutte1963}{article}{}
+      \name{author}{1}{}{%
+        {{hash=d3728ffa47f0759a65806a4bfdc1a62b}{%
+           family={Tutte},
+           familyi={T\bibinitperiod},
+           given={W.\bibnamedelimi T.},
+           giveni={W\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \strng{namehash}{d3728ffa47f0759a65806a4bfdc1a62b}
+      \strng{fullhash}{d3728ffa47f0759a65806a4bfdc1a62b}
+      \strng{bibnamehash}{d3728ffa47f0759a65806a4bfdc1a62b}
+      \strng{authorbibnamehash}{d3728ffa47f0759a65806a4bfdc1a62b}
+      \strng{authornamehash}{d3728ffa47f0759a65806a4bfdc1a62b}
+      \strng{authorfullhash}{d3728ffa47f0759a65806a4bfdc1a62b}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Canadian Journal of Mathematics}
+      \field{title}{A Census of Planar Maps}
+      \field{volume}{15}
+      \field{year}{1963}
+      \field{pages}{249\bibrangedash 271}
+      \range{pages}{23}
+      \verb{doi}
+      \verb 10.4153/CJM-1963-029-X
+      \endverb
+    \endentry
+    \entry{weissteinInvertibleKnot}{online}{}
+      \name{author}{1}{}{%
+        {{hash=819197bfeff32a3f58d49b2a3eb0a580}{%
+           family={Weisstein},
+           familyi={W\bibinitperiod},
+           given={Eric\bibnamedelima W.},
+           giveni={E\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {MathWorld---A Wolfram Web Resource}%
+      }
+      \strng{namehash}{819197bfeff32a3f58d49b2a3eb0a580}
+      \strng{fullhash}{819197bfeff32a3f58d49b2a3eb0a580}
+      \strng{bibnamehash}{819197bfeff32a3f58d49b2a3eb0a580}
+      \strng{authorbibnamehash}{819197bfeff32a3f58d49b2a3eb0a580}
+      \strng{authornamehash}{819197bfeff32a3f58d49b2a3eb0a580}
+      \strng{authorfullhash}{819197bfeff32a3f58d49b2a3eb0a580}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Invertible Knot}
+      \field{urlday}{25}
+      \field{urlmonth}{12}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://mathworld.wolfram.com/InvertibleKnot.html
+      \endverb
+      \verb{url}
+      \verb https://mathworld.wolfram.com/InvertibleKnot.html
+      \endverb
+    \endentry
+    \entry{youngs1963}{article}{}
+      \name{author}{1}{}{%
+        {{hash=7ba55beafd25aec39737f59fbed63809}{%
+           family={Youngs},
+           familyi={Y\bibinitperiod},
+           given={J.\bibnamedelimi W.\bibnamedelimi T.},
+           giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \strng{namehash}{7ba55beafd25aec39737f59fbed63809}
+      \strng{fullhash}{7ba55beafd25aec39737f59fbed63809}
+      \strng{bibnamehash}{7ba55beafd25aec39737f59fbed63809}
+      \strng{authorbibnamehash}{7ba55beafd25aec39737f59fbed63809}
+      \strng{authornamehash}{7ba55beafd25aec39737f59fbed63809}
+      \strng{authorfullhash}{7ba55beafd25aec39737f59fbed63809}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Mathematics and Mechanics}
+      \field{number}{2}
+      \field{title}{Minimal Imbeddings and the Genus of a Graph}
+      \field{volume}{12}
+      \field{year}{1963}
+      \field{pages}{303\bibrangedash 315}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1512/iumj.1963.12.12021
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

@@ -1,0 +1,47 @@
+\section{Representation and Evaluation}
+\label{sec:notes-representation-evaluation}
+
+We distinguish three mathematical objects:
+\[
+    \mathcal D
+    \xrightarrow{\mathcal T}
+    \mathcal S
+    \xrightarrow{F}
+    X,
+\]
+where $\mathcal D$ is a collection of diagrams, $\mathcal S$
+is a collection of decorated smoothing trees, and $X$ is
+a space of evaluations.
+
+A further distinction arises when a tree is evaluated recursively.
+Let $\mathcal D_0$ denote the collection of crossing-free
+decorated traces, and let
+\[
+    f:\mathcal D_0\longrightarrow X
+\]
+be a primitive evaluation.
+
+Given a binary operation $\star:X\times X\to X$, we may define
+\[
+F(\mathcal T(D))=
+\begin{cases}
+f(D), & D\text{ is crossing-free},\\
+F(\mathcal T(D_A))\star F(\mathcal T(D_B)),
+    & \text{otherwise}.
+\end{cases}
+\]
+
+This construction requires only a magma.
+
+There are consequently several distinct opportunities for
+information loss:
+\begin{enumerate}
+    \item Construction of the decorated smoothing tree.
+    \item Selection of the primitive observations.
+    \item Evaluation of the resulting algebraic expression.
+    \item Normalization of the evaluation.
+\end{enumerate}
+
+An obstruction arising at any one of these stages cannot be
+remedied by a subsequent operation using only the information
+remaining at that stage.

@@ -2,6 +2,10 @@
 \section{Reflection, Orientation and Crossing Switches}
 \label{sec:reflection-and-crossing-switches}
 
+For the reflection table below, identify ports by $p'=-p$.
+A different reflected port-zero choice can change the fixed A/B
+address correspondence, as in \cref{subsec:local-smoothing-conventions}.
+
 Three orientations must be distinguished: the orientation of the ambient
 plane, the orientation of the link components, and the arrows inherited by a
 smoothed trace.  Reversing the first, reversing the second, and changing the
@@ -33,10 +37,20 @@ chirality information for a functional on decorated trees.
 
 Switching every overpass to an underpass and conversely also produces a
 mirror of a link, while keeping its oriented plane universe fixed.  For a
-fixed crossing order, complementary A/B states then have the same geometric
-pairings, arrows and collisions.  Their \emph{retained sources} differ:
-over/under data and crossing signs have changed.  Equality of the leaf values
-therefore needs a hypothesis; it is not equality of fully decorated traces.
+fixed crossing order and unchanged port frame, the \emph{same} fixed
+A/B addresses have the same geometric pairings, arrows and collisions.
+Their retained over/under data and crossing signs differ. Complementary
+addresses describe this pairing correspondence only for the
+overpass-relative resolutions $A_{\mathrm G},B_{\mathrm G}$, or after
+the requisite odd reindexing to restore an even-over frame.
+Equality of leaf values still needs a hypothesis.
+
+The complementary-leaf hypothesis of the proposition below is retained
+as an explicit condition on values, not inferred from crossing switching.
+In its proof the exchanged subtrees are those compared under complementary
+addresses; crossing switching in a fixed frame does not itself exchange
+the geometric children. Applying this obstruction to a source-sensitive
+fixed-port functional requires that separate hypothesis to be justified.
 
 \begin{proposition}[Commutativity and mirror blindness]
 \label{prop:commutative-cannot-see-mirror}

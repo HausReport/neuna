@@ -1,0 +1,39 @@
+\section{Geometric Composition and Algebraic Identity}
+\label{sec:notes-geometric-identity}
+
+There are at least two binary operations of interest in the
+study of tangles:
+\begin{enumerate}
+    \item Geometric composition of compatible tangles.
+    \item Algebraic combination of the two children of a
+          smoothing-tree node.
+\end{enumerate}
+
+The trivial strand is an identity for an appropriate geometric
+composition. It does not follow that its evaluation is an identity
+for the smoothing operation $\star$.
+
+These operations should be distinguished until a compatibility
+condition between them has been established.
+
+Traversal reversal suggests additional algebraic structure.
+For example, two descriptions of the same decorated strand may
+satisfy
+\[
+    [a,b]\sim[b',a'].
+\]
+
+If reversal induces a well-defined operation $\tau$ on evaluations
+and composition induces an operation $\circ$, the natural
+compatibility conditions are
+\[
+    \tau^2=\operatorname{id},
+    \qquad
+    \tau(x\circ y)=\tau(y)\circ\tau(x).
+\]
+
+Thus traversal reversal suggests an anti-involution, and more
+generally a possible dagger structure on a category of tangles.
+
+Reversal of a traversal convention must be distinguished from
+reversal of the inherited orientation of a strand.

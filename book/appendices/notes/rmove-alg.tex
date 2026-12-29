@@ -1,0 +1,38 @@
+\section{Reidemeister Moves as Fixed-Point Equations}
+\label{sec:notes-reidemeister-fixed-points}
+
+Consider an R2 configuration whose four primitive evaluations,
+in smoothing-tree order, are
+\[
+    C,\quad D,\quad B,\quad S.
+\]
+
+Suppose that the evaluation of the corresponding crossing-free
+configuration is also $S$.
+
+Uniform recursive evaluation and R2 invariance then require
+\[
+    (C\star D)\star(B\star S)=S.
+\]
+
+Equivalently, $S$ is a fixed point of the function
+\[
+    g(x)=(C\star D)\star(B\star x).
+\]
+
+Thus Reidemeister invariance can impose fixed-point equations
+without requiring associativity, cancellation, or inverses.
+
+For a local Reidemeister move occurring within a larger diagram,
+resolution-order independence permits the exterior crossings
+to be resolved first.
+
+This suggests studying local equations in the presence of
+crossing-free exterior contexts, including their boundary
+matchings, collision decorations, and additional closed
+components.
+
+Care is required in specifying the collection of exterior
+contexts. Requiring an equation for every abstract decorated
+trace may impose stronger conditions than requiring it only
+for contexts realizable by the diagrams under consideration.

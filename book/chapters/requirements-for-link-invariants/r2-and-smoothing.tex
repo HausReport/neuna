@@ -247,10 +247,22 @@ Only under both additional hypotheses may the equation be reduced to three
 constants and interpreted as a fixed-point equation in the corresponding
 leaf position; see \cref{subsec:r2-fixed-point}.
 
-The exact adapter from the hand-drawn ports to the software A/B choices is
-still to be checked.  The geometric $I/E$ checker below does not perform that
-check.  In a noncommutative algebra this is a substantive unresolved convention;
-it cannot be bypassed by treating the displayed $R/P$ order as A/B order.
+For the two displayed source codes in an even-over frame, keep the
+written crossing labels: crossing 1 is positive and crossing 2 negative.
+Resolving in that written order, $R=A$ at crossing 1 and $R=B$
+at crossing 2:
+\[
+ x\star_1y=x\star y,\qquad x\star_2y=y\star x.
+\]
+This fixes the operand-order conversion for those imported codes.
+The tangle parser canonicalizes strand traversal before allocating internal
+crossing indices; those indices need not have the written label order.
+They must be matched before comparing this display with a FRED schedule.
+In the separate geometric frame $(n_0,n_1,s_1,s_0)=(0,1,2,3)$,
+$I=A$ and $E=B$, independently of the overpass and strand arrows.
+Identifying every hand-drawn joint with an imported dart still requires
+its actual frame/incidence correspondence; the geometric checker does
+not certify that identification or equality of compressed descriptions.
 
 \subsection{R2 invariance for a tree functional}
 
