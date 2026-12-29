@@ -30,11 +30,10 @@ per-encounter over/under information lives in the code and in the port assignmen
 
 ## Convention: the imported over assignment
 
-The importer puts every overpass on ports `0` and `2`. That fixes `Tangle.importedOverChoice` —
-which port of each crossing is over — so `A` and `B` at an imported crossing are read off its over
-strand, not chosen by a global letter convention. A tree built on another source can therefore be
-compared with an imported one only after the two agree on their over ports; the letters alone do
-not identify a smoothing.
+The importer puts every overpass on ports `0` and `2`, matching `Tangle.importedOverChoice`.
+The smoothing names are independent of that assignment: `A = TraceSmoothing.a = adjacentB`
+pairs ports `3`/`0` and `1`/`2`, while `B = TraceSmoothing.b = adjacentA` pairs ports `3`/`2`
+and `0`/`1`. These are fixed in the cyclic port frame, regardless of which passage is over.
 -/
 
 @[expose] public section
