@@ -566,6 +566,6 @@ theorem even_of_mem_collisionMultiset
     simpa [collisionCountOn] using he
   · have hzero : k = 0 := Multiset.eq_of_mem_replicate hz
     rw [hzero]
-    exact (0,rfl)
+    exact ⟨0, rfl⟩
 
 end Neuna.Representations.LinkTrace

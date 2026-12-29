@@ -88,6 +88,15 @@ def freeCircleComponents {n : ℕ} {S : TraceSource n} (T : LinkTrace S) :
     Finset (Finset (Dart n)) :=
   T.strandDartComponents.filter fun C => resolvedComponent T C = true
 
+/-- Read a generated free circle as ordered entry/exit dart pairs, retaining compatible and
+collision joints. The list follows `strandVisits` unchanged and is interpreted cyclically,
+with the last entry followed by the first. The starting dart fixes the basepoint and reporting
+direction; no rotation, reversal or canonicalization is performed. -/
+def LinkTrace.freeCircleJointVisits {n : ℕ} {S : TraceSource n} (T : LinkTrace S)
+    (start : Dart n) (_h : T.componentOf start ∈ freeCircleComponents T) :
+    List (Dart n × Dart n) :=
+  (T.strandVisits start).map fun d => (d, T.localPairing d)
+
 /-- A component's representative dart: the first of its darts in the fixed order. -/
 def repDart {n : ℕ} (C : Finset (Dart n)) : Option (Dart n) :=
   (allDarts n).find? fun d => decide (d ∈ C)

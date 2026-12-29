@@ -43,14 +43,24 @@ then the least unsmoothed crossing. The tree has the same nodes for any priority
 the order the addresses are read in. -/
 def crossingOrder : List Nat := [0, 2, 1]
 
-/-- Report one catalog entry: its tree's observations, then its free circles' turns. -/
+
 def reportEntry (name : String) : IO UInt32 := do
+  match ← Neuna.IO.DiagramCatalog.loadTangle name with
+  | .ok ⟨_, _, source⟩ =>
+    IO.print (reportTangle name source (order := crossingOrder))
+    IO.print (reportTangleCodes name source (order := crossingOrder))
+    IO.print (reportTangleTurns name source (order := crossingOrder))
+    return 0
+  | .error error => IO.eprintln error; return 1
+
+/- Report one catalog entry: its tree's observations, then its free circles' turns. -/
+/- def reportEntry (name : String) : IO UInt32 := do
   match ← Neuna.IO.DiagramCatalog.loadTangle name with
   | .ok ⟨_, _, source⟩ =>
     IO.print (reportTangle name source (order := crossingOrder))
     IO.print (reportTangleTurns name source (order := crossingOrder))
     return 0
-  | .error error => IO.eprintln error; return 1
+  | .error error => IO.eprintln error; return 1 -/
 
 /-- Print the tree and free-circle turns of the named tangles, `omega_3a_left` and `omega_3a_right`
 by default. -/
