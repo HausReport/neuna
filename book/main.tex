@@ -31,15 +31,28 @@ and Formal Proofs in Lean 4\par}
 \listofleanlistings
 \mainmatter
 
+\renewcommand{\thepart}{\Roman{part}}
 \part{Foundations}
+\label{part:foundations}
 \input{chapters/foundations}
 \input{chapters/combinatorial-maps}
 \input{chapters/knot-universe}
 
-\part{Knots and Links}
+\part{Knots, Links and Their Representations}
+\label{part:knots-links-and-their-representations}
 \input{chapters/knots-and-links}
+\input{chapters/gauss-codes-and-diagram-representations}
 \input{chapters/the-link-as-a-tree}
+\input{chapters/decorated-states-and-reconstruction}
+\input{chapters/tangles-traces-and-locality}
+
+\part{The Algebra of Link Invariants}
+\label{part:algebra-of-link-invariants}
+\input{chapters/the-algebra-of-smoothing}
 \input{chapters/requirements-for-link-invariants}
+\input{chapters/framing-writhe-and-normalization}
+\input{chapters/state-sums-and-classical-invariants}
+\input{chapters/information-loss-and-distinguishing-power}
 
 \appendix
 \input{appendices/document-features}
