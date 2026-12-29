@@ -118,6 +118,13 @@ abbrev Choice (n : ℕ) := Fin n → Option TraceSmoothing
 namespace TraceCore
 variable {n : ℕ}
 
+/-- Recover the ordered original-edge incidences between consecutive visits of a valid cyclic
+joint traversal: each exit is paired with the next entry, wrapping the last exit to the first
+entry. Only the supplied list is used; no source wiring is consulted or validated. Empty input
+returns empty output, and a singleton joint returns its reversed dart pair. -/
+def edgesOfJointVisits (visits : List (Dart n × Dart n)) : List (Dart n × Dart n) :=
+  (visits.map Prod.snd).zip ((visits.rotate 1).map Prod.fst)
+
 /-- Interior strand pairing, built from the four-port operations.  A retained crossing
 pairs opposite ports; a smoothed one pairs the adjacent ports its choice names. -/
 abbrev pairing (c : Choice n) (d : Dart n) : Dart n :=
