@@ -1229,16 +1229,212 @@ theorem recoverIncoming_of_complete
     T.mem_recoveredArrowSet h start hstart hin d true
   cases hd : S.incoming d <;> simp [hm, hd]
 
+/-- The reconstructed incoming arrows constitute
+a valid orientation of the reconstructed map. -/
+theorem recoveredIncoming_consistent
+    (T : LinkTrace S) (h : T.Complete)
+    (start : ↥(freeCircleComponents T) → Dart n)
+    (hstart : ∀ C, T.componentOf (start C) = C.val)
+    (hin : ∀ C, S.incoming (start C) = true) :
+    IsOrientation
+      (T.recoveredMap h start hstart)
+      (recoverIncoming
+        (T.recoveredArrowSet start hstart)) := by
+  rw [T.recoveredMap_eq_original h start hstart,
+    T.recoverIncoming_of_complete h start hstart hin]
+  exact S.consistent
 
-/- theorem mem_edgesOfJointVisits
+/-- Reconstruct an oriented diagram from the generated
+free circles of a complete smoothing leaf, preserving
+inherited dart-free circles and the exterior dart. -/
+def recoveredOrientedDiagram
+    (T : LinkTrace S) (h : T.Complete)
+    (start : ↥(freeCircleComponents T) → Dart n)
+    (hstart : ∀ C, T.componentOf (start C) = C.val)
+    (hin : ∀ C, S.incoming (start C) = true) :
+    Neuna.Clean.OrientedDiagram n where
+  toMap4 := T.recoveredMap h start hstart
+  incoming :=
+    recoverIncoming (T.recoveredArrowSet start hstart)
+  consistent :=
+    T.recoveredIncoming_consistent h start hstart hin
+  circles := S.circles
+  exteriorDart := S.diagram.exteriorDart
+
+/-- An oriented diagram is determined by its map,
+incoming arrows, inherited circles and exterior dart. -/
+theorem orientedDiagram_eq_of_fields
+    (D E : Neuna.Clean.OrientedDiagram n)
+    (hm : D.toMap4 = E.toMap4)
+    (hi : D.incoming = E.incoming)
+    (hc : D.circles = E.circles)
+    (he : D.exteriorDart = E.exteriorDart) :
+    D = E := by
+  cases D
+  cases E
+  dsimp only at hm hi hc he
+  subst_vars
+  rfl
+
+/-- Every complete smoothing leaf, retaining cyclically
+ordered decorated joints traversed from incoming darts,
+together with inherited circles and the original exterior
+dart, reconstructs the original oriented diagram exactly. -/
+theorem recoveredOrientedDiagram_eq_original
+    (T : LinkTrace S) (h : T.Complete)
+    (start : ↥(freeCircleComponents T) → Dart n)
+    (hstart : ∀ C, T.componentOf (start C) = C.val)
+    (hin : ∀ C, S.incoming (start C) = true) :
+    T.recoveredOrientedDiagram h start hstart hin =
+      S.diagram := by
+  apply orientedDiagram_eq_of_fields
+  · exact T.recoveredMap_eq_original h start hstart
+  · exact T.recoverIncoming_of_complete h start hstart hin
+  · rfl
+  · rfl
+
+/-- A detached complete smoothing leaf containing
+all information required for diagram reconstruction,
+without retaining the original diagram or trace. -/
+structure DetachedLeaf (n : ℕ) where
+  /-- Generated circles, each traversed cyclically
+  from an originally incoming dart. -/
+  generated : Multiset (List (DecoratedJoint n))
+  /-- Original crossing-free circles, preserved
+  with their labels, senses and ordering. -/
+  inherited : List Neuna.Clean.Circle
+  /-- The original distinguished exterior dart,
+  when one exists. -/
+  exteriorDart : Option (Dart n)
+
+/-- Every generated free circle contains an
+originally incoming dart. -/
+theorem exists_incoming_of_freeCircle
     (T : LinkTrace S)
-    (start : Dart n)
-    (h : T.componentOf start ∈ freeCircleComponents T)
-    (a b : Dart n)
-    (he : (a, b) ∈
-      edgesOfJointVisits
-        (T.freeCircleJointVisits start h)) :
-           S.map.edge a = b -/
+    (C : ↥(freeCircleComponents T)) :
+    ∃ d ∈ C.val, S.incoming d = true := by
+  obtain ⟨x, hx⟩ :=
+    T.exists_componentOf_of_mem_freeCircleComponents
+      C.property
+  rw [← hx]
+  exact T.exists_incoming_of_componentOf x
+
+/-- Select the first originally incoming dart of
+a generated free circle in canonical dart order,
+certifying membership and incoming status. -/
+def incomingStart
+    (T : LinkTrace S)
+    (C : ↥(freeCircleComponents T)) :
+    {d : Dart n // d ∈ C.val ∧ S.incoming d = true} := by
+  let p : Dart n → Bool :=
+    fun d => decide (d ∈ C.val) && S.incoming d
+  match hfind : (allDarts n).find? p with
+  | some d =>
+    refine ⟨d, ?_⟩
+    have hp := List.find?_some hfind
+    simpa [p] using hp
+  | none =>
+    exfalso
+    obtain ⟨d, hd, hin⟩ :=
+      T.exists_incoming_of_freeCircle C
+    have hn := List.find?_eq_none.mp hfind
+    exact hn d (mem_allDarts d) (by simp [p, hd, hin])
+
+/-- The selected incoming representative belongs
+to precisely the requested strand component. -/
+theorem incomingStart_componentOf
+    (T : LinkTrace S)
+    (C : ↥(freeCircleComponents T)) :
+    T.componentOf (T.incomingStart C).val = C.val := by
+  obtain ⟨x, hx⟩ :=
+    T.exists_componentOf_of_mem_freeCircleComponents
+      C.property
+  refine Eq.trans ?_ hx
+  apply T.componentOf_eq_of_common_dart
+    (d := (T.incomingStart C).val)
+  · exact Finset.mem_union_left _
+      ((T.mem_pathOf _ _).mpr (.refl _ _))
+  · rw [hx]
+    exact (T.incomingStart C).property.1
+
+/-- The selected representative is originally incoming. -/
+theorem incomingStart_incoming
+    (T : LinkTrace S)
+    (C : ↥(freeCircleComponents T)) :
+    S.incoming (T.incomingStart C).val = true :=
+  (T.incomingStart C).property.2
+
+/-- Extract a detached decorated joint list from
+a generated circle, beginning at an incoming dart. -/
+def detachCircle
+    (T : LinkTrace S)
+    (C : ↥(freeCircleComponents T)) :
+    List (DecoratedJoint n) :=
+  T.decoratedJointVisits (T.incomingStart C).val
+    (by
+      rw [T.incomingStart_componentOf C]
+      exact C.property)
+
+/-- Detach a complete smoothing leaf from its source,
+retaining generated joint lists, inherited circles
+and the original exterior dart. -/
+def detach
+    (T : LinkTrace S) (_h : T.Complete) :
+    DetachedLeaf n where
+  generated :=
+    (freeCircleComponents T).attach.val.map
+      (fun C => T.detachCircle C)
+  inherited := S.circles
+  exteriorDart := S.diagram.exteriorDart
+
+namespace DetachedLeaf
+
+/-- Recover the original undirected edge set using
+only the cyclic adjacency of detached joint visits. -/
+def recoveredEdges (L : DetachedLeaf n) :
+    Finset (Finset (Dart n)) :=
+  L.generated.toFinset.biUnion fun visits =>
+    (edgeMultisetOfJointVisits
+      (visits.map DecoratedJoint.darts)).toFinset
+
+/-- Recover the original incoming-arrow assignments
+using only the detached joints and the incoming-start
+traversal convention. -/
+def recoveredArrows (L : DetachedLeaf n) :
+    Finset (Dart n × Bool) :=
+  L.generated.toFinset.biUnion fun visits =>
+    (recoverArrows true visits).toFinset
+
+/-- Recover the edge function from a detached leaf. -/
+def edge (L : DetachedLeaf n) : Dart n → Dart n :=
+  recoverEdge L.recoveredEdges
+
+/-- Recover the incoming-arrow function from
+a detached leaf. -/
+def incoming (L : DetachedLeaf n) : Dart n → Bool :=
+  recoverIncoming L.recoveredArrows
+
+end DetachedLeaf
+
+/-- Taking the union of a function over detached
+circles agrees with taking the union over the
+original generated-circle representatives. -/
+theorem detach_biUnion
+    {α : Type*} [DecidableEq α]
+    (T : LinkTrace S) (h : T.Complete)
+    (f : List (DecoratedJoint n) → Finset α) :
+    (T.detach h).generated.toFinset.biUnion f =
+      (freeCircleComponents T).attach.biUnion
+        (fun C => f (T.detachCircle C)) := by
+  ext x
+  simp only [detach, Finset.mem_biUnion,
+    Multiset.mem_toFinset, Multiset.mem_map]
+  constructor
+  · rintro ⟨visits, ⟨C, hC, rfl⟩, hx⟩
+    exact ⟨C, hC, hx⟩
+  · rintro ⟨C, hC, hx⟩
+    exact ⟨T.detachCircle C, ⟨C, hC, rfl⟩, hx⟩
+
 
 
 end Neuna.Representations.LinkTrace
