@@ -1,0 +1,15 @@
+% !TeX program = lualatex
+% Standalone draft driver; the shared notes remain part of the full book too.
+% Build from the repository root: lake exe book research-notes
+\documentclass[11pt,twoside,openany]{amsbook}
+\newcommand{\BookMode}{draft}
+\newcommand{\BookEdition}{}
+\input{preamble}
+\hypersetup{pdftitle={Mathematical Observations and Research Notes}}
+\begin{document}
+\frontmatter
+\tableofcontents
+\mainmatter
+\appendix
+\input{appendices/research-notes}
+\end{document}

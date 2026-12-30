@@ -1,0 +1,214 @@
+\section{A Touch of History}
+\label{sec:a-touch-of-history}
+
+In 1928, James Waddell Alexander published a paper entitled
+\emph{Topological Invariants of Knots}~\cite{Alexander1928}.
+Among its contributions was a remarkable method of associating a
+polynomial with a knot or link. The polynomial, now known as the
+\emph{Alexander polynomial}, provided a powerful means of
+distinguishing knots and links.
+
+Toward the end of the paper, in a section rather modestly entitled
+``Miscellaneous theorems,'' Alexander established a relationship
+among the polynomials of three closely related links.
+
+Consider an oriented link diagram and select a crossing. We may
+construct two additional diagrams from the original by performing
+either of the following operations.
+
+\begin{enumerate}
+    \item Interchange the overpassing and underpassing strands at
+          the selected crossing.
+    \item Eliminate the crossing by cutting the two strands and
+          reconnecting their ends, locally preserving their
+          orientations and introducing no new crossings.
+\end{enumerate}
+
+The first operation is commonly called a \emph{crossing change}.
+The second is an example of an operation we shall call
+\emph{smoothing}.
+
+Let $L_+$ and $L_-$ denote the diagrams having, respectively, a
+positive and a negative crossing at the selected location, and
+let $L_0$ denote the diagram obtained by smoothing that crossing.
+The three diagrams agree everywhere outside a suitably chosen
+neighborhood of the crossing.
+
+% Figure: The three diagrams L_+, L_-, and L_0.
+
+Alexander described the smoothing operation in terms of the
+regions incident to the crossing. Having assigned integer
+indices to the regions of an oriented diagram, he observed
+that the two regions of equal index incident to the crossing
+could be joined by suitably reconnecting the strands.
+
+He also considered the exceptional case in which the two
+regions to be joined were, in fact, the same region. In this
+case, he observed that the resulting projection must be
+disconnected.
+
+We shall encounter both of these observations again in
+this chapter.
+
+Alexander proceeded to establish a relationship among the
+determinants associated with the three diagrams. In his
+notation, equation~(12.2) of his paper reads
+\[
+    \Delta'_{p(p+1)} - \Delta''_{p(p+1)}
+    = (1-x)\Delta_{p(p+1)}.
+\]
+In modern terminology, Alexander had discovered a
+\emph{skein relation}.
+
+The significance of this result extends beyond the
+particular polynomial under consideration. Alexander had
+demonstrated that information about a link could be obtained
+by examining two related diagrams, one of which possessed
+strictly fewer crossings.
+
+Indeed, in the very same section of his paper, Alexander
+had described a systematic procedure for transforming a
+knot into the unknot by means of crossing changes. Several
+of the ingredients of a recursive algorithm for computing
+a polynomial invariant were already present.
+
+The recognition of their algorithmic potential would have
+to wait another forty years.
+
+There is something quite remarkable about this observation.
+Changing a single crossing may change the type of a knot.
+Smoothing a single crossing may even change the number of
+components of a link. Nevertheless, the polynomial invariants
+of the three resulting diagrams are intimately related.
+
+For approximately forty years, this particular result appears
+to have attracted little attention. Joan Birman
+\cite{Birman1993} relates that she first learned of Alexander's
+original result from Mark Kidwell in 1970.
+
+In 1968, John Horton Conway independently rediscovered
+Alexander's skein relation. His results appeared in print
+in 1970 in \emph{An Enumeration of Knots and Links, and
+Some of Their Algebraic Properties}~\cite{Conway1970}.
+
+Conway's contribution was considerably more than the
+rediscovery of a forgotten identity. He introduced a
+normalization which removed the ambiguity inherent in
+Alexander's original polynomial and recognized that a
+skein relation, together with a suitable initial value,
+could serve as a recursive characterization of a link
+invariant.
+
+With a suitable normalization and choice of variable, the
+relation takes the familiar form
+\[
+    \nabla(L_+) - \nabla(L_-)
+    = z \nabla(L_0).
+\]
+Together with the requirement that
+\[
+    \nabla(\bigcirc) = 1,
+\]
+where $\bigcirc$ denotes the unknot, this relation uniquely
+determines the Alexander--Conway polynomial of every oriented
+link.
+
+The computational significance of this observation is difficult
+to overstate. A relation originally obtained by examining the
+determinants of three matrices could be used to compute a
+polynomial invariant without constructing any of those matrices.
+
+For example, rearranging the skein relation gives
+\[
+    \nabla(L_+)
+    = \nabla(L_-) + z\nabla(L_0).
+\]
+We have replaced the problem of evaluating the polynomial of
+one diagram with the problem of evaluating the polynomials of
+two others. We may, in turn, apply the same procedure to each
+of these diagrams.
+
+The computation has acquired the structure of a binary tree.
+
+There is, of course, a difficulty. Smoothing eliminates a
+crossing, but a crossing change leaves the number of crossings
+unaltered. Indeed, an injudicious choice of crossings could
+return us to the very diagram with which we began. A successful
+recursive algorithm must provide some assurance that the
+computation will eventually terminate.
+
+The discovery of the Jones polynomial by Vaughan Jones in
+1984 stimulated considerable interest in polynomial invariants
+and their associated skein relations. In 1985, several groups
+of mathematicians independently discovered a polynomial
+invariant generalizing both the Alexander--Conway and Jones
+polynomials. Their joint announcement~\cite{FreydEtAl1985}
+introduced what is now commonly called the HOMFLY polynomial.
+
+In 1987, Louis Kauffman published \emph{State Models and the
+Jones Polynomial}~\cite{Kauffman1987}, in which he presented
+a particularly elegant combinatorial approach to the
+computation of the Jones polynomial.
+
+Suppose that we temporarily disregard the orientations of
+the strands at a crossing. There are precisely two ways to
+reconnect the four ends within a small disk without introducing
+a crossing. We shall refer to these operations as the
+$A$-smoothing and the $B$-smoothing.
+
+% Figure: A crossing and its A- and B-smoothings.
+
+Writing $D_A$ and $D_B$ for the diagrams obtained by applying
+the respective smoothings to a selected crossing of a diagram
+$D$, the Kauffman bracket satisfies the expansion
+\[
+    \langle D \rangle
+    = A\langle D_A \rangle
+    + A^{-1}\langle D_B \rangle.
+\]
+
+From a computational perspective, a rather pleasant thing
+has happened. Both diagrams on the right-hand side of the
+equation have exactly one fewer crossing than the diagram on
+the left.
+
+Consequently, if we begin with a diagram having $n$ crossings
+and exhaustively apply this expansion, every branch of the
+computation terminates after precisely $n$ smoothings. At
+the conclusion of each branch we obtain a collection of
+disjoint simple closed curves.
+
+The resulting tree is a perfect binary tree of height $n$,
+having $2^n$ leaves.
+
+The significance of these collections of curves extends
+considerably beyond the computation of polynomial invariants.
+In 2000, Mikhail Khovanov published \emph{A Categorification
+of the Jones Polynomial}~\cite{Khovanov2000}. In his
+construction, the collections of curves obtained by smoothing
+the crossings of a diagram are organized into the vertices
+of a cube. Algebraic objects are associated with its vertices
+and maps with its edges. The resulting construction gives
+rise to a homology theory whose graded Euler characteristic
+recovers the Jones polynomial.
+
+We shall have occasion to return to several of these
+developments. For the moment, however, let us set aside the
+polynomials, their coefficients, and even the algebraic
+operations used to compute them.
+
+We still have the tree.
+
+What information about the original diagram is contained
+in this tree? What information is lost in passing from a
+parent to either of its children? What information can be
+recovered from its leaves? To what extent does the order in
+which we smooth the crossings matter?
+
+And, perhaps most interestingly, how much algebra do we
+actually need to associate a knot or link invariant with
+such a tree?
+
+These are among the questions we shall investigate in this
+chapter.
+
