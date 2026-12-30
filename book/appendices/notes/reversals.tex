@@ -1,0 +1,38 @@
+\section{Traversal Reversal and Orientation Reversal}
+\label{sec:notes-two-reversals}
+
+Reversing the traversal of a decorated component and
+reversing its inherited orientation are distinct operations.
+
+For an open component, reversing traversal exchanges the
+initial and terminal endpoints, reverses the encounter
+order, and changes the agreement of the traversal with
+the inherited arrows.
+
+In the marked representation, examples include
+\[
+\begin{aligned}
+    [ab] &= [b'a'],\\
+    [c\bullet d'] &= [d\bullet c'],\\
+    [c'\circ d] &= [d'\circ c].
+\end{aligned}
+\]
+
+The colour of a collision is unchanged by traversal
+reversal.
+
+Reversal of the inherited orientation, on the other hand,
+interchanges black and white collisions.
+
+Consequently, an evaluation may be independent of
+traversal direction while remaining sensitive to
+orientation reversal.
+
+In particular, the representation identity
+\[
+    [ab]=[b'a']
+\]
+does not imply
+\[
+    F([ab])=F([ba]).
+\]

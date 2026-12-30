@@ -1,0 +1,212 @@
+% Book fragment. Requires amsmath and amssymb.
+\section{Painting the strands}
+\label{sec:painting-strands}
+
+Give each strand a color. Before asking what the colors reveal,
+we must decide where a strand begins and ends. Three experiments
+give three different answers.
+
+\subsection{One color per original edge}
+
+First assign a distinct color to every edge from port to port.
+Only equality of colors matters. We may permute the palette
+globally. Each color occurs at exactly two ends, which are mates
+under the edge involution $\alpha$.
+
+\paragraph{Proposition (the monochromatic joint).}
+At a crossing $v$ the following are equivalent:
+\begin{enumerate}
+\item An edge joins two adjacent ports of $v$.
+\item One of the adjacent smoothings at $v$ joins equal colors.
+\item One smoothing detaches a circle consisting of a single
+original edge and a single joint at $v$.
+\end{enumerate}
+Every such joint is compatible.
+
+\paragraph{Proof.}
+An adjacent pair belongs to one of the two smoothings. Its colors
+agree precisely when its ends belong to the same original edge.
+Following that edge and then the joint closes a one-edge circle.
+Conversely such a circle uses both ends of one edge at the same
+joint. Edge mates have opposite incoming bits, so the joint joins
+an incoming end to an outgoing end. \hfill$\square$
+
+The test detects a loop edge. For a connected spherical universe
+the other two ports lie on the same side of that loop. The other
+side is an empty monogon. For a plane R1 deletion check that the
+disk used for the move is available in the plane and contains no
+other part of the diagram. Disconnected components can occupy an
+otherwise empty side.
+
+Even when the source curl can be removed, the equation
+$p(X\sqcup O_{\rm red})=p(X)$ is a further choice. R1 compares
+the evaluation of the whole curl with the straight arc. It does
+not separately prescribe the value of the monochromatic child.
+
+\paragraph{Two-edge circles.}
+A state circle with two distinct edge colors and joints at two
+distinct crossings witnesses two edges joining the same pair
+of vertices, adjacent at both ends. To recognize an R2 move one
+must still check the empty bigon and the overpasses. The same
+strand must pass over the other at both crossings. Merely finding
+two parallel graph edges does not test either condition.
+
+\subsection{One color per Wirtinger arc}
+
+Now continue a color through overpasses and interrupt it at each
+underpass. Assign distinct names to the resulting Wirtinger arcs,
+with a separate name for a component having no underpass. These
+names also admit a simultaneous permutation. Several original
+edges may now have the same name.
+
+At a crossing let $x$ be the over-arc name and $y,z$ the two
+under-arc names. Both adjacent smoothings give the unordered
+color pairs
+\[
+                           \{x,y\},\qquad\{x,z\}.
+\]
+Indeed each joint uses one over-port and one under-port. The two
+joints share the over-arc name, but their other names can differ.
+Thus the suggestion that the same two colors meet twice depends
+on what was painted. With component colors it holds, but repeated
+crossings between the same components remain ambiguous. With
+edge colors it is the two ends of an edge that are paired by
+color. With Wirtinger names the crossing supplies a common
+over-arc. None of these observations alone gives a general rule
+pairing every joint with its crossing mate.
+
+\subsection{Two colors on the sides of a ribbon}
+
+Use red on the left of each inherited arrow and blue on its
+right in the oriented plane. This is a transverse marking,
+independent of the choice of exterior. At a compatible joint
+the markings agree across a flat join. At a sink or source
+they disagree. If red must continue to red, the gluing must
+exchange the two sides relative to the flat join.
+
+Model each exchange by a half-twist. A trip around a closed
+circle $C$ exchanges the sides $c(C)$ times, where $c(C)$
+counts generated collisions. Sinks and sources alternate, so
+$c(C)$ is even. Consequently every closed strip in this model
+is an annulus. A M\"obius strip cannot arise from these
+collision exchanges alone.
+
+The color rule determines the parity of the twists. It cannot
+decide between $+\pi$ and $-\pi$. Those choices require a
+framing convention. This strip along a state circle also serves
+a different purpose from a band joining two sites in a ribbon
+graph.
+
+\paragraph{Choosing handedness.}
+If sinks and sources twist oppositely, we get zero net
+twist on every closed circle by balance. Alternatively give
+each collision the sign $\varepsilon_v$ of its crossing of
+origin. Relative to the flat strip define the twist in full turns
+by
+\[
+             \tau(C)=\frac12\sum_{j\text{ on }C}
+                           \varepsilon_{v(j)},
+\]
+where the sum is over collision joints. The even number of
+summands makes $\tau(C)$ an integer. Each incompatible crossing
+contributes twice to the total, even when its two joints lie
+on different circles. Hence
+\[
+                \boxed{\sum_C\tau(C)=g_+-g_-.}
+\]
+With the usual oriented-resolution convention the right side
+is the Khovanov homological degree of the state. This equality
+uses our chosen twist signs. It gives no Reidemeister law for
+the individual framings.
+
+\paragraph{A refinement at each circle.}
+Let $d_+(C)$ and $d_-(C)$ count collision endpoints born at
+positive and negative crossings, respectively. Then
+\[
+       d_\pm(C)=\frac{c(C)}2\pm\tau(C),\qquad
+       |\tau(C)|\le\frac{c(C)}2 .
+\]
+Thus the multiset of \emph{pairs} $(c(C),\tau(C))$ recovers both
+signed endpoint counts circle by circle. Separate multisets can
+lose the association. Twist alone cannot distinguish an untouched
+circle from a circle receiving one positive and one negative
+endpoint.
+
+\paragraph{Example.}
+Put four independent curls on each of two disjoint circles,
+two positive and two negative on each. Choose two incompatible
+resolutions on each original circle. The four remaining curls
+each detach a collision-free circle. Suppress their four common
+$(0,0)$ entries in the table.
+\[
+\begin{array}{c|c|c}
+ \text{Ghost signs on first circle}&
+ \text{On second circle}&\text{Pairs }(c,\tau)\\ \hline
+ ++ & -- & [(4,2),(4,-2)]\\
+ +- & +- & [(4,0),(4,0)]
+\end{array}
+\]
+Both leaves have six physical circles, two ghosts of each sign
+and the very same collision multiset $[4,4,0,0,0,0]$. Their
+ordinary Jones summands agree. Even the unsigned ghost graphs
+agree, with two loops at each of the two occupied vertices.
+The twist distributions separate these leaves of the same
+diagram. Whether the distinction survives evaluation of an
+entire tree remains open.
+
+\subsection{A first tensor experiment}
+
+A sink has two incoming ends and a source two outgoing ends.
+Take a finite-dimensional vector space $V$ over a field and try
+a symmetric bilinear form $B\in V^*\otimes V^*$ at each sink
+and a symmetric tensor $W\in V\otimes V$ at each source.
+Contract along the inherited arrows. Compatible joints carry
+the identity. Symmetry here removes the need to order the two
+slots at a hole.
+
+\paragraph{Proposition.}
+If all sinks use the same $B$ and all sources the same $W$, a
+circle with $2k$ collisions contributes
+\[
+                      \operatorname{tr}((WB)^k),
+\]
+viewing $B:V\to V^*$ and $W:V^*\to V$. For $k=0$ the value
+is $\dim V$.
+
+\paragraph{Proof.}
+Read around the circle from a sink. After each sink comes a
+source. Contracting each successive pair gives the endomorphism
+$WB$. Closing the chain takes its trace. With no collisions
+the endomorphism is the identity. \hfill$\square$
+
+For a whole leaf this experiment therefore gives
+\[
+                 \prod_C\operatorname{tr}((WB)^{c(C)/2}).
+\]
+However large $V$ is, the result factors through the collision
+multiset. If $W=B^{-1}$ even that dependence disappears and each
+circle contributes only $\dim V$. This is a limitation of this
+particular contraction, not of tensor methods in general.
+
+To retain crossing provenance one can give the two joints born
+at $v$ a common auxiliary index and sum it once over the pair.
+There are then contractions along the surviving segments and
+across the vanished crossings. The latter can also couple two
+compatible joints. The question is whether a choice of tensors
+using these extra contractions satisfies the move equations and
+retains information absent from the Jones summand.
+
+\paragraph{Where the move equations would enter.}
+In a braid model with crossing operator $\check R$ on
+$V\otimes V$, the inverse crossing must undo $\check R$.
+The braid form of R3 asks for
+\[
+ \check R_{12}\check R_{23}\check R_{12}
+       =\check R_{23}\check R_{12}\check R_{23}
+           \quad\text{on }V^{\otimes3}.
+\]
+These are tests for a proposed crossing operator. A closed
+oriented invariant also needs consistent cups, caps, closure
+and treatment of twists. The trace calculation above by itself
+supplies none of these move identities.
+

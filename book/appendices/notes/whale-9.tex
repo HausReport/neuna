@@ -1,0 +1,357 @@
+% Appendix for a book or report. Requires amsmath and amssymb.
+% Insert after the book's \appendix command. Do not reset chapter numbering here.
+% Research snapshot, 29 December 2026.
+\chapter[What survives smoothing?]{What survives smoothing? A research program}
+\label{app:neuna-research}
+
+A single sufficiently decorated leaf recovers the labeled diagram.
+At the other extreme, a primitive can distinguish a circle with two
+collisions from an ordinary circle and still give the constant
+invariant after normalization. Between these extremes lies the
+question driving this program.
+
+\begin{quote}
+Which information retained by oriented smoothing traces can
+distinguish links that the corresponding undecorated construction
+cannot distinguish?
+\end{quote}
+
+We shall need three comparisons. What can we read from a leaf?
+What survives the operation combining two children? What survives
+the identification of diagrams representing the same oriented link?
+The distinction matters even for two curls on an unlink, as we
+shall see below.
+
+\section{The six questions}
+
+\subsection{1. Which identities make the computation well defined?}
+
+Fix a binary operation $\star$ on $X$, a primitive $p:S\to X$
+and branch transformations $A_i,B_i$. Write
+\[
+ (R_iF)(s)=F(A_i s)\star F(B_i s),\qquad
+ \mathcal O(p)=\{R_Lp:L\text{ a finite list}\}.
+\]
+For arbitrary finite lists, permutation independence at $p$ is
+equivalent to pairwise commutation of the $R_i$ on $\mathcal O(p)$.
+When choices at distinct indices commute geometrically, this asks
+for mediality precisely on the quadruples occurring under a common
+remaining computation. Allowing every primitive on a binary
+two-coordinate cube forces the full identity
+\[
+ (a\star b)\star(c\star d)=(a\star c)\star(b\star d).
+\]
+Boolean NAND with the two-coordinate XOR primitive separates the
+restricted requirement from the universal one.
+
+The next restriction worth examining is equality only at the roots
+of legal complete orders. A difference deep in a tree can disappear
+when combined with its siblings. Whether it can disappear depends
+on cancellation, a point that will recur in the two-curl example.
+
+\subsection{2. What can total collisions tell us?}
+
+Throughout this appendix $c$ counts generated collision joints.
+On a closed strand the numbers of sinks and sources agree, even
+in a partial trace. At each incompatible resolution exactly one
+of each is born. Thus $g=c/2$ counts incompatible resolutions.
+An inherited word on an original dart-free circle is separate
+input and contributes nothing to $c$.
+
+With integer addition at internal nodes and $p=(-2)^g$ at the
+leaves, the two local weights sum to $-1$. Therefore
+\[
+                 F(D)=(-1)^n=(-1)^{w(D)},\qquad
+                 \widehat F(D)=1.
+\]
+In particular $p(C_2)=-2$ and $p(O)=1$ coexist with all the
+required move laws. This counterexample and componentwise evenness
+have been established in the formal development.
+
+A broader obstruction has a mathematical proof. Suppose the
+primitive depends only on $c$, the operation is uniform, order
+is immaterial and the crossing sign determines which branch is
+compatible in the convention being used. The sign sequence then
+determines the entire tree of values. An unknot with appropriately
+chosen curls reproduces any knot's positive and negative crossing
+counts, and hence its writhe. Writhe normalization cannot distinguish
+knots in this class.
+
+The same comparison works for joint writhe and rotation
+normalization. For a knot with $n$ crossings the Seifert count
+gives $|\rho|\le n+1$ and $\rho\equiv n+1\pmod2$. Write $\rho$
+as a sum of $n+1$ signs. Use one for the initial circle and the
+others for the turning increments of the curls. The overpass of
+each curl independently sets its crossing sign. This matches
+both normalization parameters.
+
+The branch hypothesis deserves attention. In a fixed numbered
+port frame an overpass change alone leaves both local pairings
+unchanged. Before applying a sign-based argument one must check
+how the input convention assigns port numbers.
+
+\subsection{3. Which additional data should a primitive retain?}
+
+Use a cumulative hierarchy. Each row keeps the data above it.
+Here $m$ counts state circles at a complete leaf and $c(C)$ counts
+the generated collisions on circle $C$.
+\[
+\begin{array}{c|l}
+ P_0 & m\\
+ P_1 & m,\ \sum_C c(C)\\
+ P_2 & \text{Multiset of the }c(C)\text{, including zeros}\\
+ P_3 & \text{Cyclic collision orders and birth pairings}\\
+ P_4 & \text{Planar senses of coherently directed circles}\\
+ P_5 & \text{Nesting and relative placement}
+\end{array}
+\]
+At $P_2$ cardinality and sum recover $P_1$. At $P_3$ the bare
+cyclic word of sink and source types adds nothing to its length,
+since the letters alternate. The extra information lies in which
+letters were born together and where they occur. Birth labels may
+be renamed consistently. Their numerical values have no intrinsic
+significance.
+
+Draw a directed edge from the circle carrying a sink to the circle
+carrying its partner source. The resulting ghost graph is balanced
+and its edges decompose into directed cycles. If $s$ is the
+Seifert count and $j$ is the number of splits on a path that
+switches each required incompatible choice once, then
+\[
+                    \mu=m+g=s+2j .
+\]
+Indeed a merge leaves $\mu$ unchanged and a split adds two.
+This proves the minimum and parity statements and shows that $j$
+is independent of the chosen shortest path. Independent curls
+give the special case $j=0$.
+
+\subsection{4. Which identities do the moves impose?}
+
+For R1 distinguish strict invariance from a twist law. If an
+abelian group acts by $T_a$ and the diagram statistic is $\omega$,
+then
+\[
+ F(E)=T_{\omega(E)-\omega(D)}F(D)
+ \quad\Longleftrightarrow\quad
+ T_{-\omega(E)}F(E)=T_{-\omega(D)}F(D).
+\]
+For writhe and rotation the four oriented curls generate the
+subgroup of pairs of equal parity. Investigate its two generators
+directly. An action of this subgroup need not extend to the
+ambient integer lattice.
+
+With strict R1 invariance the proposed complementarity equation is
+\[
+       F(C(X))\star F(H(X))=F(H(X))\star F(C(X))=F(X),
+\]
+where $C$ introduces a small free circle and $H$ a collision pair.
+Both orders require geometric justification. Mediality propagates
+complementarity through three matching resolution trees once it
+holds at their corresponding leaves.
+
+For R2 first recover the undecorated equations, then retain the
+inherited arrows and joints in the same calculation. For R3
+resolve a corresponding crossing first on both sides. Check
+whether the isotopy and the two R2 moves used in the ordinary
+argument still identify the decorated children. Where that check
+fails, record the residual equation with its boundary matching.
+
+\subsection{5. Which algebras are worth searching?}
+
+Compare affine medial operations, finite medial magmas and finite
+operations satisfying only the required restricted identities.
+Keep separate inventories of attainable values, sibling pairs
+and quadruples. Even a complete inventory of ordered pairs may
+leave some squares unrealizable.
+
+For a fixed leaf alphabet and specified equations, quotient the
+free magma by the congruence generated by those equations.
+Equality in this quotient detects exactly the identifications
+forced in every magma evaluation respecting them. Cancellation
+deserves a separate test. It lets us infer equality of children
+from equality of parents, which closure under grafting alone
+does not do.
+
+\subsection{6. What would count as a gain?}
+
+Specify the ordinary comparator, normalization and class of links
+before testing examples. For two invariants $I,J$ on the same
+domain, $J$ distinguishes a pair missed by $I$ precisely when
+\[
+              I(K)=I(K'),\qquad J(K)\ne J(K').
+\]
+One such pair does not establish that $J$ preserves all the
+distinctions made by $I$. For strict refinement we also require
+$J(K)=J(K')\Rightarrow I(K)=I(K')$ for every pair. Equivalently,
+$I$ factors through $J$ on its image and the reverse factorization
+fails. A claim about an entire family of ordinary evaluations
+requires agreement for every member of that family.
+
+Begin with expanded unknots, mirror trefoils, the two signs of
+the oriented Hopf link and orientation reversal. After verifying
+the move laws, investigate mutation and eventually the Conway
+and Kinoshita--Terasaka pair. Record the first stage at which each
+distinction appears and whether normalization removes it.
+
+\section{A test case for the passage from $P_1$ to $P_2$}
+\label{sec:curl-distribution-obstruction}
+
+% New mathematical deduction in this editorial pass. Not formalized in Lean.
+Take two disjoint directed circles. In diagram $D$ put two
+identical curls on the first circle. In diagram $E$ put one on
+each. Use disjoint curl discs and the same local branch convention
+at both sites. Denote the compatible choice by $C$ and the
+incompatible choice by $H$. The letters refer to the effect
+of smoothing, independently of the printed branch names.
+
+\[
+\begin{array}{c|c|c|c}
+ \text{Choices}&P_1=(m,c)&P_2(D)&P_2(E)\\ \hline
+ CC&(4,0)&[0,0,0,0]&[0,0,0,0]\\
+ CH&(3,2)&[2,0,0]&[2,0,0]\\
+ HC&(3,2)&[2,0,0]&[2,0,0]\\
+ HH&(2,4)&[4,0]&[2,2]
+\end{array}
+\]
+Every address has the same $P_1$ data in both trees. Exactly
+one address has different $P_2$ data. We have isolated the
+potential gain from remembering the distribution. We have also
+chosen two diagrams of the same unlink, so invariance requires
+the gain to disappear at the root.
+
+Suppose $C$ is always the left branch. Write $a,b$ for the common
+primitive values in the first and the two middle rows, and $u,v$
+for the two values in the last row. Equality at the roots says
+\[
+             (a\star b)\star(b\star u)
+             =(a\star b)\star(b\star v).
+\]
+If $x\star y=x\star z$ implies $y=z$, cancel first $a\star b$
+and then $b$. It follows that
+\[
+                        p([4,0])=p([2,2]).
+\]
+This example extends to every distribution of even counts.
+
+\subsection{A cancellation obstruction}
+
+\paragraph{Proposition.}
+Suppose the following conditions hold.
+\begin{enumerate}
+\item The same operation $\star$ combines ordered children
+throughout the tree. The primitive $p$ depends only on the
+multiset of generated collision counts on the state circles.
+\item On an unlink of any positive size we may insert any number
+of identical independent curls, distributed arbitrarily among
+the components. The compatible branch is always on the left.
+The raw root values agree for all distributions of a fixed
+number of these curls on the same unlink.
+\item For each common sibling value $x$ encountered below,
+$y\mapsto x\star y$ is injective on the compared child values.
+\end{enumerate}
+Then $p$ factors through $P_1$. For any two multisets of even
+nonnegative integers with equal cardinality and sum, their
+primitive values agree.
+
+\paragraph{Proof.}
+Induct on $g$, half the sum, simultaneously for all positive
+cardinalities $m$. For $g=0$ the multiset consists of $m$ zeros.
+For $g>0$ write the two proposed multisets as
+\[
+          [2g_1,\ldots,2g_m],\qquad [2g'_1,\ldots,2g'_m],
+          \qquad \sum_i g_i=\sum_i g'_i=g .
+\]
+Put $g_i$ curls on circle $i$ of one unlink and $g'_i$ on
+circle $i$ of the other. Resolve all $g$ curls in matching
+ordered trees.
+
+At an address with $h<g$ incompatible choices, each compatible
+choice detaches one small collision-free circle. Each incompatible
+choice contributes two collisions to its original through strand.
+Both states therefore have $m+g-h$ circles and $2h$ collisions.
+Their primitive values agree by induction. The simultaneous
+induction over all $m$ is essential because the compatible choices
+have increased the circle count.
+
+Only the all-incompatible address remains. Along the path to
+that address every left sibling subtree has identical leaf values
+in the two trees and therefore identical root value. The two
+whole trees agree at the root by hypothesis. Cancel the common
+left sibling at each successive level. At the bottom we obtain
+the desired equality of primitive values. The empty multiset
+needs no comparison. \hfill$\square$
+
+\paragraph{Scope.}
+Strict R1 invariance supplies the root equality. So does
+invariance after an invertible writhe or writhe--rotation
+normalization when the matched curls have identical increments
+and the starting unlink is the same. If the compatible choice is
+always on the right, use right cancellation. Mixed branch
+positions require the corresponding cancellation at each step.
+
+Neither mediality nor associativity enters the proof. A quasigroup
+supplies both cancellation laws. Consequently a search restricted
+to quasigroups cannot extract an extra distinction from $P_2$
+under these hypotheses. This leaves open what $P_1$ itself can
+distinguish and what noncancellative operations can do. The argument
+also stops if the primitive remembers which joints were born
+together or where circles lie.
+
+\section{The parallel geometric problem}
+
+For a plane universe with $n$ crossings and $k$ connected universe
+components, counting isolated circles, the proposed placement
+records $n+2k$ local face incidences and $n+k+1$ global regions.
+Component and region vertices form a bipartite incidence tree.
+Choosing the exterior roots this tree. A single marked local face
+cannot supply all these data in the disconnected case.
+
+The cap-map construction for tangles already has an exact
+one-step rule. The two selected face classes either coincide
+or merge, decreasing the region count by one in the latter case.
+For general placed diagrams the target is a geometric
+correspondence
+\[
+                     \mathcal R_S=\mathcal R_0/{\sim_S},
+\]
+where the smoothing choices generate the indicated identifications.
+The next task is to relate the combinatorial quotient to actual
+complementary regions for all allowed placements, including
+dart-free circles. This would supply the inside and outside
+information needed at $P_4$ and $P_5$.
+
+\clearpage
+\section{Where to resume}
+
+\paragraph{A noncancellative control example.}
+Take $X=\{0,1,2\}$ with $x\star y=\max(x,y)$. Assign value
+$2$ to an all-zero distribution, $1$ to a distribution with
+exactly one positive entry, and $0$ to all others. Then
+\[
+                p([4,0])=1,\qquad p([2,2])=0.
+\]
+The operation is medial since both sides take the maximum of
+the same four entries. It fails cancellation where
+our example needs it, since $\max(1,1)=\max(1,0)$.
+Every ordinary oriented diagram has a collision-free Seifert
+state. Thus every complete tree evaluates to $2$. This example
+satisfies strict invariance and separates the two primitive
+values while distinguishing no links at all.
+
+\paragraph{The next experiment.}
+
+The local-to-global collision count and the explicit counterexample
+$p(C_2)\ne p(O)$ are complete. The immediate mathematical question
+is now whether the two-curl obstruction can be escaped. First
+check the branch conventions and normalization hypotheses for
+each candidate. Then search for a failure of cancellation on
+the actual sibling values along the all-incompatible path.
+A failure elsewhere in the magma cannot help with this example.
+
+Seek a candidate with
+$p([4,0])\ne p([2,2])$ that still equates the two displayed
+roots and takes different values on some links. If it survives the remaining move equations,
+ask whether the same distinction survives in a different context
+on two distinct links. That final comparison is what turns a
+difference between leaves into a difference between invariants.
+

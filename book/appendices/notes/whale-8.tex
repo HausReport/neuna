@@ -1,0 +1,228 @@
+% Book fragment. Requires amsmath and amssymb.
+% HausReport/neuna, 29 December 2026, afternoon EST.
+% fc23c903d1e8d5cae8c20209e1794bddf372c045
+% Neuna/Representations/Trace/Reconstruction.lean
+\section{Can we throw away the source?}
+\label{sec:detached-leaf}
+
+There is a fair objection to the claim that one smoothing leaf
+determines the diagram. A trace still has access to the original
+diagram. How do we know that the reconstruction did not simply
+look up the answer?
+
+Put the leaf in a separate record. Give the reader only that
+record. We can then ask which data the reader computes, which data
+we explicitly carried along, and which data have disappeared.
+
+\subsection{Equality of oriented diagrams}
+
+Fix the crossing count $n$ and the labelled dart set
+$\mathcal D_n=\{0,\ldots,n-1\}\times\mathbb Z/4\mathbb Z$.
+In the representation used here an oriented diagram has four
+pieces of data
+\[
+                         D=(U,\iota,\mathcal I,\xi).
+\]
+Here $U$ is the four-valent map, $\iota$ assigns incoming bits
+to its darts, $\mathcal I$ is the ordered list of original
+dart-free circles with their decorations, and $\xi$ is the
+optional exterior dart. The cyclic port frame is fixed. In
+particular the overpass occupies ports $0$ and $2$.
+
+A proof that $\iota$ consistently orients $U$ accompanies the
+record. Once the four data fields agree, the proofs of consistency
+cannot distinguish two records. This is the Lean
+extensionality lemma \texttt{orientedDiagram\_eq\_of\_fields}.
+
+\paragraph{Theorem (reconstruction with a source trace).}
+Let $T$ be a complete trace of $D$. On each generated circle
+choose a starting dart that is incoming in $D$. Reconstruct
+the map from successive joints and reconstruct the arrows by
+propagating the incoming bit. Retain $\mathcal I$ and $\xi$.
+The resulting oriented diagram equals $D$.
+
+\paragraph{Proof.}
+Edge recovery gives the original map. The
+incoming-start theorem gives the original arrow function.
+Substitute these equalities into the orientation condition.
+What remains is the given consistency of $D$. The last two
+fields agree by construction. Equality of the four fields
+finishes the proof. \hfill$\square$
+
+This is \texttt{recoveredOrientedDiagram\_eq\_original}. The
+proof distinguishes two kinds of preservation. The wiring and
+arrows have been calculated. The inherited circles and exterior
+representative have been copied.
+
+\subsection{What a detached leaf contains}
+
+A decorated joint is a triple $(a,b,h)$ of entry dart, exit dart
+and hole mark. The mark is absent at a compatible joint and is
+black or white at a collision. Write $W$ for a finite list of
+these triples. The detached record is
+\[
+                         L=(\mathcal W,\mathcal I,\xi),
+\]
+where $\mathcal W$ is a multiset of lists $W$, one per generated
+circle. It has no edge table, source arrow function, trace, branch
+address or resolution order.
+
+\paragraph{Why a multiset of lists?}
+The generated circles may be enumerated in any order. Within each
+circle, however, successive entries encode original edges. The
+last exit connects to the first entry. The list also carries a
+choice of start that matters to the arrow decoder. Thus the
+outer collection forgets order while the inner lists retain it.
+The inherited circles keep their original list order because we
+are asking for literal equality of diagram records.
+
+\paragraph{Where the first arrow bit went.}
+Every generated circle has an originally incoming dart. Take any
+dart on it. If that dart is outgoing, its original edge partner
+is incoming and lies on the same circle. The encoder scans the
+fixed dart enumeration and chooses the first incoming member
+of each component. Existence rules out a failed search.
+
+Consequently the decoder may begin every list with the bit $1$.
+The starting convention carries information. For example, on a
+circle with a collision, rotating the list past one collision
+changes the initial bit required by the traversal. The new list
+gives the same cyclic edge set but starting it at $1$ would
+complement every recovered arrow on that circle. The choice is
+deterministic for fixed dart labels. Relabelling the diagram can
+change which incoming dart comes first.
+
+\subsection{Removing the dependency on the trace}
+
+For a nonempty word $W=((a_i,b_i,h_i))_{i=0}^{r-1}$ put
+\[
+ E(W)=\{\{b_i,a_{i+1\bmod r}\}:0\le i<r\}.
+\]
+Let $c_i$ be one if $h_i$ is present and zero otherwise. Compute
+in $\mathbb F_2$ with
+\[
+ x_0=1,\qquad y_i=x_i+1+c_i,\qquad x_{i+1}=x_i+c_i.
+\]
+Define $A(W)$ to contain the assignments $(a_i,x_i)$ and
+$(b_i,y_i)$ for all $i$. Empty words contribute empty sets.
+Both calculations use only the word. Put
+\[
+ E_L=\bigcup_{W\in\mathcal W} E(W),\qquad
+ A_L=\bigcup_{W\in\mathcal W} A(W).
+\]
+For a valid record the other endpoint of the edge containing $d$
+is its edge partner. The incoming bit at $d$ is one precisely when
+$(d,1)\in A_L$.
+
+\paragraph{Lemma (detaching commutes with union).}
+Let $W_C$ be the word selected on generated circle $C$ by the
+encoder. For every finite-set-valued function $f$ on words,
+\[
+ \bigcup_{W\in\operatorname{supp}(\mathcal W)} f(W)
+                      =\bigcup_C f(W_C).
+\]
+
+\paragraph{Proof.}
+Membership on the left means that some word in the detached
+collection supplies the element. Such a word is $W_C$ for some
+circle $C$, which proves membership on the right. Conversely
+each $W_C$ occurs in the collection. \hfill$\square$
+
+The Lean lemma \texttt{detach\_biUnion} expresses exactly this
+change of indexing. Duplicate words would make no difference
+to a union. The same argument would be invalid for a sum after
+discarding multiplicities.
+
+% The afternoon commit ends at detach_biUnion. The following results
+% are deductions in prose, not additional claims of Lean verification.
+\paragraph{Corollary (detached reconstruction).}
+On records produced by detaching complete traces, $E_L$ and $A_L$
+recover the original edge and arrow functions without access to
+the source.
+
+\paragraph{Proof.}
+Apply the lemma first to $E$. Forgetting the hole marks in a
+decorated word gives the same ordered dart pairs used in the map
+reconstruction theorem. The union therefore consists of exactly
+the original edges. Apply the lemma again to $A$. Each chosen
+start is incoming, so the arrow reconstruction theorem identifies
+the second union with the graph of $\iota$. Read the remaining
+two fields directly from $L$. \hfill$\square$
+
+This proof concerns the image of the encoder. The bare record type
+also admits malformed inputs. For example, with $n>0$ an empty
+generated multiset contains no edge partner for any dart. A
+function that returns a default value on such input has not
+thereby certified a four-valent map.
+
+\subsection{Can two leaves have the same detached record?}
+
+There is more information in each pair than the edge decoder uses.
+The gaps between pairs give the old wiring. The pairs themselves
+give the new local pairing $\pi$. At every crossing $v$ read
+\[
+ s_L(v)=
+ \begin{cases}
+ A & \pi(v,0)=(v,3),\\
+ B & \pi(v,0)=(v,1).
+ \end{cases}
+\]
+Every dart occurs in one joint, and these are the only two
+possibilities in a complete trace. Since each joint is read as
+an unordered pair for this purpose, port zero may be either the
+entry or the exit.
+
+\paragraph{Proposition (joint injectivity).}
+Fix the labelled port convention and let $\mathcal D$ be the
+oriented diagrams with $n$ crossings. Write
+$\operatorname{Enc}(D,s)$ for the detached record obtained from
+$D\in\mathcal D$ with complete choice function
+$s\in\{A,B\}^n$. Then
+\[
+ \operatorname{Enc}(D,s)=\operatorname{Enc}(D',s')
+       \quad\Longrightarrow\quad D=D'\ \text{and}\ s=s'.
+\]
+
+\paragraph{Proof.}
+Apply detached reconstruction to the common record to recover
+the same diagram on both sides. Read the partner of port zero at
+each crossing to recover the same choice function. \hfill$\square$
+
+Consequently a fixed labelled diagram has exactly $2^n$ distinct
+detached records as its choices vary. Records from distinct
+labelled diagrams cannot overlap. This assertion concerns choices
+indexed by crossing, not the chronological order of operations.
+For instance, resolving crossing $0$ by A and crossing $1$ by B
+produces the same record in either order. The respective tree
+addresses in those two schedules are $AB$ and $BA$.
+
+\paragraph{Example.}
+In the right trefoil's $AAB$ record the joints containing port
+zero, written with that port first, are
+\[
+                 (00,03),\qquad(10,13),\qquad(20,21).
+\]
+Thus the record itself identifies $AAB$ even if the printed leaf
+address has been erased. If the decoder must also recover the
+chronological address, it needs the schedule.
+
+\subsection{How much decoration is doing mathematical work?}
+
+For valid records the colours of the holes are redundant for this
+decoder. Their presence provides $c_i$, and the recovered incoming
+bit distinguishes a sink from a source. Thus the injectivity proof
+still works with one collision flag in place of each optional
+colour, provided the incoming-start convention is preserved.
+
+By contrast, when $n=0$ every generated multiset is empty. Without
+the inherited list even the empty diagram and the one-component
+unlink would have identical records. Likewise, changing only the
+exterior dart leaves all joint words alone. Even two representatives
+of the same face may be distinct stored darts.
+
+These examples locate the scope of the result. We have a lossless
+encoding of a labelled diagram and a smoothing choice. To obtain
+a link invariant we still have to decide which distinctions to
+forget. In particular, the equality just proved does not identify
+different labellings or diagrams related by Reidemeister moves.
+

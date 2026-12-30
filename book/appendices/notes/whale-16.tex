@@ -1,0 +1,187 @@
+% Book fragment. Requires amsmath and amssymb.
+\section{A crossing becomes a pair of places}
+\label{sec:paired-places}
+
+A crossing occurs twice in a Gauss word because the original
+strand visits it twice. Smooth the crossing. It still occurs
+twice, provided we write its name on both new joints. What has
+changed is the circuit along which we read the word.
+
+The numerical name of the crossing is immaterial. The fact that
+the same name occurs in two places is indispensable to this
+description. Those places may be on different circles. A list
+of circles can carry the information perfectly well if its labels
+are shared across the entire list. Renaming labels independently
+on each circle can destroy it.
+
+\subsection{The two readings of a curl}
+
+Let $I$ be the through arc in a disk containing an R1 move. For a
+curl at $v$, the compatible child contains one joint on the arc
+and one on the detached circle. The incompatible child contains
+both on the arc. In abbreviated notation the alternatives are
+\[
+                    I_v\sqcup O_v,\qquad
+                    I_{\bullet_v\circ_v}.
+\]
+The order of the two holes along the arc depends on the chosen
+reading. In either picture the two subscripts designate one
+crossing, whose sign can also be retained.
+
+For a specified resolved exterior $X$, let $p_X$ mean glue to
+$X$ and then evaluate the resulting closed leaf. If the compatible
+branch comes first, a sufficient strict R1 equation in this
+context is
+\[
+       p_X(I_v\sqcup O_v)\star p_X(I_{\bullet_v\circ_v})
+                  =p_X(I).
+\]
+Reverse the operands when the actual branch order is reversed.
+This equation makes sense without a scalar evaluation of open
+arcs. It also shows where a supposedly universal circle factor
+could fail. The circle carries a reference to a place outside
+itself. Factoring it off requires a rule about that reference.
+
+\subsection{Two kinds of adjacency}
+
+At a complete state retain every joint, including compatible ones.
+There are $2n$ occurrences for $n$ crossings. Choosing a reading
+direction on each generated circle gives a successor permutation
+$\sigma$ on the occurrences. A fixed-point-free involution
+$\beta$ exchanges the two occurrences of each crossing.
+\[
+ \begin{array}{c|l}
+ \sigma & \text{Move along a state circle to the next joint}\\
+ \beta  & \text{Move across the vanished crossing to its other joint}
+ \end{array}
+\]
+Cycles of $\sigma$ are the generated circles. Cycles of $\beta$
+are the crossing labels. A circle carrying no joint must be
+recorded separately. The full incidence graph has one vertex per
+circle and one edge per crossing. Retaining only edges from
+incompatible choices and directing them by the colors of their
+holes gives the ghost graph.
+
+The two permutations also describe the cyclic incidence data
+of a ribbon graph. Their abstract graph forgets the cyclic orders.
+A further distinction matters here. Knowing a cyclic order
+around each \emph{state circle} is different from knowing the
+cyclic order of the four ends at each \emph{original crossing}.
+We now give a way to recover the latter.
+
+\subsection{One local bit in place of port numbers}
+
+% Deduction for this book. The direction of each cyclic word is part of the data.
+Work on an oriented sphere. A complete state of a classical
+diagram is a collection of disjoint embedded circles.
+Checkerboard-color its regions by $0,1$. Choose either of the
+two global colorings. Read each circle with color zero on the
+left. This reading direction is independent of the inherited
+strand arrows. It works even on a circle carrying collisions.
+
+In the disk of a vanished crossing $v$, the two smoothing arcs
+bound a common middle passage. Record its color
+$\eta_v\in\{0,1\}$. The passage is on the left of both readings
+if $\eta_v=0$ and on the right of both if $\eta_v=1$.
+
+\paragraph{Proposition (a port-free sufficient encoding).}
+For a connected crossing-bearing classical diagram, the following
+data from any complete state determine the oriented spherical
+diagram and the smoothing choices up to oriented map isomorphism:
+\begin{enumerate}
+\item the directed cyclic words of joint names read with zero
+on the left, considered up to cyclic shift and permutation of
+the circles,
+\item the inherited arrow on each segment between consecutive
+occurrences, recorded relative to the reading,
+\item the original crossing sign and the middle-passage bit
+$\eta_v$ for each pair of occurrences.
+\end{enumerate}
+The names may be renamed by one simultaneous bijection.
+
+\paragraph{Proof.}
+Give each occurrence $z$ two formal ends $z^-$ and $z^+$,
+meaning entry and exit in the chosen reading. The original
+edge after $z$ joins $z^+$ to $\sigma(z)^-$. This accounts
+for every original edge, including the gap closing each word.
+
+Consider the two occurrences $x,y$ of $v$. For readability put
+\[
+               (a,b)=(x^-,x^+),\qquad(c,d)=(y^-,y^+).
+\]
+The counterclockwise order on the boundary of the crossing disk
+is, up to cyclic shift,
+\[
+ \begin{array}{c|c|c}
+ \eta_v & \text{Middle passage}&\text{Counterclockwise order}\\ \hline
+ 0&\text{left of both arcs}&(a,b,c,d)\\
+ 1&\text{right of both arcs}&(b,a,d,c).
+ \end{array}
+\]
+To see the first row, straighten the two smoothing arcs to the
+bottom and top sides of a rectangle. With the middle on the left
+the bottom runs rightward and the top leftward. Starting at the
+bottom left and walking counterclockwise gives the displayed
+order. Reversing both readings gives the other row. Interchanging
+the names $x,y$ rotates either list by two places.
+
+Opposite positions restore the original passages. In both rows
+these are $\{a,c\}$ and $\{b,d\}$. The segment arrows tell us
+which way each passage runs. Exactly one choice of overpass gives
+the stored crossing sign, since interchanging the two passages
+reverses that sign. The original smoothing pairs remain
+$\{a,b\}$ and $\{c,d\}$. We have recovered the edge pairing,
+the vertex rotations, the oriented passages, the overpasses
+and the state. \hfill$\square$
+
+\paragraph{What the bit buys.}
+The two candidate rotations are inverses. Under the common
+reading convention even their opposite pairings agree. Thus the
+directed words already recover the abstract strand connections.
+The extra bit chooses the local rotation. Global interchange of
+the checkerboard colors reverses all the words and complements
+every $\eta_v$. The reconstruction is unchanged.
+
+The reading directions are part of the record. A cyclic word here
+is taken modulo shifts, not independent reversal. Segment arrows
+must travel with the segments. These qualifications matter to the
+bit count. We have proved sufficiency for valid records, without
+claiming minimality or realizability of arbitrary words.
+
+\paragraph{What placement can supply.}
+If the embedded state and paired sites are retained, a pair on
+two distinct circles has at most one common incident region.
+Indeed two different edges of the region tree share at most one
+vertex. For a valid pair the middle passage supplies such a
+region, so its color determines $\eta_v$. When the sites lie
+on the same circle, both sides are incident to that circle.
+The same argument no longer selects a side. An embedded surgery
+arc between the two sites records the choice directly.
+
+For a disconnected source the recovered rotation systems do
+not specify relative placement. A marked exterior, any original
+dart-free circles and the placement required by the intended
+notion of equality must be retained separately.
+
+\subsection{What is being inverted?}
+
+The source can be recovered from a suitably decorated leaf.
+This is a statement about encoding diagrams. A complete knot
+invariant must also agree on all diagrams of the same knot type
+and distinguish different types. Injectivity on knot types alone
+promises neither shorter descriptions nor an efficient procedure
+for recovering a representative. Conversely, an accurate encoding
+can retain far too much to be invariant under a single curl.
+
+\paragraph{Related constructions.}
+R.~Lipshitz and S.~Sarkar describe resolution configurations by
+embedded circles and surgery arcs, and pass to an incidence graph
+by collapsing circles. See \emph{A Khovanov stable homotopy type},
+section 2, especially Definition 2.8, arXiv:1112.3932.
+For the ambiguity in recovering diagrams from embedded graphs
+see I.~Moffatt, \emph{Partial duals of plane graphs, separability
+and the graphs of knots}, arXiv:1007.4219. The reconstruction
+above uses the specified directed readings, segment arrows and
+crossing data. An unqualified claim that a ribbon graph determines
+a unique diagram would lose those hypotheses.
+

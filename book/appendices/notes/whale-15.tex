@@ -1,0 +1,196 @@
+% Book fragment. Requires amsmath and amssymb.
+\section{Resolve the exterior first}
+\label{sec:resolve-exterior-first}
+
+A local Reidemeister calculation on a closed link has an exterior.
+It is tempting to evaluate the two open pictures in isolation.
+But the collisions on three arcs might end up on three circles,
+or all on one. Until the exterior has been attached, even the
+domain of a primitive defined on closed circles is missing.
+
+There is a way to keep the geometry until the last possible
+moment. Resolve all crossings outside the move disk first.
+
+\subsection{A finite list of boundary matchings}
+
+Cut the sphere along the boundary of a Reidemeister disk. After
+the exterior crossings have been resolved, the complementary
+disk contains disjoint arcs pairing its boundary ends and possibly
+some closed circles. The arcs carry inherited arrows, collisions
+and whatever further decorations the primitive needs. The pairing
+is noncrossing.
+
+Number the boundary ends in cyclic order. If $C_k$ counts
+noncrossing matchings on $2k$ ends, the partner of end $1$
+must be $2j$ for some $1\le j\le k$. The two sides of this arc
+can be matched independently. Thus
+\[
+              C_0=1,\qquad C_k=\sum_{j=1}^k C_{j-1}C_{k-j}.
+\]
+The first three cases give the entire list of underlying exterior
+pairings needed for the three moves.
+\[
+\begin{array}{c|r|r|c}
+ \text{Move}&\text{Ends}&\text{Pairings}&
+      \text{Interior leaves on the two sides}\\ \hline
+ R1&2&1&2,\ 1\\
+ R2&4&2&4,\ 1\\
+ R3&6&5&8,\ 8
+\end{array}
+\]
+Only the pairing types have been counted. Exterior circles,
+nesting, collision words and relations between joints can still
+vary. For prescribed boundary arrows an undecorated oriented
+exterior need not realize every pairing.
+
+\subsection{The boundary term in collision balance}
+
+For one strand let $i,o$ count boundary arrows entering and
+leaving the disk, and let $B,W$ count black sinks and white
+sources. Then
+\[
+                         \boxed{2(B-W)=i-o.}
+\]
+To prove this, regard each sink, source and endpoint as a
+vertex of the directed segments. Sum indegree minus outdegree
+over the vertices. Every segment contributes once with each
+sign. Sinks contribute $2$, sources $-2$, entering ends $-1$
+and leaving ends $1$. Ordinary through visits contribute zero.
+
+An arc with two entering ends therefore needs one more sink
+than source. An arc with two leaving ends needs one more source
+than sink. With one of each, the counts agree. These conditions
+apply separately to each arc. Matching two disks reverses the
+boundary roles, so their boundary terms cancel on each resulting
+closed component. This gives a quick necessary test on proposed
+decorated exteriors.
+
+\subsection{A closure table for six ends}
+
+Let $P$ be the interior matching and $Q$ the exterior matching.
+On the common boundary labels draw one edge of each matching
+at every vertex. Retain both copies when the matchings share
+a pair. The resulting two-regular multigraph is a disjoint union
+of alternating cycles. Each cycle is one circle formed by gluing.
+
+Equivalently, view $P,Q$ as fixed-point-free involutions. The
+product $QP$ advances two steps around each alternating cycle
+and has two orbits there. Hence the number of newly closed
+circles is
+\[
+                b(P,Q)=\tfrac12\#\operatorname{cycles}(QP),
+\]
+including fixed points among the permutation cycles. Circles
+already closed inside either disk are added separately.
+
+Write $12$ for the pair $\{1,2\}$. In the following order the
+five matchings and their closure counts are
+\[
+\begin{array}{c|c|ccccc}
+ &\text{Pairs}&M_1&M_2&M_3&M_4&M_5\\ \hline
+ M_1&12,\ 34,\ 56&3&2&2&1&2\\
+ M_2&12,\ 36,\ 45&2&3&1&2&1\\
+ M_3&14,\ 23,\ 56&2&1&3&2&1\\
+ M_4&16,\ 23,\ 45&1&2&2&3&2\\
+ M_5&16,\ 25,\ 34&2&1&1&2&3
+\end{array}
+\]
+There is a shortcut for six ends. Identical matchings give three
+circles. Distinct matchings sharing a pair give a two-edge cycle
+and a four-edge cycle. With no shared pair there must be a single
+six-edge cycle. This accounts for every entry.
+
+\paragraph{The exterior can recover the matching.}
+For $2k$ ends, $b(P,Q)\le k$ with equality precisely when
+$P=Q$, since equality requires every cycle to have length two.
+Thus testing all bare noncrossing exteriors distinguishes any
+two different interior matchings by the number of newly closed
+circles alone. If the numbers of pre-existing interior circles
+are unknown, the maximum of the total count over bare exteriors
+recovers that number plus $k$, and the unique maximizing pairing
+recovers $P$. This is a statement about individual resolved
+pictures, before any algebraic combination of their values.
+
+\subsection{Closing a distribution}
+
+Give each arc its number of collisions as an edge weight. On
+each alternating cycle add the weights. Together with the counts
+of the already closed circles, these sums are exactly the closed
+collision multiset, since gluing compatible boundary ends creates
+no new collision.
+
+For example, take three interior arcs each carrying a sink and
+a source. They can be obtained by resolving one independent curl
+incompatibly on each arc. Alternate the boundary arrows around
+the disk and take the collision-free exterior $Q=M_1$.
+Both $M_1$ and $M_4$ pair opposite boundary types. Before closure
+the two interior pictures both have distribution $[2,2,2]$.
+After closure we get
+\[
+\begin{array}{c|c|c}
+ \text{Interior}&\text{Exterior}&\text{Closed distribution}\\ \hline
+ M_1&M_1&[2,2,2]\\
+ M_4&M_1&[6]
+\end{array}
+\]
+Adding one isolated collision-free circle to each picture changes
+the circle counts from three and one to four and two. This
+illustrates the mechanism behind a discrepancy of two circles
+in an R3 comparison. It does not depend on any particular
+assignment of branch letters.
+
+Even the matching together with the unordered list of arc
+weights may be insufficient. Keep the interior $M_1$ and use
+$M_2$ outside. The pair $12$ closes separately. Put weights
+$(4,2,0)$ on $(12,34,56)$ and the result is $[4,2]$. Move the
+weight zero to $12$ and the result is $[0,6]$. The exterior
+needs to know which arc carries which weight.
+
+\subsection{A sufficient local test for closed invariance}
+
+Let $U,V$ be the two interiors of a move. For a fully resolved
+decorated exterior $X$, write $P_X(U)$ for the following value.
+Resolve the interior crossings of $U$, glue each resulting leaf
+to $X$, evaluate the closed leaf by $p$, and combine these values
+in the prescribed branch order using $\star$. Define $P_X(V)$
+in the same way. No value of $p$ on an open strand is needed.
+
+\paragraph{Proposition.}
+Suppose the evaluation permits a common exterior-first order on
+both sides of the move. If $P_X(U)=P_X(V)$ for every realizable
+decorated exterior $X$, then the closed evaluations agree.
+
+\paragraph{Proof.}
+Use the same order on the common exterior. At every address of
+this exterior tree, the remaining calculations at its terminal
+nodes are the two local values above. They agree by hypothesis.
+Induct back up the common tree, combining equal ordered pairs at
+each parent. \hfill$\square$
+
+This proof requires no associativity or cancellation. Order
+independence is one way to justify the chosen schedule. Equality
+at the root need not imply equality at every exterior address,
+so the local test is initially a sufficient condition.
+
+\paragraph{A qualification for twists.}
+Suppose instead that $P_X(V)=T(P_X(U))$ for a fixed twist $T$.
+To propagate this relation by the same induction it suffices that
+\[
+                T(a\star b)=T(a)\star T(b)
+\]
+on the sibling pairs encountered in the exterior computation.
+An invertible action on the target set alone does not give this
+law. For instance translation by one on the integers sends
+$a+b$ to $a+b+1$, while adding the translated children gives
+$a+b+2$. Normalizing a completed evaluation and transporting a
+twist through a recursion are distinct arguments.
+
+\paragraph{What to retain in a move table.}
+For a primitive depending on the collision distribution, keep
+the boundary matching, a collision count on each specific arc,
+and the multiset of counts on the closed circles. This suffices
+by the weighted-cycle rule. For a primitive using cyclic orders
+or birth pairs, retain the corresponding words and pairings until
+after gluing. The five columns above organize the exterior tests.
+They do not exhaust their decorations.
+

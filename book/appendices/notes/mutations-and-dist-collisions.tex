@@ -1,0 +1,74 @@
+\section{Mutation and the Distribution of Collisions}
+\label{sec:notes-mutation-distribution}
+
+The three Conway mutations induce the double
+transpositions of four boundary points:
+\[
+    (a\,b)(c\,d),\qquad
+    (a\,c)(b\,d),\qquad
+    (a\,d)(b\,c).
+\]
+
+Together with the identity, these form the Klein
+four-group.
+
+Every element of this group fixes each of the three
+perfect matchings of four boundary points.
+
+Consequently, whenever smoothing states correspond under
+mutation, the boundary matching of the interior state
+is preserved.
+
+Let $r_T$ and $r_E$ denote the numbers of free circles
+in the interior and exterior states, respectively.
+Let $m_T$ and $m_E$ denote their boundary matchings.
+
+The number of components after closure is
+\[
+    c=r_T+r_E+
+    \begin{cases}
+        2,&m_T=m_E,\\
+        1,&m_T\ne m_E.
+    \end{cases}
+\]
+
+This establishes the component-count portion of a
+potential mutation obstruction.
+
+A corresponding argument for total collision count
+uses the preservation of smoothing compatibility under
+transport of the inherited orientation.
+
+The precise correspondence of smoothing addresses,
+local crossing frames, and orientations remains to be
+verified under the adopted conventions.
+
+There is, however, an important distinction between
+preserving a matching and preserving its individual arcs.
+
+A mutation may exchange the two arcs of a matching.
+If these arcs carry different numbers of collision
+joints, their subsequent attachment to exterior arcs
+may alter the distribution of collisions among the
+closed components.
+
+For example, the two distributions
+\[
+    \{\!\{a+c,b+d\}\!\}
+    \qquad\text{and}\qquad
+    \{\!\{a+d,b+c\}\!\}
+\]
+have equal total collision count but need not be equal
+as multisets.
+
+This suggests investigating the following decorations:
+\begin{enumerate}
+    \item The number of collision-bearing circles.
+    \item The multiset of collision counts.
+    \item The cyclic distribution of collision joints.
+    \item Circle orientations and containment.
+    \item The incidence of companion joints.
+\end{enumerate}
+
+The Conway and Kinoshita--Terasaka knots provide an
+important potential test case.

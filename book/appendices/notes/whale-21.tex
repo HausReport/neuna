@@ -1,0 +1,118 @@
+% For Chapter IX, following Primitive Evaluations. Requires amsmath.
+\section{What may the primitive see?}
+\label{sec:what-may-the-primitive-see}
+
+Is our function defined on a diagram or on its smoothing tree?
+Suppose we can recover the diagram from any one leaf. Then we
+have a choice of domains. We also have a problem. We can smuggle
+the answer into the leaves.
+
+\subsection{Changing the domain}
+
+Fix a crossing count $n$, an indexing of the crossings and a
+resolution order. Let $\mathcal D_n$ denote the diagrams under
+consideration, with all conventions for labels and placement fixed.
+Write $E_s(D)$ for the detached decorated leaf at address
+$s\in\{A,B\}^n$. Assume throughout this argument that a single
+decoder $R$ satisfies
+\[
+ R(E_s(D))=D
+ \qquad\text{for every }D\text{ and }s.
+\]
+The target of reconstruction matters. If $D$ includes an exterior
+face, the data must distinguish that face. If $D$ includes disconnected
+placement or circles without darts, these too must be recoverable.
+
+For fixed $s$, let $\mathcal L_s$ be the image of $E_s$. Then
+$E_s$ and the restriction of $R$ are inverse bijections. Indeed,
+for $L=E_s(D)$ we have $E_s(R(L))=E_s(D)=L$. The same argument
+works for the tree map $S$ onto its image $\mathcal T_n$ by reading
+any prescribed leaf. Thus for every set $X$,
+\[
+ (\mathcal D_n\to X)\cong(\mathcal T_n\to X)
+ \cong(\mathcal L_s\to X).
+\]
+Across all addresses, decoding can send many leaves to the same
+diagram. If the schedule is allowed to vary, a function on trees
+descends to diagrams precisely when it agrees on all trees with
+the same decoded diagram.
+
+\subsection{A universal construction with very little to teach us}
+
+Let $I$ be \emph{any} function on diagrams. Choose an idempotent
+binary operation on $X$ and put
+\[
+ p(L)=I(R(L)),\qquad x\star x=x.
+\]
+Every leaf over $D$ has value $I(D)$. Induction on subtree height
+gives the same value at every node. The left projection $x\star y=x$
+already suffices and is even medial, since both sides of the medial
+law return their first argument.
+
+This construction works just as well for crossing count as for a
+knot invariant. Any invariance in the answer was supplied by $I$.
+Even a very simple operation can hide an arbitrarily difficult
+calculation in the primitive.
+
+\subsection{Separate the observation from its value}
+
+Choose an observation $o$ of a leaf with values in $Y$, then a
+weight $h:Y\to X$. Our primitive is $p=h\circ o$. With addresses
+kept in the chosen order, the calculation factors as
+\[
+ D\longmapsto (E_s(D))_s
+ \longmapsto (o(E_s(D)))_s
+ \longmapsto (h(o(E_s(D))))_s
+ \xrightarrow{\ \operatorname{fold}_{\star}\ } X .
+\]
+The fold combines the ordered children at each node. It needs no
+associativity or commutativity. The first map decomposes, the second
+observes, and the remaining maps evaluate.
+
+\paragraph{Observation obstruction.}
+If two diagrams give the same ordered tree of observations, every
+choice of $h$ and $\star$ gives them the same root value. If the
+normalization parameters also agree, the normalized values agree.
+
+\paragraph{Proof.}
+Corresponding leaves agree after applying $h$. Equality propagates
+up each pair of corresponding subtrees by substitution. Applying
+the same normalization preserves equality. \hfill$\square$
+
+Equality of multisets would give a weaker premise. For example,
+interchanging two distinct leaves changes the answer under left
+projection. This explains why a collision-count obstruction for
+arbitrary magmas has to match addresses, even when the binomial
+distribution of counts is already known.
+
+\paragraph{Example.}
+Observe only the number of generated collisions. At crossing $i$
+write $b_i$ for its compatible branch. Then the observed leaf at
+address $s$ is
+\[
+ 2\,\#\{i:s_i\ne b_i\}.
+\]
+A diagram and a collection of separate one-crossing curls with the
+same local crossing data therefore agree at every address and have
+the same writhe. Under order independence we may align their
+schedules. If writhe normalization gives a link invariant, remove
+the curls. Every crossing-free unlink evaluates to $h(0)$, so this
+whole class of normalized evaluations is constant on nonempty
+classical links. For a theory defined only on knots, put the curls
+on separate short arcs of one unknot instead.
+
+\subsection{What a finer observation buys us}
+
+Suppose $o_1=u\circ o_2$. Every computation using $o_1$ can be
+repeated using $o_2$ by replacing $h$ with $h\circ u$. This gives
+an inclusion of attainable invariants whenever the weight functions
+are unrestricted and the same operations and normalization rules
+are available. Strict inclusion requires a separate argument.
+
+There is a useful test before trying to solve any Reidemeister
+equations. Find two diagrams whose coarse observation trees agree
+and whose normalization data agree. Find a finer observation that
+separates those trees. Only then ask whether an admissible algebra
+can carry that difference to the normalized root. A difference
+between two leaves of a single diagram settles only the first,
+local question of what our observation can see.

@@ -20,6 +20,7 @@
 /*.ilg
 /generated/*
 !/generated/.gitkeep
+/.preview/
 
 # Standalone chapter previews, local drivers and build files
 /chapter[0-9]*

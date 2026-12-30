@@ -1,0 +1,262 @@
+% Book fragment. Requires amsmath and amssymb.
+% HausReport/neuna, 28 December 2026, 00:00--12:00 EST.
+% bc302a2, 23dbc92, bb98167, 9feb63e.
+\section{Two involutions and a region quotient}
+\label{sec:two-involutions-region-quotient}
+
+An incompatible smoothing creates a sink and a source. They may
+eventually lie on different circles. Why, then, must each circle
+have as many sinks as sources? The crossing at which a pair was
+born can no longer supply the pairing we need.
+
+We can answer the question without walking around a circle. Two
+involutions on the same set of darts count the arrows in different
+ways. The argument works even before we have finished smoothing.
+
+\subsection{Balance before the last crossing}
+
+Fix a partial trace of an oriented link. Write $\alpha$ for the
+edge involution and $\pi$ for the current local pairing. At an
+unresolved crossing $\pi$ joins opposite ports. At a resolved
+crossing it follows the selected smoothing. A dart-bearing strand
+component $C$ is closed under both involutions.
+
+Let $I,O$ be the incoming and outgoing darts of $C$, respectively.
+Write $I_0$ and $O_0$ for the darts whose local partners have the
+opposite arrow type. Call the remaining incoming darts black and
+the remaining outgoing darts white. Thus a black joint is a sink
+and a white joint is a source.
+
+\paragraph{Theorem (balance by two bijections).}
+If $b(C)$ and $w(C)$ count the generated black and white joints
+on $C$, then
+\[
+                  b(C)=w(C),\qquad c(C)=2b(C).
+\]
+
+\paragraph{Proof.}
+The two ends of each edge have opposite arrow types. Hence
+$\alpha:I\to O$ is a bijection. The restriction
+$\pi:I_0\to O_0$ is also a bijection, with inverse given by the
+same local pairing. Subtract the second count from the first:
+\[
+                  |I|-|I_0|=|O|-|O_0|.
+\]
+At an unresolved crossing the opposite ports already have opposite
+arrow types. Every remaining dart therefore belongs to a generated
+collision. Since $\pi$ is a fixed-point-free involution, its pairs
+are disjoint two-element sets. Each remaining pair is monochromatic.
+The left side counts $2b(C)$ and the right side counts $2w(C)$.
+Finally the two joint families partition the collisions on $C$.
+\hfill$\square$
+
+The proof does not choose a starting dart, a traversal direction
+or an exterior face. It requires the edge partner of every dart
+to stay in the counted set. An open strand with boundary ends
+requires a boundary term.
+
+\paragraph{Corollary (a restriction on distributions).}
+Every entry of the generated collision multiset of a link trace is
+even. Original circles without darts contribute zero to this
+multiset. Their inherited words are outside the assertion.
+
+For example, $[3,1,0]$ passes a test of the total, yet cannot be
+the generated distribution of a closed link trace. The distributions
+$[4,0,0]$ and $[2,2,0]$ both pass the stronger test. Passing the
+test alone gives no realization theorem.
+
+\subsection{The ghost count in two coordinate systems}
+
+For a crossing $v$ let $K_v$ be its set of local collision joints,
+each an unordered pair of ports. It is empty at an unresolved
+crossing. At a resolved crossing it has cardinality zero or two
+according as the choice is compatible or incompatible. Define
+\[
+                   g(T)=\sum_v \frac{|K_v|}{2}.
+\]
+This division is exact at each crossing. The operation
+$K\mapsto\{(v,p):p\in K\}$ lifts a local joint to a global dart
+pair. It is injective by projection onto the ports. The lifted
+families for distinct $v$ are disjoint, and their union is exactly
+the set of generated collision joints.
+
+Counting by crossing, then by strand, gives
+\[
+ \boxed{\quad
+ g(T)=\tfrac12 c_{\rm gen}(T)
+     =\sum_C b(C)=\sum_C w(C).
+ \quad}
+\]
+A ghost contributes one to the first sum over components at its
+black endpoint and one to the second at its white endpoint. Those
+contributions need not occur on the same component.
+
+\paragraph{Consequence for the ghost graph.}
+One can already draw the directed ghost graph at a partial state
+by using current strand components as vertices. Give every
+incompatible choice one edge from its black component to its white
+component. At each vertex both directed degrees equal $c(C)/2$.
+Thus the graph is balanced at every stage, although later smoothings
+can redistribute its endpoints.
+
+\paragraph{From abstract weights to actual traces.}
+Take the product primitive with local weight $1$ at unresolved
+or compatible choices and $-2$ at incompatible choices. The local
+weight equals $(-2)^{|K_v|/2}$. The disjoint union above supplies
+the missing identification with the geometric count:
+\[
+ P(T)=\prod_v(-2)^{|K_v|/2}
+     =(-2)^{g(T)}
+     =(-2)^{c_{\rm gen}(T)/2}.
+\]
+For the two-collision child $C_2$ of a curl and a crossing-free
+directed unknot $O$, this gives
+\[
+                       P(C_2)=-2\ne 1=P(O).
+\]
+Here $C_2$ and $O$ have different sources and different numbers
+of original crossings. The comparison makes sense because both
+trace evaluations land in $\mathbb Z$. The Lean test
+\texttt{C2\_ne\_O} uses these two concrete traces. Their unequal
+primitive values coexist with a constant normalized invariant.
+
+\subsection{Which smoothing is A?}
+
+Fix cyclic ports $0,1,2,3$ in $\mathbb Z/4\mathbb Z$. The trace
+convention assigns letters to pairings in this numbered frame.
+Let $F_p$ be the original face at port $p$ of the crossing under
+consideration. A face step crosses an edge and rotates forward
+one port, so $F_p$ occupies the sector from $p-1$ to $p$.
+
+\[
+\begin{array}{c|c|c|c|c}
+ \text{Branch}&\text{Lean constructor}&p\mapsto&
+ \text{Port pairs}&\text{Faces joined}\\ \hline
+ A&\texttt{adjacentB}&3-p&03,\ 12&F_1,\ F_3\\
+ B&\texttt{adjacentA}&1-p&01,\ 23&F_0,\ F_2
+\end{array}
+\]
+For instance, the arcs $03$ and $12$ cut off the sectors at
+$0$ and $2$, leaving a passage between the sectors at $1$ and $3$.
+The constructor suffix alone would give the wrong branch letter.
+
+\paragraph{Two different changes of data.}
+With the ports and arrows fixed, switching the overpass
+preserves both pairings and their compatibility. Renumbering by
+$r(p)=p+1$, on the other hand, transports the old A pairing to
+the new B pairing:
+\[
+             r\circ A\circ r^{-1}(p)=5-p\equiv 1-p\pmod4 .
+\]
+A half-turn preserves both pairings. Thus the letters require more
+than a cyclic order with no distinguished parity of ports.
+
+\paragraph{A qualification to the curl argument.}
+Suppose a curl has child values $a,b$ in branch order. In the
+fixed frame, changing its overpass alone does not supply the
+reversed term $b\star a$. To deduce both complementarity equations
+from strict R1 invariance we must exhibit two configurations with
+the same parent value and the same decorated children in opposite
+orders, or explicitly adopt a branch convention that supplies
+that reversal. The algebraic propagation lemma remains valid.
+
+More generally, if the primitive ignores the over assignment and
+the same operation combines the fixed branches everywhere, changing
+only the over assignment leaves every leaf at its original address
+with its original value. Induction up the tree gives equal roots,
+even for a noncommutative magma. Crossing-sensitive information
+must enter somewhere if the raw evaluation is to detect this change.
+
+\paragraph{A trefoil check.}
+In the stored trefoil example the branch $BBB$ has two circles
+and no collisions, while $AAA$ has three circles and six collisions.
+Thus the Seifert count is $s=2$ and at $AAA$ we have $m=3$, $g=3$.
+Every shortest path between these states switches three choices.
+If $j$ switches split circles, the other $3-j$ merge them, so
+\[
+                         3=2+j-(3-j).
+\]
+Exactly two switches split and one merges, regardless of order.
+The addresses here belong to this particular port frame.
+
+\subsection{Tangle regions as classes of original faces}
+
+Keep the original faces of the capped tangle map as a fixed finite
+set $\mathcal F$. The cap incorporates the boundary in the face
+walk. For each resolved crossing record the pair in the last column
+of the table. The two members are allowed to coincide. Let
+$\sim_T$ be the equivalence relation generated by all recorded pairs.
+
+A region is a class of original faces. Write
+\[
+ [F]_T=\{G\in\mathcal F:F\sim_T G\},\qquad
+ \mathcal R_T=\{[F]_T:F\in\mathcal F\}.
+\]
+At the root all classes are singletons. At every stage they are
+nonempty, pairwise disjoint and cover $\mathcal F$. In particular
+\[
+                      \sum_{U\in\mathcal R_T}|U|=|\mathcal F|.
+\]
+The number of regions can decrease while this sum stays fixed.
+These statements concern the cap-map quotient. Identifying it
+with all complementary regions of a disconnected plane drawing
+would also require the placement of its separate components.
+
+\paragraph{Theorem (exact effect of one smoothing).}
+Resolve a previously unresolved crossing to obtain $T'$. Suppose
+its selected faces are $P,Q$, and put $U=[P]_T$, $V=[Q]_T$.
+For any original faces $F,G$,
+\[
+ F\sim_{T'}G
+ \quad\Longleftrightarrow\quad
+ F\sim_T G\ \ \text{or}\ \ \{F,G\}\subseteq U\cup V .
+\]
+
+\paragraph{Proof.}
+The partition obtained by replacing $U,V$ by $U\cup V$ respects
+every old identification and the new pair. The generated relation
+can therefore identify no more than this partition does. Conversely,
+any member of $U$ can reach any member of $V$ by going first to
+$P$, then across the new pair to $Q$, then to the desired member.
+All old identifications persist. \hfill$\square$
+
+In particular, erasing the affected class after the smoothing gives
+exactly the same family as erasing both affected classes before it:
+\[
+ \mathcal R_{T'}\setminus\{U\cup V\}
+      =\mathcal R_T\setminus\{U,V\}.
+\]
+Taking cardinalities gives the complete update rule,
+\[
+ |\mathcal R_{T'}|=
+ \begin{cases}
+ |\mathcal R_T|   & P\sim_T Q,\\
+ |\mathcal R_T|-1 & P\not\sim_T Q.
+ \end{cases}
+\]
+Testing $P=Q$ alone would miss identifications made indirectly
+by earlier choices.
+
+\paragraph{A graph interpretation.}
+Draw one vertex for every original face and one undirected edge
+for every recorded pair, retaining loops and parallel edges.
+The regions are precisely the connected components of this graph.
+For instance, adding $PQ,QR,RP$ on three distinct vertices changes
+the region count from three to two to one to one. Whichever edge
+comes last is redundant.
+
+More generally, if $d$ choices have been made, the number of steps
+that left the region count unchanged is
+\[
+                   d-|\mathcal F|+|\mathcal R_T|.
+\]
+Indeed exactly $|\mathcal F|-|\mathcal R_T|$ steps joined distinct
+classes. The displayed number is the cycle rank of the identification
+graph. Its value is independent of the order, even when the identity
+of the redundant edge depends on that order.
+
+The two graphs in this section answer different questions. The
+ghost graph follows collisions on moving strand components. The
+identification graph follows connectivity on a fixed set of faces.
+Every smoothing supplies an edge to the latter. Only incompatible
+smoothings supply edges to the former.

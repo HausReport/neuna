@@ -1,0 +1,284 @@
+% Book fragment. Requires amsmath and amssymb. No theorem environments needed.
+\section{What does a smoothing tree remember?}
+\label{sec:exterior-smoothing-order}
+
+A clockwise circle poses an awkward question. Which side of the
+circle contains infinity? The crossing data of a connected spherical
+diagram give us no reason to prefer one face over another. Yet a single
+choice of infinity controls the sense of every directed circle in
+every leaf of the smoothing tree.
+
+We shall separate three choices. Moving infinity changes the plane
+picture. Reordering the crossings changes the computation. A
+Reidemeister move changes the diagram itself. Each calls for its own
+argument.
+
+\subsection{Moving infinity across an edge}
+
+Fix an oriented sphere and a diagram $D$ on it. Its universe $U$
+is the embedded graph obtained by forgetting overpasses and
+underpasses. Given a face $f$, choose $q_f$ in its interior and
+identify $S^2\setminus\{q_f\}$ with the oriented plane by an
+orientation-preserving homeomorphism. The image of $f$ is unbounded.
+This proves that any face can serve as exterior while preserving
+every cyclic order at a vertex.
+
+For a connected universe with $n>0$ four-valent vertices, the
+degree sum gives $e=2n$, so Euler's formula gives $f=n+2$ faces.
+These are $n+2$ possible markings. Symmetries preserving the diagram
+data can identify markings. The inequivalent choices are the orbits
+of the faces under those symmetries.
+
+Here the cyclic orders are part of the input. For a connected
+spherical map, thicken each vertex to a disc and each edge to a band
+using those orders. Capping the boundary circles by discs recovers
+the sphere up to oriented homeomorphism. For disconnected diagrams
+the individual rotation systems leave the relative placement of the
+components unspecified.
+
+\paragraph{Proposition (one edge, one circle).}
+Let $f$ and $g$ meet along an edge $e$. In every complete smoothing
+$S$, changing the exterior from $f$ to $g$ exchanges the inside and
+outside of precisely one state circle, the circle $C_S(e)$ containing
+the middle of $e$. All inherited arrows and orientation collisions
+survive unchanged. If $C_S(e)$ is coherently directed, its clockwise
+or counterclockwise designation reverses.
+
+\paragraph{Proof.}
+Choose the two points close to the same interior point of $e$.
+Join them by a short transverse arc disjoint from the crossing discs.
+Every smoothing leaves this arc meeting $C_S(e)$ once and missing
+every other circle. By the Jordan curve theorem only $C_S(e)$
+separates the two points. The side containing the chosen point is
+the outside. No arrow has moved. \hfill$\square$
+
+The identity of $C_S(e)$ can vary with $S$. Thus the change acts
+simultaneously on the leaves, with the original edge specifying
+which circle to inspect in each. Nesting can change as well. For
+example, moving infinity inside one of two side-by-side circles
+makes that circle enclose the other.
+
+Write $F_f(D)$ for a plane evaluation. Any two faces can be joined
+by an arc transverse to edges and avoiding vertices. Consequently
+\[
+  F_f(D)=F_g(D)\ \text{for all }f,g
+  \quad\Longleftrightarrow\quad
+  F_f(D)=F_g(D)\ \text{whenever }f\sim g,
+\]
+where adjacency means sharing an edge. This tests the root value.
+Equality of corresponding leaves would be a stronger demand.
+
+\paragraph{An alternative worth keeping.}
+The multiset of all $F_f(D)$ forgets the initial marking. If the
+target has a commutative addition, one may also sum over faces.
+Neither construction automatically respects Reidemeister moves.
+Even the constant evaluation $1$ has face sum $n+2$ on a connected
+universe, and a curl increases that sum by one.
+
+\subsection{Rotation and the parity constraint}
+
+Let $m$ count the original link components, $n$ the crossings,
+$w$ the writhe, and $\rho$ the total turning number in the oriented
+plane. Count counterclockwise turns positively. At each crossing
+one smoothing joins incoming ends to outgoing ends. The other
+creates a source and a sink. Keeping all these joints gives a unique
+collision-free complete state, the Seifert state.
+
+The two turns introduced by an oriented smoothing cancel locally
+(straighten the crossing and round the two opposite corners).
+Thus if $s_+$ and $s_-$ count counterclockwise and clockwise
+Seifert circles, respectively,
+\[
+ \rho=s_+-s_-,\qquad s=s_++s_-.
+\]
+Moving infinity across an edge flips one Seifert circle, changing
+$\rho$ by $2$ or $-2$. In particular $\rho\bmod 2$ is independent
+of the exterior. There is a more precise identity:
+\[
+ \boxed{w+\rho\equiv m\pmod 2.}
+\]
+Indeed each oriented smoothing joins two strands from different
+components or splits one component in two. Hence $s\equiv m+n$
+modulo two, while $\rho\equiv s$ and $w\equiv n$. The same argument
+gives $|\rho|\le s\le m+n$.
+
+\subsection{How much mediality do we need?}
+
+Let $I$ index the crossings and let $S=\{A,B\}^I$. A history-independent
+primitive evaluation assigns a value $p(s)\in X$ to each complete
+state. For a binary operation $\star$ on $X$ define
+\[
+ (R_i h)(s)=h(s[i\gets A])\star h(s[i\gets B]),
+ \qquad h:S\longrightarrow X.
+\]
+A product $R_{i_1}\cdots R_{i_k}$ means composition, with $i_1$
+at the root. Resolving all coordinates leaves a constant function.
+
+For distinct $i,j$, the four values of $h$ at $AA,AB,BA,BB$,
+with other coordinates fixed, form a quadruple $(a,b,c,d)$.
+Exchanging these two levels gives the two sides of
+\[
+ (a\star b)\star(c\star d)=(a\star c)\star(b\star d).
+\]
+This is the medial law. It suffices for order independence by
+adjacent transpositions. Neither associativity nor commutativity
+enters. Conversely, if every primitive on a two-coordinate cube
+gives the same root in both orders, the four values may be prescribed
+arbitrarily, proving mediality. The word \emph{every} does the work.
+
+\paragraph{Theorem (a fixed primitive).}
+Let $R_i:Y\to Y$ be any family of maps and fix $y\in Y$.
+Write $R_L$ for composition along a finite list $L$, taking the
+empty list to the identity. Put
+$\mathcal O(y)=\{R_L(y)\mid L\text{ finite}\}$.
+Then the following statements are equivalent.
+\begin{enumerate}
+\item $R_L(y)=R_M(y)$ whenever $L$ and $M$ are permutations of
+one another.
+\item $R_iR_j(z)=R_jR_i(z)$ for every $i,j$ and $z\in\mathcal O(y)$.
+\end{enumerate}
+
+\paragraph{Proof.}
+Prefix an arbitrary list $L$ by $i,j$ in either order to obtain
+the second statement from the first. Conversely, in an adjacent
+swap the suffix produces a point in the orbit. The second statement
+allows the swap there, and applying the common prefix preserves the
+equality. Adjacent swaps generate all permutations. \hfill$\square$
+
+Take $Y=X^S$ and $y=p$. The exact condition for this list problem
+is mediality on the quadruples occurring in functions in the orbit.
+The theorem quantifies over partial lists and permits repetitions.
+Equality only at the roots of complete legal orders need not imply
+the intermediate equalities used here. A common prefix can erase a
+difference.
+
+\paragraph{Literature and the third move.}
+Niebrzydowski and Przytycki use the medial law in their construction
+of a framed link invariant (Theorem~3.1). Their Definition~4.1
+asks for edge-order independence on signed graphs with prescribed
+initial values. This gives a useful precedent for restricting the
+equations to data the construction can produce.
+
+Their Figure~5 suggests a shortcut. Resolve the upper crossing
+first on each side of R3. One pair of branches agrees by isotopy,
+the other by two R2 moves. For decorated traces we must still check
+that the identifications preserve the decorations and that R2
+applies to the partially resolved objects, including their inherited
+arrows. Under those hypotheses the corresponding child values agree,
+so applying $\star$ proves R3. Ordinary R2 invariance on intact
+oriented diagrams alone does not supply that step.
+
+\subsection{What normalization forces on the leaves}
+
+Let $T$ be a bijection of $X$. Suppose $F$ respects plane isotopy
+and for every oriented Reidemeister move $D\to E$ satisfies
+\[
+ F(E)=T^{w(E)-w(D)}F(D).
+\]
+Then $I(D)=T^{-w(D)}F(D)$ is invariant, since
+$T^{-w(E)}T^{w(E)-w(D)}=T^{-w(D)}$. Conversely any invariant $I$
+gives such an $F$ by $F(D)=T^{w(D)}I(D)$. These assignments are
+inverse on functions. Whether the resulting function admits a
+particular smoothing recursion is a separate question.
+
+Changing the puncture preserves the oriented link type and the
+writhe. Indeed the same spherical diagram with its crossing heights
+represents the same link, and changing the puncture preserves local
+crossing signs. Reidemeister's theorem therefore gives equality of
+the normalized values, hence of the raw values in this writhe-only
+setting.
+
+Every crossing-free diagram of $r$ coherently directed circles
+represents the oriented unlink with $r$ components. One can separate
+the circles in height and turn individual circles over in space.
+All these diagrams have writhe zero and are already leaves. Thus,
+provided $p$ depends only on the resulting trace and retains no
+source marks,
+\[
+                     p(D)=a_r .
+\]
+We have recovered the initial sequence of the bracket magma from
+invariance. This argument says nothing about a circle with a source
+and a sink. Such a circle is outside the domain of ordinary oriented
+link diagrams.
+
+\paragraph{If rotation participates.}
+For commuting bijections $T,U$, replace $T^w$ by $T^wU^\rho$ in
+both directions of the correspondence. A directed unlink can now
+have raw value $U^\rho I(\text{unlink}_r)$. An adjacent change of
+exterior acts by $U^{\pm2}$. The four curl increments
+$(\pm1,\pm1)$ generate the subgroup
+$\{(a,b)\in\mathbb Z^2:a+b\equiv0\pmod2\}$, with basis
+$(1,1),(1,-1)$. The corresponding actions are $TU$ and $TU^{-1}$.
+
+\subsection{A collision can survive and still tell us nothing}
+
+Let $O$ be a directed circle and $C_2$ a circle with one source
+and one sink. Write $b_1=p(C_2)$. Assume both collision-bearing
+curl leaves have this value. With the positive curl's Seifert
+smoothing on branch $A$, the writhe-only law gives
+\[
+ T(a_1)=a_2\star b_1,\qquad
+ T^{-1}(a_1)=b_1\star a_2.
+\]
+Must $b_1=a_1$? The following example answers the question even
+when $\star$ is a medial quasigroup operation.
+
+Take $(X,\star)=(\mathbb Z,+)$ and let $c(S)$ count all collisions.
+Put $p(S)=(-2)^{c(S)/2}$. Exactly $\binom nk$ states have $k$
+incompatible choices, each contributing two collisions. Hence
+\[
+ F(D)=\sum_{k=0}^n\binom nk(-2)^k=(-1)^n=(-1)^{w(D)}.
+\]
+With $T(x)=-x$, all move laws hold and $I(D)=1$. Nevertheless
+$p(O)=1$ and $p(C_2)=-2$. Distinct primitive values alone give no
+evidence of distinguishing power.
+
+\paragraph{Theorem (total collisions alone).}
+Suppose $p(S)=g(c(S))$, each internal node uses the same binary
+operation, and crossing order is immaterial. Assume that the sign
+of a crossing determines which branch contributes two collisions,
+with the other contributing zero. If writhe normalization produces
+a knot invariant, it is constant on knots.
+
+\paragraph{Proof.}
+Choose an order with the positive crossings first. The resulting
+sequence of signs determines the value at every binary address
+in the tree, hence the root, even for a nonassociative,
+noncommutative operation. On a round unknot insert exactly $n_+$
+positive and $n_-$ negative curls. The two trees now agree at every
+address and the diagrams have equal writhe. Normalization therefore
+gives the unknot value. \hfill$\square$
+
+% Extension supplied during the editorial pass.
+\paragraph{Extension to joint writhe and rotation normalization.}
+For a knot, $|\rho|\le n+1$ and $\rho\equiv n+1\pmod2$.
+Consequently $\rho$ is a sum of $n+1$ signs, of which exactly
+$(n+1+\rho)/2$ are positive. Use the first sign for the orientation
+of the initial round circle. Use the remaining $n$ signs for the
+turning increments of the curls. Each small loop may turn either
+way, and interchanging its overpass and underpass reverses its
+crossing sign without changing the plane curve. We can therefore
+prescribe the required $n_+$ and $n_-$ independently. The unknot
+now matches both normalization parameters as well as the entire
+evaluated tree. The conclusion holds unchanged. \hfill$\square$
+
+\paragraph{Where connectivity enters.}
+Two circles carrying four collisions can have distributions
+$\{4,0\}$ and $\{2,2\}$. A total loses the distinction. Even the
+number of state circles together with the total loses it. A useful
+next primitive is the multiset
+\[
+             \{\!\{\,c(C): C\text{ a circle of }S\,\}\!\},
+\]
+including zeros. Its size gives the circle count and its sum gives
+the collision count. The obstruction above does not cover even the
+pair consisting of circle count and total collisions. Whether the
+distribution adds distinguishing power beyond that pair remains open
+in this framework.
+
+\paragraph{Reference.}
+M.~Niebrzydowski and J.~H.~Przytycki,
+\emph{Entropic magmas, their homology and related invariants of links
+and graphs}, Algebraic \& Geometric Topology \textbf{13} (2013),
+Theorem~3.1, Figure~5, \S3.2 and Definition~4.1.

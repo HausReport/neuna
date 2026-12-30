@@ -1,0 +1,234 @@
+% Book fragment. Requires amsmath and amssymb.
+% HausReport/neuna, 29 December 2026, midnight to noon EST.
+% a95714c, 37d46ef, 5214172. See Trace/Core.lean and Trace/Reconstruction.lean.
+\section{Reconstructing a diagram from one smoothing leaf}
+\label{sec:one-leaf-reconstruction}
+
+How many leaves of the smoothing tree must we keep to recover
+the original wiring? If we retain the original darts in their
+cyclic order on each circle, one leaf suffices. We may even choose
+which leaf to keep.
+
+The distinction is visible at a single joint. Its two darts tell
+us which ports the smoothing joined. The gap between this joint
+and the next tells us which ports the original edge joined. We
+shall read both pairings from the same list.
+
+\subsection{Reading the gaps}
+
+Let $D=\{0,\ldots,n-1\}\times\mathbb Z/4\mathbb Z$ be the original
+dart set. The labels retain the crossing and the cyclic port frame.
+Write $\alpha$ for the original edge involution and $\pi$ for the
+local pairing in a complete smoothing. Each generated circle carries
+a cyclic word
+\[
+ J=((a_0,b_0),\ldots,(a_{r-1},b_{r-1})),
+ \qquad b_i=\pi(a_i).
+\]
+The reader enters the joint at $a_i$ and leaves it at $b_i$.
+The next entry is reached along an original edge. Define
+\[
+ E(J)=((b_0,a_1),(b_1,a_2),\ldots,(b_{r-1},a_0)).
+\]
+The final pair closes the walk. A one-joint word $((a,b))$ gives
+the single edge $(b,a)$. For an empty list the operation returns
+an empty list. An original circle without darts needs a separate
+record.
+
+The implementation takes the list of exits and pairs it term by
+term with the list of entries rotated one place to the left.
+No lookup in the original edge table occurs.
+
+\paragraph{Example (the trefoil at $AAB$).}
+Write $vp$ for the dart at crossing $v$ and port $p$. The two
+joint words from the right trefoil give
+\[
+\begin{aligned}
+ J_1&=((00,03),(22,23),(12,11),(20,21)),\\
+ E(J_1)&=((03,22),(23,12),(11,20),(21,00)),\\[2pt]
+ J_2&=((01,02),(13,10)),\\
+ E(J_2)&=((02,13),(10,01)).
+\end{aligned}
+\]
+Forget the direction of the six recovered edges. We have the
+original trefoil wiring. In particular, the two compatible visits
+at crossing $2$ in $J_1$ are indispensable to this reading.
+Deleting them and closing the gaps would give different edges.
+
+\subsection{Why the reader's choices disappear}
+
+Write $R$ for left rotation by one place and $S$ for swapping
+the two entries of every pair. Reading a joint word backwards
+gives $J^*=S(\operatorname{rev}J)$. Directly from the indices,
+\[
+ E(R^kJ)=R^kE(J),\qquad
+ E(J^*)=S\bigl(R(\operatorname{rev}E(J))\bigr).
+\]
+The extra rotation in the second formula is easy to miss. The
+first reversed joint leaves at $a_{r-1}$, so the first reversed
+edge goes to $b_{r-2}$, with indices taken modulo $r$.
+
+Replace each ordered edge by its unordered pair of darts and
+retain multiplicities. The resulting multiset is unchanged by
+either operation. Summing the multisets over all circles removes
+the choice of circle order as well. Keeping multiplicities at
+this stage lets us ask whether we have accidentally read an edge
+twice.
+
+\subsection{Every original edge occurs exactly once}
+
+\paragraph{Theorem.}
+Let $T$ be any complete smoothing of a four-valent combinatorial
+map on $D$. Choose one starting dart on each generated circle.
+For every original edge $e$,
+\[
+              \sum_C \operatorname{mult}_{E(J_C)}(e)=1,
+\]
+where endpoints are compared without regard to order. No other
+edge occurs.
+
+\paragraph{Proof.}
+On each component alternate the local and edge involutions.
+Their two matchings form an even alternating cycle, allowing the
+two matchings to join the same two darts. A step on entry darts
+is $P=\alpha\pi$. It advances two places around this cycle.
+The two $P$-orbits consist of the two alternating classes of
+darts. The local pairing exchanges the classes.
+
+Starting at any dart, one period therefore uses every dart of
+one class once as an entry and every dart of the other once as
+an exit. Each successive gap joins $b_i$ to
+$a_{i+1}=\alpha(b_i)$. Every edge has one endpoint in each class,
+so it occurs once. Different components have disjoint dart sets.
+Completeness ensures that every dart-bearing component is among
+the generated circles being read. \hfill$\square$
+
+The Lean proof also connects the bounded executable walk to the
+permutation cycle. It establishes that the local partner of the
+starting dart lies on the other traversal cycle and that the
+period is at most $4n$. Thus neither the stopping test nor the
+fuel bound truncates a valid traversal. The cardinality check is
+\[
+          2\sum_C |J_C|=\sum_C |C|=4n .
+\]
+The recovered edges are original edges, have no repetitions within
+a circle and are disjoint across circles. Their number $2n$
+therefore exhausts the original edge set.
+
+\paragraph{Corollary (exact map recovery).}
+For each dart $d$ take the other endpoint of the unique recovered
+edge containing $d$. This recovers $\alpha(d)$. The labelled ports
+already determine the rotation at every vertex, so the reconstructed
+four-valent map equals the original map:
+\[
+             \boxed{\operatorname{RecoverMap}(J_1,\ldots,J_q)=U.}
+\]
+Here $q$ counts generated circles only. The equality is literal
+because the labels are retained. No planarity hypothesis or
+exterior face enters the proof.
+
+The local pairs also give $\pi$ on every dart. Reading the partner
+of port $0$ tells us the choice at each vertex. In the fixed trace
+convention partner $3$ means A and partner $1$ means B. This
+recovers the final choice assignment. It cannot tell us which
+crossing was resolved first.
+
+\subsection{Recovering the arrows}
+
+Traversal direction and source orientation can disagree. Write
+$x_i\in\mathbb F_2$ for the original incoming bit at $a_i$,
+$y_i$ for that at $b_i$, and $h_i=1$ for a collision, $0$ for
+a compatible joint. At a collision the two incoming bits agree.
+At a compatible joint they differ. Traversing an edge always
+changes the bit. Hence
+\[
+             y_i=x_i+1+h_i,\qquad
+             \boxed{x_{i+1}=x_i+h_i}.
+\]
+All additions here are modulo two. Thus
+$x_j=x_0+\sum_{i<j}h_i$. Returning to the initial entry requires
+an even number of collisions, recovering the parity condition
+directly from the reconstruction rule.
+
+\paragraph{Theorem (incoming starts).}
+If each joint word starts at an originally incoming dart, the
+ordered pairs and the collision flags recover the entire original
+incoming-arrow function.
+
+\paragraph{Proof.}
+Set $x_0=1$ on each word. The two equations recover the correct
+exit bit and the next entry bit by induction. The preceding
+theorem's dart partition supplies exactly one assignment to each
+dart. An incoming representative always exists, since a dart and
+its edge partner belong to the same component and have opposite
+bits. \hfill$\square$
+
+The Lean record stores an optional hole colour. The decoder uses
+only the presence of a hole, with the initial bit supplied by the
+incoming-start convention. An arbitrary rotation of the list may
+invalidate that convention. If the start is changed, one must
+transport its bit or determine it again.
+
+For the first trefoil word above, the flags are $(1,0,1,0)$.
+Starting at $00$ gives entry bits $(1,0,0,1)$ and exit bits
+$(1,1,0,0)$. In particular the visit $(12,11)$ has two outgoing
+darts. The reader passes through a source.
+
+% Editorial deduction beyond the morning Lean results.
+\subsection{How many initial bits are really needed?}
+
+The preceding decoder treats the circles separately. The original
+crossings impose further equations between them. The following
+deduction concerns valid complete records with the port labels
+retained but no prescribed starting orientation.
+
+\paragraph{Proposition.}
+Suppose the joint words retain collision flags without colours.
+If the dart-bearing universe has $k$ connected components, exactly
+$2^k$ source arrow assignments are consistent with the record.
+One incoming bit per connected universe component suffices to
+select the original assignment.
+
+\paragraph{Proof.}
+Let $x,x':D\to\mathbb F_2$ be two solutions and put $z=x+x'$.
+Along each original edge both solutions change bit, so $z$ is
+constant across that edge. The same holds across opposite ports
+at a crossing, since they form a source passage. Across a joint
+both solutions have the same prescribed difference $1+h$, so
+$z$ is also constant across every smoothed pair.
+
+At one vertex the opposite pairing together with either adjacent
+pairing connects all four ports. Thus $z$ is constant on each
+vertex and, by the edge equations, throughout each connected
+universe component. Conversely, reversing every arrow on any
+one such component preserves all the prescribed differences.
+Starting from the given valid assignment, these independent flips
+produce all $2^k$ possibilities. \hfill$\square$
+
+\paragraph{Corollary (coloured holes).}
+A black joint fixes both bits to one and a white joint fixes both
+to zero. A single coloured hole therefore fixes the ambiguity on
+its entire universe component. If $k_0$ dart-bearing universe
+components have no coloured hole, exactly $2^{k_0}$ assignments
+remain. In particular the connected trefoil at $AAB$ needs no
+additional initial bit when colours are retained. Its collision-free
+$BBB$ state needs one bit even though it has two circles.
+
+\subsection{What has been inverted?}
+
+The data retained by the leaf determine the scope of the result.
+The exact map theorem reconstructs the labelled wiring. The arrow
+theorem reconstructs the source directions under its starting
+convention. In the imported link frame the overpass occupies ports
+$0,2$, so the port labels also identify it. An independently variable
+over assignment would have to be supplied separately.
+
+Original dart-free circles, their decorations and any distinguished
+exterior are additional data. None can be read from gaps between
+darts that do not record them. Finally, this reconstruction is a
+left inverse on valid records. It gives no assertion that arbitrary
+lists encode valid diagrams or that the records are unchanged by
+Reidemeister moves. It does locate one point at which information
+can be lost. Replacing a cyclic joint list by its collision word
+discards the gaps from which the original edges were recovered.
+

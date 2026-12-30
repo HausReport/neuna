@@ -1,0 +1,340 @@
+% For Chapter VII, after orientation recovery. Requires amsmath, amssymb.
+\section{Which face did we lose?}
+\label{sec:which-face-did-we-lose}
+
+Give me a single leaf of the smoothing tree. I can read the original
+edges from the gaps between joints. Can I tell which face you drew on
+the outside?
+
+There are two choices of direction in this question. One concerns
+arrows on the strands. The other concerns which side of a circle
+contains infinity. We can recover the first before we have even
+asked whether our map is planar.
+
+\subsection{An arrow at the starting point}
+
+Write a generated circle as a cyclic list of ordered visits
+$(a_i,b_i)$, indexed from zero. At a visit we enter on $a_i$ and
+leave on $b_i$. These words describe our walk. The original arrow
+may point against us. With indices taken cyclically, the smoothing
+pairing $\mu$ and original edge involution $\alpha$ satisfy
+\[
+ \mu(a_i)=b_i,\qquad \alpha(b_i)=a_{i+1}.
+\]
+If the lists cover every dart exactly once, the unordered pairs
+$\{b_i,a_{i+1}\}$ recover every original edge exactly once. Rotating
+a list preserves these pairs. Reversing the walk reverses the list
+and swaps the entries of every visit, again preserving the pairs.
+The crossing identities and cyclic port numbers on the darts supply
+the rotation system. Original circles without darts require separate
+records.
+
+Let $\epsilon(d)$ be one for an incoming dart and zero for an outgoing
+dart. Write $c_i=1$ for a collision and $c_i=0$ for a compatible joint.
+In $\mathbb F_2$ we have
+\[
+ \epsilon(b_i)=\epsilon(a_i)+1+c_i,\qquad
+ \epsilon(a_{i+1})=\epsilon(b_i)+1.
+\]
+The two ones cancel. Hence
+\[
+ \boxed{\epsilon(a_i)=\epsilon(a_0)+\sum_{j<i}c_j.}
+\]
+An incoming start sets $\epsilon(a_0)=1$. At a collision the entry
+bit then tells us its colour. Two incoming darts give black and two
+outgoing darts give white. The first collision is black, and the
+colours alternate. After deleting the compatible visits, the cyclic
+word with $2k$ collisions is always $(\bullet\circ)^k$ up to rotation.
+The gaps between these symbols may still carry information.
+
+\paragraph{Where did the bit go?}
+An incoming start stores the bit in the choice of traversal. On a
+collided circle an arbitrary cyclic shift can move the start past
+an odd number of collisions. We must preserve the marked start,
+choose another incoming start, or transport the bit when we rotate
+the list. An unmarked cyclic list of indicators alone admits two
+local phase assignments whenever its sum is even.
+
+For a segment $u$ define $P_u(x)=x+\sum_{i\in u}c_i$. Then
+$P_{uv}=P_v\circ P_u$. A closed traversal returns to its initial
+phase, so its sum is even. On an open strand either parity occurs.
+A known boundary arrow supplies the initial phase even when it points
+out of the tangle.
+
+\paragraph{What the ports must say.}
+The opposite port is obtained by adding two modulo four. Recovering
+the overpass also requires a convention that distinguishes the over
+pair, or an explicit crossing assignment. A cyclic order alone admits
+both choices. With those data and the arrows restored, one may walk
+the original passages and read the signed Gauss words without
+choosing an exterior face.
+
+\subsection{The exterior as a vector of circle senses}
+
+Fix an oriented sphere and an oriented diagram $D$ on it. Keep the
+global placement of its components. Write $S_0$ for the Seifert state
+and $\pi_0$ for the quotient from original faces to its regions.
+Exterior points are chosen away from the small smoothing disks.
+For a region $u$ let $\sigma(u)$ record the planar sense of each
+individually identified Seifert circle when infinity lies in $u$.
+A circle is counterclockwise precisely when infinity lies on its right.
+
+\paragraph{Proposition.}
+If $T_0$ is the region tree of $S_0$, then
+\[
+ \boxed{d_{\mathrm H}(\sigma(u),\sigma(v))=d_{T_0}(u,v).}
+\]
+In particular, a consistent vector of senses determines a unique
+region of the Seifert state.
+
+\paragraph{Proof.}
+Each circle gives one edge of $T_0$. Removing that edge separates
+the two sides of the circle. Its sense changes exactly when $u$ and
+$v$ lie on opposite sides, equivalently when the edge occurs on the
+unique path from $u$ to $v$. Count the edges of that path.
+\hfill$\square$
+
+This gives a consistency test as well. Direct each tree edge toward
+the side prescribed for infinity. The data are consistent exactly
+when there is a unique sink. Indeed, following arrows from any
+vertex must end at a sink, so in that case all edges point toward
+the same vertex.
+
+If the recovered region is $u$, the possible original faces form
+exactly the fibre $\pi_0^{-1}(u)$. For the usual three-crossing
+trefoil, five faces map onto three Seifert regions. At least one
+fibre contains several faces. Within a fibre even the individual
+senses agree, hence so does their signed sum, the rotation number.
+The sum alone can lose more information. Two side-by-side
+counterclockwise circles give distinct choices of interior region
+with the same signed sum zero.
+
+\subsection{Would the other leaves help?}
+
+\paragraph{Proposition.}
+For an originally oriented closed diagram with collisions generated
+only by smoothing, the collision-free circles seen anywhere in the
+cube are exactly the Seifert circles, allowing repeated appearances
+and identifying circles by their original segments.
+
+\paragraph{Proof.}
+Follow a collision-free circle in an arbitrary state. Every joint
+it uses belongs to the unique compatible pairing at its crossing.
+Change all incompatible choices to compatible ones. None of the
+changed crossings has a joint on our circle, so the entire circle
+survives with the same arrows and the same two sides. Inherited
+circles survive as well. The converse follows by taking $S_0$ itself.
+\hfill$\square$
+
+Consequently two faces give identical senses on every identified
+collision-free circle in every state if and only if they have the
+same image under $\pi_0$. This statement concerns senses alone.
+It does not cover the nesting of other circles around the observed
+circle.
+
+\paragraph{Recovering the exact face.}
+For a connected crossing-bearing plane universe, checkerboard the
+original faces. In one state join the black sectors at every crossing.
+In its complementary state join the white sectors everywhere. Denote
+the two region quotients by $\pi_B$ and $\pi_W$.
+
+\paragraph{Proposition.}
+The map $f\mapsto(\pi_B(f),\pi_W(f))$ is injective.
+
+\paragraph{Proof.}
+The first quotient identifies only black faces, leaving every white
+face in a singleton class. The second leaves every black face in a
+singleton class. At least one of the two classes containing $f$ is
+therefore $\{f\}$. Their intersection is exactly $\{f\}$.
+\hfill$\square$
+
+To use this test, retain the exterior region in each of these two
+states and the quotient maps. Equivalently, given their spherical
+placements, mark the exterior side of every circle in the two states,
+including collided circles. A reference walk suffices to name the
+two sides. The tree argument recovers each root. This extra observation
+works precisely where inherited arrows alone give us no coherent
+direction. For direct reconstruction, a single original exterior
+dart remains a convenient way to specify the face.
+
+\paragraph{A normalization experiment.}
+Changing infinity cannot change the succession of original opposite
+passages. With fixed starts and labels, exact decoding therefore
+returns the same Gauss words. Any improvement in aligning two words
+must come from another operation. One experiment is to match their
+decorated Seifert circles first, then choose corresponding starts
+and number crossings by first encounter. Compare the resulting edit
+distance with the median over independent cyclic starts, using the same
+renumbering rule. Include single moves of each Reidemeister type.
+Stability under a move is a separate question from independence of
+the input labels.
+% For Chapter VII, after orientation recovery. Requires amsmath, amssymb.
+\section{Which face did we lose?}
+\label{sec:which-face-did-we-lose}
+
+Give me a single leaf of the smoothing tree. I can read the original
+edges from the gaps between joints. Can I tell which face you drew on
+the outside?
+
+There are two choices of direction in this question. One concerns
+arrows on the strands. The other concerns which side of a circle
+contains infinity. We can recover the first before we have even
+asked whether our map is planar.
+
+\subsection{An arrow at the starting point}
+
+Write a generated circle as a cyclic list of ordered visits
+$(a_i,b_i)$, indexed from zero. At a visit we enter on $a_i$ and
+leave on $b_i$. These words describe our walk. The original arrow
+may point against us. With indices taken cyclically, the smoothing
+pairing $\mu$ and original edge involution $\alpha$ satisfy
+\[
+ \mu(a_i)=b_i,\qquad \alpha(b_i)=a_{i+1}.
+\]
+If the lists cover every dart exactly once, the unordered pairs
+$\{b_i,a_{i+1}\}$ recover every original edge exactly once. Rotating
+a list preserves these pairs. Reversing the walk reverses the list
+and swaps the entries of every visit, again preserving the pairs.
+The crossing identities and cyclic port numbers on the darts supply
+the rotation system. Original circles without darts require separate
+records.
+
+Let $\epsilon(d)$ be one for an incoming dart and zero for an outgoing
+dart. Write $c_i=1$ for a collision and $c_i=0$ for a compatible joint.
+In $\mathbb F_2$ we have
+\[
+ \epsilon(b_i)=\epsilon(a_i)+1+c_i,\qquad
+ \epsilon(a_{i+1})=\epsilon(b_i)+1.
+\]
+The two ones cancel. Hence
+\[
+ \boxed{\epsilon(a_i)=\epsilon(a_0)+\sum_{j<i}c_j.}
+\]
+An incoming start sets $\epsilon(a_0)=1$. At a collision the entry
+bit then tells us its colour. Two incoming darts give black and two
+outgoing darts give white. The first collision is black, and the
+colours alternate. After deleting the compatible visits, the cyclic
+word with $2k$ collisions is always $(\bullet\circ)^k$ up to rotation.
+The gaps between these symbols may still carry information.
+
+\paragraph{Where did the bit go?}
+An incoming start stores the bit in the choice of traversal. On a
+collided circle an arbitrary cyclic shift can move the start past
+an odd number of collisions. We must preserve the marked start,
+choose another incoming start, or transport the bit when we rotate
+the list. An unmarked cyclic list of indicators alone admits two
+local phase assignments whenever its sum is even.
+
+For a segment $u$ define $P_u(x)=x+\sum_{i\in u}c_i$. Then
+$P_{uv}=P_v\circ P_u$. A closed traversal returns to its initial
+phase, so its sum is even. On an open strand either parity occurs.
+A known boundary arrow supplies the initial phase even when it points
+out of the tangle.
+
+\paragraph{What the ports must say.}
+The opposite port is obtained by adding two modulo four. Recovering
+the overpass also requires a convention that distinguishes the over
+pair, or an explicit crossing assignment. A cyclic order alone admits
+both choices. With those data and the arrows restored, one may walk
+the original passages and read the signed Gauss words without
+choosing an exterior face.
+
+\subsection{The exterior as a vector of circle senses}
+
+Fix an oriented sphere and an oriented diagram $D$ on it. Keep the
+global placement of its components. Write $S_0$ for the Seifert state
+and $\pi_0$ for the quotient from original faces to its regions.
+Exterior points are chosen away from the small smoothing disks.
+For a region $u$ let $\sigma(u)$ record the planar sense of each
+individually identified Seifert circle when infinity lies in $u$.
+A circle is counterclockwise precisely when infinity lies on its right.
+
+\paragraph{Proposition.}
+If $T_0$ is the region tree of $S_0$, then
+\[
+ \boxed{d_{\mathrm H}(\sigma(u),\sigma(v))=d_{T_0}(u,v).}
+\]
+In particular, a consistent vector of senses determines a unique
+region of the Seifert state.
+
+\paragraph{Proof.}
+Each circle gives one edge of $T_0$. Removing that edge separates
+the two sides of the circle. Its sense changes exactly when $u$ and
+$v$ lie on opposite sides, equivalently when the edge occurs on the
+unique path from $u$ to $v$. Count the edges of that path.
+\hfill$\square$
+
+This gives a consistency test as well. Direct each tree edge toward
+the side prescribed for infinity. The data are consistent exactly
+when there is a unique sink. Indeed, following arrows from any
+vertex must end at a sink, so in that case all edges point toward
+the same vertex.
+
+If the recovered region is $u$, the possible original faces form
+exactly the fibre $\pi_0^{-1}(u)$. For the usual three-crossing
+trefoil, five faces map onto three Seifert regions. At least one
+fibre contains several faces. Within a fibre even the individual
+senses agree, hence so does their signed sum, the rotation number.
+The sum alone can lose more information. Two side-by-side
+counterclockwise circles give distinct choices of interior region
+with the same signed sum zero.
+
+\subsection{Would the other leaves help?}
+
+\paragraph{Proposition.}
+For an originally oriented closed diagram with collisions generated
+only by smoothing, the collision-free circles seen anywhere in the
+cube are exactly the Seifert circles, allowing repeated appearances
+and identifying circles by their original segments.
+
+\paragraph{Proof.}
+Follow a collision-free circle in an arbitrary state. Every joint
+it uses belongs to the unique compatible pairing at its crossing.
+Change all incompatible choices to compatible ones. None of the
+changed crossings has a joint on our circle, so the entire circle
+survives with the same arrows and the same two sides. Inherited
+circles survive as well. The converse follows by taking $S_0$ itself.
+\hfill$\square$
+
+Consequently two faces give identical senses on every identified
+collision-free circle in every state if and only if they have the
+same image under $\pi_0$. This statement concerns senses alone.
+It does not cover the nesting of other circles around the observed
+circle.
+
+\paragraph{Recovering the exact face.}
+For a connected crossing-bearing plane universe, checkerboard the
+original faces. In one state join the black sectors at every crossing.
+In its complementary state join the white sectors everywhere. Denote
+the two region quotients by $\pi_B$ and $\pi_W$.
+
+\paragraph{Proposition.}
+The map $f\mapsto(\pi_B(f),\pi_W(f))$ is injective.
+
+\paragraph{Proof.}
+The first quotient identifies only black faces, leaving every white
+face in a singleton class. The second leaves every black face in a
+singleton class. At least one of the two classes containing $f$ is
+therefore $\{f\}$. Their intersection is exactly $\{f\}$.
+\hfill$\square$
+
+To use this test, retain the exterior region in each of these two
+states and the quotient maps. Equivalently, given their spherical
+placements, mark the exterior side of every circle in the two states,
+including collided circles. A reference walk suffices to name the
+two sides. The tree argument recovers each root. This extra observation
+works precisely where inherited arrows alone give us no coherent
+direction. For direct reconstruction, a single original exterior
+dart remains a convenient way to specify the face.
+
+\paragraph{A normalization experiment.}
+Changing infinity cannot change the succession of original opposite
+passages. With fixed starts and labels, exact decoding therefore
+returns the same Gauss words. Any improvement in aligning two words
+must come from another operation. One experiment is to match their
+decorated Seifert circles first, then choose corresponding starts
+and number crossings by first encounter. Compare the resulting edit
+distance with the median over independent cyclic starts, using the same
+renumbering rule. Include single moves of each Reidemeister type.
+Stability under a move is a separate question from independence of
+the input labels.

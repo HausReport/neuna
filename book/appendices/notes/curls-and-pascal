@@ -1,0 +1,59 @@
+\section{Independent Curls and Pascal's Triangle}
+\label{sec:notes-independent-curls}
+
+Let $U_n$ be a diagram obtained from an oriented unknot
+by introducing $n$ independent R1 curls in pairwise
+disjoint neighbourhoods.
+
+Each curl admits two resolutions:
+\begin{enumerate}
+    \item A compatible resolution which liberates a
+          collision-free circle.
+    \item An incompatible resolution which introduces
+          a black and white collision pair into the
+          remaining strand.
+\end{enumerate}
+
+The neighbourhoods may be resolved independently.
+
+Consider a complete smoothing state $s$ containing
+exactly $k$ incompatible resolutions.
+
+The resulting trace has
+\[
+\begin{aligned}
+    \text{Liberated circles} &= n-k,\\
+    \text{Components} &= n-k+1,\\
+    \text{Collision joints} &= 2k,\\
+    \text{Collision pairs} &= k.
+\end{aligned}
+\]
+
+There are precisely
+\[
+    \binom nk
+\]
+such states.
+
+Consequently, the joint distribution of component
+count and collision count is given by
+\[
+    \sum_s x^{c(s)}y^{q(s)/2}
+    =
+    x(x+y)^n,
+\]
+where $q(s)$ denotes the number of generated collision
+joints.
+
+In particular, every complete state satisfies
+\[
+    \boxed{c(s)+\frac{q(s)}2=n+1.}
+\]
+
+Although the smoothing tree has $2^n$ leaves, only
+$n+1$ distinct pairs of these numerical observations
+occur.
+
+Additional decorations, including containment, crossing
+provenance, and the cyclic positions of joints, may
+distinguish states having identical numerical observations.

@@ -1,0 +1,168 @@
+% Book fragment. Requires amsmath and amssymb.
+\section{Cutting a knot and finding the unit}
+\label{sec:cutting-a-knot}
+
+A plane knot diagram is compact. Put it inside a disk. The
+diagram is now a tangle with no boundary ends. To see a useful
+composition law, move the boundary until it cuts the diagram.
+
+\subsection{Two disks on the sphere}
+
+Choose a simple closed curve on the sphere, transverse to the
+diagram and missing its crossings. The two complementary disks
+carry tangles with the same boundary points. Each visit through
+the curve changes sides, so the number of ends is even. An
+outgoing end for one disk is incoming for the other. Gluing back
+with the original matching recovers the diagram. Neither disk
+needs to contain the point at infinity.
+
+For example, suppose a face has a simple boundary cycle through
+$k$ crossings. A curve lying entirely in the face would cut
+nothing. Instead take a small regular neighborhood of the
+\emph{closed face}, extending just past its boundary vertices.
+At each vertex the boundary cycle uses two adjacent ports. The
+other two leave the neighborhood. Its frontier therefore cuts
+$2k$ ends. One disk contains the cycle of crossings and the
+other contains the remaining tangle. This construction needs the
+simple-boundary hypothesis. A face walk can revisit a vertex.
+
+\subsection{One marked arc}
+
+The smallest useful cut leaves just two ends. Mark a short regular
+subarc of an oriented spherical knot diagram and remove a small
+disk meeting the diagram in that arc alone. The complementary
+disk contains one open strand and no closed strands. Record which
+end enters and which leaves.
+
+Conversely, attach a disk to a two-ended tangle of this kind and
+connect the ends by an embedded arc in the added disk. Mark an
+interior subarc of the new connection. Write these operations as
+$\operatorname{cut}$ and $\operatorname{cl}_*$.
+
+\paragraph{Proposition.}
+Up to orientation-preserving diagram equivalence respecting the
+mark or the specified boundary ends,
+\[
+ \operatorname{cl}_*(\operatorname{cut}(D,*))\cong(D,*),
+ \qquad
+ \operatorname{cut}(\operatorname{cl}_*(T))\cong T .
+\]
+
+\paragraph{Proof.}
+Any two embedded closing arcs in a disk with the same prescribed
+endpoints are isotopic relative to the boundary. In the other
+direction cutting the new connection leaves a collar carrying two
+short extensions of the original ends. Absorb the collar into the
+tangle disk. \hfill$\square$
+
+On a diagram with crossings the mark can slide in its edge.
+Using a regular subarc also covers the crossing-free unknot.
+Forgetting the mark before cutting would leave us with a choice
+of edge again.
+
+\paragraph{Passing to knot types.}
+A classical long knot agrees with a fixed oriented straight line
+outside a compact set in three-space. Its one-point compactification
+is an oriented knot. On ambient isotopy classes closure gives the
+usual bijection with oriented classical knot types. Concatenating
+two long knots places them in successive balls along the line.
+After closure a separating sphere meets the knot twice and
+exhibits the connected sum. Thus
+\[
+ \operatorname{cl}(T_1\circ T_2)
+     =\operatorname{cl}(T_1)\mathbin{\#}\operatorname{cl}(T_2).
+\]
+Closure is a monoid isomorphism on these classes. The straight
+line maps to the unknot. The diagram-level statement retained a
+mark, whereas at the level of classical knot types the cutting
+point is immaterial.
+
+\subsection{Three operations at one curl}
+
+Let $I$ denote the straight one-strand tangle and $O$ a free
+oriented circle. Three operations occur even in the simplest
+curl calculation:
+\[
+\begin{array}{c|l}
+ T\circ U&\text{Join matching boundary ends}\\
+ T\sqcup O&\text{Adjoin a separate circle}\\
+ x\star y&\text{Combine the values of alternative smoothings}
+\end{array}
+\]
+Composition is defined only for matching boundaries. The two
+children of a smoothing have the same boundary. Disjoint union
+with a circle preserves that boundary but changes the number
+of strands.
+
+Suppose a long-knot evaluation is a unital homomorphism into a
+monoid $(X,\cdot,1)$ and the knot evaluation is induced by
+closure. Then
+\[
+ F(I)=F(O)=1,\qquad F(K_1\#K_2)=F(K_1)\cdot F(K_2).
+\]
+These are optional hypotheses on the evaluation. They do not yet
+assign a value to $I\sqcup O$, which has a closed component and
+lies outside the long-knot monoid. To evaluate the children of a
+curl we must extend our domain to include such tangles and also
+traces with collisions.
+
+A concrete example of the freedom is the function
+$L\mapsto t^{m(L)-1}$ on nonempty links, where $m$ counts link
+components. It takes value one on knots and is multiplicative
+under connected sum along chosen components, since the sum has
+$m_1+m_2-1$ components. Adjoining an unknot multiplies its value
+by $t$. This example isolates the two product laws without
+postulating any smoothing recursion.
+
+\paragraph{The first Reidemeister equation.}
+For a specified curl let $\delta$ be the value of the through arc
+with its detached circle, and let $H$ be the value of the through
+arc carrying a sink and a source. If the collided child comes
+first, strict R1 invariance gives
+\[
+                         H\star\delta=1.
+\]
+If the circle child comes first, the equation reads
+$\delta\star H=1$. Keep separate symbols when the two curls give
+different decorations. With a twist law the right side becomes
+the appropriate twist of $1$.
+
+For example, if the positive curl has the collided child first
+and the negative curl has it second, the equations are
+\[
+ H_+\star\delta_+=T_+(1),\qquad
+ \delta_-\star H_-=T_-(1).
+\]
+This display is conditional on the indicated branch orders.
+In a fixed numbered port frame changing the overpass alone
+does not exchange the two pairings. Moreover, either crossing
+sign can produce a black and a white hole. Their colors alone
+cannot supply the subscript on $H$.
+
+Even under strict invariance, obtaining $1\star1=1$ by this
+argument requires identifying the collided arc with the ordinary
+arc and assigning the detached-circle child value one. The
+latter follows, for instance, from an additional disjoint-union
+product law with the same unit. Idempotence at one element would
+still give no general identity law for $\star$.
+
+\paragraph{What composition does force.}
+If the extended evaluation respects composition and the smoothing
+recursion, resolving a crossing before or after gluing gives
+\[
+ \begin{aligned}
+ (x\star y)\cdot z&=(x\cdot z)\star(y\cdot z),\\
+ z\cdot(x\star y)&=(z\cdot x)\star(z\cdot y).
+ \end{aligned}
+\]
+These equations hold on triples for which the indicated geometric
+operations are realized. In particular an equation verified for a
+curl on $I$ can be transported into a composable context by these
+laws. The straight strand has supplied a unit in exactly the
+operation for which the geometry provides one.
+
+\paragraph{Reading note.}
+For classical long knots and closure see S.~Chmutov, S.~Duzhin
+and J.~Mostovoy, \emph{Introduction to Vassiliev Knot Invariants},
+the discussion of long knots and their diagram spaces.
+

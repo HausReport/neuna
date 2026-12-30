@@ -1,0 +1,161 @@
+% Book fragment. Requires amsmath and amssymb.
+% Historical anchor: HausReport/neuna, 9ffaf6d543d278e8c4cdfd86053ae5f3510d76ac
+% 2026-12-27, 08:50 Eastern. Only the three definitions below belong
+% to this window. The operator results and NAND example come later.
+\section{What does the smoothing algebra require?}
+\label{sec:smoothing-algebra-requires}
+
+Suppose we knew every value that could occur anywhere in a
+smoothing tree. Could we decide whether the order of the crossings
+matters? Even with only two crossings and two possible values,
+the answer is no. We shall give two primitive evaluations with
+exactly the same set of attainable values. One permits every change
+of order. The other fails at the first interchange.
+
+\subsection{An operation and two independent questions}
+
+The geometric construction presents us with two children and asks
+for a value at their parent. This gives a set $X$ and a map
+\[
+                    \star:X\times X\longrightarrow X .
+\]
+In the Lean development, \texttt{SmoothingAlgebra} has a single
+field, \texttt{star}. The order of its arguments records the branch
+labels. The parentheses in a term record the shape of the tree.
+Even the left associativity of the printed infix in Lean is only
+a parsing convention.
+
+This is a question in universal algebra arising from knot theory.
+Which identities does the geometry force on the operation?
+Two questions already arise before we impose a Reidemeister move.
+
+\paragraph{Can we exchange two levels?}
+The candidate law is \emph{mediality},
+\[
+             (a\star b)\star(c\star d)
+             =(a\star c)\star(b\star d).
+\]
+Its two sides evaluate the same square of four values, first by
+rows and then by columns.
+
+\paragraph{Can we recover a missing sibling?}
+For a known child $a$ and a known parent $b$, either branch might
+be missing. The \emph{quasigroup property} asks for both
+\[
+    \forall a,b\in X,\quad
+    (\exists!\,x,\ a\star x=b)\quad\text{and}\quad
+    (\exists!\,y,\ y\star a=b).
+\]
+Cancellation alone gives at most one solution. Existence for
+arbitrary $a,b$ is an additional demand. Even unique recovery of
+the missing value need not recover the geometric trace that supplied
+it.
+
+The two laws are independent. On a set with at least two elements
+the projection $a\star b=a$ is medial and fails unique recovery.
+Multiplication in a nonabelian group allows both divisions, but
+substituting the identity for $a$ and $d$ in the medial law would
+give $bc=cb$ for all $b,c$. In Lean both laws are predicates on the
+same underlying operation. A proof can ask for either one alone.
+
+\subsection{Functions, values and simultaneous observations}
+
+Let $A_i,B_i:S\to S$ be state transformations and define
+\[
+ (R_iF)(u)=F(A_i u)\star F(B_i u).
+\]
+Write $R_L$ for composition along a finite list $L$, with the
+first index at the root. Include the empty list. For a fixed
+primitive $p:S\to X$ distinguish
+\[
+\begin{aligned}
+ \mathcal O(p)&=\{R_Lp:L\text{ finite}\}\subseteq X^S,\\
+ \mathcal V(p)&=\{F(u):F\in\mathcal O(p),\ u\in S\}\subseteq X .
+\end{aligned}
+\]
+The orbit remembers the entire evaluation function at each stage.
+Passing to the value set forgets which observations can be made
+together. To recover just enough information for an interchange,
+consider the ordered square
+\[
+ M_{ij}(F,u)=
+ \begin{pmatrix}
+ F(A_j A_i u)&F(B_j A_i u)\\
+ F(A_j B_i u)&F(B_j B_i u)
+ \end{pmatrix},\qquad i\ne j .
+\]
+Let $\mathcal Q(p)$ consist of these squares for all $u,i,j$ and
+all $F\in\mathcal O(p)$. Its four entries share a single starting
+state and a single suffix of resolutions. Allowing $F=R_Lp$
+accounts for four grandchildren that are themselves roots of
+nontrivial subtrees.
+
+Suppose every choice at $i$ commutes with every choice at $j$
+when $i\ne j$. Interchanging $i$ and $j$ then transposes the
+square. Consequently the following conditions are equivalent.
+\begin{enumerate}
+\item Permuting any finite resolution list preserves $R_Lp$.
+\item $R_iR_jF=R_jR_iF$ on the entire orbit of $p$.
+\item The medial identity holds on every square in $\mathcal Q(p)$.
+\end{enumerate}
+For the first implication, prepend $i,j$ in either order to the
+list producing $F$. Conversely, at an adjacent swap the suffix
+produces a function in the orbit, and the common prefix preserves
+the resulting equality. The last equivalence follows by expanding
+the two operators.
+
+This statement allows repeated indices and every initial state.
+Demanding equality only at the roots of complete legal orders is a
+different problem. At the other extreme, permitting every primitive
+on a binary two-coordinate cube realizes every square in $X^4$,
+forcing full mediality. None of these tests compares diagrams across
+a Reidemeister move.
+
+\subsection{The same values, opposite answers}
+
+Let $S=\{0,1\}^2$, with $A_i$ setting coordinate $i$ to zero
+and $B_i$ setting it to one. Take $X=\{0,1\}$ and combine by
+Boolean NAND, so $a\star b=1-ab$. Consider
+\[
+        p(x,y)=x\mathbin{\mathrm{XOR}}y,\qquad
+        q(x,y)=1-x .
+\]
+Each primitive already attains both Boolean values. Thus
+$\mathcal V(p)=\mathcal V(q)=X$, the largest possible value set.
+
+\paragraph{The XOR primitive.}
+The square of $p$, with $x$ indexing rows, is
+\[
+                  \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Every row and every column combines to one. Write $\mathbf b$
+for the constant function with value $b$. For either index $i$,
+\[
+ R_i p=\mathbf 1,\qquad R_i\mathbf 1=\mathbf 0,\qquad
+ R_i\mathbf 0=\mathbf 1 .
+\]
+This exhausts the orbit. The two operators agree everywhere on
+it, so even lists with repetitions are order independent.
+
+\paragraph{The second primitive.}
+Here the square is
+\[
+                  \begin{pmatrix}1&1\\0&0\end{pmatrix}.
+\]
+The rows give $0,1$, whose NAND is $1$. The columns give $1,1$,
+whose NAND is $0$. Thus $R_1R_2q\ne R_2R_1q$. The same calculation
+witnesses failure of universal mediality.
+
+\paragraph{Even the sibling pairs can be misleading.}
+For the XOR primitive the two rows realize $(0,1)$ and $(1,0)$.
+The constant functions in its orbit supply $(0,0)$ and $(1,1)$.
+Hence \emph{every} ordered Boolean sibling pair occurs somewhere
+in this computation. Yet the offending square cannot occur.
+Its two rows are individually realizable but cannot occur together
+as rows of a common square in the orbit of $p$.
+
+This suggests a sharper question for decorated knot diagrams.
+Which pairs of realizable sibling pairs can arise under two
+specified crossings with the same remaining resolution order?
+Answering that question would tell us exactly where the local
+interchange argument needs an algebraic identity.

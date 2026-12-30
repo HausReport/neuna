@@ -1,0 +1,249 @@
+% Book fragment. Requires amsmath and amssymb.
+\section{What a redundant union remembers}
+\label{sec:region-tree-recovery}
+
+A smoothing opens a passage between two opposite sectors. If
+they already belong to the same region, a union--find structure
+reports that nothing has changed. Yet a disk can have become an
+annulus. What information did the failed union overlook?
+
+\subsection{Two graphs on one leaf}
+
+A complete smoothing of a closed plane diagram gives disjoint
+simple circles on the sphere. Form the \emph{region tree} $T$
+with one vertex for each complementary region and one edge for
+each circle, joining its two sides. Form the \emph{ghost graph}
+$H$ with one vertex for each circle and one directed edge for
+each incompatible smoothing, from the circle carrying its black
+endpoint to the circle carrying its white endpoint. Thus
+\[
+                     E(T)\ \longleftrightarrow\ V(H).
+\]
+The correspondence is by identity of circles. Inherited circles
+are included, even when they carry no generated collision.
+
+\paragraph{Why a tree?}
+A transverse path between points of two regions gives a walk
+in $T$. Every circle separates the sphere, and every other
+circle lies entirely on one side of it. Removing its edge
+therefore disconnects $T$. A connected graph in which every
+edge is a bridge is a tree. In particular no two distinct
+circles can separate the same pair of regions.
+
+This construction treats a whole circle as a single separating
+edge. A degree-one vertex here means a region with one boundary
+circle. In the ordinary dual of a crossing diagram a degree-one
+vertex instead records a face of edge length one.
+
+\subsection{Permanent names for the regions}
+
+Begin with a connected spherical universe and name its original
+faces $\mathcal F$. Keep the two incident face names on each
+original edge. At a crossing, a smoothing leaves two opposite
+sectors in communication. Record their face names as an unordered
+pair, allowing a repeated name.
+
+For a partial choice $S$ let $M_S$ be the multigraph on
+$\mathcal F$ with one edge for each recorded pair. Keep loops
+and parallel edges. Write $\sim_S$ for connectivity in $M_S$.
+
+\paragraph{Proposition (region quotient).}
+The complementary regions after smoothing are naturally indexed by
+\[
+                         \mathcal F/{\sim_S}.
+\]
+
+\paragraph{Proof.}
+Choose disjoint small crossing disks. Outside them the diagram
+is unchanged. Inside a resolved disk, two sectors are joined by
+the new passage and the other two remain separate at the disk
+boundary. Every local complementary piece reaches an original
+sector. Thus each recorded pair gives a path between its faces.
+Conversely a path in the new complement can be divided at the
+disk boundaries. Each part either stays in an original face or
+uses one of the recorded passages. Its ends therefore belong to
+the same equivalence class. \hfill$\square$
+
+For geometric precision, face and region surfaces below are
+obtained by removing a thin regular neighborhood of the drawing
+and rounding corners. This separates repeated visits to the same
+vertex on a boundary walk. An original face of a connected
+spherical map then gives a disk even when its literal closure in
+the sphere fails to be a closed disk.
+
+\subsection{Recovering the tree without a circle walk}
+
+Let $S$ now be complete. For each original edge $e$, let $f_e$
+and $h_e$ be its incident faces. Compute the unordered pair
+\[
+                      B(e)=\{[f_e]_S,[h_e]_S\}.
+\]
+Use the final classes as vertices and insert each distinct pair
+$B(e)$ just once.
+
+\paragraph{Theorem.}
+This construction recovers the region tree for a connected
+source with crossings. Moreover, two original edges $e,e'$ lie
+on the same state circle if and only if $B(e)=B(e')$.
+
+\paragraph{Proof.}
+The interior of every original edge survives the smoothing.
+The two sides of a thin annular neighborhood of its state circle
+are connected and disjoint from every other circle. Hence the
+same two region classes occur all the way around that circle.
+They are distinct by separation. Conversely two different circles
+cannot have the same pair of incident regions, since their edges
+would be parallel in a tree. Every generated circle contains an
+original edge, so the construction misses none. \hfill$\square$
+
+Equivalently, take the original dual, identify its vertices
+according to the smoothing relations, and collapse parallel
+copies of each resulting edge. The copies we discard at this
+last step were the original edge segments of a single circle.
+Keeping their names as a group recovers the circle's edge set,
+though not its cyclic order. The face partition alone would
+have lost the information about which original faces were adjacent.
+
+\paragraph{Example (the one-crossing figure eight).}
+Let $A,B$ be the two lobe faces and $C$ the exterior. The
+original edges separate $A$ from $C$ and $B$ from $C$.
+Opening the passage from $C$ to itself retains three classes
+and two distinct pairs. Root at $C$ and the circles are side
+by side. Root at $A$ and one encloses the other.
+
+Opening the other passage identifies $A$ with $B$. The two
+edge pairs now agree. They describe two segments of one circle
+separating $\{A,B\}$ from $\{C\}$.
+
+\subsection{The number of boundary circles of one region}
+
+Fix a final region $R$. Let $v_R$ be the number of original
+faces in its class and $e_R$ the number of edges in the
+corresponding connected component of $M_S$. Count every loop
+and every repetition. Let $u_R$ count operations in that
+component whose two ends were already equivalent when processed.
+
+\paragraph{Theorem (local boundary count).}
+For a connected spherical source,
+\[
+ \boxed{\deg_T(R)=1+u_R=e_R-v_R+2.}
+\]
+
+\paragraph{Proof.}
+Of the $e_R$ identifications exactly $v_R-1$ join previously
+distinct classes. Thus $u_R=e_R-v_R+1$ is the cycle rank of
+this component of the identification multigraph.
+
+Topologically the region is made from $v_R$ face disks by adding
+$e_R$ narrow bands through the smoothed crossings. A band meets
+the previous surface in two disjoint intervals, so it decreases
+Euler characteristic by one. Hence $\chi(R)=v_R-e_R$.
+This connected surface lies on the sphere and has genus zero.
+If $b_R$ is its number of boundary circles, then
+$2-b_R=v_R-e_R$. At a complete leaf $b_R=\deg_T(R)$.
+\hfill$\square$
+
+\[
+\begin{array}{c|c|l}
+ u_R & \deg_T(R)&\text{Region surface}\\ \hline
+ 0&1&\text{Disk}\\
+ 1&2&\text{Annulus}\\
+ 2&3&\text{Pair of pants}\\
+ 3&4&\text{Sphere with four boundary circles}
+\end{array}
+\]
+
+A band joining regions with $a$ and $b$ boundary circles gives
+$a+b-1$ boundary circles. A band joining a region to itself
+adds one boundary circle, since genus cannot increase on the
+sphere. The operation responsible for a redundant union can
+depend on the order. The number assigned to each final region
+cannot.
+
+\paragraph{Global check.}
+For $n$ crossings the connected source has $n+2$ faces. If $m$
+unions join distinct classes, then $u=n-m$ are redundant.
+A leaf with $p$ circles has $p+1$ regions. Therefore
+\[
+                p+1=n+2-m,\qquad \boxed{p=1+u}.
+\]
+Sum the local formula and use
+$\sum_R\deg_T(R)=2p$ to recover the same identity. We obtain two computations
+of $p$, one from the strands and one from the face identifications.
+
+\subsection{Reading containment and direction}
+
+Root $T$ at the class of the chosen original exterior face.
+Every nonroot region $R$ has a unique edge toward the root.
+Its circle encloses $R$. The other incident edges are precisely
+the circles immediately inside that enclosing circle. Thus
+\[
+ \begin{aligned}
+ \#\text{outermost circles}&=1+u_{\rm root},\\
+ \#\text{immediate children of the circle above }R&=u_R .
+ \end{aligned}
+\]
+A nonroot leaf of the tree is the empty interior of an innermost
+circle. A root of degree one has one outermost circle enclosing
+all the others. In particular a single redundant identification
+suffices for the annulus between two nested circles. Which side
+is outside still depends on the root.
+
+Successively deleting nonroot leaves reads the circles from the
+inside out. The removal round gives height above the innermost
+descendants. Depth below the exterior is instead obtained by
+walking away from the root. The two numbers can differ on an
+unbalanced tree.
+
+For a coherently oriented circle choose any directed edge. Look
+up the classes of the original faces on its left and right.
+The more distant class from the root is inside. The circle is
+counterclockwise precisely when this class is on the left.
+A collided circle still has two sides, although its inherited
+arrows may disagree about which is left.
+
+\subsection{If the source was disconnected}
+
+Use the original \emph{global} regions as the vertices of $M_S$.
+Their initial placement must be known. Record the two incident
+regions of each inherited dart-free circle as well as those of
+the original edges. The quotient and distinct-pair construction
+then apply unchanged, with the inherited circles supplying their
+own pairs. Disconnection caused by smoothing needs no new
+placement decision.
+
+\paragraph{Extension (initial regions with holes).}
+Let $b_f$ be the boundary count of an original global region
+$f$. For a final region $R$ let $f\in R$ mean that $f$ belongs
+to its class. Additivity of Euler characteristic gives
+\[
+ 2-\deg_T(R)=\sum_{f\in R}(2-b_f)-e_R .
+\]
+Rearranging yields
+\[
+ \boxed{\deg_T(R)=1+u_R+\sum_{f\in R}(b_f-1).}
+\]
+An annulus present before the first smoothing already contributes
+one to the last sum. This is the correction needed when some
+containment was inherited.
+
+More globally let $k$ count connected universe components,
+including isolated circles. The initial number of regions is
+$n+k+1$ by Euler's formula. After $m$ successful unions the
+number is $p+1=n+k+1-m$, whence
+\[
+                            \boxed{p=k+u}.
+\]
+For the empty drawing the sole region is the whole sphere with
+no boundary. The global formula gives $p=0$ as required.
+
+\paragraph{Implementation consequence.}
+Store the initial region on each side of every edge and retain
+each smoothing pair with multiplicity. A union--find pass gives
+the classes. For each class count original regions and recorded
+pairs. Group original edges by their two final classes, adding
+the inherited circles separately. The number of distinct neighbors
+at each vertex must agree with the boundary formula. This checks
+the construction locally, even when an erroneous tree would have
+the right total number of circles.
+

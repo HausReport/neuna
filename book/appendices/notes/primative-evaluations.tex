@@ -1,0 +1,57 @@
+\section{A Recurrence for Independent Curls}
+\label{sec:notes-curl-recurrence}
+
+Consider a family of independent curls having the same
+local orientation and branch convention.
+
+Suppose that the primitive evaluation of a complete
+state depends only on the number $i$ of liberated circles
+and the number $j$ of collision pairs.
+
+Write
+\[
+    p_{i,j}
+\]
+for this primitive evaluation.
+
+Let $E_m(i,j)$ denote the evaluation of a partially
+resolved configuration with $m$ independent curls
+remaining.
+
+When the circle-liberating resolution is the first
+branch, uniform recursion gives
+\[
+\begin{aligned}
+    E_0(i,j)&=p_{i,j},\\
+    E_{m+1}(i,j)
+    &=
+    E_m(i+1,j)\star E_m(i,j+1).
+\end{aligned}
+\]
+
+For the opposite branch convention, the two operands
+are exchanged.
+
+The evaluation of the original diagram is
+\[
+    F(U_n)=E_n(0,0).
+\]
+
+Strict R1 invariance requires
+\[
+    E_n(0,0)=p_{0,0}
+\]
+for every $n$.
+
+More generally, if introduction of the chosen curl
+acts through a transformation $T$, then
+\[
+    E_n(0,0)=T^n(p_{0,0}).
+\]
+
+This family supplies an infinite sequence of algebraic
+constraints on the primitive evaluation and the binary
+operation.
+
+No associativity or commutativity is required to
+formulate the recurrence.

@@ -1,0 +1,256 @@
+% Book fragment. Requires amsmath and amssymb.
+\section{Signed ghosts, circle labels and the second move}
+\label{sec:signed-ghosts-second-move}
+
+A ghost has a crossing of origin and two endpoints. Its crossing
+has a sign. Its endpoints may lie on the same circle or on two
+different circles. The Jones state sum gives a particularly clean
+answer to the question of which of these facts a weight can use.
+
+\subsection{Two distances on the resolution cube}
+
+Write $n_+,n_-$ for the crossing counts by sign and
+$w=n_+-n_-$. Write $g_+,g_-$ for the numbers of incompatible
+choices at positive and negative crossings. The sign belongs to
+the crossing, independently of which endpoint is a sink.
+
+Use the Khovanov convention in which the oriented resolution is
+$0$ at a positive crossing and $1$ at a negative crossing.
+Translate the actual pairings into this convention locally.
+One cannot simply substitute a fixed port letter for the digit
+$1$ without checking the port frame.
+
+The cube height $r$ counts the $1$-resolutions. At a positive
+crossing such a choice creates a ghost. At a negative crossing
+it avoids one. Hence
+\[
+       r=g_++n_--g_-,\qquad
+       \boxed{i=r-n_-=g_+-g_-}.
+\]
+The homological degree $i$ is the signed ghost count. The unsigned
+count $g=g_++g_-$ is the Hamming distance from the Seifert state.
+In particular
+\[
+        g_\pm=(g\pm i)/2,\qquad |i|\le g,\qquad i\equiv g\pmod2.
+\]
+On an all-positive diagram $i=g$. In a mixed diagram, a pair
+of opposite ghosts can move us two steps away from the Seifert
+state without changing the homological degree.
+
+Counting states with both statistics gives
+\[
+          \sum_L u^{g(L)}v^{i(L)}
+              =(1+uv)^{n_+}(1+uv^{-1})^{n_-}.
+\]
+Each factor lists the two choices at one crossing. This
+distribution alone therefore sees only the two crossing counts.
+The way the circles are connected enters when we also record
+$p(L)$, the number of state circles.
+
+\paragraph{What the cube supplies.}
+A smoothing tree evaluates competing children at a parent. The
+Khovanov complex instead assigns a tensor factor to each circle
+and maps along cube edges, using multiplication for merges and
+comultiplication for splits. Signs make the two composites around
+a square cancel in the differential squared. The medial law also
+concerns squares, but identifies two evaluations of a binary
+term. The grading calculation above constructs no differential.
+
+\subsection{The Jones state sum in ghost coordinates}
+
+In Bar-Natan's convention the unnormalized polynomial, with
+$\widehat J(O)=q+q^{-1}$, is
+\[
+ \widehat J(D)=(-1)^{n_-}q^{n_+-2n_-}
+          \sum_L(-q)^{r(L)}(q+q^{-1})^{p(L)} .
+\]
+Put $\delta=q+q^{-1}$. Substituting $r=i+n_-$ cancels the two
+factors of $(-1)^{n_-}$ and gives
+\[
+ \boxed{\widehat J(D)=q^w\sum_L(-q)^{i(L)}\delta^{p(L)}}
+\]
+or equivalently
+\[
+ \widehat J(D)=q^w
+     \sum_L G_+^{g_+(L)}G_-^{g_-(L)}\delta^{p(L)},
+ \qquad G_+=-q,\quad G_-=-q^{-1}.
+\]
+Thus $G_+G_-=1$ and $\delta+G_++G_-=0$. The two terms of
+$\delta$ represent algebraic degrees of circle labels. They do
+not count clockwise and counterclockwise circles.
+
+\paragraph{Two leaves in the same diagram.}
+Put two independent positive curls on each of two disjoint
+unknots. In state $X$ choose both ghosts on the first component.
+In state $Y$ choose one on each. Resolve the remaining curls
+compatibly.
+\[
+\begin{array}{c|ccc|l}
+ &p&g_+&g_-&\text{Collisions per circle}\\ \hline
+ X&4&2&0&[4,0,0,0]\\
+ Y&4&2&0&[2,2,0,0]
+\end{array}
+\]
+Both weights before the common writhe factor are $q^2\delta^4$.
+The individual weight therefore cannot recover the collision
+distribution. Whether the distribution can give a new distinction
+between links after imposing the move equations is a separate
+question.
+
+For a signed ghost graph keep the earlier convention of drawing
+each edge from the circle carrying its black sink to the circle
+carrying its white source. Reversing all edges gives the opposite
+convention without changing balance. Vertex degrees give the
+collision multiset. The Jones summand uses just the vertex count
+and the sum of edge signs. It ignores the incidence relation.
+
+\subsection{A relative orientation label on the sphere}
+
+For a collection of disjoint directed circles in the plane let
+$d(C)$ count the other circles separating $C$ from infinity.
+Rasmussen's description of the canonical Lee generators uses
+the label
+\[
+          \lambda(C)=d(C)+[\text{$C$ is counterclockwise}]
+                 \pmod2 ,
+\]
+with $0$ called $a$ and $1$ called $b$. For example two side-by-side
+counterclockwise circles receive $b,b$, whereas two nested ones
+receive $b,a$ in outer-to-inner order.
+
+\paragraph{Proposition.}
+Color the exterior region zero and alternate colors across circles.
+Then $\lambda(C)$ is the color immediately to the left of $C$.
+
+\paragraph{Proof.}
+The color immediately outside $C$ is $d(C)$ modulo two. The
+inside has the opposite color. For a clockwise traversal the
+left side is outside, and for a counterclockwise traversal it is
+inside. \hfill$\square$
+
+On the sphere the two colorings differ by a global interchange.
+Moving infinity across one circle exchanges all labels at once.
+Thus $\lambda(C)+\lambda(C')$ modulo two is independent of the
+exterior. It still uses the relative placement of the circles.
+
+\paragraph{Corollary.}
+The labels give a bipartition of the Seifert graph. At a
+compatibly smoothed crossing the two nearby oriented arcs run
+parallel in the same direction. The intervening region lies to
+the left of one and to the right of the other. Their left colors
+are therefore opposite. In particular the two arcs cannot belong
+to a single Seifert circle.
+
+\paragraph{An extension to investigate.}
+On a collided state circle read the left color separately on
+each segment using its inherited arrow. Across a compatible joint
+the bit stays fixed. At either type of collision it changes.
+Consequently the cyclic bit sequence, up to complementation on
+one circle, can be recovered from the collision flags alone.
+What the spherical coloring supplies in addition is a consistent
+\emph{relative} choice of the bits on different circles, up to
+one simultaneous global flip. This observation does not by itself
+extend Lee homology or prove invariance under any move.
+
+\subsection{The circle created by a second move}
+
+Write $I$ for two through strands and $E$ for the pairing which
+joins the top endpoints to each other and the bottom endpoints
+to each other. Stacking gives
+\[
+ I\circ I=I,\qquad I\circ E=E\circ I=E,\qquad
+ E\circ E=E\sqcup O .
+\]
+The extra circle consists of the lower arc of the upper $E$ and
+the upper arc of the lower $E$. The unit here belongs to stacking.
+It imposes no unit law on the smoothing operation $\star$.
+
+Consider the two-crossing braid representing an R2 insertion.
+Read the upper choice first. Both crossings have through pairing
+compatible for parallel arrows, and both have $E$ compatible for
+antiparallel arrows. The entries in the last two columns count
+all generated collisions, including those on the open arcs.
+\[
+\begin{array}{c|c|rr}
+ \text{Choices}&\text{Underlying pairing}&
+   \text{Parallel}&\text{Antiparallel}\\ \hline
+ II&I&0&4\\
+ IE&E&2&2\\
+ EI&E&2&2\\
+ EE&E\sqcup O&4&0
+\end{array}
+\]
+In the parallel $EE$ state the small circle carries two collisions,
+one from each crossing. The other two collisions lie on the open
+arcs. In the antiparallel $EE$ state the circle is directed.
+This is why a total of four collisions must not be assigned to
+the small circle itself.
+
+In a general magma, put the four decorated values in their
+actual branch order. The local R2 equation is
+\[
+       (p_{AA}\star p_{AB})\star(p_{BA}\star p_{BB})=F(I)
+\]
+for each boundary orientation, whenever the tangle evaluation
+is defined. For a closed-diagram evaluation impose the corresponding
+equation in every admissible exterior context. The two $E$ leaves
+need not carry the same decorations.
+
+\subsection{What the linear two-strand model forces}
+
+Work over a commutative ring with identity in the free module on
+$I,E$. Suppose a ghost contributes a scalar $G_+$ or $G_-$
+according to crossing sign. After extracting those factors,
+forget collisions on the open arcs. Allow the small circle to
+contribute $\delta_h$ when collided and $\delta_o$ when directed.
+Assume these scalars are independent of the surrounding tangle.
+
+\paragraph{Proposition.}
+In this model the parallel and antiparallel R2 equations together
+are equivalent to
+\[
+       \boxed{G_+G_-=1,\qquad
+             \delta_h=\delta_o=-(G_++G_-).}
+\]
+
+\paragraph{Proof.}
+The crossings have opposite signs. The four rows of the table
+give the following two expansions:
+\[
+\begin{aligned}
+ F_{\parallel}&=I+(G_++G_-+G_+G_-\delta_h)E,\\
+ F_{\rm anti}&=G_+G_- I+(G_++G_-+\delta_o)E .
+\end{aligned}
+\]
+Equating the coefficient of $I$ in the second line to one
+gives $G_+G_-=1$. Equating the two coefficients of $E$ to
+zero now gives the other assertions. Substitution proves the
+converse. \hfill$\square$
+
+Thus every solution in this model is obtained by choosing a unit
+$u$ and taking $G_+=u$, $G_-=u^{-1}$ and
+$\delta_h=\delta_o=-u-u^{-1}$. No division by a loop value is
+required. The Jones choice is $u=-q$.
+
+The same equations explain the curl calculation. With a common
+loop factor $\delta$, a curl of sign $\varepsilon$ contributes
+$\delta+G_\varepsilon=-G_{-\varepsilon}$ before writhe
+normalization. At the Jones choice this is $q^{-\varepsilon}$,
+which cancels the change in $q^w$.
+
+The equality of the two loop factors concerns the residual value
+after the ghost weights have been extracted. The proof needs
+independent boundary pairings and the loss of open-arc decorations.
+If those decorations are retained, the three terms collected as
+multiples of $E$ can represent different objects. That is the
+precise step to reconsider in a decorated R2 calculation.
+
+\paragraph{Reading notes.}
+For the cube, grading shifts and normalization see D.~Bar-Natan,
+\emph{On Khovanov's categorification of the Jones polynomial},
+sections 2--3, arXiv:math/0201043. For the circle labeling see
+J.~Rasmussen, \emph{Khovanov homology and the slice genus},
+section 2, immediately after Theorem~2.2, arXiv:math/0402131.
+The signed ghost formulation and the two-loop comparison above
+are deductions in the notation of this chapter.
+

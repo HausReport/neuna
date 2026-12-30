@@ -1,0 +1,275 @@
+% Book fragment. Requires amsmath and amssymb.
+\section{The invisible seam}
+\label{sec:invisible-seam}
+
+A circle can be monochromatic and still have a seam. The smallest
+example consists of one original edge and one smoothing joint.
+The color on leaving the joint is the color on returning to it.
+A reader who records a joint only when the color changes will
+see no joint at all.
+
+We needed that seam to reconstruct a crossing. Can we now use
+it to recognize a crossing we are allowed to forget?
+
+\subsection{Which map is injective?}
+
+Fix the crossing labels and port frames. Include in the diagram
+record $D$ any additional data whose literal recovery is required.
+For example, when two faces merge, knowing the resulting exterior
+region need not tell us which original face was marked. Keep
+the original representative. For a disconnected plane drawing
+also retain its relative placement.
+
+Write $E_s(D)$ for a lossless detached encoding of the complete
+state $s\in\{A,B\}^n$, including sufficient arrow information
+and the indicated extra fields. Within each ordered dart pair
+we read the smoothing pairing $\mu_s$. Between consecutive pairs
+we read the edge involution $\alpha$. The original passage
+$\delta(v,p)=(v,p+2\bmod4)$ is arithmetic.
+
+One decoder $R$ works for every $s$. Hence
+\[
+                   R\circ E_s=\operatorname{id}.
+\]
+For each fixed $s$ the encoder is injective. The decoder has many
+preimages of a single diagram. Indeed the partner of port zero
+at each crossing distinguishes A from B, so with fixed encoding
+conventions the map $(D,s)\mapsto E_s(D)$ is itself injective.
+The $2^n$ records of $D$ differ even though $R$ sends them all
+to $D$. No chronological schedule is recovered.
+
+\paragraph{A partial inverse.}
+For a closed partial trace retain every passage in cyclic order,
+including opposite-port visits at unresolved crossings. Keep the
+source arrow bits on the segments. The gaps recover $\alpha$ as
+before. At a specified resolved crossing $v$ replace its adjacent
+pairs by opposite pairs and read the new circuits. The other
+pairings and all original arrows remain fixed. This undoes the
+resolution at $v$ up to starting points and reading directions.
+A record of only the circles already set aside would omit the
+joints on strands still meeting unresolved crossings.
+
+\subsection{Which circles are monochromatic?}
+
+Give each original Wirtinger arc a distinct name. Continue its
+color through overpasses and interrupt it at underpasses. An arc
+runs from one underpass to the next in the oriented traversal.
+With just one underpass both ends are at that crossing. Give a
+component with no underpass its own name. The palette may be
+permuted globally. Distinct arcs may not share a name.
+
+Each original edge between successive crossings carries the
+color of its arc. In a generated circle each such segment is
+followed by one joint, including the segment closing the word.
+Thus the number of segments equals the number of joints.
+Counting maximal runs of constant color would be different.
+
+\paragraph{Lemma (two ends of a color).}
+A monochromatic generated circle contains at most two joints.
+
+\paragraph{Proof.}
+Each adjacent pair uses one over-port and one under-port.
+Each joint therefore consumes one under-port of its color.
+A Wirtinger arc has at most two under-ports, its two ends.
+No port occurs twice. \hfill$\square$
+
+\paragraph{Theorem (one seam).}
+A generated circle is monochromatic and collision-free if and
+only if it consists of one edge and one joint. A monochromatic
+two-joint circle necessarily has one sink and one source.
+
+\paragraph{Proof.}
+An edge returning to its own joint has opposite incoming bits
+at its ends. It gives a compatible one-joint circle of one color.
+
+Conversely, suppose a monochromatic circle with two joints is
+collision-free. Read it in the direction of its inherited arrows.
+It uses both ends of a single Wirtinger arc. Exactly one of the
+two under-ports is outgoing. Start there and follow the first
+edge to the second joint.
+
+If the arrival is at an over-port, the second joint must depart
+by an outgoing under-port. The only such port was already used.
+If the arrival is at the incoming under-port, the first edge
+has traversed the entire Wirtinger arc from beginning to end
+without an intervening crossing. There is no second edge of that
+color. Both cases are impossible. The lemma leaves only one
+joint. Finally, a closed two-joint circle with a collision must
+have a sink and a source by balance. \hfill$\square$
+
+The exclusion of inherited dart-free circles is essential. So is
+the use of distinct arc names. With a distinct color on every
+\emph{edge}, monochromaticity alone would force one edge.
+
+\subsection{A false positive with three crossings}
+
+Start with the alternating trefoil word
+$\mathtt{O1{+}\ U2{+}\ O3{+}\ U1{+}\ O2{+}\ U3{+}}$.
+Change the overpass at crossing $3$ and begin the cyclic reading
+at the underpass of crossing $1$. This gives
+\[
+               \mathtt{U1{+}\ O2{+}\ O3{-}\ O1{+}\ U2{+}\ U3{-}}.
+\]
+The shadow has not changed. No consecutive crossing names agree,
+even across the cyclic return, so there is no loop edge anywhere.
+
+Paint the Wirtinger arc from $U1$ to $U2$ red. In particular
+the edges $U1\to O2$ and $O1\to U2$ are red. At crossing $1$
+join their two departing ends, and at crossing $2$ join their
+two arriving ends. Both are legal adjacent pairings since each
+joins an over-port to an under-port. The two edges now form a
+red circle with a white source at $1$ and a black sink at $2$.
+Either choice at crossing $3$ leaves it intact.
+
+Thus monochromaticity alone can report a curl in a diagram
+without a single candidate curl. The two joints have different
+origins. Their unlabelled collision word is identical to the
+one on a circle with a single birth pair.
+
+\subsection{Recognizing a curl in either child}
+
+Let $e$ be an original edge joining adjacent ports at a crossing
+$v$. For a plane R1 deletion require that the monogon disk on
+the loop side be available in the plane and empty of the rest
+of the original drawing. This condition concerns the source.
+A region that looks empty after other resolutions is insufficient
+evidence.
+
+\paragraph{Proposition (two witnesses for one loop edge).}
+Fix all choices away from $v$. The compatible child has a
+singleton joint word at $v$ whose closing gap is $e$.
+The incompatible child has two consecutive companion joints at
+$v$, one a sink and the other a source, with $e$ as the gap
+between them. Conversely either pattern identifies the original
+loop edge, provided the ports of the indicated gap are adjacent
+at $v$.
+
+\paragraph{Proof.}
+The ends of $e$ carry opposite incoming bits. The adjacent
+pairing joining those ends is therefore compatible. It closes
+$e$ immediately, leaving the companion joint on the through
+strand. The alternative pairing joins each end of $e$ to one
+of the two remaining ports. Traversing $e$ now joins successive
+visits to $v$. The two incompatible joints are a sink and a
+source.
+
+Conversely a gap in the full joint word is an original edge.
+In the first pattern its ends lie at the same joint. In the
+second they lie at the two specified companion joints. The
+adjacency test gives the required loop edge. \hfill$\square$
+
+Consecutiveness refers to the full joint word. Two holes can
+be neighbors in the collision word while many compatible joints
+lie between them. Likewise two holes born together can later
+find themselves far apart on the same circle.
+
+\subsection{Erasing a certified curl}
+
+Suppose the empty-disk test succeeds. Let $D^v$ contain the
+curl and $D$ be the result of removing it. Identify the remaining
+crossings outside the move disk. Fix a complete choice $t$ there.
+Write $L_C(t)$ and $L_H(t)$ for the compatible and incompatible
+children after those exterior choices.
+
+\begin{enumerate}
+\item In $L_C(t)$ remove the singleton circle belonging to $e$.
+Erase its companion joint on the through strand and splice the
+two surviving segments.
+\item In $L_H(t)$ erase the two consecutive companion joints
+and their intervening edge $e$. Splice the surviving segments.
+\end{enumerate}
+
+If a surviving closed strand has no joints left, keep it as an
+ordinary crossing-free circle. The one-crossing unknot is the
+smallest example where losing that circle would give the empty
+diagram. Recompute any derived arc names after splicing. Removing
+an underpass can join two previously distinct color classes.
+
+\paragraph{Proposition (the common reduction).}
+With placement transported across the local move, both procedures
+give the same reduced state:
+\[
+            \operatorname{erase}_v L_C(t)
+            \ \cong\ E_t(D)\ \cong\
+            \operatorname{erase}_v L_H(t).
+\]
+Here equivalence allows renaming surviving crossings and choosing
+new reading starts. A distinguished dart erased by the move must
+be replaced or its mark treated separately.
+
+\paragraph{Proof.}
+Both procedures leave the same single directed arc between the
+two ends of the move disk. All pairings outside it are unchanged.
+Gluing to the common resolved exterior gives the claim.
+\hfill$\square$
+
+In a two-joint cyclic word there are two gaps between the same
+two visits. The specified loop edge or move disk tells us which
+gap to delete.
+
+\subsection{The algebraic price of forgetting}
+
+Suppose a primitive deliberately forgets a certified curl in
+both children. Put $x_t=p(E_t(D))$. The local parent then has
+value $x_t\star x_t$. For this parent to agree with the reduced
+leaf we need
+\[
+                              x_t\star x_t=x_t .
+\]
+This asks for idempotence on the reduced values that actually
+occur. If it holds for every resolved exterior, strict R1
+invariance follows by combining the equal local values back up
+a common exterior-first tree.
+
+Keeping separate child values requires only $a_t\star b_t=x_t$
+in their actual branch order for the same local argument.
+Unequal values may solve the equation. Even strict invariance
+of the closed root need not force the local equation in each
+exterior when cancellation fails.
+
+\paragraph{Proposition (collapse under premature erasure).}
+Suppose $\star$ has a right unit $e$ and admits left cancellation.
+If both children are assigned the reduced primitive value and
+the local strict R1 equation holds, then that value is $e$.
+
+\paragraph{Proof.}
+From $x_t\star x_t=x_t=x_t\star e$, cancel $x_t$ on the left.
+\hfill$\square$
+
+If every leaf can occur as such a reduced exterior, every
+primitive value is forced to be $e$. Neither associativity nor
+mediality enters this proof. The straight strand being a unit
+for tangle composition would not justify a right unit for
+$\star$. The geometric reduction remains valid even when the
+primitive must distinguish the two children.
+
+\subsection{Which equivalence remains to be found?}
+
+Let $\mathcal L$ consist of valid detached records. Forget
+auxiliary marks after decoding when comparing ordinary link
+types. Define
+\[
+       L\sim L'\quad\Longleftrightarrow\quad R(L)\sim_R R(L'),
+\]
+where $\sim_R$ includes diagram isotopy and the Reidemeister
+moves. This is an equivalence relation. The same construction
+works on valid smoothing trees by reading any one leaf.
+
+There is a preliminary identification in a description using
+leaves alone. All records of a fixed diagram must agree in the
+quotient, even before a Reidemeister move is performed. Switch
+one adjacent pairing to the other and reread the affected
+circles, transporting the arrows and recomputing the two local
+hole marks. These switches connect all states of the diagram
+because the choice cube is connected.
+
+The remaining problem is to generate the equivalence by operations
+on the records themselves. A certified curl supplies one such
+operation. The pullback definition alone supplies neither a
+sufficient list of local replacements nor a decision procedure.
+
+A lossless encoding separates diagrams. An invariant is constant
+on each Reidemeister class. A complete invariant additionally
+separates distinct classes. Our question has changed from how
+much smoothing destroys to how much we can afford to forget.
+

@@ -1,0 +1,439 @@
+% Book fragment. Requires amsmath and amssymb.
+\section{Ghost circles and complementarity}
+\label{sec:ghost-circles}
+
+Smooth the only crossing of an oriented figure eight. One choice
+gives two directed circles. The other gives one circle with a sink
+and a source. What became of the second circle?
+
+There are two ways to take this question seriously. We can count a
+sink and a source born together as a \emph{ghost circle} and ask
+what this count preserves. We can also ask what relation the two
+children must satisfy if their parent is to have the value of an
+ordinary unknot. The first question concerns individual states.
+The second concerns pairs of states that occur as siblings.
+
+\subsection{Which components are we counting?}
+
+At an unresolved crossing a walk in the universe can leave by any
+incident edge. A strand must continue straight across. At a resolved
+crossing both walks follow the prescribed joints. An orientation
+collision never stops either walk.
+
+For a closed trace use the following notation, always referring to
+the current state.
+\[
+\begin{array}{cl}
+ n & \text{unresolved crossings}\\
+ m & \text{strand components}\\
+ k & \text{connected components of the universe}\\
+ q & \text{free circles}\\
+ L & \text{local face incidences}\\
+ R & \text{global complementary regions}
+\end{array}
+\]
+A \emph{free circle} is a closed strand that meets no unresolved
+crossing and no boundary. Its history, its nesting and the presence
+of collisions play no part in this definition. At a complete closed
+state $m=k=q$. Earlier these counts can differ substantially.
+
+\paragraph{When can a new free circle appear?}
+Delete a small open disc about the crossing and follow the strands
+outside it. A new free circle must use either one new joint or both.
+In the first case the two adjacent ports of that joint were already
+joined outside by a crossing-free arc. In the second case the four
+ports are paired outside by two disjoint crossing-free arcs. Either
+condition is sufficient when the indicated arcs and joints close up.
+
+In particular the crossing must have been a self-crossing of a
+\emph{current} strand. For one joint, the outside arc connects the
+two different passages through the crossing. For two joints, the
+outside pairing cannot join opposite ports, since such arcs would
+intersect in the complementary disc on the sphere. Following the
+original opposite-port pairing therefore visits all four ports on
+one strand. The converse fails whenever both outside returns of a
+self-crossing still encounter unresolved crossings.
+
+\subsection{Faces of a component and regions of a diagram}
+
+View each connected universe component by itself on the sphere.
+Its complementary discs are its \emph{local faces}. A free circle
+contributes two sides, even in a representation giving it no darts.
+Now put the other components back. Each local face supplies a
+boundary incidence to one global region, determined by a thin collar
+along its boundary. Several components can supply incidences to the
+same region.
+
+\paragraph{A proposed representation of plane placement.}
+Keep the planar rotation system of each component and assign every
+local face to a global region. Form the bipartite multigraph with
+component vertices and region vertices, one edge per local face
+joining its owner to its assigned region. Require a tree and mark
+one region as exterior. Retain edge multiplicities when testing the
+tree condition. Two parallel edges would already form a cycle.
+
+Here is why an actual plane diagram has this form. A component
+with $n_i>0$ crossings has $2n_i$ edges and $n_i+2$ local faces.
+The same face count holds for an isolated circle with $n_i=0$.
+For the global Euler count insert one auxiliary vertex and one edge
+on each isolated circle. Thus
+\[
+ L=\sum_i(n_i+2)=n+2k,\qquad
+ R=1+k-(n+q)+(2n+q)=n+k+1.
+\]
+The incidence graph is connected. A generic path between points
+in two regions passes through a sequence of regions and intervening
+components, and every component has an incidence. Its $k+R$
+vertices and $L=k+R-1$ edges therefore form a tree. This proves
+necessity. A full classification would also require a realization
+argument and a precise equivalence of placements.
+
+\[
+\begin{array}{l|rrrrrr}
+ &n&m&k&L&R&q\\ \hline
+ \text{Standard Hopf diagram}&2&2&1&4&4&0\\
+ \text{Two crossing-free circles}&0&2&2&4&3&2
+\end{array}
+\]
+The two rows agree in $m$ and $L$. Only the second has a region
+incident to both universe components. For two side-by-side circles
+this shared region is exterior. For two nested circles it is the
+annulus. Thus even the same unrooted incidence tree admits different
+plane interpretations.
+
+\paragraph{Three kinds of orientation information.}
+The source gives arrows on the original edges. Smoothing determines
+whether the two arrows at a joint agree along a traversal. Only
+after choosing an exterior can we generally assign a planar sense
+to a coherently directed circle. In a complete state root the
+incidence tree at the exterior. At each circle the side toward the
+root is outside. The other side is inside. A directed circle is
+counterclockwise precisely when its inside lies to its left.
+
+\subsection{One smoothing, two records of the change}
+
+Removing a crossing leaves at most two pieces of the affected
+component after reconnection, since each piece must meet one of the
+two new joints. Substituting in the counts above gives
+\[
+\begin{array}{l|rrrr}
+ &\Delta n&\Delta k&\Delta L&\Delta R\\ \hline
+ \text{Component preserved}&-1&0&-1&-1\\
+ \text{Component splits}&-1&1&1&0
+\end{array}
+\]
+In the second row a single boundary walk becomes two walks along
+the same global region. The first split already defeats any scheme
+that identifies global regions with individual face cycles.
+
+\paragraph{A fixed dart convention.}
+Retain the original darts, treating each smoothed joint as a
+bivalent vertex. Let $\alpha$ exchange the ends of each edge and
+let $\sigma$ rotate the outgoing darts at their vertices. For this
+calculation take the face step to be $\varphi=\sigma\circ\alpha$.
+At a crossing with rotation $(0\,1\,2\,3)$ the two replacements are
+\[
+ (0\,1)(2\,3)=(0\,2)\circ(0\,1\,2\,3),\qquad
+ (1\,2)(3\,0)=(1\,3)\circ(0\,1\,2\,3).
+\]
+Thus a partial choice $t$ gives
+\[
+ \varphi_t=\left(\prod_{v\in\operatorname{dom}t}\tau_v\right)
+              \circ\varphi ,
+\]
+where $\tau_v$ is the indicated transposition. Distinct supports
+make the product order independent. With the alternative convention
+$\varphi=\alpha\circ\sigma$, replace each left factor by
+$\alpha\tau_v\alpha^{-1}$. Circles that began without darts still
+require their two separate side records.
+
+Left multiplication by a transposition interchanges two successors
+in the cycle decomposition. It joins different cycles or cuts one
+cycle in two. This proves the local assertions of the table.
+Globally, smoothing opens a passage between opposite sectors in
+the crossing disc. The remaining two sectors retain their separate
+connections to the disc boundary. Thus old regions can join but
+cannot split. If $r(d)$ records the original region of the face
+walk through $d$ in the first convention and $\tau_v=(d_v\,e_v)$,
+the resulting region set is
+\[
+ \mathcal R_t=\mathcal R_0/
+ \big\langle r(d_v)\sim r(e_v)\mid v\in\operatorname{dom}t\big\rangle .
+\]
+Indeed the disjoint crossing discs supply exactly these extra
+connections. The exterior descends to its equivalence class.
+Generating the relation in any order gives the same quotient.
+Neither order-independence argument uses a smoothing algebra.
+
+\subsection{Birth pairs and traversal order}
+
+Call a sink a black hole $b$ and a source a white hole $w$.
+An incompatible resolution at $v$ creates one of each. The pair
+$(b_v,w_v)$ is a \emph{ghost circle}. The subscript records a
+common birth, even if subsequent smoothings separate the two holes.
+Let $c$ count generated collisions and $g=c/2$ count ghosts.
+
+\paragraph{Proposition (alternation).}
+On each closed strand the two kinds of holes alternate cyclically.
+In particular every closed strand has equally many sinks and sources.
+
+\paragraph{Proof.}
+Choose an arbitrary traversal. Between holes the inherited arrows
+either agree with the traversal or oppose it. A sink changes agreement
+to opposition and a source changes opposition to agreement. A closed
+traversal returns to the initial condition. \hfill$\square$
+
+The same proof on an open strand gives $\#b-\#w=1$ for two inward
+endpoint arrows, $-1$ for two outward arrows and zero otherwise.
+This argument needs no planarity. It also explains a limitation of
+cyclic words. On a closed circle the unlabelled word of hole types
+is determined up to cyclic shift by its length. To retain more
+information we can keep the birth pairing.
+
+\paragraph{The directed ghost graph.}
+At a complete closed state put one vertex on each actual circle.
+For each incompatible resolution $v$ draw an edge from the circle
+carrying $b_v$ to the circle carrying $w_v$. Keep loops, parallel
+edges and isolated vertices. Alternation gives
+\[
+               \deg^+(C)=\deg^-(C)=c(C)/2 .
+\]
+Hence the edges decompose into directed cycles. Follow unused edges
+until a vertex repeats, remove the resulting cycle and repeat.
+Balance is preserved at every removal.
+
+For example, both incompatible choices in the standard Hopf diagram
+give, up to labelling,
+\[
+ C_1=(b_1,w_2),\qquad C_2=(b_2,w_1).
+\]
+The graph has two opposite edges. Each circle has a consecutive
+black and white hole, yet neither contains a birth pair. Two loop
+edges, one on each of two vertices, would have the same collision
+distribution. The graph remembers the difference.
+
+\subsection{How much of a missing circle does a ghost replace?}
+
+\paragraph{A local exchange.}
+Fix all choices except one in a complete planar state. The exterior
+of the crossing disc pairs its four ports by disjoint arcs. There
+are only two noncrossing pairings. Matching the outside pairing
+gives two circles through the disc, and choosing the other gives
+one. Thus switching a smoothing always merges or splits circles.
+
+If two collision-free circles use the two joints at $v$, switching
+merges them and introduces precisely $b_v,w_v$. Conversely a circle
+whose only collisions are $b_v,w_v$ splits into two directed circles
+when $v$ is switched. In symbols, suppressing the unchanged circles,
+\[
+                         OO\longleftrightarrow O_{b_vw_v}.
+\]
+Resolving $v$ last exhibits these two states as siblings. The
+shared subscript is essential, as the Hopf example shows.
+
+\paragraph{Proposition (a minimum at the Seifert state).}
+Let $s$ be the number of Seifert circles. For a complete planar
+state $S$ put
+\[
+ \mu(S)=m(S)+g(S)=|V(G_S)|+|E(G_S)|,
+\]
+where $G_S$ is the ghost graph. Then
+\[
+             \boxed{\mu(S)\ge s,\qquad \mu(S)\equiv s\pmod 2.}
+\]
+
+\paragraph{Proof.}
+Start at the Seifert state and switch just the incompatible choices
+of $S$, once each, in any order. Every switch adds one ghost.
+A merge decreases $m$ by one and a split increases it by one.
+If $j$ switches split a circle, then
+\[
+                    m=s-(g-j)+j,\qquad \mu=s+2j .
+\]
+Thus even the number of splits on such a path is determined by its
+endpoints. \hfill$\square$
+
+The minimum need not be unique. On a round unknot with $n$ curls
+in disjoint discs, every partial state at depth $d$ satisfies
+$\mu=d+1$. Indeed each compatible choice detaches the small circle,
+and each incompatible choice leaves the through strand intact and
+adds a ghost. No other curl lies on the detached piece. For two curls
+with opposite compatible branch labels the complete counts are
+\[
+\begin{array}{c|rrrr}
+ &AA&AB&BA&BB\\ \hline
+ m&2&3&1&2\\
+ g&1&0&2&1\\
+ \mu&3&3&3&3
+\end{array}
+\]
+Here a ghost replaces exactly one missing circle. A split in the
+general proof explains why the same interpretation cannot be imposed
+on every state.
+
+\subsection{Which operation has the trivial arc as its identity?}
+
+Write $x\star y$ for combining alternative resolutions. Write
+$x\cdot z$ for composing tangles along matching boundaries whenever
+the operation is well defined on values. A trivial through strand
+is naturally a unit for composition on one strand. If evaluation
+respects composition and smoothing, resolving a crossing before or
+after gluing gives
+\[
+\begin{aligned}
+ (x\star y)\cdot z&=(x\cdot z)\star(y\cdot z),\\
+ z\cdot(x\star y)&=(z\cdot x)\star(z\cdot y).
+\end{aligned}
+\]
+These equations initially concern only triples realized by the
+indicated gluings. They give no unit law for $\star$.
+
+Indeed, suppose $\star$ is medial and has a two-sided unit $e$.
+Then
+\[
+\begin{aligned}
+ x\star y&=(e\star x)\star(y\star e)
+          =(e\star y)\star(x\star e)=y\star x,\\
+ (x\star y)\star z&=(x\star y)\star(e\star z)
+          =(x\star e)\star(y\star z)=x\star(y\star z).
+\end{aligned}
+\]
+The value of a tree now depends only on the multiset of leaf values.
+If a crossing change merely permutes these values, the evaluation
+cannot detect that crossing change. This is a substantial price to
+pay for identifying the two units.
+
+\subsection{Complementarity at a curl}
+
+Choose a small disc meeting a trace $D$ in a regular arc. Let
+$C(D)$ adjoin the small directed circle produced by a compatible
+curl resolution. Let $H(D)$ insert the two collisions of the other
+resolution on the arc. Keep the placement and direction dictated by
+the chosen curl. Assume that changing the overpass exchanges the
+ordered children without altering the data used to evaluate them.
+Under strict R1 invariance both crossing assignments give
+\[
+ F(C(D))\star F(H(D))=F(H(D))\star F(C(D))=F(D).
+\]
+This is an equation for the evaluation obeying the recursion.
+Writhe normalization alone does not guarantee the same recursion
+for normalized values.
+
+If $F(D)=e$ is a two-sided smoothing unit in a medial magma,
+the two children are inverse elements of the resulting commutative
+monoid. They may have values $z$ and $z^{-1}$ without either being
+$e$. Identifying the collided arc with the ordinary arc would force
+both values to equal $e$. Even in the inverse case this calculation
+establishes a relation between two values in one context. It does
+not establish inverse operations on diagrams.
+
+\paragraph{Definition.}
+For any magma define a ternary relation
+\[
+          \mathcal C(x,a,b)\quad\Longleftrightarrow\quad
+          a\star b=b\star a=x .
+\]
+Call $a$ and $b$ \emph{complementary relative to $x$}. The relation
+is symmetric in its last two arguments.
+
+\paragraph{Lemma (closure).}
+If $\mathcal C(x,a,b)$ and $\mathcal C(y,c,d)$ hold in a medial
+magma, then
+\[
+              \mathcal C(x\star y,a\star c,b\star d).
+\]
+
+\paragraph{Proof.}
+The required equations are
+\[
+\begin{aligned}
+ (a\star c)\star(b\star d)&=(a\star b)\star(c\star d)=x\star y,\\
+ (b\star d)\star(a\star c)&=(b\star a)\star(d\star c)=x\star y.
+\end{aligned}
+\]
+Only the displayed instances of mediality are used. \hfill$\square$
+
+\paragraph{Theorem (propagation from reachable leaves).}
+Let $A_i,B_i:S\to S$ be arbitrary state transitions. Define
+\[
+ (R_i p)(u)=p(A_i u)\star p(B_i u),\qquad
+ R_{iL}=R_i\circ R_L,\qquad R_{\varnothing}=\mathrm{id}.
+\]
+Fix a starting state $u$ and an ordered list $L$. Suppose that for
+every terminal state $t$ reached from $u$ by choosing either branch
+at each successive index of $L$,
+\[
+                    \mathcal C(p(t),p_C(t),p_H(t)).
+\]
+In a medial magma,
+\[
+ \boxed{\mathcal C\big((R_Lp)(u),(R_Lp_C)(u),(R_Lp_H)(u)\big).}
+\]
+
+\paragraph{Proof.}
+Induct on the list, allowing the starting state to vary. For the
+empty list the sole terminal state is $u$. For $iL$, every terminal
+state reached from $A_i u$ or $B_i u$ along $L$ is covered by the
+hypothesis. Apply induction to the two children and the closure
+lemma to their parent. \hfill$\square$
+
+All three evaluations use the same tree. No two resolutions have
+been interchanged. In particular this theorem requires neither
+commuting state transitions nor independence of evaluation order.
+Pointwise complementarity on all of $S$ gives the uniform version
+for every list and starting state.
+
+\paragraph{What remains for R1.}
+Identify the corresponding terminal traces in the three trees for
+$D,C(D),H(D)$, including any retained nesting or birth information.
+Verify primitive complementarity on those triples. Propagation then
+proves the curl equation for the order resolving the curl first.
+Passing to arbitrary orders requires a separate order argument.
+
+\subsection{Which values can actually occur together?}
+
+For a fixed family of trees let $X_h$ consist of values at nodes of
+height $h$ above the leaves. Let $P_h\subseteq X_h^2$ record ordered
+siblings and $Q_h\subseteq X_h^4$ record four grandchildren of a
+common node in branch order. Then
+\[
+                 X_{h+1}=\{a\star b:(a,b)\in P_h\}.
+\]
+The submagma generated by $X_0$ permits arbitrary pairings.
+The sets $P_h$ remember which pairings the geometry permits.
+The orbit of a primitive under resolution consists of functions,
+whereas $X_h$ records their values in the chosen computations.
+
+Universal order independence on a two-coordinate cube forces
+mediality because any four leaf values may be assigned. For a
+fixed primitive, commuting resolutions on its orbit tests only
+quadruples actually encountered there. For complementarity the
+closure proof instead uses quadruples drawn across corresponding
+trees. A restricted law sufficient inside one tree must be checked
+again for those two mixed quadruples.
+
+\subsection{A qualification about twist actions}
+
+Let $m_0$ count the source link components. If $n_0$ crossings give
+$s$ Seifert circles, then $w\equiv n_0$, $\rho\equiv s$ and
+$s\equiv m_0+n_0$ modulo two. Thus $w+\rho\equiv m_0\pmod2$.
+Changing the exterior across an edge flips one Seifert circle,
+so the increment is $(0,\pm2)$ in writhe and rotation.
+
+The four curl increments generate the index-two subgroup
+\[
+ H=\{(a,b)\in\mathbb Z^2:a\equiv b\pmod2\},\qquad
+ (a,b)=\frac{a+b}{2}(1,1)+\frac{a-b}{2}(1,-1).
+\]
+Give the basis elements commuting bijections $P,Q$. A positive
+rotation change of two acts by $PQ^{-1}$. To normalize with an
+$H$-action use the displacement $(w,\rho)-(0,m_0)$, which always
+belongs to $H$ even when $(w,\rho)$ itself does not.
+
+\paragraph{Example (failure to extend).}
+On a two-element set let $P$ exchange the elements and let $Q$ be
+the identity. These commute and define an $H$-action. An extension
+to $\mathbb Z^2$ would assign to $(1,0)$ a permutation whose square
+is $PQ$, since $(2,0)=(1,1)+(1,-1)$. Every permutation of two
+elements squares to the identity. Thus prescribing independent
+writhe and rotation actions would exclude this example.

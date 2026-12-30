@@ -1,0 +1,277 @@
+% Book fragment. Requires amsmath and amssymb.
+\section{From any leaf back to the Gauss code}
+\label{sec:leaf-to-gauss}
+
+When a circle comes free, what should we transfer to it?
+The joints. The darts already live in the joints.
+
+This answer suggests a test. Give a reader the completed circles,
+take away the diagram and ask for the original signed Gauss code.
+The reader must sometimes turn a collection of several circles
+back into one knot and sometimes turn one circle back into several
+link components. The number of words to print is itself part of
+the answer.
+
+\subsection{A circle can be set aside as soon as it closes}
+
+Let $\alpha$ be the original edge involution and $\pi_t$ the
+local pairing at a partial state $t$. A generated free circle is
+a closed strand component all of whose darts belong to resolved
+crossings. Read such a circle as the cyclic list
+\[
+             W=((a_0,b_0,h_0),\ldots,(a_{r-1},b_{r-1},h_{r-1})),
+\]
+where $a_i$ and $b_i=\pi_t(a_i)$ are entry and exit darts and
+$h_i$ is a sink, a source or an ordinary compatible joint.
+Consecutive visits satisfy $a_{i+1}=\alpha(b_i)$, with indices
+taken modulo $r$. A dart retains its crossing and port number.
+
+\paragraph{Proposition (persistence).}
+If $t'$ extends $t$ by resolving previously unresolved crossings,
+a free circle of $t$ remains a free circle of $t'$ with exactly
+the same cyclic joint list for the same reading.
+
+\paragraph{Proof.}
+Its dart set is closed under $\alpha$ and $\pi_t$. No later
+choice changes $\pi_t$ on this set, and $\alpha$ is fixed.
+Hence the alternating walk on the set is unchanged. Both maps
+are involutions, so no outside dart can acquire a partner inside
+the set while the inside pairings stay fixed. The inherited
+arrows, and therefore the hole marks, are unchanged as well.
+\hfill$\square$
+
+A companion joint may still lie on an unresolved strand.
+The two joints at a crossing exist as soon as it is smoothed,
+even when only one has reached a free circle. A shared crossing
+name keeps the association intact until the other circle closes.
+No subsequent visit to the first circle is required.
+
+After $d$ resolutions there are exactly $2d$ generated joints.
+If the circles already set aside have lengths $r_1,\ldots,r_k$,
+the strands still being processed carry
+\[
+                           2d-\sum_{i=1}^k r_i
+\]
+resolved joints. At a complete closed leaf this remainder is
+zero. Original dart-free circles are carried separately.
+
+\subsection{Three relations, two walks}
+
+The complete record has three different pairings:
+\[
+\begin{array}{c|l|l}
+ \text{Objects}&\text{Rule}&\text{Meaning}\\ \hline
+ \text{Darts}&a_i\leftrightarrow b_i&\text{Smoothing joint}\\
+ \text{Darts}&b_i\leftrightarrow a_{i+1}&\text{Original edge}\\
+ \text{Joints}&J\leftrightarrow J'&\text{Common crossing of origin}
+\end{array}
+\]
+The third pairing is determined by the crossing coordinates
+because each crossing supplies exactly two joints. Their hole
+marks can both be absent.
+
+Write $\delta(v,p)=(v,p+2\bmod 4)$ for the original passage.
+The two walks on entry darts differ in just one factor:
+\[
+          P_{\rm state}=\alpha\circ\pi_t,\qquad
+          P_{\rm source}=\alpha\circ\delta .
+\]
+The first reads a smoothing circle. The second reads the
+original strand. To change walks we keep every edge between
+joints and replace the local instruction at every crossing.
+
+\subsection{Where does the orientation bit come from?}
+
+A cyclic ordering alone says nothing about which way the
+source arrows pointed. We can, however, choose a reporting
+convention that supplies the missing information exactly where
+it is needed.
+
+\begin{enumerate}
+\item On a collision-free circle, report the joints following
+the inherited arrows. Preserve the direction of this cyclic word.
+\item On a collided circle, report the joints in either direction
+and retain the physical colors of the collisions. Reversing the
+reading reverses the word and swaps entry with exit at every
+joint. A sink remains a sink.
+\end{enumerate}
+
+\paragraph{Lemma (an anchor on every circle).}
+These conventions determine the incoming bit of every dart
+without a separately stored initial bit.
+
+\paragraph{Proof.}
+Let $x_i$ and $y_i$ be the incoming bits of $a_i$ and $b_i$,
+respectively. Put $c_i=1$ at a collision and $0$ otherwise.
+In $\mathbb F_2$ we have
+\[
+             y_i=x_i+1+c_i,\qquad x_{i+1}=x_i+c_i .
+\]
+The first equation expresses the local arrow types. The second
+uses the fact that an edge joins opposite types.
+
+On a collision-free word every entry is incoming by convention.
+On a collided word choose any marked joint $j$. At a black sink
+$x_j=y_j=1$, and at a white source $x_j=y_j=0$. Propagate from
+that visit around the word. Evenness of the collision count
+ensures return to the starting bit. Since the record comes from
+a valid trace, every marked visit agrees with its assigned color.
+The initial bit fixes all the others, so the result is independent
+of the chosen anchor. \hfill$\square$
+
+In fact one colored collision per collided circle suffices if
+the other collision positions are still flagged. The reporting
+direction of a compatible circle is itself data. If we were to
+identify such a word with its reversed reading, we would lose
+the very information used in the first case.
+
+\subsection{The decoder}
+
+Assume that the input consists of valid complete joint words,
+with every original dart occurring exactly once, and that the
+overpass at each crossing is known. In the fixed imported frame
+the overpass occupies ports $0,2$. For other frames retain the
+overpass assignment explicitly.
+
+\begin{enumerate}
+\item For every cyclic gap install both entries of the edge
+table, $\alpha(b_i)=a_{i+1}$ and $\alpha(a_{i+1})=b_i$.
+Include the final gap back to the first joint.
+\item Recover the incoming function $\iota$ by the lemma. At each
+crossing recover its sign from the two incoming passages and the
+overpass, using the chosen oriented crossing convention.
+\item Form $I=\{d:\iota(d)=1\}$. Choose any unvisited $d\in I$.
+Write its crossing name, over or under status, and crossing sign.
+Advance to $\alpha(\delta(d))$ and continue until the starting
+dart returns.
+\item Repeat with an unvisited incoming dart until $I$ is
+exhausted. Append one empty encounter word per original dart-free
+circle, retaining its decorations separately if required.
+\end{enumerate}
+
+\paragraph{Theorem (Gauss recovery).}
+For any complete smoothing choice $s$ of an oriented classical
+link diagram $D$, the preceding procedure applied to the
+detached record $E_s(D)$ returns the original signed Gauss
+words, up to cyclic starts, component order and consistent
+renaming of crossings.
+
+\paragraph{Proof.}
+The gaps are precisely the original edges, each read once.
+The lemma supplies the original arrows. Both $\delta$ and
+$\alpha$ change the incoming bit, so their composite permutes
+$I$. At an incoming dart it follows the original passage to its
+outgoing dart and then the original edge to the next encounter.
+Thus its cycles on $I$ are exactly the oriented dart-bearing
+link components. Restriction to $I$ avoids printing the reverse
+traversal as a second component. Each crossing supplies two
+incoming darts, one over and one under. The words therefore
+contain $2n$ encounters in total. The last step restores
+components with no encounters. \hfill$\square$
+
+With indexed dart tables the algorithm takes linear time and
+space in the number of darts and inherited circles. It visits
+one leaf. It need never construct the rest of the smoothing tree.
+
+\subsection{A three-circle reading of a one-component knot}
+
+Write $vp$ for port $p$ at zero-based crossing $v$. For the
+right trefoil the $AAA$ state can be read as follows, with
+$\bullet$ a sink and $\circ$ a source:
+\[
+\begin{aligned}
+ W_1&=((00,03)_\bullet,(22,21)_\circ),\\
+ W_2&=((01,02)_\circ,(13,10)_\bullet),\\
+ W_3&=((11,12)_\circ,(23,20)_\bullet).
+\end{aligned}
+\]
+For example the first word gives the edges $\{03,22\}$ and
+$\{21,00\}$. The other two give $\{02,13\}$, $\{10,01\}$,
+$\{12,23\}$ and $\{20,11\}$. Return to opposite ports.
+The incoming cycle starting at $00$ is
+\[
+              00,\ 13,\ 20,\ 03,\ 10,\ 23 .
+\]
+Writing crossing names from one rather than zero now gives
+\[
+             \mathtt{O1{+}\ U2{+}\ O3{+}\ U1{+}\ O2{+}\ U3{+}} .
+\]
+The three state words have become one Gauss word. At the other
+extreme the $BBB$ state has two collision-free words. Reading
+both in their inherited directions gives the same incoming
+cycle without consulting a single hole.
+
+\paragraph{Comparison with a published state code.}
+Suppressing ports and hole marks in the three displayed words
+gives $[(1,3),(1,2),(2,3)]$. Bahena, Kindred and Parsley obtain
+$[(1,2),(1,3),(3,2)]$ in Example 3.1. Swapping the first two
+circles and rotating the last word identifies the records at
+this level. The calculation above uses additional information
+to run in the reverse direction.
+
+\subsection{The exceptional leaf depends on the encoding}
+
+Suppose instead that all circles may be read in either direction
+and that the record carries no inherited arrow on a compatible
+segment. Retain the distinction between compatible and collided
+joints and the colors of the latter. For a connected universe
+with at least one crossing, a single colored collision anywhere
+determines all the arrows.
+
+Indeed the edge equations, the opposite-port equations and the
+joint equations prescribe the difference of the bits at the two
+ends of every indicated pair. At a vertex the opposite and
+adjacent pairings together connect all four ports. Across the
+diagram the original edges connect these local systems. Any two
+solutions therefore differ by a constant bit on the entire
+universe. A colored collision fixes that bit. Without one, global
+arrow reversal supplies the second solution.
+
+Thus exactly $2^n-1$ states of a connected crossing-bearing
+diagram have a color anchor. The exceptional state is the Seifert
+state. This assertion concerns the arrow assignment on fixed
+darts. The two assignments need not give distinct knot types.
+
+\paragraph{Extension to disconnected universes.}
+If the dart-bearing universe components have crossing counts
+$n_1,\ldots,n_k$, a state has an anchor on every such component
+in exactly
+\[
+                         \prod_{j=1}^k(2^{n_j}-1)
+\]
+ways. Each component must avoid its own all-compatible choice,
+and the choices are independent. A state missing anchors on $u$
+components admits $2^u$ consistent arrow assignments under the
+weaker reporting convention. Reading collision-free circles in
+their inherited directions removes these ambiguities.
+
+\subsection{Recovering plane rotation}
+
+Signed Gauss words alone need not identify the intended exterior.
+If the original spherical placement and exterior are retained,
+recover the source, form its Seifert state and root its region
+tree at the class of the original exterior. At any oriented
+Seifert circle the side farther from the root is the inside.
+Count $+1$ when that side is on the left and $-1$ otherwise.
+The sum is
+\[
+             \rho(D)=\#\operatorname{CCW}(S_0)
+                      -\#\operatorname{CW}(S_0).
+\]
+The oriented smoothing preserves total turning because the two
+local turns cancel. Thus this computation may start from any
+leaf, even a leaf without a single coherently directed circle.
+For disconnected input, a single marked local face cannot
+replace the missing relative placement of the components.
+
+\paragraph{Related readings.}
+D.~P.~Ilyutko, \emph{Framed 4-Valent Graphs: Euler Tours, Gauss
+Circuits and Rotating Circuits}, arXiv:0911.5504, treats recovery
+of a Gauss circuit from an Euler tour when such a circuit exists.
+The closest case here is a one-circle state of a knot.
+I.~Bahena, T.~Kindred and J.~Parsley, \emph{Crosscap numbers of
+alternating links via state codes}, arXiv:2512.09887, give the
+trefoil comparison above. M.~Mastin, \emph{Links and Planar
+Diagram Codes}, arXiv:1309.3288, discusses reconstruction on a
+surface from another combinatorial input, a planar diagram code.
+

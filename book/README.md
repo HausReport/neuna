@@ -83,6 +83,23 @@ warning is harmless with PDF, PNG and TikZ. No shell escape is needed.
 Optional automation uses `latexmk main.tex` from this directory with the
 included `latexmkrc`. Only that route requires latexmk and a Perl interpreter.
 
+### Standalone research notes
+
+From the repository root, run:
+
+```text
+lake exe book research-notes
+```
+
+This builds only `appendices/research-notes.tex`, using the shared book preamble
+and a standalone contents page. It runs LuaLaTeX twice, without Biber or
+MakeIndex. References outside the notes and bibliography entries may remain
+unresolved; this is a quick draft for organizing the material.
+
+The PDF is `.preview/research-notes/research-notes-preview.pdf` under `book/`.
+All preview build files stay in that ignored directory. The full-book command
+`lake exe book` is unchanged.
+
 ## Authoring
 
 `preamble.tex` centralizes the US Letter page block, margins, running style and

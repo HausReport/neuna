@@ -1,0 +1,252 @@
+% Book fragment. Requires amsmath and amssymb.
+% HausReport/neuna, 28 December 2026, noon to midnight EST.
+% 145185e, 89d4c59, d2f39bb, 617ef32, 5d0827b.
+\section{Reading a smoothed strand}
+\label{sec:reading-smoothed-strand}
+
+A smoothing of one crossing can leave two open arcs, one with a
+sink and one with a source. Start a walk at every boundary arrow
+pointing into the disc. We obtain two words, just as expected.
+Unfortunately both describe the same arc.
+
+Three choices are easy to confuse here. The source supplies arrows.
+The reader chooses a direction in which to report a strand. A
+plane interpretation also requires a choice of exterior.
+
+\subsection{One word per open strand}
+
+Following the strands pairs the $2m$ boundary ends of a tangle
+trace by a fixed-point-free involution $\beta$. Its unordered
+pairs are the boundary blocks. A collision changes our agreement
+with the arrows but never interrupts the walk.
+
+Write $\epsilon(b)=1$ if the original arrow at $b$ enters the
+disc and $0$ otherwise. Starting at every entering end reports
+the block $\{b,b'\}$ exactly $\epsilon(b)+\epsilon(b')$ times.
+Two entering ends give a duplicate. Two departing ends give an
+omission.
+
+\paragraph{Why a count can miss the error.}
+Suppose there are $m$ entering ends and $m$ departing ends.
+Let $u,v,w$ count blocks with two, one and zero entering ends.
+Then
+\[
+                 2u+v=m=v+2w,\qquad u=w .
+\]
+Every duplicate is compensated by an omission. The faulty reader
+returns exactly $m$ words on \emph{every} such input, however many
+blocks it mishandles.
+
+\paragraph{A choice of representative.}
+For $b'=\beta(b)$ start at $b$ precisely when
+\[
+ \begin{cases}
+ \epsilon(b)=1,&\epsilon(b)\ne\epsilon(b'),\\
+ b<b',&\epsilon(b)=\epsilon(b').
+ \end{cases}
+\]
+Here $<$ is the fixed boundary index order. In the first case
+exactly one end enters. In the second exactly one index is smaller.
+This chooses one representative per block without assigning a
+coherent orientation to a collided arc.
+
+The one-crossing B state in the marked-code tests reads
+\[
+             [[a\,\bullet\,d'],[c'\,\circ\,b]] .
+\]
+The sink and source lie on different arcs. Primes carry endpoint
+information. Ignoring primes when comparing boundary identities
+gives $\{a,d\}$ and $\{b,c\}$. Reversing a walk reverses the order
+of the encounters and leaves a physical sink a sink.
+
+\paragraph{A stronger check.}
+Require the emitted endpoint list to be a permutation of the
+boundary labels, the unordered pairs to equal the blocks found by
+independent component search, and the arc count to equal the number
+of open components. The first condition detects duplication. The
+second detects incorrect pairings even if each label appears once.
+
+The catalog tests apply these checks to both sides of $\omega_{3a}$
+in orders $(0,1,2)$ and $(0,2,1)$. Each tree has $1+2+4+8=15$
+nodes, giving $60$ node checks, including partial states. For the
+left side in the second order the marked words give
+\[
+\begin{array}{c|ccc}
+ \text{Address}&\multicolumn{3}{c}{\text{Boundary blocks}}\\ \hline
+ \text{root}&ad&be&cf\\
+ A&ae&bd&cf\\
+ AA&ac&ef&bd
+\end{array}
+\]
+Here $ad$ abbreviates $\{a,d\}$. A count of three arcs at each
+row would conceal every one of these changes.
+
+\subsection{What the collision histogram can certify}
+
+Starting at an unresolved oriented diagram, let $N_d(k)$ count
+nodes at depth $d$ with $2k$ generated collisions. One child
+inherits the parent's count and the other adds two. Thus
+\[
+ N_{d+1}(k)=N_d(k)+N_d(k-1),\qquad N_0(k)=[k=0],
+\]
+with zero entries outside the range. Equivalently,
+\[
+       \sum_{\operatorname{depth}(t)=d}z^{c_{\rm gen}(t)}
+          =(1+z^2)^d,\qquad N_d(k)=\binom dk .
+\]
+The induction even permits the next crossing to depend on the
+path, provided each node resolves a fresh crossing and retains both
+children through the depth being counted.
+
+For each of the four trees above the expected rows are
+\[
+\begin{array}{c|l}
+ d&\text{Generated collisions across the row}\\ \hline
+ 0 &[0]\\
+ 1 &[0,2]\\
+ 2 &[0,2,2,4]\\
+ 3 &[0,2,2,2,4,4,4,6].
+\end{array}
+\]
+This multiset has one entry per \emph{node}. The distribution
+within a trace has one entry per \emph{strand}. The test reads
+the stored node observations, so it can detect errors in recording
+depth or multiplicity. Agreement between the sides of R3 is
+automatic for this statistic. It gives no evidence that the
+boundary matchings or decorated evaluations agree.
+
+\subsection{Choosing the face to the left of a departure}
+
+Let $\alpha$ exchange the ends of an edge, $\sigma$ rotate the
+ports clockwise by one step, and $\delta=\sigma^2$ exchange
+opposite ports. With $\varphi=\sigma\circ\alpha$, a face walk
+starting on a departing dart follows the left side of the directed
+edge.
+
+A written Gauss encounter specifies an \emph{incoming} dart $d$.
+The departure through the crossing is $\delta d$. The face to the
+left of that departure is therefore
+$\operatorname{Orb}_{\varphi}(\delta d)$. The importer skips
+crossing-free components when locating the first written encounter.
+It saves this encounter before cyclic normalization and uses its
+original crossing label to locate the vertex in the normalized
+map. Otherwise normalization could silently change the starting
+point.
+
+\paragraph{A curl with two possible starts.}
+For $\mathtt{U1{+}O1{+}}$ the first incoming port is $3$, so the
+departure is $1$. Suppress the sole vertex index. The edge pairs
+are $(1\,0)$ and $(2\,3)$, whence
+\[
+ \varphi=(0\,1\,2\,3)\circ(1\,0)(2\,3)=(0\,2)(1)(3).
+\]
+The selected orbit is $\{1\}$. Start the same cyclic word at
+$\mathtt{O1{+}}$ instead. The incoming port is now $0$, the
+departure is $2$, and the selected orbit is $\{0,2\}$. Rotating
+the written word can change the default exterior while preserving
+the underlying diagram.
+
+Without written encounters the direct constructor uses the outgoing
+port on the $0,2$ passage at vertex zero, if a vertex exists.
+A crossing-free diagram has no dart to select. This absence says
+nothing about how many complementary regions it has.
+
+\paragraph{What is marked?}
+Two darts in the same orbit designate the same local face.
+Reassignment preserves the edge map, incoming bits and original
+circle list. A single orbit supplies neither a planarity certificate
+nor a relative placement of disconnected components. Ordinary
+Gauss syntax carries no independent exterior mark, so export and
+reimport need not preserve a reassignment. An isomorphism of marked
+maps must additionally transport the selected orbit.
+
+\subsection{A circle as a cyclic list of joints}
+
+On a generated free circle let $\pi$ denote the current local
+pairing. Starting at $d_0$, record
+\[
+           J_i=(d_i,e_i),\qquad e_i=\pi(d_i),\qquad
+           d_{i+1}=\alpha(e_i).
+\]
+The list wraps from its last pair to its first. This traversal
+uses no arrow test and records compatible joints as well as black
+and white ones. Original dart-free circles require separate records.
+
+The function \texttt{freeCircleJointVisits} takes a dart and
+evidence that its component is a generated free circle. It returns
+the visits in traversal order. Choosing the first enumerated dart
+makes the output reproducible without making the word canonical
+under relabelling.
+
+\paragraph{Changing the reader.}
+The step $P=\alpha\pi$ satisfies
+\[
+                     \pi P\pi=P^{-1}
+\]
+because both factors are involutions. Starting farther along the
+same walk cyclically shifts the pairs. Reading the other way
+reverses their order \emph{and} interchanges entry and exit in every
+pair, up to a cyclic shift. Indeed the reversed visit enters at
+$e_i$, exits at $d_i$ and next enters at $\alpha(d_i)=e_{i-1}$.
+This is the equivalence to use when neither basepoint nor reading
+direction is part of the data. Reversing the source arrows is a
+different operation.
+
+\subsection{Eight readings of the right trefoil}
+
+The example uses the positive Gauss word
+\[
+ \mathtt{O1{+}\ U2{+}\ O3{+}\ U1{+}\ O2{+}\ U3{+}} .
+\]
+Number crossings from zero and write $vp$ for the dart $(v,p)$.
+The incoming ports are $0,3$ at every crossing. Connecting each
+departure to the next arrival in the cyclic word gives
+\[
+ (02,13),\ (11,20),\ (22,03),\
+ (01,10),\ (12,23),\ (21,00).
+\]
+In local port notation A pairs $0$ with $3$ and $1$ with $2$.
+B pairs $0$ with $1$ and $2$ with $3$. Thus A creates two
+collisions at every crossing in this example and B is compatible.
+
+At $AAB$ the two cyclic joint lists are
+\[
+\begin{aligned}
+ &[(00,03),(22,23),(12,11),(20,21)],\\
+ &[(01,02),(13,10)] .
+\end{aligned}
+\]
+The first circle meets crossing $2$ twice, once at each compatible
+joint. Its collision word alone would omit both visits. Its sink
+is born at crossing $0$ and its source at crossing $1$. The other
+circle carries the other halves of those same birth pairs.
+
+Iterating the step on the six edge pairs gives the following
+table. Each entry $(r,c)$ describes one circle with $r$ visits
+and $c$ generated collisions. Order within a row is immaterial.
+\[
+\begin{array}{c|l|c}
+ \text{State}&\text{Circle data }(r,c)&\text{Total collisions}\\ \hline
+ AAA&(2,2),(2,2),(2,2)&6\\
+ AAB&(4,2),(2,2)&4\\
+ ABA&(2,2),(4,2)&4\\
+ ABB&(6,2)&2\\
+ BAA&(4,2),(2,2)&4\\
+ BAB&(6,2)&2\\
+ BBA&(6,2)&2\\
+ BBB&(3,0),(3,0)&0
+\end{array}
+\]
+
+\paragraph{A check independent of the collision count.}
+Every fully smoothed crossing supplies two joints. Each is visited
+once when each generated circle is read once. Consequently for a
+complete link state with $n$ original crossings,
+\[
+                           \sum_C r(C)=2n .
+\]
+Equivalently the $4n$ darts are exhausted in pairs. Every row of
+the trefoil table therefore has six visits, even the last row,
+whose collision words are both empty. An empty collision word can
+hide an entire traversal.
+

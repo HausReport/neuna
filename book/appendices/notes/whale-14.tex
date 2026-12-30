@@ -1,0 +1,172 @@
+% Book fragment. Requires amsmath and amssymb.
+\section{Throw away the wiring}
+\label{sec:discard-wiring}
+
+Put one positive curl on each of three disjoint circles. Compare
+this diagram with a positive trefoil. Both have three crossings
+and writhe three. With matching local port conventions, both give
+the same number of generated collisions at every address of the
+smoothing tree. One diagram represents a knot and the other a
+three-component unlink. What part of the calculation ever asked
+which crossing came next?
+
+\subsection{A local statistic on the entire tree}
+
+Let $D$ be an oriented classical link diagram with numbered
+crossings and cyclically numbered ports at each crossing. Denote
+the edge involution by $\alpha$, the opposite-port involution by
+$\delta$, and the incoming bit at a dart $d$ by $\iota(d)$.
+Both $\alpha$ and $\delta$ interchange incoming and outgoing bits.
+
+At crossing $v$ exactly one of the two adjacent pairings connects
+unlike bits at both joints. Call it $\kappa_v$. The other pairs
+the two incoming ports together and the two outgoing ports together.
+For a partial choice $t$, let $c_D(t)$ count generated collision
+joints. Then
+\[
+ c_D(t)=2\sum_{v\in\operatorname{dom}t}
+                      [\,t(v)\ne\kappa_v\,].
+\]
+An unresolved crossing contributes zero. Inherited decorations
+on dart-free circles are excluded. No occurrence of $\alpha$
+appears on the right.
+
+For a complete $n$-crossing tree this gives
+$\sum_L z^{c_D(L)}=(1+z^2)^n$. Equal histograms alone would be
+too weak for a general magma. The displayed local formula gives
+equality at corresponding addresses whenever the local data and
+the schedule agree.
+
+\subsection{A comparison diagram built from the source}
+
+\paragraph{Rewiring lemma.}
+Keep every crossing, its port frame, arrows and overpass. Replace
+the edge involution by
+\[
+                  \boxed{\alpha'(v,p)=(v,\kappa_v(p)).}
+\]
+Retain any original crossing-free components separately. The new
+diagram $D'$ can be drawn as a split union of one-crossing unknots
+and the original crossing-free components. It satisfies
+\[
+                w(D')=w(D),\qquad c_{D'}(t)=c_D(t)
+\]
+for every partial choice $t$.
+
+\paragraph{Proof.}
+Each $\kappa_v$ is a fixed-point-free involution pairing opposite
+arrow types. Thus $\alpha'$ is a valid oriented edge pairing.
+Draw each crossing in a separate disk, joining its paired adjacent
+ports outside a small crossing neighborhood by two disjoint arcs.
+The opposite pairing through the crossing and the adjacent pairing
+outside it form one alternating four-cycle on the ports. Hence
+the disk contains one strand component, with a removable curl.
+The disks may be placed side by side.
+
+A crossing sign depends on the oriented local passages and the
+overpass. These are unchanged. The same local formula for
+$c_D(t)$ now applies to $D'$. \hfill$\square$
+
+Here $\kappa_v$ is used as the new \emph{edge} pairing. The
+opposite ports still form the passages through the unresolved
+crossing. Replacing those passages instead would already have
+performed a smoothing.
+
+\subsection{The obstruction for all classical links}
+
+\paragraph{Theorem.}
+Suppose a primitive has the form $p(L)=f(c_D(L))$ with a single
+function $f$ for all diagrams. Evaluate every internal node by
+the same ordered binary operation $\star$. Suppose the two
+comparison diagrams can be evaluated in a common crossing order,
+for example because order independence holds. If
+\[
+                 \widehat F(D)=T^{-w(D)}F(D)
+\]
+is an oriented link invariant for a bijection $T$ of the target,
+then $\widehat F(D)=f(0)$ for every classical oriented link.
+
+\paragraph{Proof.}
+Use the rewiring lemma. In the common order, both trees have the
+same primitive at each binary address. Induction from the leaves
+gives equal values at corresponding nodes, including the roots.
+The writhes agree, so the normalized values agree as well.
+
+Remove the curls of $D'$ by R1 moves. The result is a
+crossing-free unlink. Its tree has a single node, its writhe is
+zero and its generated collision count is zero, regardless of
+the number of circles. Its normalized value is $f(0)$. This
+also handles a crossing-free source directly. \hfill$\square$
+
+The common order can simply be the given order on crossing
+labels. Comparing two such ordered trees uses no commutation law.
+A scheduler that inspects connectivity could choose different
+orders after rewiring. In that setting one must justify changing
+the order. The proof does not require that crossing sign determine
+the compatible branch. It copies the compatible branch itself.
+
+\paragraph{Exactly where the proof stops.}
+Rewiring can change the number of state circles, the distribution
+of collisions and the rotation number. Consequently the proof
+does not apply without further argument to a primitive that sees
+the circle count or to normalization by rotation. It does preserve
+much more local information than the total collision count.
+
+\paragraph{Corollary (local data).}
+Suppose a tree calculation is unchanged under the rewiring above,
+and its writhe-normalized value is a link invariant taking a common
+value on all crossing-free unlinks. Then it is constant.
+In particular the same obstruction holds for a primitive depending
+only on the two counts of incompatible resolutions at positive
+and negative crossings. Rewiring preserves both counts at every
+address, and both vanish on every crossing-free unlink.
+
+This explains the importance of the physical circle factor in the
+Jones state sum. The two signed ghost counts alone survive the
+rewiring unchanged. The number of physical circles need not.
+
+\subsection{An arrow remembers which side it came from}
+
+There is a useful way to detect what rewiring can destroy.
+Checkerboard-color a classical plane diagram. At an incoming
+overpass select the sector immediately to the left of the incoming
+arrow. At an incoming underpass select the sector immediately
+to its right. Make the selection before passing through the
+crossing.
+
+\paragraph{Proposition (alternation test).}
+On each universe component with crossings, the
+selected sectors have a single checkerboard color if and only if
+the over and under encounters alternate along every strand in
+that component, including the cyclic return.
+
+\paragraph{Proof.}
+At one crossing the two incoming ports are adjacent. The two
+selected sectors either coincide or are opposite. They therefore
+have the same color, giving a well-defined bit $a(v)$ at the
+crossing.
+
+Follow a strand from an incoming encounter at $v$ to its next
+incoming encounter at $u$. At the passage through $v$ the color
+on the left changes once. It stays fixed along the intervening
+edge. Switching the choice of side changes color once more.
+Thus $a(v)=a(u)$ exactly when the two encounters have different
+overpass status. Equality on all edges is equivalent to constancy
+on each connected universe component. \hfill$\square$
+
+Equivalently, write $\ell$ for the incoming left color and $b$
+for the underpass indicator. The selected bit is $\ell+b$ modulo
+two. A nonalternating transition is exactly an edge across which
+the selected bit changes. Reversing the side rule complements
+every selected bit. A color class may contain many faces, so this
+test alone does not select an exterior face.
+
+\paragraph{What disappears at a smoothing?}
+A compatible choice leaves no collision. An incompatible choice
+leaves two. Both choices leave two joints. Recording their common
+crossing of origin turns a former intersection into an association
+between two places on the surviving strands. The rewiring lemma
+shows why the distinction between \emph{which} joints were born
+and \emph{where} they occur matters. The former survives this
+replacement of the diagram. The latter can recover its wiring.
+

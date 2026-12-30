@@ -1,0 +1,53 @@
+\section{Collision Alternation and Boundary Imbalance}
+\label{sec:notes-collision-imbalance}
+
+Choose a traversal of a strand in a partially or
+completely resolved oriented diagram.
+
+Between consecutive collision joints, the traversal
+either agrees or disagrees with the inherited orientation.
+
+At a black collision, agreement changes to disagreement.
+At a white collision, disagreement changes to agreement.
+
+Consequently, black and white collisions alternate along
+every strand.
+
+Let $b(C)$ and $w(C)$ denote the numbers of generated
+black and white collision joints on a strand $C$.
+
+For a closed strand,
+\[
+    b(C)=w(C).
+\]
+
+For an open strand, let $s(C)$ and $t(C)$ denote the
+numbers of boundary endpoints which are respectively
+sources and sinks, using the convention that a source
+points into the tangle.
+
+Then
+\[
+    \boxed{
+    b(C)-w(C)=\frac{s(C)-t(C)}2.
+    }
+\]
+
+In particular,
+\[
+\begin{array}{c|c}
+    \text{Boundary configuration} & b(C)-w(C)\\
+    \hline
+    \text{Two sources} & 1\\
+    \text{One source and one sink} & 0\\
+    \text{Two sinks} & -1
+\end{array}
+\]
+
+Thus the imbalance of collision colours is determined
+by the boundary data, while the total number of
+collisions need not be.
+
+These statements concern generated collision joints.
+Arbitrary inherited collision words require separate
+validity conditions.
