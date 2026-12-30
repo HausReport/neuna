@@ -1,0 +1,79 @@
+% --------------------------------------------------
+% Research note: B.6.5 - What the linear two-strand model forces; whole unit.
+% Source: book/appendices/notes/whale-11.tex lines 199-256.
+% Destination: State Sums and Classical Invariants / The Loop Value.
+% Destination anchor: sec:state-sums-and-classical-invariants-the-loop-value.
+% Reason: Derives loop factors in the explicitly forgetful linear two-strand model.
+% Dependencies: The stated coefficients, circle factor, resolution convention and explicit forgetting
+% operation. Earlier definitions and qualifications remain at book/appendices/notes/whale-11.tex lines
+% 1-199. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex,
+% book/shadow/chapters/requirements-for-link-invariants/r2-and-smoothing.tex,
+% book/shadow/chapters/state-sums-and-classical-invariants/the-jones-polynomial.tex,
+% book/shadow/chapters/the-link-as-a-tree/checkerboard-smoothings.tex,
+% book/shadow/chapters/the-link-as-a-tree/joint-state-distributions.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Khovanov/Jones resolution digits are not fixed-port letters; grading supplies no
+% differential; loop equality uses loss of open-arc decorations.
+% --------------------------------------------------
+
+\subsection{What the linear two-strand model forces}
+
+Work over a commutative ring with identity in the free module on
+$I,E$. Suppose a ghost contributes a scalar $G_+$ or $G_-$
+according to crossing sign. After extracting those factors,
+forget collisions on the open arcs. Allow the small circle to
+contribute $\delta_h$ when collided and $\delta_o$ when directed.
+Assume these scalars are independent of the surrounding tangle.
+
+\paragraph{Proposition.}
+In this model the parallel and antiparallel R2 equations together
+are equivalent to
+\[
+       \boxed{G_+G_-=1,\qquad
+             \delta_h=\delta_o=-(G_++G_-).}
+\]
+
+\paragraph{Proof.}
+The crossings have opposite signs. The four rows of the table
+give the following two expansions:
+\[
+\begin{aligned}
+ F_{\parallel}&=I+(G_++G_-+G_+G_-\delta_h)E,\\
+ F_{\rm anti}&=G_+G_- I+(G_++G_-+\delta_o)E .
+\end{aligned}
+\]
+Equating the coefficient of $I$ in the second line to one
+gives $G_+G_-=1$. Equating the two coefficients of $E$ to
+zero now gives the other assertions. Substitution proves the
+converse. \hfill$\square$
+
+Thus every solution in this model is obtained by choosing a unit
+$u$ and taking $G_+=u$, $G_-=u^{-1}$ and
+$\delta_h=\delta_o=-u-u^{-1}$. No division by a loop value is
+required. The Jones choice is $u=-q$.
+
+The same equations explain the curl calculation. With a common
+loop factor $\delta$, a curl of sign $\varepsilon$ contributes
+$\delta+G_\varepsilon=-G_{-\varepsilon}$ before writhe
+normalization. At the Jones choice this is $q^{-\varepsilon}$,
+which cancels the change in $q^w$.
+
+The equality of the two loop factors concerns the residual value
+after the ghost weights have been extracted. The proof needs
+independent boundary pairings and the loss of open-arc decorations.
+If those decorations are retained, the three terms collected as
+multiples of $E$ can represent different objects. That is the
+precise step to reconsider in a decorated R2 calculation.
+
+\paragraph{Reading notes.}
+For the cube, grading shifts and normalization see D.~Bar-Natan,
+\emph{On Khovanov's categorification of the Jones polynomial},
+sections 2--3, arXiv:math/0201043. For the circle labeling see
+J.~Rasmussen, \emph{Khovanov homology and the slice genus},
+section 2, immediately after Theorem~2.2, arXiv:math/0402131.
+The signed ghost formulation and the two-loop comparison above
+are deductions in the notation of this chapter.
+
+
+% End research-note excerpt: book/appendices/notes/whale-11.tex lines 199-256.

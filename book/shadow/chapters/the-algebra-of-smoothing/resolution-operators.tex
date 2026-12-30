@@ -1,0 +1,31 @@
+% --------------------------------------------------
+% Research note: A.21.3 - How much mediality do we need?; resolution definitions.
+% Source: book/appendices/notes/whale.tex lines 105-116.
+% Destination: The Algebra of Smoothing / Resolution Operators.
+% Destination anchor: sec:the-algebra-of-smoothing-resolution-operators.
+% Reason: Defines resolution operators on evaluation functions.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale.tex lines 1-105. Earlier principal blocks from this note:
+% book/shadow/chapters/framing-writhe-and-normalization/rotation-number-and-whitney-degree.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Sign-based and curl-branch arguments need the stated frame convention; finite-list
+% orbit theorem is not a legal-complete-order converse.
+% --------------------------------------------------
+
+\subsection{How much mediality do we need?}
+
+Let $I$ index the crossings and let $S=\{A,B\}^I$. A history-independent
+primitive evaluation assigns a value $p(s)\in X$ to each complete
+state. For a binary operation $\star$ on $X$ define
+\[
+ (R_i h)(s)=h(s[i\gets A])\star h(s[i\gets B]),
+ \qquad h:S\longrightarrow X.
+\]
+A product $R_{i_1}\cdots R_{i_k}$ means composition, with $i_1$
+at the root. Resolving all coordinates leaves a constant function.
+
+
+% End research-note excerpt: book/appendices/notes/whale.tex lines 105-116.

@@ -1,0 +1,39 @@
+% --------------------------------------------------
+% Research note: A.26.4 - A circle as a cyclic list of joints; opening.
+% Source: book/appendices/notes/whale-6.tex lines 163-180.
+% Destination: Decorated States and Reconstruction / Cyclic Joint Lists.
+% Destination anchor: sec:decorated-states-and-reconstruction-cyclic-joint-lists.
+% Reason: Defines a complete ordered joint word rather than a collision word alone.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-6.tex lines 1-163. Earlier principal blocks from this note:
+% book/shadow/chapters/gauss-codes-and-diagram-representations/exterior-faces-and-plane-diagrams.tex,
+% book/shadow/chapters/tangles-traces-and-locality/open-and-closed-strand-components.tex,
+% book/shadow/chapters/tangles-traces-and-locality/tangle-traces.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-smoothing-tree.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Boundary index order differs from printed clockwise labels; physical collision
+% colors survive traversal reversal. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\subsection{A circle as a cyclic list of joints}
+
+On a generated free circle let $\pi$ denote the current local
+pairing. Starting at $d_0$, record
+\[
+           J_i=(d_i,e_i),\qquad e_i=\pi(d_i),\qquad
+           d_{i+1}=\alpha(e_i).
+\]
+The list wraps from its last pair to its first. This traversal
+uses no arrow test and records compatible joints as well as black
+and white ones. Original dart-free circles require separate records.
+
+The function \texttt{freeCircleJointVisits} takes a dart and
+evidence that its component is a generated free circle. It returns
+the visits in traversal order. Choosing the first enumerated dart
+makes the output reproducible without making the word canonical
+under relabelling.
+
+
+% End research-note excerpt: book/appendices/notes/whale-6.tex lines 163-180.

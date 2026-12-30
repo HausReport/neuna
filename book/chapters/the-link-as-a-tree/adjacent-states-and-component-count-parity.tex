@@ -1,254 +1,268 @@
 \section{Adjacent States and Component-Count Parity}
 \label{sec:adjacent-states-and-component-parity}
 
-\begin{definition}
-The Hamming distance between two complete smoothing
-states $\sigma$ and $\rho$ of a universe $U$ is
-\[
-    d_H(\sigma,\rho)
-    =
-    |\{v\in V : \sigma(v)\neq\rho(v)\}|.
-\]
+What happens to the circles of a complete trace if we change
+our mind about a single smoothing?
 
-Two complete smoothing states are adjacent if
+We can compare the two states by leaving the vertex where they differ
+until last. The two complete traces then appear as siblings
+in the same smoothing tree.
+
+\subsection{Switching one smoothing}
+
+\begin{definition}
+Let $\sigma$ and $\rho$ be complete smoothing states of
+a universe $U$ with vertex set $V$. Their \emph{Hamming distance} is
 \[
-    d_H(\sigma,\rho)=1.
+d_H(\sigma,\rho)
+=\bigl|\{v\in V:\sigma(v)\ne\rho(v)\}\bigr|.
 \]
+The states are \emph{adjacent} if $d_H(\sigma,\rho)=1$.
 \end{definition}
+
+We call the change from one state to an adjacent state a
+\emph{switch}. A switch replaces one smoothing by the other.
+Both endpoints of a switch are leaves.
 
 \begin{theorem}
 \label{thm:adjacent-state-component-count}
-Let $\sigma$ and $\rho$ be adjacent complete
-smoothing states of a plane universe.
-
-Then their component counts differ by exactly one:
+Let $\sigma$ and $\rho$ be adjacent complete smoothing states
+of a plane universe. A switch from $\sigma$ to $\rho$ either
+merges two circles into one or splits one circle into two.
+In particular,
 \[
-    \boxed{|c(\sigma)-c(\rho)|=1}.
+\boxed{|c(\sigma)-c(\rho)|=1}.
 \]
 \end{theorem}
 
 \begin{proof}
-Since $\sigma$ and $\rho$ are adjacent, there exists
-precisely one vertex $v$ at which their local
-smoothing assignments differ.
+Let $v$ be the unique vertex at which the two states differ.
+Perform all their common smoothings, leaving $v$ unsmoothed.
+Choose a small disk about $v$ whose boundary meets the trace
+in the four ports of $v$.
 
-Perform all smoothings prescribed by the two states
-except the smoothing at $v$. The resulting trace
-has precisely one unsmoothed vertex.
+Outside the disk the four ports are joined in pairs by two
+disjoint arcs. Any remaining circles miss the disk entirely.
 
-Choose a sufficiently small disk surrounding $v$,
-whose boundary intersects the trace in four points
-corresponding to the four ports of $v$.
+After compactifying the plane, the complement of the open
+disk is a closed disk. By the Jordan curve theorem, disjoint
+arcs in this disk cannot join alternating boundary points.
+The exterior pairing must therefore be $s_L$ or $s_U$.
 
-Outside the disk, the four ports are connected in
-pairs by two disjoint arcs. Any additional components
-are disjoint from these arcs.
-
-By planarity and the Jordan curve theorem, the
-pairing of the four ports determined by these arcs
-cannot be the opposite-port pairing. Indeed, after
-compactifying the plane, the complement of the
-interior of the disk is itself a disk, in which
-disjoint arcs cannot join alternating boundary
-points.
-
-Consequently, the exterior pairing must be one of
-the two local smoothings, $s_L$ or $s_U$.
-
-If the smoothing at $v$ agrees with the exterior
-pairing, each of the two exterior arcs is closed
-independently, producing two components.
-
-If the smoothing at $v$ differs from the exterior
-pairing, the two exterior arcs are joined into
-a single component.
-
-All other components are identical for the two
-states.
-
-It follows that
-\[
-    |c(\sigma)-c(\rho)|=1.
-\]
+The smoothing that agrees with the exterior pairing closes
+each arc separately. The other smoothing joins the two arcs
+into one circle. All circles disjoint from the disk persist
+unchanged.
 \end{proof}
 
+\begin{corollary}
+Adjacent complete smoothing states of a plane universe have
+component counts of opposite parity.
+\end{corollary}
+
 \begin{remark}
-The planar input for the subsequent Hamming-distance parity
-arguments is precisely the exclusion of the opposite exterior
-pairing in this proof. Once adjacent states change the component
-count by one, those arguments take place on the state hypercube.
-On a surface of positive genus the opposite exterior pairing can
-occur; then both local smoothings can give the same component
-count. Such a failure obstructs a plane realization of the given
-rotation data, but is not a numerical measure of genus and need
-not occur at every crossing of a positive-genus map.
+Here is where planarity enters the parity argument. On a
+surface of positive genus the exterior arcs may join opposite
+ports. In that case either smoothing joins the two arcs into
+one circle.
+
+An adjacent pair with equal component counts therefore
+obstructs a plane realization of the given rotation data.
+Such a pair need not occur at every crossing of a map of
+positive genus, and its occurrence does not specify the genus.
 \end{remark}
 
-\begin{corollary}
-Adjacent complete smoothing states of a plane
-universe have component counts of opposite parity.
+\subsection{A pair of collisions at one vertex}
+
+Suppose now that the original universe is oriented.
+Write $b_v$ and $w_v$ for the black hole and the white hole
+created by the incompatible smoothing at $v$.
+
+\begin{corollary}[A local exchange]
+\label{cor:local-collision-exchange}
+Suppose the two joints at $v$ lie on distinct collision-free
+circles. Switching at $v$ merges them into a circle whose only
+collisions are $b_v$ and $w_v$.
+
+Conversely, if a circle has precisely the two collisions
+$b_v$ and $w_v$, switching at $v$ splits it into two
+coherently directed circles.
 \end{corollary}
+
+\begin{proof}
+In the first case the two joints belong to different circles,
+so the switch merges them by
+Theorem~\ref{thm:adjacent-state-component-count}.
+Both old joints were compatible. Their replacements are
+$b_v$ and $w_v$, and the exterior arcs carry no collisions.
+
+Conversely, $b_v$ and $w_v$ account for both joints at $v$.
+Since they lie on the same circle, the switch splits it.
+The new joints are compatible, and neither exterior arc
+contains any further collision.
+\end{proof}
+
+Suppressing the unchanged circles and recording the origins
+of the two collisions, we may write this exchange as
+\[
+O[0]\,O[0]\quad\longleftrightarrow\quad O_{b_vw_v}.
+\]
+
+Why keep the subscripts? Consider the trefoil of the preceding
+section. At $ABB$ the single circle carries $b_0$ and $w_0$.
+Switching at vertex $0$ gives the two Seifert circles of $BBB$.
+
+At $AAB$ the two circles carry, respectively,
+\[
+\{b_0,w_1\}\qquad\text{and}\qquad\{b_1,w_0\}.
+\]
+Each circle still has annotation $O[2]$. Yet switching at
+either vertex $0$ or vertex $1$ merges the two circles.
+Neither circle carries both collisions from one vertex.
+
+\subsection{Paths between complete states}
+
+Let $k=d_H(\sigma,\rho)$. Switching once at each of the $k$
+vertices where the states differ gives a path of length $k$
+from $\sigma$ to $\rho$. Every path must switch at each of
+these vertices at least once. Thus $k$ is the length of a
+shortest path.
 
 \begin{theorem}
 \label{thm:component-count-hamming-bound}
-For any two complete smoothing states $\sigma$
-and $\rho$ of a plane universe,
+For any two complete smoothing states $\sigma$ and $\rho$
+of a plane universe,
 \[
-    |c(\sigma)-c(\rho)|
-    \leq d_H(\sigma,\rho).
+|c(\sigma)-c(\rho)|\leq d_H(\sigma,\rho).
 \]
 \end{theorem}
 
 \begin{proof}
-Let $k=d_H(\sigma,\rho)$.
-
-There exists a sequence of complete smoothing
-states
-\[
-    \sigma=\sigma_0,\sigma_1,\ldots,\sigma_k=\rho
-\]
-such that consecutive states are adjacent.
-
+Choose a shortest path of length $k$ and write its successive
+states as $\sigma_0,\ldots,\sigma_k$, with $\sigma_0=\sigma$
+and $\sigma_k=\rho$.
 By Theorem~\ref{thm:adjacent-state-component-count},
 \[
-    |c(\sigma_{j+1})-c(\sigma_j)|=1
-\]
-for every $0\leq j<k$.
-
-By the triangle inequality,
-\[
-\begin{aligned}
-    |c(\sigma)-c(\rho)|
-    &\leq
-    \sum_{j=0}^{k-1}
-    |c(\sigma_{j+1})-c(\sigma_j)|\\
-    &=k\\
-    &=d_H(\sigma,\rho).
-\end{aligned}
+|c(\rho)-c(\sigma)|
+\leq\sum_{j=0}^{k-1}|c(\sigma_{j+1})-c(\sigma_j)|
+=k.
 \]
 \end{proof}
 
 \begin{remark}
 The component-count function
-\[
-    c:\{s_L,s_U\}^{V}\longrightarrow\mathbb{N}
-\]
-is therefore $1$-Lipschitz with respect to the
-Hamming metric on the space of complete smoothing
-states.
+$c:\{s_L,s_U\}^{V}\longrightarrow\mathbb N$
+is therefore $1$-Lipschitz with respect to the Hamming metric.
 \end{remark}
 
 \begin{theorem}
 \label{thm:component-count-hamming-parity}
-For any two complete smoothing states $\sigma$
-and $\rho$ of a plane universe,
+For any two complete smoothing states $\sigma$ and $\rho$
+of a plane universe,
 \[
-    c(\sigma)-c(\rho)
-    \equiv d_H(\sigma,\rho)\pmod{2}.
+c(\sigma)-c(\rho)\equiv d_H(\sigma,\rho)\pmod{2}.
 \]
 \end{theorem}
 
 \begin{proof}
-Let $k=d_H(\sigma,\rho)$, and choose a sequence
-of adjacent states
-\[
-    \sigma=\sigma_0,\sigma_1,\ldots,\sigma_k=\rho.
-\]
-
-By Theorem~\ref{thm:adjacent-state-component-count},
-each transition changes the component count by
-either $+1$ or $-1$.
-
-Both changes are congruent to $1$ modulo $2$.
-
-Since there are precisely $k$ transitions, we obtain
-\[
-    c(\sigma)-c(\rho)\equiv k\pmod{2}.
-\]
-
-Substituting $k=d_H(\sigma,\rho)$ gives the
-desired result.
+Each switch along a shortest path changes the component
+count by $+1$ or $-1$. Both changes are congruent to $1$
+modulo $2$. Summing over the $d_H(\sigma,\rho)$ switches
+gives the result.
 \end{proof}
+
+\begin{corollary}[Counting splits and merges]
+\label{cor:shortest-path-splits-merges}
+Every shortest path from $\sigma$ to $\rho$ has the same
+number $S$ of splits and the same number $M$ of merges.
+Writing $k=d_H(\sigma,\rho)$, we have
+\[
+\boxed{
+S=\frac{k+c(\rho)-c(\sigma)}{2},
+\qquad
+M=\frac{k-c(\rho)+c(\sigma)}{2}.
+}
+\]
+\end{corollary}
+
+\begin{proof}
+Each switch is either a split or a merge, so
+\[
+S+M=k,\qquad S-M=c(\rho)-c(\sigma).
+\]
+Solving gives the stated formulas.
+\end{proof}
+
+\subsubsection{From $BBB$ to $AAA$ in the trefoil}
+
+In the port numbering of our trefoil example, $BBB$ is the
+Seifert state with two circles and $AAA$ has three circles.
+The two states differ at all three vertices. Hence
+\[
+S=\frac{3+3-2}{2}=2,\qquad M=\frac{3-3+2}{2}=1.
+\]
+For example, the numbers beneath the states in the path
+\[
+\underset{2}{BBB}\longrightarrow
+\underset{1}{ABB}\longrightarrow
+\underset{2}{AAB}\longrightarrow
+\underset{3}{AAA}
+\]
+show one merge followed by two splits.
+
+In this example even the order of the merge and the splits
+is forced. The trefoil table shows that every state with one
+$A$ has one circle and every state with two $A$'s has two
+circles. Thus all six shortest paths have the same sequence
+of counts, $2,1,2,3$.
+
+\subsection{The distribution of component counts}
 
 \begin{theorem}
 \label{thm:component-count-parity-distribution}
 Let $U$ be a plane universe with $n>0$ vertices.
-
-Exactly $2^{n-1}$ complete smoothing states have
-even component counts, and exactly $2^{n-1}$ have
-odd component counts.
+Exactly $2^{n-1}$ complete smoothing states have even
+component counts, and exactly $2^{n-1}$ have odd
+component counts.
 \end{theorem}
 
 \begin{proof}
-Fix any vertex $v$ of $U$.
+Fix a vertex $v$ of $U$. Switching at $v$ is a fixed-point-free
+involution on the set of complete smoothing states. It partitions
+the $2^n$ states into $2^{n-1}$ pairs.
 
-Pair each complete smoothing state $\sigma$ with
-the state obtained by changing only its smoothing
-assignment at $v$.
-
-This correspondence is a fixed-point-free
-involution on the set of complete smoothing states,
-partitioning the $2^n$ states into $2^{n-1}$ pairs.
-
-By Theorem~\ref{thm:adjacent-state-component-count},
-the two states in each pair have component counts
-of opposite parity.
-
-Hence exactly one state in each pair has an even
-component count, and the other has an odd component
-count.
+By Theorem~\ref{thm:adjacent-state-component-count}, each pair
+contains one state of each parity.
 \end{proof}
 
 \begin{theorem}
 \label{thm:component-count-intermediate-values}
 Let
 \[
-    c_{\min}=\min_\sigma c(\sigma),
-    \qquad
-    c_{\max}=\max_\sigma c(\sigma),
+c_{\min}=\min_\sigma c(\sigma),
+\qquad
+c_{\max}=\max_\sigma c(\sigma),
 \]
-where the extrema are taken over all complete
-smoothing states of a plane universe.
+where the extrema are taken over all complete smoothing states
+of a plane universe.
 
-For every integer $m$ satisfying
-\[
-    c_{\min}\leq m\leq c_{\max},
-\]
-there exists a complete smoothing state $\sigma$
-such that
-\[
-    c(\sigma)=m.
-\]
+For every integer $m$ satisfying $c_{\min}\leq m\leq c_{\max}$,
+there exists a complete smoothing state $\sigma$ such that
+$c(\sigma)=m$.
 \end{theorem}
 
 \begin{proof}
-Choose complete smoothing states $\sigma_{\min}$
-and $\sigma_{\max}$ attaining the minimum and
-maximum component counts, respectively.
-
-Since the state hypercube is connected, there
-exists a sequence of adjacent states joining
-$\sigma_{\min}$ to $\sigma_{\max}$.
-
-By Theorem~\ref{thm:adjacent-state-component-count},
-the component count changes by exactly one at
-each step along this sequence.
-
-Consequently, the sequence must attain every
-integer between $c_{\min}$ and $c_{\max}$.
+Choose states attaining the minimum and maximum counts and
+join them by a path of adjacent states. By
+Theorem~\ref{thm:adjacent-state-component-count}, the count
+changes by exactly one at each step. It must therefore attain
+every integer between the two extrema.
 \end{proof}
 
 \begin{remark}
-The set of attainable component counts of complete
-traces is therefore an interval of integers:
+The attainable component counts form an interval of integers:
 \[
-    \{c(\sigma):\sigma\in\{s_L,s_U\}^{V}\}
-    =
-    \{c_{\min},c_{\min}+1,\ldots,c_{\max}\}.
+\{c(\sigma):\sigma\in\{s_L,s_U\}^{V}\}
+=\{c_{\min},c_{\min}+1,\ldots,c_{\max}\}.
 \]
-
-In particular, the component-count distribution
-cannot contain gaps between its minimum and maximum
-attained values.
 \end{remark}
-

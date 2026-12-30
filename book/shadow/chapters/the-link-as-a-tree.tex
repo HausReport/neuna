@@ -1,0 +1,116 @@
+\subsection{Fixed instructions, arrows and bracket resolutions}
+\label{subsec:local-smoothing-conventions}
+
+Unqualified $A$ and $B$ name the fixed instructions of the trace
+implementation, not the suffixes of its geometric constructors:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+instruction & Lean pairing & port pairs & earlier notation \\
+\midrule
+$A$ & \texttt{adjacentB} & $(0,3),(1,2)$ & $s_U$ \\
+$B$ & \texttt{adjacentA} & $(0,1),(2,3)$ & $s_L$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The definitions are \texttt{TraceSmoothing.a} and
+\texttt{TraceSmoothing.b}. Neither reads an overpass bit or a crossing sign.
+In the picture frame
+$(n_0,n_1,s_1,s_0)=(0,1,2,3)$, $A$ is the through pairing $I$
+and $B$ the cup--cap pairing $E$. The printing order
+$n_0,n_1,s_0,s_1$ is not cyclic port order.
+
+Write $P$ for the orientation-compatible choice and $R$ for the
+incompatible choice, which creates two collisions. Put $h=1$ when
+$\varepsilon_v(0)=\varepsilon_v(1)$, and $h=0$ otherwise.
+Let $e=+1$ when ports $0,2$ are over and $e=-1$ when ports $1,3$
+are over. The sign convention is the determinant of the ordered
+over- and under-strand directions. The complete local correspondence is:
+\begin{center}
+\begin{tabular}{@{}cccllll@{}}
+\toprule
+$e$ & $h$ & crossing sign & $A$ & $B$ & $A_{\mathrm G}$ & $B_{\mathrm G}$ \\
+\midrule
+$+1$ & $0$ & $+$ & $R$ & $P$ & $B$ & $A$ \\
+$+1$ & $1$ & $-$ & $P$ & $R$ & $B$ & $A$ \\
+$-1$ & $0$ & $-$ & $R$ & $P$ & $A$ & $B$ \\
+$-1$ & $1$ & $+$ & $P$ & $R$ & $A$ & $B$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\operatorname{sgn}(v)=e(1-2h)$. Compatibility depends on
+the arrows and fixed pairing; sign also depends on which passage is over.
+Gauss-code import chooses the incoming overport as port zero, so its
+sources have $e=+1$: fixed $A$ is compatible at a negative crossing,
+and fixed $B$ at a positive one.
+
+The explicitly different symbols $A_{\mathrm G},B_{\mathrm G}$ denote
+the overpass-relative bracket resolutions used by the legacy signed
+Gauss-code smoother. At an overport $p$, $A_{\mathrm G}$ pairs $p$
+with $p+1$, and $B_{\mathrm G}$ pairs it with $p-1$; the other
+pair is forced. Equivalently, $A_{\mathrm G}=P$ at a positive
+crossing and $A_{\mathrm G}=R$ at a negative one. The legacy
+\texttt{preservesTraversal} test implements this sign-dependent choice.
+This local dictionary does not identify its recursively reoriented,
+crossing-deleting outputs with source-retaining decorated traces.
+
+With bracket variable $z$ (usually printed $A$ in bracket formulas),
+the weights are $z$ on $A_{\mathrm G}$ and $z^{-1}$ on
+$B_{\mathrm G}$. In fixed trace order they are
+\[
+ \begin{array}{c|cc}
+ & A&B\\ \hline
+ e=+1&z^{-1}&z\\
+ e=-1&z&z^{-1}
+ \end{array}
+ \qquad \delta=-z^2-z^{-2}.
+\]
+The reduced nonempty closed state has circle factor $\delta^{c-1}$;
+an open matching has factor $\delta^q$ for its $q$ closed circles.
+Assigning $z,z^{-1}$ indiscriminately to the fixed children is therefore
+not the legacy bracket convention. Its positive curl factor remains
+$-z^3$, and its writhe normalization remains $(-z^3)^{-w}$.
+
+For an even-over source with no inherited collisions, fixed extreme-leaf
+counts obey $q_A=2N_+$ and $q_B=2N_-$; hence
+\[
+ N=\frac{q_A+q_B}{2},\qquad w=\frac{q_A-q_B}{2}.
+\]
+The sign is reversed for the explicitly labelled legacy extremes
+$q_{A_{\mathrm G}},q_{B_{\mathrm G}}$. If the over assignment varies
+by crossing, unweighted extreme totals alone do not recover writhe:
+switching an overpass changes sign without changing either fixed pairing
+or its collisions. One must retain the over assignment as well.
+
+\paragraph{Changing frames is not switching crossings.}
+Under a cyclic reindexing $p'=p+k$, an odd $k$ exchanges fixed $A,B$
+and the overpass parity; an even $k$ preserves both. The physical
+crossing sign and compatibility are unchanged. A planar reflection
+with labels $p'=-p$ exchanges fixed $A,B$ and reverses sign, whereas
+the reflection $p'=1-p$ preserves the fixed names and exchanges
+overpass parity. Thus a claim about reflected addresses must state
+its port-frame convention. Switching only over/under in an unchanged
+frame preserves fixed $A,B$ and $P/R$, reverses crossing sign, and
+exchanges $A_{\mathrm G},B_{\mathrm G}$. Restoring an even-over
+frame after that switch requires an odd shift, exchanging the fixed
+names too. These are different comparisons, not one global exchange
+applicable to every representation.
+
+Checkerboard channels are another naming system. With sector $(0,1)$
+black, fixed $A=s_U$ opens the black channel and fixed $B=s_L$
+the white channel, as in \cref{sec:checkerboard-smoothings}.
+Changing that reference colouring or the port-zero parity changes
+this dictionary; it does not change the two physical pairings.
+
+
+
+\begin{remark}
+The names lower and upper refer to the chosen port numbering,
+not to intrinsic features of a crossing. A cyclic shift by
+one interchanges them, while a shift by two preserves them.
+Orientation-compatible and orientation-incompatible name the
+two choices intrinsically once the strand orientations are fixed.
+We use $\sigma$ for a smoothing state in this chapter; when
+comparing with the Lean \texttt{Map4} convention, its rotation
+permutation (also named $\sigma$ there) will be written $r$ here.
+\end{remark}

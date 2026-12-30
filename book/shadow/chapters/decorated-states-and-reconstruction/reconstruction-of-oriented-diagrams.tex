@@ -1,0 +1,495 @@
+% --------------------------------------------------
+% Research note: A.28.1 - Equality of oriented diagrams; whole unit.
+% Source: book/appendices/notes/whale-8.tex lines 17-56.
+% Destination: Decorated States and Reconstruction / Reconstruction of Oriented Diagrams.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-oriented-diagrams.
+% Reason: Reconstructs oriented data, Gauss words, a port-free record or an original face.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-8.tex lines 1-17. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/detached-leaves.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Only encoder-image records are certified; keep incoming starts, ordered inherited
+% circles and the copied exterior representative. Check fixed-port versus overpass-relative addressing
+% before using the equations. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\subsection{Equality of oriented diagrams}
+
+Fix the crossing count $n$ and the labelled dart set
+$\mathcal D_n=\{0,\ldots,n-1\}\times\mathbb Z/4\mathbb Z$.
+In the representation used here an oriented diagram has four
+pieces of data
+\[
+                         D=(U,\iota,\mathcal I,\xi).
+\]
+Here $U$ is the four-valent map, $\iota$ assigns incoming bits
+to its darts, $\mathcal I$ is the ordered list of original
+dart-free circles with their decorations, and $\xi$ is the
+optional exterior dart. The cyclic port frame is fixed. In
+particular the overpass occupies ports $0$ and $2$.
+
+A proof that $\iota$ consistently orients $U$ accompanies the
+record. Once the four data fields agree, the proofs of consistency
+cannot distinguish two records. This is the Lean
+extensionality lemma \texttt{orientedDiagram\_eq\_of\_fields}.
+
+\paragraph{Theorem (reconstruction with a source trace).}
+Let $T$ be a complete trace of $D$. On each generated circle
+choose a starting dart that is incoming in $D$. Reconstruct
+the map from successive joints and reconstruct the arrows by
+propagating the incoming bit. Retain $\mathcal I$ and $\xi$.
+The resulting oriented diagram equals $D$.
+
+\paragraph{Proof.}
+Edge recovery gives the original map. The
+incoming-start theorem gives the original arrow function.
+Substitute these equalities into the orientation condition.
+What remains is the given consistency of $D$. The last two
+fields agree by construction. Equality of the four fields
+finishes the proof. \hfill$\square$
+
+This is \texttt{recoveredOrientedDiagram\_eq\_original}. The
+proof distinguishes two kinds of preservation. The wiring and
+arrows have been calculated. The inherited circles and exterior
+representative have been copied.
+
+
+% End research-note excerpt: book/appendices/notes/whale-8.tex lines 17-56.
+% --------------------------------------------------
+% Research note: A.28.3 - Removing the dependency on the trace; whole unit.
+% Source: book/appendices/notes/whale-8.tex lines 95-157.
+% Destination: Decorated States and Reconstruction / Reconstruction of Oriented Diagrams.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-oriented-diagrams.
+% Reason: Reconstructs oriented data, Gauss words, a port-free record or an original face.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-8.tex lines 1-95. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/detached-leaves.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Only encoder-image records are certified; keep incoming starts, ordered inherited
+% circles and the copied exterior representative. Retain the source-specific generated/inherited and
+% component conventions.
+% --------------------------------------------------
+
+\subsection{Removing the dependency on the trace}
+
+For a nonempty word $W=((a_i,b_i,h_i))_{i=0}^{r-1}$ put
+\[
+ E(W)=\{\{b_i,a_{i+1\bmod r}\}:0\le i<r\}.
+\]
+Let $c_i$ be one if $h_i$ is present and zero otherwise. Compute
+in $\mathbb F_2$ with
+\[
+ x_0=1,\qquad y_i=x_i+1+c_i,\qquad x_{i+1}=x_i+c_i.
+\]
+Define $A(W)$ to contain the assignments $(a_i,x_i)$ and
+$(b_i,y_i)$ for all $i$. Empty words contribute empty sets.
+Both calculations use only the word. Put
+\[
+ E_L=\bigcup_{W\in\mathcal W} E(W),\qquad
+ A_L=\bigcup_{W\in\mathcal W} A(W).
+\]
+For a valid record the other endpoint of the edge containing $d$
+is its edge partner. The incoming bit at $d$ is one precisely when
+$(d,1)\in A_L$.
+
+\paragraph{Lemma (detaching commutes with union).}
+Let $W_C$ be the word selected on generated circle $C$ by the
+encoder. For every finite-set-valued function $f$ on words,
+\[
+ \bigcup_{W\in\operatorname{supp}(\mathcal W)} f(W)
+                      =\bigcup_C f(W_C).
+\]
+
+\paragraph{Proof.}
+Membership on the left means that some word in the detached
+collection supplies the element. Such a word is $W_C$ for some
+circle $C$, which proves membership on the right. Conversely
+each $W_C$ occurs in the collection. \hfill$\square$
+
+The Lean lemma \texttt{detach\_biUnion} expresses exactly this
+change of indexing. Duplicate words would make no difference
+to a union. The same argument would be invalid for a sum after
+discarding multiplicities.
+
+% The afternoon commit ends at detach_biUnion. The following results
+% are deductions in prose, not additional claims of Lean verification.
+\paragraph{Corollary (detached reconstruction).}
+On records produced by detaching complete traces, $E_L$ and $A_L$
+recover the original edge and arrow functions without access to
+the source.
+
+\paragraph{Proof.}
+Apply the lemma first to $E$. Forgetting the hole marks in a
+decorated word gives the same ordered dart pairs used in the map
+reconstruction theorem. The union therefore consists of exactly
+the original edges. Apply the lemma again to $A$. Each chosen
+start is incoming, so the arrow reconstruction theorem identifies
+the second union with the graph of $\iota$. Read the remaining
+two fields directly from $L$. \hfill$\square$
+
+This proof concerns the image of the encoder. The bare record type
+also admits malformed inputs. For example, with $n>0$ an empty
+generated multiset contains no edge partner for any dart. A
+function that returns a default value on such input has not
+thereby certified a four-valent map.
+
+
+% End research-note excerpt: book/appendices/notes/whale-8.tex lines 95-157.
+% --------------------------------------------------
+% Research note: B.11.3 - One local bit in place of port numbers; whole unit.
+% Source: book/appendices/notes/whale-16.tex lines 72-165.
+% Destination: Decorated States and Reconstruction / Reconstruction of Oriented Diagrams.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-oriented-diagrams.
+% Reason: Reconstructs oriented data, Gauss words, a port-free record or an original face.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-16.tex lines 1-72. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/requirements-for-link-invariants/analysis-of-r1.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Port-free sufficiency assumes directed readings, segment arrows, signs and a
+% middle-passage bit; it is not minimality or arbitrary-word realizability. Check fixed-port versus
+% overpass-relative addressing before using the equations. Retain the source-specific
+% generated/inherited and component conventions.
+% Suggested subsection within this destination: Port-free sufficient encodings.
+% --------------------------------------------------
+
+\subsection{One local bit in place of port numbers}
+
+% Deduction for this book. The direction of each cyclic word is part of the data.
+Work on an oriented sphere. A complete state of a classical
+diagram is a collection of disjoint embedded circles.
+Checkerboard-color its regions by $0,1$. Choose either of the
+two global colorings. Read each circle with color zero on the
+left. This reading direction is independent of the inherited
+strand arrows. It works even on a circle carrying collisions.
+
+In the disk of a vanished crossing $v$, the two smoothing arcs
+bound a common middle passage. Record its color
+$\eta_v\in\{0,1\}$. The passage is on the left of both readings
+if $\eta_v=0$ and on the right of both if $\eta_v=1$.
+
+\paragraph{Proposition (a port-free sufficient encoding).}
+For a connected crossing-bearing classical diagram, the following
+data from any complete state determine the oriented spherical
+diagram and the smoothing choices up to oriented map isomorphism:
+\begin{enumerate}
+\item the directed cyclic words of joint names read with zero
+on the left, considered up to cyclic shift and permutation of
+the circles,
+\item the inherited arrow on each segment between consecutive
+occurrences, recorded relative to the reading,
+\item the original crossing sign and the middle-passage bit
+$\eta_v$ for each pair of occurrences.
+\end{enumerate}
+The names may be renamed by one simultaneous bijection.
+
+\paragraph{Proof.}
+Give each occurrence $z$ two formal ends $z^-$ and $z^+$,
+meaning entry and exit in the chosen reading. The original
+edge after $z$ joins $z^+$ to $\sigma(z)^-$. This accounts
+for every original edge, including the gap closing each word.
+
+Consider the two occurrences $x,y$ of $v$. For readability put
+\[
+               (a,b)=(x^-,x^+),\qquad(c,d)=(y^-,y^+).
+\]
+The counterclockwise order on the boundary of the crossing disk
+is, up to cyclic shift,
+\[
+ \begin{array}{c|c|c}
+ \eta_v & \text{Middle passage}&\text{Counterclockwise order}\\ \hline
+ 0&\text{left of both arcs}&(a,b,c,d)\\
+ 1&\text{right of both arcs}&(b,a,d,c).
+ \end{array}
+\]
+To see the first row, straighten the two smoothing arcs to the
+bottom and top sides of a rectangle. With the middle on the left
+the bottom runs rightward and the top leftward. Starting at the
+bottom left and walking counterclockwise gives the displayed
+order. Reversing both readings gives the other row. Interchanging
+the names $x,y$ rotates either list by two places.
+
+Opposite positions restore the original passages. In both rows
+these are $\{a,c\}$ and $\{b,d\}$. The segment arrows tell us
+which way each passage runs. Exactly one choice of overpass gives
+the stored crossing sign, since interchanging the two passages
+reverses that sign. The original smoothing pairs remain
+$\{a,b\}$ and $\{c,d\}$. We have recovered the edge pairing,
+the vertex rotations, the oriented passages, the overpasses
+and the state. \hfill$\square$
+
+\paragraph{What the bit buys.}
+The two candidate rotations are inverses. Under the common
+reading convention even their opposite pairings agree. Thus the
+directed words already recover the abstract strand connections.
+The extra bit chooses the local rotation. Global interchange of
+the checkerboard colors reverses all the words and complements
+every $\eta_v$. The reconstruction is unchanged.
+
+The reading directions are part of the record. A cyclic word here
+is taken modulo shifts, not independent reversal. Segment arrows
+must travel with the segments. These qualifications matter to the
+bit count. We have proved sufficiency for valid records, without
+claiming minimality or realizability of arbitrary words.
+
+\paragraph{What placement can supply.}
+If the embedded state and paired sites are retained, a pair on
+two distinct circles has at most one common incident region.
+Indeed two different edges of the region tree share at most one
+vertex. For a valid pair the middle passage supplies such a
+region, so its color determines $\eta_v$. When the sites lie
+on the same circle, both sides are incident to that circle.
+The same argument no longer selects a side. An embedded surgery
+arc between the two sites records the choice directly.
+
+For a disconnected source the recovered rotation systems do
+not specify relative placement. A marked exterior, any original
+dart-free circles and the placement required by the intended
+notion of equality must be retained separately.
+
+
+% End research-note excerpt: book/appendices/notes/whale-16.tex lines 72-165.
+% --------------------------------------------------
+% Research note: B.13 - From any leaf back to the Gauss code; whole unit.
+% Source: book/appendices/notes/whale-18.tex lines 1-14.
+% Original labels: sec:leaf-to-gauss.
+% Destination: Decorated States and Reconstruction / Reconstruction of Oriented Diagrams.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-oriented-diagrams.
+% Reason: Reconstructs oriented data, Gauss words, a port-free record or an original face.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Different arrow-anchoring encodings have different exceptional leaves; Gauss
+% equivalence is weaker than literal labelled equality.
+% --------------------------------------------------
+
+% Book fragment. Requires amsmath and amssymb.
+\section{From any leaf back to the Gauss code}
+\label{sec:leaf-to-gauss}
+
+When a circle comes free, what should we transfer to it?
+The joints. The darts already live in the joints.
+
+This answer suggests a test. Give a reader the completed circles,
+take away the diagram and ask for the original signed Gauss code.
+The reader must sometimes turn a collection of several circles
+back into one knot and sometimes turn one circle back into several
+link components. The number of words to print is itself part of
+the answer.
+
+
+% End research-note excerpt: book/appendices/notes/whale-18.tex lines 1-14.
+% --------------------------------------------------
+% Research note: B.13.4 - The decoder; whole unit.
+% Source: book/appendices/notes/whale-18.tex lines 128-175.
+% Destination: Decorated States and Reconstruction / Reconstruction of Oriented Diagrams.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-oriented-diagrams.
+% Reason: Reconstructs oriented data, Gauss words, a port-free record or an original face.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-18.tex lines 1-128. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/counting-joints-and-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/directed-traversal-cycles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/generated-and-inherited-circles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-orientation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Different arrow-anchoring encodings have different exceptional leaves; Gauss
+% equivalence is weaker than literal labelled equality. Check fixed-port versus overpass-relative
+% addressing before using the equations. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\subsection{The decoder}
+
+Assume that the input consists of valid complete joint words,
+with every original dart occurring exactly once, and that the
+overpass at each crossing is known. In the fixed imported frame
+the overpass occupies ports $0,2$. For other frames retain the
+overpass assignment explicitly.
+
+\begin{enumerate}
+\item For every cyclic gap install both entries of the edge
+table, $\alpha(b_i)=a_{i+1}$ and $\alpha(a_{i+1})=b_i$.
+Include the final gap back to the first joint.
+\item Recover the incoming function $\iota$ by the lemma. At each
+crossing recover its sign from the two incoming passages and the
+overpass, using the chosen oriented crossing convention.
+\item Form $I=\{d:\iota(d)=1\}$. Choose any unvisited $d\in I$.
+Write its crossing name, over or under status, and crossing sign.
+Advance to $\alpha(\delta(d))$ and continue until the starting
+dart returns.
+\item Repeat with an unvisited incoming dart until $I$ is
+exhausted. Append one empty encounter word per original dart-free
+circle, retaining its decorations separately if required.
+\end{enumerate}
+
+\paragraph{Theorem (Gauss recovery).}
+For any complete smoothing choice $s$ of an oriented classical
+link diagram $D$, the preceding procedure applied to the
+detached record $E_s(D)$ returns the original signed Gauss
+words, up to cyclic starts, component order and consistent
+renaming of crossings.
+
+\paragraph{Proof.}
+The gaps are precisely the original edges, each read once.
+The lemma supplies the original arrows. Both $\delta$ and
+$\alpha$ change the incoming bit, so their composite permutes
+$I$. At an incoming dart it follows the original passage to its
+outgoing dart and then the original edge to the next encounter.
+Thus its cycles on $I$ are exactly the oriented dart-bearing
+link components. Restriction to $I$ avoids printing the reverse
+traversal as a second component. Each crossing supplies two
+incoming darts, one over and one under. The words therefore
+contain $2n$ encounters in total. The last step restores
+components with no encounters. \hfill$\square$
+
+With indexed dart tables the algorithm takes linear time and
+space in the number of darts and inherited circles. It visits
+one leaf. It need never construct the rest of the smoothing tree.
+
+
+% End research-note excerpt: book/appendices/notes/whale-18.tex lines 128-175.
+% --------------------------------------------------
+% Research note: B.13.5 - A three-circle reading of a one-component knot; whole unit.
+% Source: book/appendices/notes/whale-18.tex lines 176-211.
+% Destination: Decorated States and Reconstruction / Reconstruction of Oriented Diagrams.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-oriented-diagrams.
+% Reason: Reconstructs oriented data, Gauss words, a port-free record or an original face.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-18.tex lines 1-176. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/counting-joints-and-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/directed-traversal-cycles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/generated-and-inherited-circles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-orientation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Different arrow-anchoring encodings have different exceptional leaves; Gauss
+% equivalence is weaker than literal labelled equality. Retain the source-specific generated/inherited
+% and component conventions.
+% --------------------------------------------------
+
+\subsection{A three-circle reading of a one-component knot}
+
+Write $vp$ for port $p$ at zero-based crossing $v$. For the
+right trefoil the $AAA$ state can be read as follows, with
+$\bullet$ a sink and $\circ$ a source:
+\[
+\begin{aligned}
+ W_1&=((00,03)_\bullet,(22,21)_\circ),\\
+ W_2&=((01,02)_\circ,(13,10)_\bullet),\\
+ W_3&=((11,12)_\circ,(23,20)_\bullet).
+\end{aligned}
+\]
+For example the first word gives the edges $\{03,22\}$ and
+$\{21,00\}$. The other two give $\{02,13\}$, $\{10,01\}$,
+$\{12,23\}$ and $\{20,11\}$. Return to opposite ports.
+The incoming cycle starting at $00$ is
+\[
+              00,\ 13,\ 20,\ 03,\ 10,\ 23 .
+\]
+Writing crossing names from one rather than zero now gives
+\[
+             \mathtt{O1{+}\ U2{+}\ O3{+}\ U1{+}\ O2{+}\ U3{+}} .
+\]
+The three state words have become one Gauss word. At the other
+extreme the $BBB$ state has two collision-free words. Reading
+both in their inherited directions gives the same incoming
+cycle without consulting a single hole.
+
+\paragraph{Comparison with a published state code.}
+Suppressing ports and hole marks in the three displayed words
+gives $[(1,3),(1,2),(2,3)]$. Bahena, Kindred and Parsley obtain
+$[(1,2),(1,3),(3,2)]$ in Example 3.1. Swapping the first two
+circles and rotating the last word identifies the records at
+this level. The calculation above uses additional information
+to run in the reverse direction.
+
+
+% End research-note excerpt: book/appendices/notes/whale-18.tex lines 176-211.
+% --------------------------------------------------
+% Research note: B.13.7 - Recovering plane rotation; Related readings..
+% Source: book/appendices/notes/whale-18.tex lines 267-277.
+% Destination: Decorated States and Reconstruction / Reconstruction of Oriented Diagrams.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-oriented-diagrams.
+% Reason: Reconstructs oriented data, Gauss words, a port-free record or an original face.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-18.tex lines 1-267. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/counting-joints-and-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/directed-traversal-cycles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/generated-and-inherited-circles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-orientation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/rotation-number-and-whitney-degree.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Different arrow-anchoring encodings have different exceptional leaves; Gauss
+% equivalence is weaker than literal labelled equality.
+% --------------------------------------------------
+
+\paragraph{Related readings.}
+D.~P.~Ilyutko, \emph{Framed 4-Valent Graphs: Euler Tours, Gauss
+Circuits and Rotating Circuits}, arXiv:0911.5504, treats recovery
+of a Gauss circuit from an Euler tour when such a circuit exists.
+The closest case here is a one-circle state of a knot.
+I.~Bahena, T.~Kindred and J.~Parsley, \emph{Crosscap numbers of
+alternating links via state codes}, arXiv:2512.09887, give the
+trefoil comparison above. M.~Mastin, \emph{Links and Planar
+Diagram Codes}, arXiv:1309.3288, discusses reconstruction on a
+surface from another combinatorial input, a planar diagram code.
+
+
+% End research-note excerpt: book/appendices/notes/whale-18.tex lines 267-277.
+% --------------------------------------------------
+% Research note: B.15.3 - Would the other leaves help?; Recovering the exact face..
+% Source: book/appendices/notes/whale-20.tex lines 135-159.
+% Also from: B.16.3 - book/appendices/notes/whale-20.tex lines 305-329 (identical passage).
+% Destination: Decorated States and Reconstruction / Reconstruction of Oriented Diagrams.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-oriented-diagrams.
+% Reason: Reconstructs oriented data, Gauss words, a port-free record or an original face.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-20.tex lines 1-135. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/an-inventory-of-retained-information.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/writhe-and-rotation-equivariance.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Keep original placed faces, quotient fibres and identified circles separate; exact
+% exterior recovery uses more than a rotation sum. Retain the source-specific generated/inherited and
+% component conventions.
+% --------------------------------------------------
+
+\paragraph{Recovering the exact face.}
+For a connected crossing-bearing plane universe, checkerboard the
+original faces. In one state join the black sectors at every crossing.
+In its complementary state join the white sectors everywhere. Denote
+the two region quotients by $\pi_B$ and $\pi_W$.
+
+\paragraph{Proposition.}
+The map $f\mapsto(\pi_B(f),\pi_W(f))$ is injective.
+
+\paragraph{Proof.}
+The first quotient identifies only black faces, leaving every white
+face in a singleton class. The second leaves every black face in a
+singleton class. At least one of the two classes containing $f$ is
+therefore $\{f\}$. Their intersection is exactly $\{f\}$.
+\hfill$\square$
+
+To use this test, retain the exterior region in each of these two
+states and the quotient maps. Equivalently, given their spherical
+placements, mark the exterior side of every circle in the two states,
+including collided circles. A reference walk suffices to name the
+two sides. The tree argument recovers each root. This extra observation
+works precisely where inherited arrows alone give us no coherent
+direction. For direct reconstruction, a single original exterior
+dart remains a convenient way to specify the face.
+
+
+% End research-note excerpt: book/appendices/notes/whale-20.tex lines 135-159.

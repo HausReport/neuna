@@ -1,0 +1,73 @@
+% --------------------------------------------------
+% Research note: A.26.4 - A circle as a cyclic list of joints; Changing the reader..
+% Source: book/appendices/notes/whale-6.tex lines 181-194.
+% Destination: Decorated States and Reconstruction / Rotation and Reversal of Traversal.
+% Destination anchor: sec:decorated-states-and-reconstruction-rotation-and-reversal-of-traversal.
+% Reason: Tracks rotation and reversal of the reader without reversing source arrows.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-6.tex lines 1-181. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/cyclic-joint-lists.tex,
+% book/shadow/chapters/gauss-codes-and-diagram-representations/exterior-faces-and-plane-diagrams.tex,
+% book/shadow/chapters/tangles-traces-and-locality/open-and-closed-strand-components.tex,
+% book/shadow/chapters/tangles-traces-and-locality/tangle-traces.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-smoothing-tree.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Boundary index order differs from printed clockwise labels; physical collision
+% colors survive traversal reversal.
+% --------------------------------------------------
+
+\paragraph{Changing the reader.}
+The step $P=\alpha\pi$ satisfies
+\[
+                     \pi P\pi=P^{-1}
+\]
+because both factors are involutions. Starting farther along the
+same walk cyclically shifts the pairs. Reading the other way
+reverses their order \emph{and} interchanges entry and exit in every
+pair, up to a cyclic shift. Indeed the reversed visit enters at
+$e_i$, exits at $d_i$ and next enters at $\alpha(d_i)=e_{i-1}$.
+This is the equivalence to use when neither basepoint nor reading
+direction is part of the data. Reversing the source arrows is a
+different operation.
+
+
+% End research-note excerpt: book/appendices/notes/whale-6.tex lines 181-194.
+% --------------------------------------------------
+% Research note: A.27.2 - Why the reader's choices disappear; whole unit.
+% Source: book/appendices/notes/whale-7.tex lines 58-77.
+% Destination: Decorated States and Reconstruction / Rotation and Reversal of Traversal.
+% Destination anchor: sec:decorated-states-and-reconstruction-rotation-and-reversal-of-traversal.
+% Reason: Tracks rotation and reversal of the reader without reversing source arrows.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-7.tex lines 1-58. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/recovering-original-edges.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Literal labelled map recovery and incoming-start decoding have separate hypotheses;
+% the initial-bit deduction is marked beyond the cited Lean work.
+% --------------------------------------------------
+
+\subsection{Why the reader's choices disappear}
+
+Write $R$ for left rotation by one place and $S$ for swapping
+the two entries of every pair. Reading a joint word backwards
+gives $J^*=S(\operatorname{rev}J)$. Directly from the indices,
+\[
+ E(R^kJ)=R^kE(J),\qquad
+ E(J^*)=S\bigl(R(\operatorname{rev}E(J))\bigr).
+\]
+The extra rotation in the second formula is easy to miss. The
+first reversed joint leaves at $a_{r-1}$, so the first reversed
+edge goes to $b_{r-2}$, with indices taken modulo $r$.
+
+Replace each ordered edge by its unordered pair of darts and
+retain multiplicities. The resulting multiset is unchanged by
+either operation. Summing the multisets over all circles removes
+the choice of circle order as well. Keeping multiplicities at
+this stage lets us ask whether we have accidentally read an edge
+twice.
+
+
+% End research-note excerpt: book/appendices/notes/whale-7.tex lines 58-77.

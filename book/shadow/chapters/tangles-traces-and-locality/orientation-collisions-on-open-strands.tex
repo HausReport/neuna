@@ -1,0 +1,117 @@
+% --------------------------------------------------
+% Research note: A.4 - Collision Alternation and Boundary Imbalance; For an open strand, let $s(C)$
+% and $t(C)$ denote the.
+% Source: book/appendices/notes/collision-alternation.tex lines 24-53.
+% Destination: Tangles, Traces and Locality / Orientation Collisions on Open Strands.
+% Destination anchor: sec:tangles-traces-and-locality-orientation-collisions-on-open-strands.
+% Reason: Derives the open-strand boundary imbalance or its parity consequence.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at
+% book/appendices/notes/collision-alternation.tex lines 1-24. Earlier principal blocks from this note:
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Retain the source-specific generated/inherited and component conventions.
+% --------------------------------------------------
+
+For an open strand, let $s(C)$ and $t(C)$ denote the
+numbers of boundary endpoints which are respectively
+sources and sinks, using the convention that a source
+points into the tangle.
+
+Then
+\[
+    \boxed{
+    b(C)-w(C)=\frac{s(C)-t(C)}2.
+    }
+\]
+
+In particular,
+\[
+\begin{array}{c|c}
+    \text{Boundary configuration} & b(C)-w(C)\\
+    \hline
+    \text{Two sources} & 1\\
+    \text{One source and one sink} & 0\\
+    \text{Two sinks} & -1
+\end{array}
+\]
+
+Thus the imbalance of collision colours is determined
+by the boundary data, while the total number of
+collisions need not be.
+
+These statements concern generated collision joints.
+Arbitrary inherited collision words require separate
+validity conditions.
+
+% End research-note excerpt: book/appendices/notes/collision-alternation.tex lines 24-53.
+% --------------------------------------------------
+% Research note: B.5.1 - An insertion proof of balance; For a linear word $x_1,\ldots,x_r$ with signs
+% valued in.
+% Source: book/appendices/notes/whale-10.tex lines 43-53.
+% Destination: Tangles, Traces and Locality / Orientation Collisions on Open Strands.
+% Destination anchor: sec:tangles-traces-and-locality-orientation-collisions-on-open-strands.
+% Reason: Derives the open-strand boundary imbalance or its parity consequence.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-10.tex lines
+% 1-43. Earlier principal blocks from this note:
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Use the Seifert multigraph, not a Tait or ghost graph; diagram Seifert genus is not
+% minimum knot genus.
+% --------------------------------------------------
+
+For a linear word $x_1,\ldots,x_r$ with signs valued in
+$\{1,-1\}$ the same accounting gives
+\[
+           \#\text{sinks}-\#\text{sources}
+              =\sum_{j=1}^{r-1}\frac{x_j-x_{j+1}}2
+              =\frac{x_1-x_r}2.
+\]
+Thus an open strand has an odd collision count precisely when
+its first and last signs differ. Closing the word adds the term
+that makes the sum telescope to zero.
+
+
+% End research-note excerpt: book/appendices/notes/whale-10.tex lines 43-53.
+% --------------------------------------------------
+% Research note: B.10.2 - The boundary term in collision balance; whole unit.
+% Source: book/appendices/notes/whale-15.tex lines 46-67.
+% Destination: Tangles, Traces and Locality / Orientation Collisions on Open Strands.
+% Destination anchor: sec:tangles-traces-and-locality-orientation-collisions-on-open-strands.
+% Reason: Derives the open-strand boundary imbalance or its parity consequence.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-15.tex lines
+% 1-46. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/boundary-matchings.tex,
+% book/shadow/chapters/tangles-traces-and-locality/exterior-contexts.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Exterior tests range over realizable decorated contexts; twist propagation needs an
+% additional homomorphism law.
+% --------------------------------------------------
+
+\subsection{The boundary term in collision balance}
+
+For one strand let $i,o$ count boundary arrows entering and
+leaving the disk, and let $B,W$ count black sinks and white
+sources. Then
+\[
+                         \boxed{2(B-W)=i-o.}
+\]
+To prove this, regard each sink, source and endpoint as a
+vertex of the directed segments. Sum indegree minus outdegree
+over the vertices. Every segment contributes once with each
+sign. Sinks contribute $2$, sources $-2$, entering ends $-1$
+and leaving ends $1$. Ordinary through visits contribute zero.
+
+An arc with two entering ends therefore needs one more sink
+than source. An arc with two leaving ends needs one more source
+than sink. With one of each, the counts agree. These conditions
+apply separately to each arc. Matching two disks reverses the
+boundary roles, so their boundary terms cancel on each resulting
+closed component. This gives a quick necessary test on proposed
+decorated exteriors.
+
+
+% End research-note excerpt: book/appendices/notes/whale-15.tex lines 46-67.

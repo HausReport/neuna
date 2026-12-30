@@ -1,0 +1,31 @@
+% Research note A.26.2.
+% Superseded by the collision distribution theorem
+% and generating function in VI.4.
+
+Starting at an unresolved oriented diagram, let $N_d(k)$ count
+nodes at depth $d$ with $2k$ generated collisions. One child
+inherits the parent's count and the other adds two. Thus
+\[
+ N_{d+1}(k)=N_d(k)+N_d(k-1),\qquad N_0(k)=[k=0],
+\]
+with zero entries outside the range. Equivalently,
+\[
+       \sum_{\operatorname{depth}(t)=d}z^{c_{\rm gen}(t)}
+          =(1+z^2)^d,\qquad N_d(k)=\binom dk .
+\]
+The induction even permits the next crossing to depend on the
+path, provided each node resolves a fresh crossing and retains both
+children through the depth being counted.
+
+For each of the four trees above the expected rows are
+\[
+\begin{array}{c|l}
+ d&\text{Generated collisions across the row}\\ \hline
+ 0 &[0]\\
+ 1 &[0,2]\\
+ 2 &[0,2,2,4]\\
+ 3 &[0,2,2,2,4,4,4,6].
+\end{array}
+\]
+This multiset has one entry per \emph{node}. The distribution
+within a trace has one entry per \emph{strand}.

@@ -1,0 +1,50 @@
+% --------------------------------------------------
+% Research note: A.5 - Commutativity and Chirality; whole unit.
+% Source: book/appendices/notes/commute.tex lines 1-35.
+% Original labels: sec:notes-commutativity-chirality.
+% Destination: Requirements for Link Invariants / Reflection, Orientation and Crossing Switches.
+% Destination anchor: sec:reflection-and-crossing-switches.
+% Reason: Preserves the hypotheses of a conditional chirality obstruction.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here.
+% --------------------------------------------------
+
+\section{Commutativity and Chirality}
+\label{sec:notes-commutativity-chirality}
+
+Suppose that an evaluation is defined by uniform recursion
+through a binary operation $\star$.
+
+Suppose further that the smoothing trees of a diagram $D$
+and its mirror $\overline D$ correspond by exchanging the
+two children at every internal node, with corresponding
+leaves receiving equal primitive evaluations.
+
+If $\star$ is commutative, then
+\[
+    F(\mathcal T(D))
+    =
+    F(\mathcal T(\overline D)).
+\]
+
+The proof is an immediate induction on tree height.
+
+In particular, an evaluation satisfying these hypotheses
+cannot distinguish the two trefoils.
+
+Neither associativity nor an identity element is required.
+
+This observation illustrates a general question:
+
+\begin{quote}
+Which algebraic identities preclude particular forms of
+distinguishing power?
+\end{quote}
+
+The conclusion need not hold when primitive decorations
+themselves distinguish mirror-related leaves, or when the
+recursive operation depends on additional crossing data.
+
+% End research-note excerpt: book/appendices/notes/commute.tex lines 1-35.

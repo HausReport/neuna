@@ -1,0 +1,28 @@
+% Research note A.22.2.
+% Original placement representation proposal.
+% Retain for comparison with the PlanarPlacement
+% implementation and eventual realization theorem.
+
+\paragraph{A proposed representation of plane placement.}
+Keep the planar rotation system of each component and assign every
+local face to a global region. Form the bipartite multigraph with
+component vertices and region vertices, one edge per local face
+joining its owner to its assigned region. Require a tree and mark
+one region as exterior. Retain edge multiplicities when testing the
+tree condition. Two parallel edges would already form a cycle.
+
+Here is why an actual plane diagram has this form. A component
+with $n_i>0$ crossings has $2n_i$ edges and $n_i+2$ local faces.
+The same face count holds for an isolated circle with $n_i=0$.
+For the global Euler count insert one auxiliary vertex and one edge
+on each isolated circle. Thus
+\[
+ L=\sum_i(n_i+2)=n+2k,\qquad
+ R=1+k-(n+q)+(2n+q)=n+k+1.
+\]
+The incidence graph is connected. A generic path between points
+in two regions passes through a sequence of regions and intervening
+components, and every component has an incidence. Its $k+R$
+vertices and $L=k+R-1$ edges therefore form a tree. This proves
+necessity. A full classification would also require a realization
+argument and a precise equivalence of placements.

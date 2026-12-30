@@ -1,343 +1,445 @@
 \section{Checkerboard Smoothings}
 \label{sec:checkerboard-smoothings}
 
-Every plane universe admits a checkerboard coloring by
-\cref{thm:plane-even-degree-checkerboard}, since its vertices
-have degree four. Crossing-free circles may be marked with
-auxiliary degree-two vertices for the same argument. Fix one
-such coloring for $U$; the choice of which color is black
-remains part of our convention.
+At a crossing we have been following the strands. What
+happens if we follow the spaces between them instead?
 
-At every vertex, the four incident sectors alternate
-in color. Consequently, opposite sectors have the
-same color, while adjacent sectors have different
-colors.
+Fix a checkerboard coloring of a plane universe $U$. Throughout
+this section a face is a global complementary region. Adjacent
+faces have different colors, and we are free to interchange
+black and white.
+
+To see why such a coloring exists, mark each original free
+circle with an auxiliary vertex of degree two. All vertex
+degrees are now even, so the edges decompose into simple
+cycles, allowing loops and pairs of parallel edges. Color a
+point of the complement by the parity of the number of these
+cycles enclosing it. Crossing an edge away from its endpoints
+changes exactly one contribution. This also works for nested
+or disconnected components. Removing the auxiliary marks
+leaves the coloring unchanged.
+
+\subsection{Naming the channel}
 
 \begin{theorem}
 \label{thm:smoothing-joins-like-colored-faces}
-Every local smoothing of a checkerboard-colored
-plane universe opens a channel between two opposite
-sectors of the same color.
-
-Precisely one of the two local smoothings opens a
-black channel, and the other opens a white channel.
+Every local smoothing opens a channel between two opposite
+sectors of the same color. Precisely one smoothing opens a
+black channel and the other opens a white channel.
 \end{theorem}
 
 \begin{proof}
-The four sectors incident to a crossing alternate
-in color.
-
-Each local smoothing connects one pair of opposite
-sectors through the neighborhood previously
-occupied by the crossing, while keeping the other
-pair locally separated.
-
-Since the two pairs of opposite sectors have
-different colors, one local smoothing connects
-the black sectors and the other connects the
-white sectors.
+The four sectors alternate in color. Each smoothing connects
+one opposite pair through the crossing disk and keeps the
+other pair locally separated. The two smoothings connect
+different pairs.
 \end{proof}
 
 \begin{definition}
-A black smoothing is the local smoothing that
-opens a channel connecting the two opposite black
-sectors at a vertex.
-
-A white smoothing is the local smoothing that
-opens a channel connecting the two opposite white
-sectors at a vertex.
+A \emph{black smoothing} opens a channel between the black
+sectors. A \emph{white smoothing} opens a channel between the
+white sectors.
 \end{definition}
 
-\begin{remark}
-The opposite sectors connected by a smoothing need
-not belong to distinct faces.
-
-A smoothing may open a channel connecting a face
-to itself.
-\end{remark}
+Opposite sectors may already belong to the same face. In
+that case the channel connects a face to itself.
 
 \begin{theorem}
 \label{thm:checkerboard-coloring-inherited}
-Every trace of a checkerboard-colored plane universe
-inherits a checkerboard coloring of its faces.
+Every trace of a checkerboard-colored plane universe inherits
+a checkerboard coloring of its faces.
 \end{theorem}
 
 \begin{proof}
-The original universe possesses a checkerboard
-coloring by the even-degree plane-graph theorem.
-
-By Theorem~\ref{thm:smoothing-joins-like-colored-faces},
-a local smoothing connects sectors having the same
-color.
-
-If these sectors belong to distinct faces, the
-resulting face inherits their common color.
-If they belong to the same face, its color remains
-unchanged.
-
-All other faces retain their original colors.
-
-The arcs introduced by the smoothing separate
-regions of opposite colors, and all original
-edges continue to separate regions of opposite
-colors.
-
-Consequently, the resulting trace possesses an
-inherited checkerboard coloring.
-
-The result follows by induction on the number
-of smoothings performed.
+Keep the exterior of the disk fixed. By
+Theorem~\ref{thm:smoothing-joins-like-colored-faces}, the two
+sectors joined by the new channel agree in color, so we can
+extend that color across the channel. The other two sectors
+retain the opposite color. Each new arc therefore separates
+opposite colors. Repeat at each crossing to be smoothed.
 \end{proof}
 
 \begin{corollary}
-Every node of the smoothing tree of a plane universe
-inherits a checkerboard coloring from the coloring
-of the root.
+The root coloring extends to every node of the smoothing tree.
 \end{corollary}
 
 \begin{remark}
-At a given vertex, black and white smoothing correspond
-to lower and upper smoothing in some order.
+Choose port zero at each crossing so that the clockwise
+sector $(0,1)$ is black. This fixes the numbering up to a
+half-turn. The lower smoothing follows the boundaries of
+the black sectors, leaving a passage between the white ones.
+Thus in this frame
+\[
+\begin{array}{c|c|c|c}
+\text{Instruction}&\text{Pairing}&\text{Sectors cut off}
+ &\text{Channel}\\ \hline
+A=s_U&(0\,3)(1\,2)&\text{white}&\text{black}\\
+B=s_L&(0\,1)(2\,3)&\text{black}&\text{white}
+\end{array}
+\]
+Naming a smoothing by the sectors it cuts off would reverse
+the names. We use the channel color throughout the discussion
+of Tait graphs.
 
-This correspondence depends on the local port
-numbering and the checkerboard coloring. If desired, choose
-port $0$ so that the clockwise sector $(0,1)$ is black.
-This fixes the numbering up to a shift by two at each vertex.
-Then $s_L=(0\;1)(2\;3)$ traces and separates the black sectors,
-so it is the \emph{white-channel} smoothing in this chapter;
-$s_U$ is uniformly the black-channel smoothing. Boundary-color
-naming reverses these names. We retain channel-color naming
-throughout the Tait deletion--contraction discussion.
-
-Reversing the checkerboard coloring exchanges the
-names black and white, but does not alter the
-underlying local smoothings.
+With the ports fixed, exchanging the colors reverses the
+dictionary. With the colors fixed, an odd cyclic shift of the
+ports also reverses it. Neither operation changes the two
+physical pairings.
 \end{remark}
-
 
 \subsection{Face Mergers and Component Splittings}
 \label{subsec:face-mergers-and-component-splittings}
 
 \begin{theorem}
 \label{thm:face-merger-or-self-connection}
-A local smoothing of a checkerboard-colored plane
-trace has precisely one of the following effects
-on its faces:
-
-\begin{enumerate}
-    \item Two distinct faces of the same color are
-          merged into a single face.
-
-    \item A face is connected to itself, and the
-          set of faces remains in bijective
-          correspondence with the original set
-          of faces.
-\end{enumerate}
+A local smoothing of a checkerboard-colored plane trace
+either merges two distinct faces of the same color or
+connects a face to itself. In the latter case the old and
+new faces are in natural bijection.
 \end{theorem}
 
 \begin{proof}
-Choose a sufficiently small disk surrounding the
-crossing at which the smoothing is performed.
+Remove the interior of a small crossing disk. The four open
+intervals between successive ports on its boundary record
+the four sectors. Before smoothing, each sector meets just
+one such interval, so the disk supplies no connection between
+different intervals.
 
-Before smoothing, the crossing divides this disk
-into four sectors. After smoothing, the disk contains
-three regions, one of which connects a pair of
-opposite sectors.
-
-The other two sectors remain locally separated.
-
-The smoothing therefore introduces precisely one
-new connection between sectors, without removing
-any existing connection outside the disk.
-
-If the connected sectors belong to distinct faces,
-those faces merge.
-
-If the sectors already belong to the same face,
-no distinct faces are merged and no new face is
-created.
-
-The two cases exhaust the possibilities.
+After smoothing there are three regions inside the disk.
+Two meet one interval apiece. The third meets two opposite
+intervals and supplies the only new connection. All connections
+outside the disk persist, and no region lies wholly inside it.
+Thus precisely two faces merge if the selected intervals
+belonged to different faces. Otherwise the faces correspond
+one to one.
 \end{proof}
 
 \begin{theorem}
 \label{thm:self-connection-component-splitting}
-A local smoothing splits a graph component if and
-only if it opens a channel connecting a face to
-itself.
+A local smoothing splits a graph component if and only if
+it opens a channel connecting a face to itself.
 \end{theorem}
 
 \begin{proof}
+Write $v$, $c$ and $f$ for the unsmoothed vertex count,
+graph component count and face count. Since $f=1+v+c$
+and $\Delta v=-1$, we have $\Delta f=\Delta c-1$.
 By Theorem~\ref{thm:face-merger-or-self-connection},
-a smoothing either merges two distinct faces or
-connects a face to itself.
-
-In the former case,
-\[
-    \Delta f=-1,
-\]
-while in the latter case,
-\[
-    \Delta f=0.
-\]
-
-By Theorem~\ref{thm:smoothing-face-count},
-\[
-    \Delta f=\Delta c-1.
-\]
-
-Consequently,
-\[
-    \Delta f=-1
-    \quad\Longleftrightarrow\quad
-    \Delta c=0,
-\]
-and
-\[
-    \Delta f=0
-    \quad\Longleftrightarrow\quad
-    \Delta c=1.
-\]
-
-Thus a graph component is split precisely when
-the smoothing connects a face to itself.
+a merger gives $\Delta f=-1$ and a self-connection gives
+$\Delta f=0$. Only the latter gives $\Delta c=1$.
 \end{proof}
 
-Let $b$ and $w$ denote the numbers of black and
-white faces, respectively. Then
-\[
-    f=b+w.
-\]
+Let $b$ and $w$ count the black and white faces, respectively,
+so $f=b+w$.
 
 \begin{corollary}
 \label{cor:colored-face-count-changes}
-The changes in the black face count, white face
-count, and graph component count under a local
-smoothing are given by
+The changes under a local smoothing are
 \[
-\begin{array}{c|rrr}
-    \text{Operation}
-        & \Delta b & \Delta w & \Delta c\\
-    \hline
-    \text{Merge distinct black faces}
-        & -1 & 0 & 0\\
-    \text{Connect a black face to itself}
-        & 0 & 0 & 1\\
-    \text{Merge distinct white faces}
-        & 0 & -1 & 0\\
-    \text{Connect a white face to itself}
-        & 0 & 0 & 1
+\begin{array}{l|rrr}
+\text{Operation}&\Delta b&\Delta w&\Delta c\\ \hline
+\text{Merge distinct black faces}&-1&0&0\\
+\text{Connect a black face to itself}&0&0&1\\
+\text{Merge distinct white faces}&0&-1&0\\
+\text{Connect a white face to itself}&0&0&1
 \end{array}
 \]
 \end{corollary}
 
 \begin{corollary}
-For a trace represented by a node at depth $k$
-in the smoothing tree,
+At a node of depth $k$, with changes measured from the root,
 \[
-    \boxed{\Delta c-\Delta b-\Delta w=k}.
+\boxed{\Delta c-\Delta b-\Delta w=k}.
 \]
 \end{corollary}
 
 \begin{proof}
-Since $f=b+w$,
-\[
-    \Delta f=\Delta b+\Delta w.
-\]
-
-By Corollary~\ref{cor:conservation-of-smoothing-changes},
-\[
-    \Delta c-\Delta f=k.
-\]
-
-Substitution yields the desired identity.
+Each row of the table contributes one to the left-hand side.
+Sum along the path from the root.
 \end{proof}
-
 
 \subsection{Component-Preserving Smoothings}
 \label{subsec:component-preserving-smoothings}
 
 \begin{theorem}
 \label{thm:existence-of-component-preserving-smoothing}
-At every unsmoothed vertex of a checkerboard-colored
-plane trace, at least one of the two local
-smoothings preserves the number of graph
-components.
+At every unsmoothed vertex of a checkerboard-colored plane
+trace, at least one local smoothing preserves the number of
+graph components.
 \end{theorem}
 
 \begin{proof}
-Suppose, to the contrary, that both local smoothings
-split a graph component.
+Suppose both choices split the component. Then by
+Theorem~\ref{thm:self-connection-component-splitting}, the
+two black sectors belong to one black face and the two white
+sectors to one white face.
 
-By Theorem~\ref{thm:self-connection-component-splitting},
-both pairs of opposite sectors must belong to the
-same respective faces.
+Outside a small crossing disk we can therefore join the two
+black intervals by a simple arc in the black face, and the
+two white intervals by a simple arc in the white face.
+Indeed, any excursion of a connecting path into the disk
+returns to the same interval and can be pushed out.
 
-Thus the two black sectors belong to a single
-black face, and the two white sectors belong to
-a single white face.
-
-Choose a sufficiently small disk surrounding the
-crossing.
-
-Outside this disk, there exists an arc in the black
-face connecting its two incident sectors, and an
-arc in the white face connecting its two incident
-sectors.
-
-The endpoints of these arcs alternate along
-the boundary of the disk.
-
-By planarity and the Jordan curve theorem, the
-two arcs must intersect.
-
-But the black and white faces are disjoint,
-which is a contradiction.
-
-Therefore, at least one pair of opposite sectors
-belongs to distinct faces, and the corresponding
-smoothing preserves the graph component count.
+On the sphere the complement of the open disk is a closed
+disk. The endpoints of the two arcs alternate on its boundary,
+so the Jordan curve theorem forces an intersection.
+The two faces are disjoint, a contradiction.
 \end{proof}
 
 \begin{corollary}
-Every non-leaf node of the smoothing tree of a
-plane universe has at least one child with the
-same graph component count as the parent.
+Every non-leaf node of the smoothing tree has a child with
+the same graph component count as the parent.
 \end{corollary}
 
 \begin{theorem}
 \label{thm:minimum-leaf-component-count}
-Let $U$ be a plane universe with $c_0$ graph
-components.
-
-Then the minimum component count among its
-complete smoothing states is precisely $c_0$:
+Let $U$ be a plane universe with $c_0$ graph components.
+Then
 \[
-    \boxed{\min_\sigma c(\sigma)=c_0}.
+\boxed{\min_\sigma c(\sigma)=c_0}.
 \]
 \end{theorem}
 
 \begin{proof}
-Graph component counts cannot decrease under
-smoothing. Consequently,
-\[
-    c(\sigma)\geq c_0
-\]
-for every complete smoothing state $\sigma$.
-
-By
-Theorem~\ref{thm:existence-of-component-preserving-smoothing},
-at every non-leaf node we may choose a child that
-preserves the graph component count.
-
-Following such choices from the root to a leaf
-produces a complete smoothing state with exactly
-$c_0$ components.
-
-Hence the lower bound is attained.
+Smoothing cannot decrease the graph component count. At each
+vertex selected by the tree rule choose a component-preserving
+child, which exists by
+Theorem~\ref{thm:existence-of-component-preserving-smoothing}.
+At the resulting leaf the $c_0$ graph components are circles.
 \end{proof}
 
 \begin{corollary}
-Every connected plane universe admits a complete
-smoothing state consisting of a single circle.
+Every connected plane universe admits a complete smoothing
+state consisting of a single circle.
 \end{corollary}
+
+\begin{remark}
+The forest criterion gives another construction. For an
+oriented plane universe, choose a spanning tree in each
+component of the Seifert graph. Switching its $s-c_0$ selected
+edges from the Seifert state merges circles at every step,
+leaving $c_0$ circles. The checkerboard argument works directly
+at any node, without choosing strand orientations.
+\end{remark}
+
+\subsection{Checkerboard-relative orientation}
+\label{sec:notes-checkerboard-relative-orientation}
+
+Write the colors on the oriented sphere as $0$ and $1$.
+A directed state circle has a definite color on its left even when
+we have made no choice of exterior.
+
+\subsubsection{Following the darts}
+
+For each original dart $d$, look along its edge \emph{away}
+from the incident vertex. Let $\chi(d)$ be the color immediately
+to the left in that direction. Use this convention even if
+the inherited arrow points toward the vertex.
+
+The edge involution $\alpha$ reverses the viewing direction.
+The clockwise port rotation $r$ advances by one sector. Thus
+\[
+\chi(\alpha(d))=1-\chi(d),\qquad
+\chi(r(d))=1-\chi(d).
+\]
+A smoothing pairs adjacent ports, so for a complete state
+$\sigma$ we also have $\chi(s_\sigma(d))=1-\chi(d)$.
+
+\begin{theorem}
+The color $\chi$ is constant on each orbit of the traversal
+permutation $\pi_\sigma=s_\sigma\circ\alpha$. The reverse
+orbit has the opposite color.
+\end{theorem}
+
+\begin{proof}
+The two changes of color cancel:
+\[
+\chi(\pi_\sigma(d))=1-\chi(\alpha(d))=\chi(d).
+\]
+The involution $\alpha$ takes each orbit to its reverse
+and changes the color once.
+\end{proof}
+
+For a coherently directed circle $C$, use its arrows to
+choose the traversal and write $\lambda(C)$ for the color
+on its left. This definition applies directly to original
+free circles as well. On a circle with collisions the two
+traversals still exist, but the inherited arrows do not
+select one consistently.
+
+\subsubsection{Recovering the planar formula}
+
+Choose an exterior and color it zero. Let $d(C)$ count
+the other state circles separating $C$ from infinity.
+All circles contribute to this depth, including any with
+collisions.
+
+\begin{theorem}
+For a coherently directed state circle,
+\[
+\boxed{\lambda(C)\equiv d(C)+
+\mathbf{1}_{\{C\text{ is counterclockwise}\}}\pmod 2.}
+\]
+\end{theorem}
+
+\begin{proof}
+The outside of $C$ has color $d(C)$ modulo two, since
+each separating circle changes the color once. The inside
+has the opposite color. The left side is outside for a
+clockwise traversal and inside for a counterclockwise one.
+\end{proof}
+
+For the oriented resolution this is Rasmussen's labeling
+of the canonical Lee generators, with $0$ called $a$ and
+$1$ called $b$. See J.~Rasmussen, \emph{Khovanov homology
+and the slice genus}, arXiv:math/0402131, Section~2.
+
+There are exactly two checkerboard colorings on the sphere.
+Indeed, transport the color of one region along transverse
+paths to every other region. Each crossing of a strand
+forces a change of color. This argument includes passage
+across a free circle.
+
+With the spherical coloring fixed, moving infinity changes
+no left color. If we insist that the new exterior again
+have color zero, moving infinity across one circle exchanges
+\emph{all} labels at once. Consequently
+$\lambda(C)+\lambda(C')$ modulo two is independent of
+the chosen exterior.
+
+\begin{corollary}
+The Seifert graph is bipartite.
+\end{corollary}
+
+\begin{proof}
+Inside a compatibly smoothed crossing disk the two oriented
+arcs can be drawn parallel and pointing in the same direction.
+The channel lies to the left of one and to the right of the
+other. Their left colors are opposite. Thus the arcs belong
+to distinct Seifert circles, and every Seifert edge joins
+vertices of different labels.
+\end{proof}
+
+\subsection{Relative orientation on the sphere}
+\label{sec:notes-relative-orientation-sphere}
+
+What if we keep only two directed circles and forget all the
+others? The two circles $C_1,C_2$ cobound an annulus $A$ on
+the sphere. Each oriented circle represents a generator of
+$H_1(A;\mathbb Z)\cong\mathbb Z$.
+
+\begin{definition}
+The two circles \emph{agree} if $[C_1]=[C_2]$ in
+$H_1(A;\mathbb Z)$. They are \emph{contrary} if
+$[C_1]=-[C_2]$.
+\end{definition}
+
+Equivalently, the circles agree if one sees the other on its
+left and the other sees the first on its right. Indeed, the
+induced boundary orientations of an oriented annulus both
+keep the annulus on the same side and represent opposite
+homology classes. Reversing one orientation exchanges the two
+cases. Reversing both preserves the comparison.
+
+\begin{theorem}
+Let $h$ be the number of other state circles separating
+$C_1$ from $C_2$ on the sphere. With the coloring of the
+entire state,
+\[
+\lambda(C_1)+\lambda(C_2)\equiv
+\begin{cases}
+h+1 &\text{if the circles agree},\\
+h   &\text{if they are contrary}
+\end{cases}
+\pmod 2.
+\]
+\end{theorem}
+
+\begin{proof}
+First compare the colors immediately on the annulus side
+of each circle. An arc across the annulus changes color
+an odd number of times at each separating circle and an
+even number of times at each other circle. The two annulus-side
+colors therefore differ by $h$ modulo two.
+
+To obtain the left colors we must change exactly one of
+these colors when the circles agree. When they are contrary
+we change zero or two.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.94]
+\foreach \x/\rad in {0/.72,1.65/.72,4.55/1.23,4.55/.65,
+                     8/1.23,8/.84,8/.44}{
+  \draw[thick] (\x,0) circle (\rad);
+  \draw[thick,->,>=stealth] (\x+\rad,0) arc (0:63:\rad);
+}
+\node at (.825,-1.65) {$b,\ b$};
+\node at (4.55,-1.65) {$b,\ a$};
+\node at (8,-1.65) {$b,\ a,\ b$};
+\end{tikzpicture}
+\caption{All circles run counterclockwise. Read nested labels
+from outside inward. In the last two pictures the outermost
+and innermost circles agree. Inserting the middle circle
+changes their checkerboard comparison.}
+\label{fig:relative-circle-labels}
+\end{figure}
+
+In Figure~\ref{fig:relative-circle-labels} the side-by-side
+circles are contrary. Both see the other on the right.
+The nested circles in the middle picture agree. In the last
+picture the outermost and innermost circles still agree,
+although their labels are now equal.
+
+\subsection{An alternation test}
+
+Restore the overpass assignment of an oriented plane link
+diagram. At each encounter with a crossing, select a sector
+immediately before entering the crossing. Look to the left
+on an overpass and to the right on an underpass.
+
+\begin{theorem}
+\label{thm:checkerboard-alternation-test}
+On a graph component containing crossings, the selected
+sectors all have the same color if and only if the overpass
+and underpass encounters alternate along every strand,
+including the cyclic return.
+\end{theorem}
+
+\begin{proof}
+The two incoming ports at a crossing $v$ are adjacent.
+The two selected sectors either coincide or are opposite,
+so their common color defines a bit $a(v)$.
+
+At an incoming encounter write $\ell$ for the left color
+and $u$ for the underpass indicator. Then $a(v)=\ell+u$
+modulo two. Passing straight through $v$ changes the left
+color once. It stays fixed along the edge to the next
+encounter, say at $v'$. Hence
+\[
+a(v')-a(v)\equiv 1+u'-u\pmod 2.
+\]
+The two bits agree exactly when the overpass status changes.
+Equality along every edge is equivalent to constancy on
+each graph component.
+\end{proof}
+
+Reversing the side rule complements every selected bit.
+Neither choice singles out an exterior face, since several
+faces may have the same color.
+
+\begin{corollary}
+If $t$ graph components contain crossings, there are exactly
+$2^t$ alternating overpass assignments on the fixed labelled
+universe.
+\end{corollary}
+
+\begin{proof}
+Choose a target color independently on each such component.
+At a crossing the incoming left colors are opposite, so
+exactly one passage has the target color on its left. Make
+that passage the overpass. The theorem gives alternation.
+Conversely, an alternating assignment recovers its target
+color on each component. Free circles require no choices.
+\end{proof}

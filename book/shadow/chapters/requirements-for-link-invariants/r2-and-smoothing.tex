@@ -1,0 +1,126 @@
+% --------------------------------------------------
+% Research note: A.18 - Reidemeister Moves as Fixed-Point Equations; whole unit.
+% Source: book/appendices/notes/rmove-alg.tex lines 1-38.
+% Original labels: sec:notes-reidemeister-fixed-points.
+% Destination: Requirements for Link Invariants / R2 and Smoothing.
+% Destination anchor: sec:r2-and-smoothing.
+% Reason: States a fixed-point or decorated R2 requirement in actual branch order.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here.
+% --------------------------------------------------
+
+\section{Reidemeister Moves as Fixed-Point Equations}
+\label{sec:notes-reidemeister-fixed-points}
+
+Consider an R2 configuration whose four primitive evaluations,
+in smoothing-tree order, are
+\[
+    C,\quad D,\quad B,\quad S.
+\]
+
+Suppose that the evaluation of the corresponding crossing-free
+configuration is also $S$.
+
+Uniform recursive evaluation and R2 invariance then require
+\[
+    (C\star D)\star(B\star S)=S.
+\]
+
+Equivalently, $S$ is a fixed point of the function
+\[
+    g(x)=(C\star D)\star(B\star x).
+\]
+
+Thus Reidemeister invariance can impose fixed-point equations
+without requiring associativity, cancellation, or inverses.
+
+For a local Reidemeister move occurring within a larger diagram,
+resolution-order independence permits the exterior crossings
+to be resolved first.
+
+This suggests studying local equations in the presence of
+crossing-free exterior contexts, including their boundary
+matchings, collision decorations, and additional closed
+components.
+
+Care is required in specifying the collection of exterior
+contexts. Requiring an equation for every abstract decorated
+trace may impose stronger conditions than requiring it only
+for contexts realizable by the diagrams under consideration.
+
+% End research-note excerpt: book/appendices/notes/rmove-alg.tex lines 1-38.
+% --------------------------------------------------
+% Research note: B.6.4 - The circle created by a second move; whole unit.
+% Source: book/appendices/notes/whale-11.tex lines 155-198.
+% Destination: Requirements for Link Invariants / R2 and Smoothing.
+% Destination anchor: sec:r2-and-smoothing.
+% Reason: States a fixed-point or decorated R2 requirement in actual branch order.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-11.tex lines 1-155. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex,
+% book/shadow/chapters/state-sums-and-classical-invariants/the-jones-polynomial.tex,
+% book/shadow/chapters/the-link-as-a-tree/checkerboard-smoothings.tex,
+% book/shadow/chapters/the-link-as-a-tree/joint-state-distributions.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Khovanov/Jones resolution digits are not fixed-port letters; grading supplies no
+% differential; loop equality uses loss of open-arc decorations. Check fixed-port versus
+% overpass-relative addressing before using the equations. Retain the source-specific
+% generated/inherited and component conventions.
+% --------------------------------------------------
+
+\subsection{The circle created by a second move}
+
+Write $I$ for two through strands and $E$ for the pairing which
+joins the top endpoints to each other and the bottom endpoints
+to each other. Stacking gives
+\[
+ I\circ I=I,\qquad I\circ E=E\circ I=E,\qquad
+ E\circ E=E\sqcup O .
+\]
+The extra circle consists of the lower arc of the upper $E$ and
+the upper arc of the lower $E$. The unit here belongs to stacking.
+It imposes no unit law on the smoothing operation $\star$.
+
+Consider the two-crossing braid representing an R2 insertion.
+Read the upper choice first. Both crossings have through pairing
+compatible for parallel arrows, and both have $E$ compatible for
+antiparallel arrows. The entries in the last two columns count
+all generated collisions, including those on the open arcs.
+\[
+\begin{array}{c|c|rr}
+ \text{Choices}&\text{Underlying pairing}&
+   \text{Parallel}&\text{Antiparallel}\\ \hline
+ II&I&0&4\\
+ IE&E&2&2\\
+ EI&E&2&2\\
+ EE&E\sqcup O&4&0
+\end{array}
+\]
+In the parallel $EE$ state the small circle carries two collisions,
+one from each crossing. The other two collisions lie on the open
+arcs. In the antiparallel $EE$ state the circle is directed.
+This is why a total of four collisions must not be assigned to
+the small circle itself.
+
+In a general magma, put the four decorated values in their
+actual branch order. The local R2 equation is
+\[
+       (p_{AA}\star p_{AB})\star(p_{BA}\star p_{BB})=F(I)
+\]
+for each boundary orientation, whenever the tangle evaluation
+is defined. For a closed-diagram evaluation impose the corresponding
+equation in every admissible exterior context. The two $E$ leaves
+need not carry the same decorations.
+
+
+% End research-note excerpt: book/appendices/notes/whale-11.tex lines 155-198.
+
+% RELATED MATERIAL:
+% See book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex.
+% Research note B.12.1 - One color per original edge; original source:
+% book/appendices/notes/whale-17.tex.
+% Relevant here because: Two adjacent parallel edges alone do not certify an empty bigon with suitable
+% overpasses.

@@ -1,0 +1,33 @@
+% --------------------------------------------------
+% Research note: B.10.5 - A sufficient local test for closed invariance; A qualification for twists..
+% Source: book/appendices/notes/whale-15.tex lines 175-187.
+% Destination: Framing, Writhe and Normalization / Twist Equivariance.
+% Destination anchor: sec:framing-writhe-and-normalization-twist-equivariance.
+% Reason: Distinguishes twist propagation through recursion from normalization at the root.
+% Dependencies: The specified plane/spherical data and action; recursion compatibility is not implied
+% by a bijection of values. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-15.tex lines 1-175. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/boundary-matchings.tex,
+% book/shadow/chapters/tangles-traces-and-locality/closure.tex,
+% book/shadow/chapters/tangles-traces-and-locality/exterior-contexts.tex,
+% book/shadow/chapters/tangles-traces-and-locality/orientation-collisions-on-open-strands.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Exterior tests range over realizable decorated contexts; twist propagation needs an
+% additional homomorphism law.
+% --------------------------------------------------
+
+\paragraph{A qualification for twists.}
+Suppose instead that $P_X(V)=T(P_X(U))$ for a fixed twist $T$.
+To propagate this relation by the same induction it suffices that
+\[
+                T(a\star b)=T(a)\star T(b)
+\]
+on the sibling pairs encountered in the exterior computation.
+An invertible action on the target set alone does not give this
+law. For instance translation by one on the integers sends
+$a+b$ to $a+b+1$, while adding the translated children gives
+$a+b+2$. Normalizing a completed evaluation and transporting a
+twist through a recursion are distinct arguments.
+
+
+% End research-note excerpt: book/appendices/notes/whale-15.tex lines 175-187.

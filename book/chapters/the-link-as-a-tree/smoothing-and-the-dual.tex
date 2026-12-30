@@ -1,13 +1,11 @@
 \section{Smoothing and the Dual}
 \label{sec:smoothing-and-the-dual}
 
-We have thus far considered the effects of smoothing
-on a plane trace and on its black and white Tait
-graphs.
-
-We now consider the corresponding transformations
-of the ordinary plane dual.
-
+The Tait graphs record which faces a smoothing can join.
+The ordinary dual records which faces an edge separates.
+Can we follow a smoothing on the dual itself? And once
+every crossing has been smoothed, can we recover the
+circles without walking along the strands?
 
 \subsection{The Dual of a Trace}
 \label{subsec:dual-of-a-trace}
@@ -44,15 +42,18 @@ is the plane multigraph constructed as follows:
     \item Each crossing-free circle of $T$
           determines one edge of $T^*$ joining
           the vertices corresponding to the
-          faces separated by that circle.
+          two regions immediately incident to that circle.
 \end{enumerate}
 
-Parallel edges and loops are retained. This construction forgets
+Retain parallel edges, even when they have the same endpoints.
+In fact a dual loop cannot occur here, since the two sides of
+every reduced edge or free circle have opposite checkerboard
+colors. This construction forgets
 inherited orientations, collision joints, original dart associations,
 and crossing assignments. Its input includes geometric faces and
 nesting, not merely separate dart face orbits. To discuss dual faces
-or cyclic incidence, choose the ordinary plane dual embedding of the
-auxiliary graph; the abstract dual alone does not specify that data.
+or cyclic incidence, choose a plane dual embedding of the
+auxiliary graph described below; the abstract dual alone does not specify that data.
 For a disconnected primal, this construction need not be involutive.
 The empty trace has one face and its dual is one isolated vertex.
 \end{definition}
@@ -212,23 +213,60 @@ Apply the theorem and the dual count formulas. For $q=0$, the
 dual is the one-vertex tree.
 \end{proof}
 
-Distinguish the dual vertex corresponding to the exterior face
-as the root. Each circle corresponds to one edge. Deleting that
-edge separates the faces inside that circle from those outside
-it; orient the edge away from the root to identify its interior
-side. The unique root-to-edge path lists the enclosing circles
-in order. This gives an algorithmic representation of circle
-containment from geometric face incidences and the exterior root.
-For labeled circles retain the circle-to-edge correspondence.
+Call the dual of a complete trace its \emph{region tree}.
+The incidence tree introduced in the discussion of plane
+placement has a vertex for each region and one for each
+circle. Every circle vertex has degree two. Suppressing all
+these vertices gives exactly the region tree, since each
+circle now supplies one edge between its incident regions.
 
-Two unnested circles give a root with two children. Two nested
-circles give a root, child, and grandchild. Three concentric
-circles give a rooted path of length three. Forgetting the root
-already makes the first two examples isomorphic as abstract
-unrooted trees. The rooted tree records containment, not geometric
-coordinates, inherited orientations, or collision positions and
-labels. In particular, complete circles with different collision
-decorations may have identical rooted ordinary duals.
+Distinguish the vertex of the exterior region as the root.
+Removing the edge of a circle separates the regions inside
+it from those outside it. Its endpoint farther from the root
+is on the inside. The edges strictly preceding it on the path
+from the root give the enclosing circles in order.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=.95]
+\foreach \x in {-1,1}{\draw[thick] (\x,0) circle (.76);}
+\draw[thick] (5,0) circle (1.03);
+\draw[thick] (5,0) circle (.52);
+\foreach \x in {0,5}{
+ \draw[thick] (\x-1.1,-1.68)--(\x+1.1,-1.68);
+ \foreach \dx in {-1.1,0,1.1}
+   \fill (\x+\dx,-1.68) circle (2pt);
+}
+\draw[thick] (0,-1.68) circle (5pt);
+\draw[thick] (3.9,-1.68) circle (5pt);
+\node at (0,-2.25) {Side by side};
+\node at (5,-2.25) {Nested};
+\end{tikzpicture}
+\caption{Both duals are paths on three vertices. The ring
+marks the exterior region. Moving the root across one edge
+exchanges the inside and outside of its circle.}
+\label{fig:dual-root-nesting}
+\end{figure}
+
+Three concentric circles similarly give a path of length
+three rooted at one end. The rooted tree records containment.
+To identify individual circles, retain their correspondence
+with the edges. Coordinates, arrows and collision positions
+require further data.
+
+\subsubsection{Two graphs on one leaf}
+
+Let $\mathcal T_\sigma$ be the region tree and $H_\sigma$
+the directed ghost graph of a complete state. The same
+circles give a natural correspondence
+\[
+E(\mathcal T_\sigma)\longleftrightarrow V(H_\sigma).
+\]
+An original free circle supplies a tree edge and an isolated
+ghost vertex. A leaf vertex of the region tree represents
+a region bounded by one circle. In a trace with crossings,
+a degree-one dual vertex can instead represent a face
+bounded by a single reduced edge.
 
 \subsection{Changes in the Dual Under Smoothing}
 \label{subsec:changes-in-the-dual-under-smoothing}
@@ -264,10 +302,13 @@ By Theorem~\ref{thm:dual-graph-counts},
 Taking the change in each quantity gives the
 stated identities.
 
-Applying these identities to the five cases in
-Table~\ref{tab:primal-smoothing-changes} produces
-the corresponding classification of changes
-in the dual.
+In the five primal cases the pairs $(\Delta c,\Delta q)$
+are, in order,
+\[
+(0,0),\quad(0,1),\quad(1,0),\quad(1,1),\quad(1,2).
+\]
+Substitute $\Delta v=-1$, $\Delta e=-2$ and
+$\Delta f=\Delta c-1$ to obtain the table.
 \end{proof}
 
 \begin{table}[htbp]
@@ -357,7 +398,10 @@ the trace, of:
           dual.
 \end{enumerate}
 
-Repeated incidences are retained.
+Retain the port numbers, the interleaving of ports and
+sectors, and all repeated incidences. In particular, two
+occurrences of the same edge at a crossing remain distinct
+port incidences.
 \end{definition}
 
 For the purposes of local smoothing, the dual
@@ -470,20 +514,19 @@ together with any newly created crossing-free
 circles, therefore correspond to the edge
 classes generated by these local pairings.
 
-To check that endpoints of each edge class are well-defined,
-work first at one joined pair of ports. The two old edges on
-these ports each have the connected sector's face on one side;
-these become the same face class. On the other side, their faces
-are connected around the outside of this local smoothing arc,
-so are already the same face. Hence the two old dual edges have
-the same unordered pair of endpoints after face identification.
-The same argument applies to the other joined pair. Transitivity
-then gives a single unordered endpoint pair for every edge class,
-even if an original edge occurs at several ports or is a loop.
-An edge class is a maximal concatenated arc, or a closed circle
-if it has no endpoint at a remaining crossing. Both contribute
-exactly one dual edge under the definition above. Thus each such
-edge or circle separates precisely these resulting face classes.
+For a pair of adjacent ports joined by the smoothing, the
+sector between them gives one common endpoint of the two
+old dual edges. Their other endpoints are the two sectors
+joined by the channel. These have the same image after
+the vertex identification. Thus the two old edges have
+identical unordered endpoint pairs in the quotient.
+
+Transitivity gives a well-defined endpoint pair for each
+edge class, even when one reduced edge occurs at several
+ports. Each class follows a maximal concatenated arc or,
+when it has no ends at remaining crossings, a free circle.
+Both supply one dual edge. Distinct classes with equal
+endpoint pairs are still retained separately.
 
 Consequently, the dual edges of $S_v^s(T)$
 correspond exactly to the edges obtained by
@@ -509,7 +552,7 @@ remaining crossing-incidence data.
 
 \begin{proof}
 The corresponding primal smoothings commute
-by Theorem~\ref{thm:commutativity-of-smoothings}.
+because their local changes have disjoint supports.
 
 Applying Theorem~\ref{thm:smoothing-and-duality}
 to the two orders of smoothing gives the
@@ -536,9 +579,8 @@ The commutativity established here concerns
 the underlying dual multigraphs with their
 remaining crossing-incidence data.
 
-A corresponding statement concerning their
-full plane embeddings requires the retention
-of the relevant embedding data.
+A comparison of the plane embeddings would require
+additional embedding data.
 \end{remark}
 
 
@@ -554,11 +596,8 @@ crossing-incidence data.
 \end{definition}
 
 \begin{remark}
-The tree of duals is not the graph-theoretic
-dual of the smoothing tree itself.
-
-Rather, it is the tree obtained by applying
-duality separately to the trace at each node.
+Here duality acts on the individual traces. The edges of
+the smoothing tree continue to represent decisions.
 \end{remark}
 
 \begin{theorem}
@@ -571,17 +610,16 @@ Replacing the trace represented by each node
 with its dual does not alter the underlying
 tree or its parent-child relationships.
 
-The result therefore follows from
-Theorem~\ref{thm:smoothing-tree-perfect}.
+Every internal node still has two children, and the last
+remaining crossing is resolved at depth $n$ when $n>0$.
+For $n=0$ the root is already a leaf.
 \end{proof}
 
 \begin{corollary}
-The tree of duals may equivalently be constructed
-by starting with the dual of the original
-universe and successively applying the
-corresponding dual smoothings, with the same
-vertex-selection rule as the primal smoothing
-tree.
+Starting with the marked dual of the original universe, we
+can construct the tree of duals by successive dual smoothings.
+We require the selected crossing at each node, either supplied
+explicitly or determined by a rule on the retained data.
 \end{corollary}
 
 \begin{proof}
@@ -613,8 +651,8 @@ for which
     \Delta c^*=0.
 \]
 
-By Table~\ref{tab:primal-smoothing-changes},
-this case corresponds precisely to
+Since $\Delta v^*=\Delta c-1$ and
+$\Delta e^*=-2+\Delta q$, this case corresponds precisely to
 \[
     \Delta c=1,
     \qquad
@@ -701,3 +739,320 @@ Without such data, the dual graph alone need
 not determine which crossings remain available
 for smoothing, or even whether any remain.
 \end{remark}
+
+\subsection{Two records of a smoothing}
+\label{subsec:two-records-of-smoothing}
+
+The vertices of the dual count global regions. The face permutation
+counts boundary walks. The distinction becomes visible as
+soon as a component splits.
+
+Retain the original darts and temporarily regard every
+smoothing joint as a bivalent vertex. Write $r$ for the
+original clockwise rotation and $\alpha$ for the edge
+involution. With face step $\varphi=r\circ\alpha$, the
+local rotation at a crossing changes in one of two ways:
+\[
+\begin{aligned}
+s_L&=(0\,1)(2\,3)=(0\,2)\circ(0\,1\,2\,3),\\
+s_U&=(1\,2)(3\,0)=(1\,3)\circ(0\,1\,2\,3).
+\end{aligned}
+\]
+For a partial choice $S$ let $t_v$ denote the indicated
+transposition on the darts at $v$, extended by the identity
+elsewhere. Then
+\[
+\varphi_S=\left(\prod_{v\in\operatorname{dom}S}t_v\right)
+             \circ\varphi.
+\]
+The factors commute because their supports are disjoint.
+For the alternative face step $\alpha\circ r$, the left
+factors are $\alpha t_v\alpha^{-1}$.
+
+Left multiplication by a transposition exchanges the
+successors of the two preimages of its entries. It joins
+two cycles or cuts one cycle in two. Original circles
+without darts still need two separate side records apiece.
+
+Write $L$ for the local face count, including these sides.
+The formulas $L=v+2c$ and $f=v+c+1$ give
+\[
+\begin{array}{l|rrrr}
+ &\Delta v&\Delta c&\Delta L&\Delta f\\ \hline
+\text{Component preserved}&-1&0&-1&-1\\
+\text{Component split}&-1&1&1&0
+\end{array}
+\]
+In the second row a single boundary walk becomes two walks
+incident to the same global region. Counting one region per
+walk would count that region twice.
+
+\subsection{Permanent names for the regions}
+\label{subsec:region-quotient}
+
+Fix a plane placement of the original universe $U$, and
+let $\mathcal F$ be its set of original global regions.
+Work on the sphere with the exterior marked. For each
+original edge record its two incident regions. Do the same
+for each original free circle. When $U$ is disconnected,
+the separate rotation systems alone do not supply these data.
+
+At each smoothed crossing record the two original regions
+joined by its channel, allowing a repeated name. In the
+face-step convention $\varphi=r\circ\alpha$, these are the
+regions of the two darts exchanged by $t_v$.
+
+\begin{definition}
+The \emph{identification graph} $M_S$ has vertex set
+$\mathcal F$ and one edge for each recorded pair. Retain
+loops, parallel edges and isolated vertices. Write $F\sim_S G$
+when $F$ and $G$ lie in the same component of $M_S$.
+\end{definition}
+
+Every smoothing adds an edge to this graph. Only incompatible
+smoothings add edges to the ghost graph. Moreover, the vertices
+of $M_S$ remain fixed as the strand components change.
+
+\begin{theorem}[Region quotient]
+\label{thm:dual-region-quotient}
+For any partial or complete choice $S$, the global regions
+of the resulting trace are naturally indexed by
+\[
+\mathcal R_S=\mathcal F/{\sim_S}.
+\]
+The exterior is the class containing the original exterior.
+\end{theorem}
+
+\begin{proof}
+Choose disjoint crossing disks avoiding the marked exterior
+point. Outside the disks the drawing is unchanged. Before
+smoothing, each sector in a disk meets a single interval on
+its boundary. Excursions into that sector can be pushed back
+to the interval. Hence removing the disk interiors loses no
+connections between points of an original region outside them.
+
+Each resolved disk now supplies one additional passage and
+every complementary piece in it meets a boundary interval.
+Thus every recorded pair gives a connection. Conversely,
+subdivide a transverse path in the new complement at the disk
+boundaries. Each part stays in one original region or uses
+a recorded passage. Its endpoints therefore represent
+equivalent original regions. This proves both directions
+and accounts for every resulting region.
+\end{proof}
+
+\subsubsection{One more identification}
+
+Suppose the next channel joins original regions $P,Q$.
+Write $A=[P]_S$, $B=[Q]_S$ and let $S'$ be the extended
+choice. Then
+\[
+\mathcal R_{S'}=(\mathcal R_S\setminus\{A,B\})\cup\{A\cup B\}.
+\]
+Indeed, the new edge joins exactly the components containing
+its endpoints. For any original regions $F,G$,
+\[
+F\sim_{S'}G\iff F\sim_S G
+\quad\text{or}\quad \{F,G\}\subseteq A\cup B.
+\]
+Consequently
+\[
+\sum_{R\in\mathcal R_S}|R|=|\mathcal F|,\qquad
+|\mathcal R_{S'}|=
+\begin{cases}
+|\mathcal R_S|& A=B,\\
+|\mathcal R_S|-1& A\ne B.
+\end{cases}
+\]
+Testing $P=Q$ misses indirect identifications. For instance,
+on three distinct regions the pairs $PQ,QR,RP$ reduce the
+class count from three to two to one and leave it at one.
+Whichever pair comes last is redundant.
+
+\begin{corollary}
+If $d$ crossings have been smoothed, the number $u$ of
+identifications whose endpoints were already connected is
+\[
+u=d-|\mathcal F|+|\mathcal R_S|,\qquad c(T_S)=c_0+u,
+\]
+where $c_0$ counts the original graph components and $T_S$
+is the current trace.
+\end{corollary}
+
+\begin{proof}
+Exactly $|\mathcal F|-|\mathcal R_S|$ steps merged distinct
+classes. Each remaining step opened a channel from a region
+to itself and split a graph component. Thus $u$ is both the
+cycle rank of $M_S$ and the number of component splittings.
+\end{proof}
+
+At a complete state with $p$ circles this gives
+$\boxed{p=c_0+u}$. For a connected source $p=1+u$.
+In the empty drawing both $c_0$ and $u$ vanish.
+
+\subsection{Recovering the region tree without a circle walk}
+\label{sec:region-tree-recovery}
+
+A union--find calculation reports no change when the two
+names already belong to the same class. Yet a disk may
+have become an annulus. What did the redundant union miss?
+
+Let $S$ be complete. For each original edge or original free
+circle $e$ with incident regions $F_e,H_e$, compute
+\[
+B(e)=\{[F_e]_S,[H_e]_S\}.
+\]
+
+\begin{theorem}
+\label{thm:dual-circle-edge-classes}
+Two such records $e,e'$ belong to the same state circle
+if and only if $B(e)=B(e')$. Taking the classes as vertices
+and inserting each distinct pair once recovers the region tree.
+\end{theorem}
+
+\begin{proof}
+The middle of each original edge survives every smoothing.
+A thin annular neighborhood of its state circle has two
+connected sides, disjoint from the other circles. Thus the
+same two region classes occur all the way around the circle.
+They are distinct by the Jordan curve theorem.
+
+Two different circles with the same pair would give parallel
+edges in the region tree, contradicting
+Corollary~\ref{cor:complete-trace-dual-tree}. Every generated
+circle contains an original edge, and every original free
+circle has its own record.
+\end{proof}
+
+This gives two ways to recover the circles. The traversal
+permutation gives the order of visits. The quotient gives
+the edge sets and their incident regions. Keep the original
+edge names in each group if the edge sets are wanted.
+The partition of $\mathcal F$ alone omits the original
+adjacencies.
+
+Only at a complete state can we use this argument to replace
+all parallel copies by a single edge. At an intermediate
+stage the port pairings still determine which edges coalesce.
+
+\subsubsection{The one-crossing figure eight}
+
+Call the lobe faces $A,B$ and the exterior $C$. The original
+edge pairs are $\{A,C\}$ and $\{B,C\}$. The passage from $C$
+to itself retains three classes and two distinct pairs.
+Rooting at $C$ gives side-by-side circles. Rooting at $A$
+makes one circle enclose the other.
+
+The other passage identifies $A$ with $B$. The two records
+now have the same pair of endpoints, so they represent two
+segments of one circle.
+
+\subsection{What a redundant union remembers}
+\label{subsec:dual-boundary-count}
+
+To count boundary circles, remove a thin regular neighborhood
+of the drawing in the sphere and round the corners. This
+separates repeated visits to a crossing along a face boundary.
+For a connected nonempty source each original region gives
+a disk, even when its literal closure fails to be a disk.
+
+For a final region $R$ let $v_R=|R|$ count its original
+regions and let $e_R$ count the edges of the corresponding
+component of $M_S$, including every loop and repetition.
+Exactly $v_R-1$ of those edges merged classes. Thus the
+number of redundant unions in that component is
+\[
+u_R=e_R-v_R+1.
+\]
+
+\begin{theorem}[Boundary count of a region]
+\label{thm:dual-local-boundary-count}
+Let $b_F$ count the boundary circles of the regularized
+original region $F$. At a complete state,
+\[
+\boxed{\deg_{\mathcal T_S}(R)
+=1+u_R+\sum_{F\in R}(b_F-1).}
+\]
+For a connected nonempty source this reduces to
+$\deg_{\mathcal T_S}(R)=1+u_R=e_R-v_R+2$.
+\end{theorem}
+
+\begin{proof}
+The surface of $R$ is obtained from the original region
+surfaces in its class by attaching one narrow band for
+each recorded channel. In a crossing disk the band joins
+two disjoint boundary intervals. The other sectors change
+only by a displacement of their boundaries. Each band
+therefore decreases Euler characteristic by one.
+
+All these surfaces lie in the sphere and have genus zero.
+At a complete state the boundary circles of $R$ are precisely
+the incident edges of its region tree. Hence
+\[
+2-\deg_{\mathcal T_S}(R)=\sum_{F\in R}(2-b_F)-e_R.
+\]
+Rearrange and substitute the expression for $u_R$.
+\end{proof}
+
+For a connected nonempty source the first possibilities are
+\[
+\begin{array}{cc|l}
+u_R&\deg_{\mathcal T_S}(R)&\text{Region surface}\\ \hline
+0&1&\text{Disk}\\
+1&2&\text{Annulus}\\
+2&3&\text{Pair of pants}\\
+3&4&\text{Sphere with four boundary circles}
+\end{array}
+\]
+A band joining two regions with $a$ and $b$ boundary circles
+gives $a+b-1$ boundary circles. A band joining a region to
+itself adds one. The order can change which band is redundant,
+but it cannot change $u_R$.
+
+An annulus already present in the original placement contributes
+one through the correction term. For the empty drawing the
+only original region is the sphere, with $b_F=0$. Its final
+degree is zero, as required.
+
+\subsubsection{Reading the rooted tree}
+
+The degree of the root counts the outermost circles. At a
+nonroot region $R$ the edge toward the root is its enclosing
+circle. The other $\deg_{\mathcal T_S}(R)-1$ edges are the
+immediate children of that circle. For a connected nonempty
+source these two counts are $1+u_{\rm root}$ and $u_R$,
+respectively.
+
+Deleting nonroot leaves in successive rounds reads the circles
+from the inside out. The removal round, starting at zero,
+measures height above the innermost descendants. Depth below
+the exterior is measured in the other direction. The two
+need not agree.
+
+For a coherently directed circle inspect the region classes
+on the left and right of any directed segment. The more
+distant class from the root is inside. The circle runs
+counterclockwise exactly when that class is on the left.
+A collision-bearing circle still has two sides, but its
+arrows need not agree on which side is left.
+
+\subsubsection{A computational check}
+
+Store both incident regions of every original edge and
+original free circle. Process the channels by union--find,
+retaining each recorded pair with multiplicity. Count the
+original regions and recorded pairs in each final class.
+Group the original edge and circle records by their unordered
+pairs of final classes.
+
+The number of distinct neighbors of each class must agree
+with Theorem~\ref{thm:dual-local-boundary-count}. This local
+test can detect an incorrect tree even when its total edge
+count agrees with $c_0+u$.
+
+We began with a tree whose edges record smoothing decisions.
+At each leaf we now find another tree. Its edges are the
+circles themselves. Rooting it tells us which circles enclose
+which others, while the ghost graph records which circles
+share a pair of collisions. Keeping the circle identities
+lets us read both descriptions of the same state.

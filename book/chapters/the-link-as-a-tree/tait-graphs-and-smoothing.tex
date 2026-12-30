@@ -1,104 +1,255 @@
 \section{Tait Graphs and Smoothing}
 \label{sec:tait-graphs-and-smoothing}
 
-Let $T$ be a trace of a plane universe equipped
-with an inherited checkerboard coloring.
+At a crossing, which faces would a black smoothing join?
+We can record the answer by drawing an edge between the
+two black faces. If the sectors belong to the same face,
+the edge is a loop.
 
-Recall that the four sectors incident to any
-unsmoothed vertex alternate in color. Consequently,
-each unsmoothed vertex is incident to two opposite
-black sectors and two opposite white sectors.
-
-These sectors need not belong to distinct faces.
-
+Doing this at every unsmoothed crossing of a checkerboard-colored
+plane trace $T$ gives its black Tait graph. Repeating the
+construction with the white faces gives a second graph on
+the same set of crossing labels. We begin by asking how
+much of a smoothing each graph remembers.
 
 \input{chapters/the-link-as-a-tree/black-and-white-tait-graphs}%
 \input{chapters/the-link-as-a-tree/deletion-and-contraction}%
 \input{chapters/the-link-as-a-tree/loop-edges-and-component-splitting}%
 \input{chapters/the-link-as-a-tree/information-loss-in-a-single-tait-graph}%
 \input{chapters/the-link-as-a-tree/the-pair-of-tait-graphs}%
+
 \subsection{Embedded Duality and Spanning-Tree States}
 \label{subsec:tait-embedded-duality}
 
-For the following results assume that the plane universe is
-nonempty and connected, has at least one crossing, and has no
-separately recorded crossing-free components. Equip its Tait
-graphs with their natural plane embeddings: place a vertex in
-each face of the chosen color and draw each edge through its
-corresponding crossing. This is additional structure beyond
-the abstract multigraphs used above.
+For this subsection let $U$ be a connected plane universe
+with at least one crossing. We now use the natural plane
+embeddings of the two Tait graphs.
 
 \begin{theorem}
-The naturally embedded black and white Tait graphs are plane
-duals, with corresponding edges indexed by the same crossings.
+\label{thm:tait-embedded-plane-duals}
+The naturally embedded black and white Tait graphs are
+plane duals. Dual edges correspond to the same crossing.
 \end{theorem}
+
 \begin{proof}
-The black regions give the black vertices, and the white regions
-give the complementary faces of this embedded black graph.
-At each crossing the corresponding white edge crosses exactly
-the black edge indexed by that crossing. The cyclic orders are
-inherited from the boundaries of the original regions. These
-are precisely the vertex, face, and edge incidences of plane
-duality. Connectedness excludes additional complementary
-boundary components arising from separate universe components.
+Work on the sphere. Since $U$ is connected, its faces are
+open disks. Place a vertex in each face and run disjoint
+spokes from that vertex to the successive crossing sectors
+around the face. Allow the spokes to meet at their common
+center and treat repeated visits to a crossing separately.
+
+In each crossing disk join the opposite black spokes and
+join the opposite white spokes. The two resulting edges
+cross once. No other intersections between the two graphs
+occur.
+
+To see the faces of the black graph, cut each black face
+along its spokes. Each piece adjoins a single edge of $U$
+and hence a single white face across that edge. At the
+crossings the black edges keep the opposite white sectors
+apart. Thus the pieces enlarge the white faces without
+joining distinct ones. Each complementary region of the
+black graph contains exactly one white vertex, and the
+white edges cross the corresponding black edges.
 \end{proof}
 
-In particular, a loop in either Tait graph corresponds to a
-bridge in the other. This is consistent with the earlier
-exclusion of corresponding loops: an edge cannot be both a
-loop and a bridge. The claim concerns these plane embeddings,
-not a canonical dual of an abstract multigraph without rotation data.
+In particular a loop in either graph corresponds to a
+bridge in the other. A loop separates the sphere into two
+sides, and its dual edge is the only dual edge joining
+those sides. Conversely, a non-loop edge belongs to a
+spanning tree and its dual cannot be a bridge, as the
+complementary-tree correspondence below also shows.
 
 \begin{theorem}
 \label{thm:tait-spanning-subgraph-state-count}
-Let $G=G_B(U)$ and let $A\subseteq E(G)$ consist of the crossings
-assigned the black-channel smoothing in a complete state.
-Write $k(A)$ for the number of components of the spanning
-subgraph $(V(G),A)$, including isolated vertices, and write
-$\nu(A)=|A|-|V(G)|+k(A)$ for its cycle nullity. Then
+Let $G=G_B(U)$. Identify the crossings with $E(G)$ and
+let $X$ be the set receiving the black-channel smoothing
+in a complete state. Write $c(X)$ for its circle count.
+
+Let $k(X)$ count the components of the spanning subgraph
+$(V(G),X)$, including isolated vertices, and put
 \[
- c(A)=k(A)+\nu(A)=2k(A)-|V(G)|+|A|.
+\nu(X)=|X|-|V(G)|+k(X).
+\]
+Then
+\[
+\boxed{c(X)=k(X)+\nu(X)=2k(X)-|V(G)|+|X|.}
 \]
 \end{theorem}
+
 \begin{proof}
-Thicken all black vertices to disjoint disks and the edges in
-$A$ to narrow bands in the plane. The boundary of this regular
-neighborhood is the complete smoothing: an included band opens
-a black channel, and an excluded band gives the white-channel
-choice. This description includes loops and isolated vertices.
-The neighborhood retracts to the spanning subgraph, so its Euler
-characteristic is $|V(G)|-|A|$. Each of its $k(A)$ connected
-components is a genus-zero surface with boundary. If their
-total boundary count is $c(A)$, their Euler characteristic is
-$2k(A)-c(A)$. Equating the two expressions proves the result.
+Thicken every black vertex to a disk and every edge of
+$X$ to a narrow band in the sphere. At an included edge
+the band opens a black channel. At an omitted edge the
+gap between the disks leaves a white channel. Thus the
+boundary curves of the resulting neighborhood follow
+exactly the chosen smoothings, up to isotopy. A loop
+attaches a band twice to the same disk, and an isolated
+vertex still contributes a disk.
+
+The neighborhood retracts onto the spanning subgraph,
+so its Euler characteristic is $|V(G)|-|X|$. Each of its
+$k(X)$ components is a genus-zero surface with boundary.
+Together they have $c(X)$ boundary circles. Hence
+\[
+|V(G)|-|X|=2k(X)-c(X).
+\]
+Rearranging proves the formula.
 \end{proof}
 
 \begin{corollary}
-The one-circle states correspond exactly to spanning trees of
-$G$. The two Tait graphs therefore have the same number of
-spanning trees, equal to the number of one-circle states.
+The one-circle states correspond bijectively to the
+spanning trees of either Tait graph. The complement of a
+black spanning tree, read in the white graph, is a white
+spanning tree.
 \end{corollary}
+
 \begin{proof}
-Both $k(A)\geq1$ and $\nu(A)\geq0$. Their sum is one exactly
-when the spanning subgraph is connected and acyclic. Swapping
-the colors applies the same argument to the white graph.
+Since $k(X)\geq1$ and $\nu(X)\geq0$, their sum is one
+precisely when the selected subgraph is connected and
+acyclic. Interchanging the colors describes the same
+state by the complementary edge set $E(G)\setminus X$.
 \end{proof}
 
-For the trefoil, the triangle and the three-parallel-edge graph
-each have three spanning trees, agreeing with the coefficient
-of $x$ in $P_U(x,1)$.
+For the trefoil, color the three two-sided faces black.
+The black graph is a triangle and the white graph has
+three parallel edges. A black spanning tree uses two
+edges of the triangle. The remaining edge alone spans
+the white graph. There are three choices, in agreement
+with $[x]P_U(x,1)=3$.
 
-Define the Tutte polynomial of the connected graph $G$ by
+\subsection{The joint polynomial from a Tait graph}
+\label{subsec:tait-joint-polynomial}
+
+Continue to assume that $U$ is connected and has at least
+one crossing. Define the Tutte polynomial of $G$ by
 \[
- T_G(X,Y)=\sum_{A\subseteq E(G)}
- (X-1)^{k(A)-1}(Y-1)^{\nu(A)}.
+T_G(u,v)=\sum_{X\subseteq E(G)}
+(u-1)^{k(X)-1}(v-1)^{\nu(X)}.
 \]
-The state-count formula gives the specialization
+By Theorem~\ref{thm:tait-spanning-subgraph-state-count},
 \[
- P_U(x,1)=x\,T_G(x+1,x+1).
+\boxed{P_U(x,1)=x\,T_G(x+1,x+1).}
 \]
-This identifies the unsigned component-count specialization;
-it does not identify the full orientation-sensitive polynomial
-with an ordinary Tutte polynomial. It also does not make the
-abstract trace-level smoothing rules a replacement for embedded
-ribbon-graph operations at loops.
+Indeed, each subset contributes the power
+$x^{1+k(X)-1+\nu(X)}=x^{c(X)}$ on the right.
+
+What additional information recovers the exponent of $y$?
+Give $U$ a strand orientation and mark the edges at which
+the Seifert state opens a black channel. Denote the marked
+set by $X_S$.
+
+\begin{theorem}
+\label{thm:tait-marked-joint-polynomial}
+The abstract black Tait multigraph together with the
+marked subset $X_S$ determines the joint polynomial:
+\[
+\boxed{
+P_U(x,y)=\sum_{X\subseteq E(G)}
+x^{k(X)+\nu(X)}y^{|X\mathbin{\triangle}X_S|}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+A crossing receives the incompatible smoothing precisely
+when its channel color differs from that in the Seifert
+state. These crossings form the symmetric difference
+$X\mathbin{\triangle}X_S$. Each contributes one ghost.
+The circle count is given by
+Theorem~\ref{thm:tait-spanning-subgraph-state-count}.
+\end{proof}
+
+In particular, the coefficient of $x$ records the distances
+of the spanning trees from the Seifert state:
+\[
+[x]P_U(x,y)=
+\sum_{\substack{X\subseteq E(G)\\(V(G),X)\text{ a tree}}}
+y^{|X\mathbin{\triangle}X_S|}.
+\]
+
+\begin{example}[The trefoil again]
+The three one-switch states of the trefoil each have one
+circle. Hence the three neighbors of $X_S$ are precisely
+the two-edge subsets of the triangle. This forces $X_S$
+to be the full edge set. Indeed, the empty set has only
+one-edge neighbors, and a nonempty proper subset has
+neighbors of two different sizes.
+
+Grouping the eight subsets by size gives
+\[
+\begin{array}{c|rrrr}
+|X|&0&1&2&3\\ \hline
+k(X)&3&2&1&1\\
+\nu(X)&0&0&0&1\\
+c(X)&3&2&1&2\\
+|X\mathbin{\triangle}X_S|&3&2&1&0\\
+\text{Multiplicity}&1&3&3&1
+\end{array}
+\]
+Reading from right to left recovers
+\[
+P_U(x,y)=x^2+3xy+3x^2y^2+x^3y^3.
+\]
+\end{example}
+
+The ordinary Tutte specialization forgets the marking.
+The marked formula counts states of the original universe.
+It does not reconstruct a smoothing choice from the
+resulting abstract graph, nor does it prescribe a contraction
+of a loop in an embedded ribbon graph.
+
+\subsection{Counting with both colors}
+\label{subsec:tait-two-color-count}
+
+We now drop the connectedness and crossing hypotheses.
+Let $V$ be the crossing set of any plane universe $U$.
+Use $V$ as the common edge index set of the two abstract
+Tait graphs. For $X\subseteq V$ write $k_B(X)$ for the
+number of components of the black spanning subgraph with
+edge set $X$, and define $k_W(X)$ analogously. Count all
+isolated vertices. A graph without vertices has zero
+components.
+
+\begin{theorem}
+\label{thm:tait-two-color-state-count}
+If $X$ is the set of black-channel choices in a complete
+state, then
+\[
+\boxed{c(X)=k_B(X)+k_W(V\setminus X)-1.}
+\]
+\end{theorem}
+
+\begin{proof}
+Each black smoothing identifies the two incident black
+faces if they are still distinct. A white smoothing makes
+no identification of black faces. Thus the final black
+faces are exactly the equivalence classes of original black
+faces generated by the edges of $X$. These classes are
+the components counted by $k_B(X)$. An edge whose ends
+have already been identified changes nothing in this count.
+
+The same argument gives $k_W(V\setminus X)$ final white
+faces. The complete trace has no unsmoothed vertices, so
+Euler's formula gives $f=1+c(X)$. Adding the two face
+counts proves the result.
+\end{proof}
+
+For example, two free circles have three global regions.
+Both Tait graphs are edgeless and their vertex counts sum
+to three. The formula gives two circles whether they are
+nested or side by side. For the empty trace the single
+region contributes one isolated vertex to one graph and
+none to the other, giving zero circles.
+
+For an oriented universe the same symmetric difference
+still counts the ghosts. Consequently the two graphs,
+their common crossing labels and the Seifert marking give
+\[
+P_U(x,y)=\sum_{X\subseteq V}
+x^{k_B(X)+k_W(V\setminus X)-1}
+y^{|X\mathbin{\triangle}X_S|}.
+\]
+This calculation uses only the identifications of global
+faces. It requires no choice of a dual embedding for either
+abstract graph.

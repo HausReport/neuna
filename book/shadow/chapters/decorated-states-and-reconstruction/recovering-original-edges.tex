@@ -1,0 +1,59 @@
+% --------------------------------------------------
+% Research note: A.27.1 - Reading the gaps; whole unit.
+% Source: book/appendices/notes/whale-7.tex lines 17-57.
+% Destination: Decorated States and Reconstruction / Recovering Original Edges.
+% Destination anchor: sec:decorated-states-and-reconstruction-recovering-original-edges.
+% Reason: Recovers original edges from consecutive exits and entries.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-7.tex lines 1-17. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Literal labelled map recovery and incoming-start decoding have separate hypotheses;
+% the initial-bit deduction is marked beyond the cited Lean work. Retain the source-specific
+% generated/inherited and component conventions.
+% --------------------------------------------------
+
+\subsection{Reading the gaps}
+
+Let $D=\{0,\ldots,n-1\}\times\mathbb Z/4\mathbb Z$ be the original
+dart set. The labels retain the crossing and the cyclic port frame.
+Write $\alpha$ for the original edge involution and $\pi$ for the
+local pairing in a complete smoothing. Each generated circle carries
+a cyclic word
+\[
+ J=((a_0,b_0),\ldots,(a_{r-1},b_{r-1})),
+ \qquad b_i=\pi(a_i).
+\]
+The reader enters the joint at $a_i$ and leaves it at $b_i$.
+The next entry is reached along an original edge. Define
+\[
+ E(J)=((b_0,a_1),(b_1,a_2),\ldots,(b_{r-1},a_0)).
+\]
+The final pair closes the walk. A one-joint word $((a,b))$ gives
+the single edge $(b,a)$. For an empty list the operation returns
+an empty list. An original circle without darts needs a separate
+record.
+
+The implementation takes the list of exits and pairs it term by
+term with the list of entries rotated one place to the left.
+No lookup in the original edge table occurs.
+
+\paragraph{Example (the trefoil at $AAB$).}
+Write $vp$ for the dart at crossing $v$ and port $p$. The two
+joint words from the right trefoil give
+\[
+\begin{aligned}
+ J_1&=((00,03),(22,23),(12,11),(20,21)),\\
+ E(J_1)&=((03,22),(23,12),(11,20),(21,00)),\\[2pt]
+ J_2&=((01,02),(13,10)),\\
+ E(J_2)&=((02,13),(10,01)).
+\end{aligned}
+\]
+Forget the direction of the six recovered edges. We have the
+original trefoil wiring. In particular, the two compatible visits
+at crossing $2$ in $J_1$ are indispensable to this reading.
+Deleting them and closing the gaps would give different edges.
+
+
+% End research-note excerpt: book/appendices/notes/whale-7.tex lines 17-57.

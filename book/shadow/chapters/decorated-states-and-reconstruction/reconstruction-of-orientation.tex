@@ -1,0 +1,171 @@
+% --------------------------------------------------
+% Research note: A.27.4 - Recovering the arrows; Theorem (incoming starts)..
+% Source: book/appendices/notes/whale-7.tex lines 153-177.
+% Destination: Decorated States and Reconstruction / Reconstruction of Orientation.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-orientation.
+% Reason: Restores source arrows under the note-specific reporting convention.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-7.tex lines 1-153. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/recovering-original-edges.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/rotation-and-reversal-of-traversal.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Literal labelled map recovery and incoming-start decoding have separate hypotheses;
+% the initial-bit deduction is marked beyond the cited Lean work.
+% --------------------------------------------------
+
+\paragraph{Theorem (incoming starts).}
+If each joint word starts at an originally incoming dart, the
+ordered pairs and the collision flags recover the entire original
+incoming-arrow function.
+
+\paragraph{Proof.}
+Set $x_0=1$ on each word. The two equations recover the correct
+exit bit and the next entry bit by induction. The preceding
+theorem's dart partition supplies exactly one assignment to each
+dart. An incoming representative always exists, since a dart and
+its edge partner belong to the same component and have opposite
+bits. \hfill$\square$
+
+The Lean record stores an optional hole colour. The decoder uses
+only the presence of a hole, with the initial bit supplied by the
+incoming-start convention. An arbitrary rotation of the list may
+invalidate that convention. If the start is changed, one must
+transport its bit or determine it again.
+
+For the first trefoil word above, the flags are $(1,0,1,0)$.
+Starting at $00$ gives entry bits $(1,0,0,1)$ and exit bits
+$(1,1,0,0)$. In particular the visit $(12,11)$ has two outgoing
+darts. The reader passes through a source.
+
+% Editorial deduction beyond the morning Lean results.
+
+% End research-note excerpt: book/appendices/notes/whale-7.tex lines 153-177.
+% --------------------------------------------------
+% Research note: A.27.5 - How many initial bits are really needed?; whole unit.
+% Source: book/appendices/notes/whale-7.tex lines 178-216.
+% Destination: Decorated States and Reconstruction / Reconstruction of Orientation.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-orientation.
+% Reason: Restores source arrows under the note-specific reporting convention.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-7.tex lines 1-178. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-orientation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/recovering-original-edges.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/rotation-and-reversal-of-traversal.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Literal labelled map recovery and incoming-start decoding have separate hypotheses;
+% the initial-bit deduction is marked beyond the cited Lean work.
+% --------------------------------------------------
+
+\subsection{How many initial bits are really needed?}
+
+The preceding decoder treats the circles separately. The original
+crossings impose further equations between them. The following
+deduction concerns valid complete records with the port labels
+retained but no prescribed starting orientation.
+
+\paragraph{Proposition.}
+Suppose the joint words retain collision flags without colours.
+If the dart-bearing universe has $k$ connected components, exactly
+$2^k$ source arrow assignments are consistent with the record.
+One incoming bit per connected universe component suffices to
+select the original assignment.
+
+\paragraph{Proof.}
+Let $x,x':D\to\mathbb F_2$ be two solutions and put $z=x+x'$.
+Along each original edge both solutions change bit, so $z$ is
+constant across that edge. The same holds across opposite ports
+at a crossing, since they form a source passage. Across a joint
+both solutions have the same prescribed difference $1+h$, so
+$z$ is also constant across every smoothed pair.
+
+At one vertex the opposite pairing together with either adjacent
+pairing connects all four ports. Thus $z$ is constant on each
+vertex and, by the edge equations, throughout each connected
+universe component. Conversely, reversing every arrow on any
+one such component preserves all the prescribed differences.
+Starting from the given valid assignment, these independent flips
+produce all $2^k$ possibilities. \hfill$\square$
+
+\paragraph{Corollary (coloured holes).}
+A black joint fixes both bits to one and a white joint fixes both
+to zero. A single coloured hole therefore fixes the ambiguity on
+its entire universe component. If $k_0$ dart-bearing universe
+components have no coloured hole, exactly $2^{k_0}$ assignments
+remain. In particular the connected trefoil at $AAB$ needs no
+additional initial bit when colours are retained. Its collision-free
+$BBB$ state needs one bit even though it has two circles.
+
+
+% End research-note excerpt: book/appendices/notes/whale-7.tex lines 178-216.
+% --------------------------------------------------
+% Research note: B.13.3 - Where does the orientation bit come from?; whole unit.
+% Source: book/appendices/notes/whale-18.tex lines 83-127.
+% Destination: Decorated States and Reconstruction / Reconstruction of Orientation.
+% Destination anchor: sec:decorated-states-and-reconstruction-reconstruction-of-orientation.
+% Reason: Restores source arrows under the note-specific reporting convention.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-18.tex lines 1-83. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/counting-joints-and-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/directed-traversal-cycles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/generated-and-inherited-circles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Different arrow-anchoring encodings have different exceptional leaves; Gauss
+% equivalence is weaker than literal labelled equality. Retain the source-specific generated/inherited
+% and component conventions.
+% --------------------------------------------------
+
+\subsection{Where does the orientation bit come from?}
+
+A cyclic ordering alone says nothing about which way the
+source arrows pointed. We can, however, choose a reporting
+convention that supplies the missing information exactly where
+it is needed.
+
+\begin{enumerate}
+\item On a collision-free circle, report the joints following
+the inherited arrows. Preserve the direction of this cyclic word.
+\item On a collided circle, report the joints in either direction
+and retain the physical colors of the collisions. Reversing the
+reading reverses the word and swaps entry with exit at every
+joint. A sink remains a sink.
+\end{enumerate}
+
+\paragraph{Lemma (an anchor on every circle).}
+These conventions determine the incoming bit of every dart
+without a separately stored initial bit.
+
+\paragraph{Proof.}
+Let $x_i$ and $y_i$ be the incoming bits of $a_i$ and $b_i$,
+respectively. Put $c_i=1$ at a collision and $0$ otherwise.
+In $\mathbb F_2$ we have
+\[
+             y_i=x_i+1+c_i,\qquad x_{i+1}=x_i+c_i .
+\]
+The first equation expresses the local arrow types. The second
+uses the fact that an edge joins opposite types.
+
+On a collision-free word every entry is incoming by convention.
+On a collided word choose any marked joint $j$. At a black sink
+$x_j=y_j=1$, and at a white source $x_j=y_j=0$. Propagate from
+that visit around the word. Evenness of the collision count
+ensures return to the starting bit. Since the record comes from
+a valid trace, every marked visit agrees with its assigned color.
+The initial bit fixes all the others, so the result is independent
+of the chosen anchor. \hfill$\square$
+
+In fact one colored collision per collided circle suffices if
+the other collision positions are still flagged. The reporting
+direction of a compatible circle is itself data. If we were to
+identify such a word with its reversed reading, we would lose
+the very information used in the first case.
+
+
+% End research-note excerpt: book/appendices/notes/whale-18.tex lines 83-127.

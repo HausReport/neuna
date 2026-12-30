@@ -1,0 +1,120 @@
+% --------------------------------------------------
+% Research note: A.21.5 - A collision can survive and still tell us nothing; Reference..
+% Source: book/appendices/notes/whale.tex lines 280-284.
+% Destination: The Algebra of Smoothing / Mediality.
+% Destination anchor: sec:the-algebra-of-smoothing-mediality.
+% Reason: Studies medial closure and propagation on the stated mixed quadruples.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale.tex lines 1-280. Earlier principal blocks from this note:
+% book/shadow/chapters/framing-writhe-and-normalization/rotation-number-and-whitney-degree.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/the-correspondence-between-invariants-and-equivariant-evaluations.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/writhe-and-rotation-equivariance.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/collision-distributions.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/primitive-values-and-normalized-values.tex,
+% book/shadow/chapters/requirements-for-link-invariants/r3-and-smoothing.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/resolution-operators.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/universal-order-independence.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Sign-based and curl-branch arguments need the stated frame convention; finite-list
+% orbit theorem is not a legal-complete-order converse.
+% --------------------------------------------------
+
+\paragraph{Reference.}
+M.~Niebrzydowski and J.~H.~Przytycki,
+\emph{Entropic magmas, their homology and related invariants of links
+and graphs}, Algebraic \& Geometric Topology \textbf{13} (2013),
+Theorem~3.1, Figure~5, \S3.2 and Definition~4.1.
+
+% End research-note excerpt: book/appendices/notes/whale.tex lines 280-284.
+% --------------------------------------------------
+% Research note: A.22.7 - Complementarity at a curl; Definition..
+% Source: book/appendices/notes/whale-2.tex lines 330-385.
+% Destination: The Algebra of Smoothing / Mediality.
+% Destination anchor: sec:the-algebra-of-smoothing-mediality.
+% Reason: Studies medial closure and propagation on the stated mixed quadruples.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-2.tex lines 1-330. Earlier principal blocks from this note:
+% book/shadow/chapters/requirements-for-link-invariants/analysis-of-r1.tex,
+% book/shadow/chapters/tangles-traces-and-locality/composition-and-gluing.tex,
+% book/shadow/chapters/the-link-as-a-tree/adjacent-states-and-component-count-parity.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/smoothing-and-the-dual.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex,
+% book/shadow/chapters/the-link-as-a-tree/traces-and-smoothings.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Here free circle means any completed closed strand, not only an original dart-free
+% circle; distinguish local faces and global regions. Check fixed-port versus overpass-relative
+% addressing before using the equations.
+% --------------------------------------------------
+
+\paragraph{Definition.}
+For any magma define a ternary relation
+\[
+          \mathcal C(x,a,b)\quad\Longleftrightarrow\quad
+          a\star b=b\star a=x .
+\]
+Call $a$ and $b$ \emph{complementary relative to $x$}. The relation
+is symmetric in its last two arguments.
+
+\paragraph{Lemma (closure).}
+If $\mathcal C(x,a,b)$ and $\mathcal C(y,c,d)$ hold in a medial
+magma, then
+\[
+              \mathcal C(x\star y,a\star c,b\star d).
+\]
+
+\paragraph{Proof.}
+The required equations are
+\[
+\begin{aligned}
+ (a\star c)\star(b\star d)&=(a\star b)\star(c\star d)=x\star y,\\
+ (b\star d)\star(a\star c)&=(b\star a)\star(d\star c)=x\star y.
+\end{aligned}
+\]
+Only the displayed instances of mediality are used. \hfill$\square$
+
+\paragraph{Theorem (propagation from reachable leaves).}
+Let $A_i,B_i:S\to S$ be arbitrary state transitions. Define
+\[
+ (R_i p)(u)=p(A_i u)\star p(B_i u),\qquad
+ R_{iL}=R_i\circ R_L,\qquad R_{\varnothing}=\mathrm{id}.
+\]
+Fix a starting state $u$ and an ordered list $L$. Suppose that for
+every terminal state $t$ reached from $u$ by choosing either branch
+at each successive index of $L$,
+\[
+                    \mathcal C(p(t),p_C(t),p_H(t)).
+\]
+In a medial magma,
+\[
+ \boxed{\mathcal C\big((R_Lp)(u),(R_Lp_C)(u),(R_Lp_H)(u)\big).}
+\]
+
+\paragraph{Proof.}
+Induct on the list, allowing the starting state to vary. For the
+empty list the sole terminal state is $u$. For $iL$, every terminal
+state reached from $A_i u$ or $B_i u$ along $L$ is covered by the
+hypothesis. Apply induction to the two children and the closure
+lemma to their parent. \hfill$\square$
+
+All three evaluations use the same tree. No two resolutions have
+been interchanged. In particular this theorem requires neither
+commuting state transitions nor independence of evaluation order.
+Pointwise complementarity on all of $S$ gives the uniform version
+for every list and starting state.
+
+
+% End research-note excerpt: book/appendices/notes/whale-2.tex lines 330-385.
+
+% RELATED MATERIAL:
+% See book/shadow/chapters/the-algebra-of-smoothing/affine-operations-and-state-sums.tex.
+% Research note A.2 - Mediality and Affine State Sums; original source:
+% book/appendices/notes/beware-mediality.tex.
+% Relevant here because: The affine classification uses the quasigroup hypothesis.

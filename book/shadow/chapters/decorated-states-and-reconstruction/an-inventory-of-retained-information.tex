@@ -1,0 +1,246 @@
+% --------------------------------------------------
+% Research note: A.27.6 - What has been inverted?; whole unit.
+% Source: book/appendices/notes/whale-7.tex lines 217-234.
+% Destination: Decorated States and Reconstruction / An Inventory of Retained Information.
+% Destination anchor: sec:decorated-states-and-reconstruction-an-inventory-of-retained-information.
+% Reason: States retained-data requirements, ambiguity and equivalence boundaries.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-7.tex lines 1-217. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-orientation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/recovering-original-edges.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/rotation-and-reversal-of-traversal.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Literal labelled map recovery and incoming-start decoding have separate hypotheses;
+% the initial-bit deduction is marked beyond the cited Lean work. Check fixed-port versus
+% overpass-relative addressing before using the equations. Retain the source-specific
+% generated/inherited and component conventions.
+% --------------------------------------------------
+
+\subsection{What has been inverted?}
+
+The data retained by the leaf determine the scope of the result.
+The exact map theorem reconstructs the labelled wiring. The arrow
+theorem reconstructs the source directions under its starting
+convention. In the imported link frame the overpass occupies ports
+$0,2$, so the port labels also identify it. An independently variable
+over assignment would have to be supplied separately.
+
+Original dart-free circles, their decorations and any distinguished
+exterior are additional data. None can be read from gaps between
+darts that do not record them. Finally, this reconstruction is a
+left inverse on valid records. It gives no assertion that arbitrary
+lists encode valid diagrams or that the records are unchanged by
+Reidemeister moves. It does locate one point at which information
+can be lost. Replacing a cyclic joint list by its collision word
+discards the gaps from which the original edges were recovered.
+
+
+% End research-note excerpt: book/appendices/notes/whale-7.tex lines 217-234.
+% --------------------------------------------------
+% Research note: A.28.5 - How much decoration is doing mathematical work?; whole unit.
+% Source: book/appendices/notes/whale-8.tex lines 209-228.
+% Destination: Decorated States and Reconstruction / An Inventory of Retained Information.
+% Destination anchor: sec:decorated-states-and-reconstruction-an-inventory-of-retained-information.
+% Reason: States retained-data requirements, ambiguity and equivalence boundaries.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-8.tex lines 1-209. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/detached-leaves.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/injectivity-of-decorated-smoothing.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Only encoder-image records are certified; keep incoming starts, ordered inherited
+% circles and the copied exterior representative. Retain the source-specific generated/inherited and
+% component conventions.
+% --------------------------------------------------
+
+\subsection{How much decoration is doing mathematical work?}
+
+For valid records the colours of the holes are redundant for this
+decoder. Their presence provides $c_i$, and the recovered incoming
+bit distinguishes a sink from a source. Thus the injectivity proof
+still works with one collision flag in place of each optional
+colour, provided the incoming-start convention is preserved.
+
+By contrast, when $n=0$ every generated multiset is empty. Without
+the inherited list even the empty diagram and the one-component
+unlink would have identical records. Likewise, changing only the
+exterior dart leaves all joint words alone. Even two representatives
+of the same face may be distinct stored darts.
+
+These examples locate the scope of the result. We have a lossless
+encoding of a labelled diagram and a smoothing choice. To obtain
+a link invariant we still have to decide which distinctions to
+forget. In particular, the equality just proved does not identify
+different labellings or diagrams related by Reidemeister moves.
+
+
+% End research-note excerpt: book/appendices/notes/whale-8.tex lines 209-228.
+% --------------------------------------------------
+% Research note: B.11.4 - What is being inverted?; whole unit.
+% Source: book/appendices/notes/whale-16.tex lines 166-187.
+% Destination: Decorated States and Reconstruction / An Inventory of Retained Information.
+% Destination anchor: sec:decorated-states-and-reconstruction-an-inventory-of-retained-information.
+% Reason: States retained-data requirements, ambiguity and equivalence boundaries.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-16.tex lines 1-166. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex,
+% book/shadow/chapters/requirements-for-link-invariants/analysis-of-r1.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Port-free sufficiency assumes directed readings, segment arrows, signs and a
+% middle-passage bit; it is not minimality or arbitrary-word realizability.
+% --------------------------------------------------
+
+\subsection{What is being inverted?}
+
+The source can be recovered from a suitably decorated leaf.
+This is a statement about encoding diagrams. A complete knot
+invariant must also agree on all diagrams of the same knot type
+and distinguish different types. Injectivity on knot types alone
+promises neither shorter descriptions nor an efficient procedure
+for recovering a representative. Conversely, an accurate encoding
+can retain far too much to be invariant under a single curl.
+
+\paragraph{Related constructions.}
+R.~Lipshitz and S.~Sarkar describe resolution configurations by
+embedded circles and surgery arcs, and pass to an incidence graph
+by collapsing circles. See \emph{A Khovanov stable homotopy type},
+section 2, especially Definition 2.8, arXiv:1112.3932.
+For the ambiguity in recovering diagrams from embedded graphs
+see I.~Moffatt, \emph{Partial duals of plane graphs, separability
+and the graphs of knots}, arXiv:1007.4219. The reconstruction
+above uses the specified directed readings, segment arrows and
+crossing data. An unqualified claim that a ribbon graph determines
+a unique diagram would lose those hypotheses.
+
+
+% End research-note excerpt: book/appendices/notes/whale-16.tex lines 166-187.
+% --------------------------------------------------
+% Research note: B.12.2 - One color per Wirtinger arc; whole unit.
+% Source: book/appendices/notes/whale-17.tex lines 54-77.
+% Destination: Decorated States and Reconstruction / An Inventory of Retained Information.
+% Destination anchor: sec:decorated-states-and-reconstruction-an-inventory-of-retained-information.
+% Reason: States retained-data requirements, ambiguity and equivalence boundaries.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-17.tex lines 1-54. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Keep edge, Wirtinger and component colors distinct; twist handedness is optional;
+% tensor experiment is not an established invariant. Check fixed-port versus overpass-relative
+% addressing before using the equations.
+% --------------------------------------------------
+
+\subsection{One color per Wirtinger arc}
+
+Now continue a color through overpasses and interrupt it at each
+underpass. Assign distinct names to the resulting Wirtinger arcs,
+with a separate name for a component having no underpass. These
+names also admit a simultaneous permutation. Several original
+edges may now have the same name.
+
+At a crossing let $x$ be the over-arc name and $y,z$ the two
+under-arc names. Both adjacent smoothings give the unordered
+color pairs
+\[
+                           \{x,y\},\qquad\{x,z\}.
+\]
+Indeed each joint uses one over-port and one under-port. The two
+joints share the over-arc name, but their other names can differ.
+Thus the suggestion that the same two colors meet twice depends
+on what was painted. With component colors it holds, but repeated
+crossings between the same components remain ambiguous. With
+edge colors it is the two ends of an edge that are paired by
+color. With Wirtinger names the crossing supplies a common
+over-arc. None of these observations alone gives a general rule
+pairing every joint with its crossing mate.
+
+
+% End research-note excerpt: book/appendices/notes/whale-17.tex lines 54-77.
+% --------------------------------------------------
+% Research note: B.15 - Which face did we lose?; whole unit.
+% Source: book/appendices/notes/whale-20.tex lines 1-13.
+% Also from: B.16 - book/appendices/notes/whale-20.tex lines 171-183 (identical passage).
+% Original labels: sec:which-face-did-we-lose.
+% Destination: Decorated States and Reconstruction / An Inventory of Retained Information.
+% Destination anchor: sec:decorated-states-and-reconstruction-an-inventory-of-retained-information.
+% Reason: States retained-data requirements, ambiguity and equivalence boundaries.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Keep original placed faces, quotient fibres and identified circles separate; exact
+% exterior recovery uses more than a rotation sum.
+% --------------------------------------------------
+
+% For Chapter VII, after orientation recovery. Requires amsmath, amssymb.
+\section{Which face did we lose?}
+\label{sec:which-face-did-we-lose}
+
+Give me a single leaf of the smoothing tree. I can read the original
+edges from the gaps between joints. Can I tell which face you drew on
+the outside?
+
+There are two choices of direction in this question. One concerns
+arrows on the strands. The other concerns which side of a circle
+contains infinity. We can recover the first before we have even
+asked whether our map is planar.
+
+
+% End research-note excerpt: book/appendices/notes/whale-20.tex lines 1-13.
+% --------------------------------------------------
+% Research note: B.15.3 - Would the other leaves help?; opening.
+% Source: book/appendices/notes/whale-20.tex lines 112-134.
+% Also from: B.16.3 - book/appendices/notes/whale-20.tex lines 282-304 (identical passage).
+% Destination: Decorated States and Reconstruction / An Inventory of Retained Information.
+% Destination anchor: sec:decorated-states-and-reconstruction-an-inventory-of-retained-information.
+% Reason: States retained-data requirements, ambiguity and equivalence boundaries.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-20.tex lines 1-112. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/an-inventory-of-retained-information.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/writhe-and-rotation-equivariance.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Keep original placed faces, quotient fibres and identified circles separate; exact
+% exterior recovery uses more than a rotation sum. Retain the source-specific generated/inherited and
+% component conventions.
+% --------------------------------------------------
+
+\subsection{Would the other leaves help?}
+
+\paragraph{Proposition.}
+For an originally oriented closed diagram with collisions generated
+only by smoothing, the collision-free circles seen anywhere in the
+cube are exactly the Seifert circles, allowing repeated appearances
+and identifying circles by their original segments.
+
+\paragraph{Proof.}
+Follow a collision-free circle in an arbitrary state. Every joint
+it uses belongs to the unique compatible pairing at its crossing.
+Change all incompatible choices to compatible ones. None of the
+changed crossings has a joint on our circle, so the entire circle
+survives with the same arrows and the same two sides. Inherited
+circles survive as well. The converse follows by taking $S_0$ itself.
+\hfill$\square$
+
+Consequently two faces give identical senses on every identified
+collision-free circle in every state if and only if they have the
+same image under $\pi_0$. This statement concerns senses alone.
+It does not cover the nesting of other circles around the observed
+circle.
+
+
+% End research-note excerpt: book/appendices/notes/whale-20.tex lines 112-134.
+
+% RELATED MATERIAL:
+% See book/shadow/chapters/framing-writhe-and-normalization/writhe-and-rotation-equivariance.tex.
+% Research note B.15.2 - The exterior as a vector of circle senses; original source:
+% book/appendices/notes/whale-20.tex.
+% Relevant here because: The sense vector determines a Seifert region, not necessarily the original
+% face.

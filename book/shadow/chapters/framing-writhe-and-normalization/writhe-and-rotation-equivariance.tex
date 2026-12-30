@@ -1,0 +1,143 @@
+% --------------------------------------------------
+% Research note: A.21.4 - What normalization forces on the leaves; If rotation participates..
+% Source: book/appendices/notes/whale.tex lines 205-213.
+% Destination: Framing, Writhe and Normalization / Writhe and Rotation Equivariance.
+% Destination anchor: sec:framing-writhe-and-normalization-writhe-and-rotation-equivariance.
+% Reason: Studies joint writhe/rotation actions or exterior dependence of circle senses.
+% Dependencies: The specified plane/spherical data and action; recursion compatibility is not implied
+% by a bijection of values. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale.tex lines 1-205. Earlier principal blocks from this note:
+% book/shadow/chapters/framing-writhe-and-normalization/rotation-number-and-whitney-degree.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/the-correspondence-between-invariants-and-equivariant-evaluations.tex,
+% book/shadow/chapters/requirements-for-link-invariants/r3-and-smoothing.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/resolution-operators.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/universal-order-independence.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Sign-based and curl-branch arguments need the stated frame convention; finite-list
+% orbit theorem is not a legal-complete-order converse.
+% --------------------------------------------------
+
+\paragraph{If rotation participates.}
+For commuting bijections $T,U$, replace $T^w$ by $T^wU^\rho$ in
+both directions of the correspondence. A directed unlink can now
+have raw value $U^\rho I(\text{unlink}_r)$. An adjacent change of
+exterior acts by $U^{\pm2}$. The four curl increments
+$(\pm1,\pm1)$ generate the subgroup
+$\{(a,b)\in\mathbb Z^2:a+b\equiv0\pmod2\}$, with basis
+$(1,1),(1,-1)$. The corresponding actions are $TU$ and $TU^{-1}$.
+
+
+% End research-note excerpt: book/appendices/notes/whale.tex lines 205-213.
+% --------------------------------------------------
+% Research note: A.22.9 - A qualification about twist actions; whole unit.
+% Source: book/appendices/notes/whale-2.tex lines 415-439.
+% Destination: Framing, Writhe and Normalization / Writhe and Rotation Equivariance.
+% Destination anchor: sec:framing-writhe-and-normalization-writhe-and-rotation-equivariance.
+% Reason: Studies joint writhe/rotation actions or exterior dependence of circle senses.
+% Dependencies: The specified plane/spherical data and action; recursion compatibility is not implied
+% by a bijection of values. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-2.tex lines 1-415. Earlier principal blocks from this note:
+% book/shadow/chapters/requirements-for-link-invariants/analysis-of-r1.tex,
+% book/shadow/chapters/tangles-traces-and-locality/composition-and-gluing.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/realizable-quadruples.tex,
+% book/shadow/chapters/the-link-as-a-tree/adjacent-states-and-component-count-parity.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/smoothing-and-the-dual.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex,
+% book/shadow/chapters/the-link-as-a-tree/traces-and-smoothings.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Here free circle means any completed closed strand, not only an original dart-free
+% circle; distinguish local faces and global regions.
+% --------------------------------------------------
+
+\subsection{A qualification about twist actions}
+
+Let $m_0$ count the source link components. If $n_0$ crossings give
+$s$ Seifert circles, then $w\equiv n_0$, $\rho\equiv s$ and
+$s\equiv m_0+n_0$ modulo two. Thus $w+\rho\equiv m_0\pmod2$.
+Changing the exterior across an edge flips one Seifert circle,
+so the increment is $(0,\pm2)$ in writhe and rotation.
+
+The four curl increments generate the index-two subgroup
+\[
+ H=\{(a,b)\in\mathbb Z^2:a\equiv b\pmod2\},\qquad
+ (a,b)=\frac{a+b}{2}(1,1)+\frac{a-b}{2}(1,-1).
+\]
+Give the basis elements commuting bijections $P,Q$. A positive
+rotation change of two acts by $PQ^{-1}$. To normalize with an
+$H$-action use the displacement $(w,\rho)-(0,m_0)$, which always
+belongs to $H$ even when $(w,\rho)$ itself does not.
+
+\paragraph{Example (failure to extend).}
+On a two-element set let $P$ exchange the elements and let $Q$ be
+the identity. These commute and define an $H$-action. An extension
+to $\mathbb Z^2$ would assign to $(1,0)$ a permutation whose square
+is $PQ$, since $(2,0)=(1,1)+(1,-1)$. Every permutation of two
+elements squares to the identity. Thus prescribing independent
+writhe and rotation actions would exclude this example.
+
+% End research-note excerpt: book/appendices/notes/whale-2.tex lines 415-439.
+% --------------------------------------------------
+% Research note: B.15.2 - The exterior as a vector of circle senses; whole unit.
+% Source: book/appendices/notes/whale-20.tex lines 72-111.
+% Also from: B.16.2 - book/appendices/notes/whale-20.tex lines 242-281 (identical passage).
+% Destination: Framing, Writhe and Normalization / Writhe and Rotation Equivariance.
+% Destination anchor: sec:framing-writhe-and-normalization-writhe-and-rotation-equivariance.
+% Reason: Studies joint writhe/rotation actions or exterior dependence of circle senses.
+% Dependencies: The specified plane/spherical data and action; recursion compatibility is not implied
+% by a bijection of values. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-20.tex lines 1-72. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/an-inventory-of-retained-information.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Keep original placed faces, quotient fibres and identified circles separate; exact
+% exterior recovery uses more than a rotation sum.
+% --------------------------------------------------
+
+\subsection{The exterior as a vector of circle senses}
+
+Fix an oriented sphere and an oriented diagram $D$ on it. Keep the
+global placement of its components. Write $S_0$ for the Seifert state
+and $\pi_0$ for the quotient from original faces to its regions.
+Exterior points are chosen away from the small smoothing disks.
+For a region $u$ let $\sigma(u)$ record the planar sense of each
+individually identified Seifert circle when infinity lies in $u$.
+A circle is counterclockwise precisely when infinity lies on its right.
+
+\paragraph{Proposition.}
+If $T_0$ is the region tree of $S_0$, then
+\[
+ \boxed{d_{\mathrm H}(\sigma(u),\sigma(v))=d_{T_0}(u,v).}
+\]
+In particular, a consistent vector of senses determines a unique
+region of the Seifert state.
+
+\paragraph{Proof.}
+Each circle gives one edge of $T_0$. Removing that edge separates
+the two sides of the circle. Its sense changes exactly when $u$ and
+$v$ lie on opposite sides, equivalently when the edge occurs on the
+unique path from $u$ to $v$. Count the edges of that path.
+\hfill$\square$
+
+This gives a consistency test as well. Direct each tree edge toward
+the side prescribed for infinity. The data are consistent exactly
+when there is a unique sink. Indeed, following arrows from any
+vertex must end at a sink, so in that case all edges point toward
+the same vertex.
+
+If the recovered region is $u$, the possible original faces form
+exactly the fibre $\pi_0^{-1}(u)$. For the usual three-crossing
+trefoil, five faces map onto three Seifert regions. At least one
+fibre contains several faces. Within a fibre even the individual
+senses agree, hence so does their signed sum, the rotation number.
+The sum alone can lose more information. Two side-by-side
+counterclockwise circles give distinct choices of interior region
+with the same signed sum zero.
+
+
+% End research-note excerpt: book/appendices/notes/whale-20.tex lines 72-111.

@@ -1,32 +1,66 @@
 \section{Planarity and Euler Characteristic}
 
 
-We distinguish graph connectivity from strand connectivity.
-For the underlying graph of a trace, an unsmoothed crossing
-is a single four-valent vertex: all four incident branches
-are connected there. Suppress every smoothing joint, which
-is only a degree-two point. A \emph{reduced edge} is a
-maximal arc between remaining unsmoothed vertices after
-this suppression; loops and parallel edges are retained.
-A component with no unsmoothed vertex is instead recorded
-as a crossing-free circle, not as a reduced edge.
+\subsection{Graphs, circles, and counting conventions}
 
-A \emph{graph component} is a connected component of this
-underlying space, including each crossing-free circle.
-A \emph{strand component} follows only the prescribed
-pairing at each crossing or smoothing joint. Distinct
-strand components may therefore meet at an unsmoothed
-crossing and belong to the same graph component. In a
-complete trace there are no such crossings, so the two
-notions coincide. Orientation collisions do not affect
-either connectivity convention.
+Recall that a graph component and a strand component
+of a trace need not coincide.
 
-In the counts below, $v$ counts only unsmoothed vertices,
-$e$ counts reduced edges, and $c$ counts graph components,
-including crossing-free circles. Thus $e=2v$, even when
-crossing-free circles are present. Faces are regions of
-the inherited plane embedding, with one common exterior
-face, not separate exterior dart orbits for each component.
+At an unsmoothed crossing all four incident branches
+belong to the same graph component. A strand, however,
+continues through the crossing according to the
+opposite-port pairing.
+
+At a smoothing joint both conventions agree.
+Orientation collisions affect neither.
+
+For the purposes of graph counting, suppress each
+smoothing joint, which is a point of degree two.
+
+\begin{definition}
+A \emph{reduced edge} of a trace is a maximal arc
+between unsmoothed vertices obtained by suppressing
+the smoothing joints.
+
+Loops and parallel edges are permitted.
+\end{definition}
+
+A component containing no unsmoothed vertex requires
+a separate convention.
+
+We shall frequently use the word \emph{circle} as
+shorthand for a crossing-free diagram of the unknot.
+The circle need not be geometrically round, and its
+inherited arrows need not give it a consistent
+orientation.
+
+Recall that a \emph{free circle} is a closed strand
+component containing no unsmoothed vertex.
+
+The adjective \emph{free} anticipates the distinction
+between free circles and edge circles that arises
+in the study of tangles. For the closed traces of
+the present chapter, every circle is a free circle.
+
+A free circle contributes one graph component and
+one strand component. It contributes neither an
+unsmoothed vertex nor a reduced edge.
+
+Consequently, if $v$ denotes the number of unsmoothed
+vertices and $e$ the number of reduced edges, the
+degree sum gives
+\[
+4v=2e,
+\]
+and hence
+\[
+e=2v,
+\]
+regardless of the number of free circles.
+
+Throughout this section, a face of a plane trace
+means a connected region of its complement, including
+the common exterior region.
 
 \begin{center}
 \begin{tabular}{ll}
@@ -41,14 +75,21 @@ $c_{\mathrm{graph}}=c_{\mathrm{red}}+q$ & Underlying graph components\\
 $c_{\mathrm{strand}}$ & Components following the local strand pairings\\
 $f$ & Geometric plane faces, including the common exterior\\
 $o(T)$ & Retained orientation collisions\\
+$L$ & Local faces of the graph components, counted separately \\
 \end{tabular}
 \end{center}
 Here $q-q_0$ counts smoothing-created circles. The original darts
 and $E_0$ never change. We abbreviate $c_{\mathrm{graph}}$ to $c$
 in Euler formulas and partial-trace tables. For complete states
 $c(\sigma)=c_{\mathrm{graph}}=c_{\mathrm{strand}}=q$, while
-$c_{\mathrm{red}}=0$. Free circles and nesting cannot in general
-be recovered from the dart permutations alone.
+$c_{\mathrm{red}}=0$. 
+The original free circles cannot be recovered from
+the dart permutations alone, since they contain no
+darts. The relative placement and nesting of disconnected
+components likewise require additional information.
+
+
+\subsection{Planarity and Euler characteristic}
 
 \begin{theorem}
 \label{thm:smoothing-preserves-planarity}
@@ -68,6 +109,106 @@ intersection.
 The result follows by induction on the number of
 smoothings performed.
 \end{proof}
+
+\subsection{Local faces and global regions}
+
+There are two ways to count the faces of a disconnected
+plane diagram.
+
+We may consider each graph component separately,
+ignoring the remaining components, or we may consider
+the complementary regions of the entire diagram.
+
+These counts need not agree.
+
+\begin{definition}
+Let $T$ be a plane trace with graph components
+$C_1,\ldots,C_c$.
+
+A \emph{local face} of $C_i$ is a complementary
+region of $C_i$ considered by itself on the sphere.
+
+A \emph{global region} of $T$ is a connected component
+of the complement of the entire trace on the sphere.
+\end{definition}
+
+We continue to write $f$ for the number of global
+regions, and write $L$ for the total number of local
+faces, counted separately over the graph components.
+
+Each free circle contributes two local faces,
+corresponding to its two sides.
+
+\begin{theorem}[Local and global face counts]
+Let $T$ be a plane trace with $v$ unsmoothed vertices
+and $c$ graph components. Then
+\[
+\boxed{
+L=v+2c,
+\qquad
+f=v+c+1.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Let $v_i$ be the number of unsmoothed vertices
+belonging to $C_i$.
+
+Since $C_i$ is connected, Euler's formula applied
+to that component alone gives
+\[
+f_i=v_i+2.
+\]
+
+This formula also holds when $C_i$ is a free circle,
+in which case $v_i=0$ and $f_i=2$.
+
+Summing over the components gives
+\[
+\begin{aligned}
+L
+&=\sum_{i=1}^{c}(v_i+2)\\
+&=v+2c.
+\end{aligned}
+\]
+
+The global count is the Euler formula for the
+entire trace established above.
+\end{proof}
+
+\begin{corollary}
+The difference between the local and global face
+counts is
+\[
+\boxed{L-f=c-1.}
+\]
+\end{corollary}
+
+In particular, the two counts agree precisely when
+the trace is connected.
+
+\begin{example}
+Consider the standard Hopf link diagram and a
+diagram consisting of two free circles.
+
+Their respective counts are
+\[
+\begin{array}{l|rrrrrr}
+ &v&c_{\mathrm{strand}}&c&L&f&q\\
+\hline
+\text{Hopf link}&2&2&1&4&4&0\\
+\text{Two free circles}&0&2&2&4&3&2
+\end{array}
+\]
+
+The diagrams have the same number of strand components
+and the same number of local faces.
+
+In the Hopf link diagram every local face determines
+a distinct global region. In the second diagram one
+global region is incident to both circles.
+\end{example}
 
 \begin{theorem}
 \label{thm:trace-euler-characteristic}
@@ -93,6 +234,407 @@ The auxiliary counts cancel. Since $e=2v$, this yields
 $f=1+v+c$, including the empty trace.
 \end{proof}
 
+\subsection{Local faces and global regions}
+
+There are two ways to count the faces of a disconnected
+plane diagram.
+
+We may consider each graph component separately,
+ignoring the remaining components, or we may consider
+the complementary regions of the entire diagram.
+
+These counts need not agree.
+
+\begin{definition}
+Let $T$ be a plane trace with graph components
+$C_1,\ldots,C_c$.
+
+A \emph{local face} of $C_i$ is a complementary
+region of $C_i$ considered by itself on the sphere.
+
+A \emph{global region} of $T$ is a connected component
+of the complement of the entire trace on the sphere.
+\end{definition}
+
+We continue to write $f$ for the number of global
+regions, and write $L$ for the total number of local
+faces, counted separately over the graph components.
+
+Each free circle contributes two local faces,
+corresponding to its two sides.
+
+\begin{theorem}[Local and global face counts]
+Let $T$ be a plane trace with $v$ unsmoothed vertices
+and $c$ graph components. Then
+\[
+\boxed{
+L=v+2c,
+\qquad
+f=v+c+1.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Let $v_i$ be the number of unsmoothed vertices
+belonging to $C_i$.
+
+Since $C_i$ is connected, Euler's formula applied
+to that component alone gives
+\[
+f_i=v_i+2.
+\]
+
+This formula also holds when $C_i$ is a free circle,
+in which case $v_i=0$ and $f_i=2$.
+
+Summing over the components gives
+\[
+\begin{aligned}
+L
+&=\sum_{i=1}^{c}(v_i+2)\\
+&=v+2c.
+\end{aligned}
+\]
+
+The global count is the Euler formula for the
+entire trace established above.
+\end{proof}
+
+\begin{corollary}
+The difference between the local and global face
+counts is
+\[
+\boxed{L-f=c-1.}
+\]
+\end{corollary}
+
+In particular, the two counts agree precisely when
+the trace is connected.
+
+\begin{example}
+Consider the standard Hopf link diagram and a
+diagram consisting of two free circles.
+
+Their respective counts are
+\[
+\begin{array}{l|rrrrrr}
+ &v&c_{\mathrm{strand}}&c&L&f&q\\
+\hline
+\text{Hopf link}&2&2&1&4&4&0\\
+\text{Two free circles}&0&2&2&4&3&2
+\end{array}
+\]
+
+The diagrams have the same number of strand components
+and the same number of local faces.
+
+In the Hopf link diagram every local face determines
+a distinct global region. In the second diagram one
+global region is incident to both circles.
+\end{example}
+\subsection{The incidence tree}
+
+Consider a local face of a graph component $C$.
+Restore the remaining components of the diagram.
+
+Although the local face may now contain several
+global regions, precisely one of those regions is
+incident to $C$ along that local face.
+
+To see this, take a sufficiently small regular
+neighborhood of $C$, disjoint from the other graph
+components. Each boundary circle of this neighborhood
+corresponds to a local face of $C$ and lies entirely
+within one global region.
+
+This gives a natural incidence relation between
+graph components and global regions.
+
+\begin{definition}
+The \emph{incidence graph} of a plane trace $T$ is
+the bipartite multigraph having
+\begin{enumerate}
+\item one vertex for each graph component of $T$;
+\item one vertex for each global region of $T$;
+\item one edge for each local face, joining its
+      graph component to its incident global region.
+\end{enumerate}
+\end{definition}
+
+Distinct local faces contribute distinct edges,
+even if their endpoints coincide.
+
+\begin{theorem}[Incidence tree]
+The incidence graph of every plane trace is a tree.
+\end{theorem}
+
+\begin{proof}
+First we establish connectedness.
+
+Choose points in any two global regions and join
+them by a path on the sphere which avoids vertices
+and meets the trace transversely in finitely many
+points.
+
+Following the path gives a walk in the incidence
+graph, alternating between global regions and the
+graph components crossed by the path.
+
+Consequently, all region vertices belong to the
+same connected component of the incidence graph.
+
+Every graph component has at least one local face,
+so every component vertex also belongs to this
+connected component.
+
+The incidence graph has $c+f$ vertices and $L$ edges.
+
+By the local and global face counts,
+\[
+\begin{aligned}
+L
+&=v+2c\\
+&=c+(v+c+1)-1\\
+&=c+f-1.
+\end{aligned}
+\]
+
+It is therefore a connected multigraph with exactly
+one fewer edge than vertices, and hence a tree.
+\end{proof}
+
+\begin{corollary}
+Distinct local faces of the same graph component
+are incident to distinct global regions.
+\end{corollary}
+
+\begin{proof}
+Otherwise two distinct local faces would give
+parallel edges between the same component vertex
+and region vertex.
+
+These edges would form a cycle of length two in
+the incidence graph.
+\end{proof}
+
+\begin{corollary}
+Every graph component containing $v_i$ unsmoothed
+vertices has degree $v_i+2$ in the incidence tree.
+
+In particular, every free circle has degree two.
+\end{corollary}
+
+\begin{example}[Two free circles]
+The incidence tree of two free circles has two
+component vertices and three region vertices.
+
+Each component vertex has degree two. The resulting
+tree is a path on five vertices.
+
+For two side-by-side circles the central region
+vertex represents the exterior.
+
+For two nested circles the central region vertex
+represents the annulus between them, while an end
+vertex represents the exterior.
+
+The abstract incidence tree is the same in both
+cases. The distinguished exterior region is different.
+\end{example}
+
+\begin{remark}
+The incidence tree provides a means of recording
+the relative placement of disconnected components.
+
+One may retain the rotation system of each component,
+the global region assigned to each local face, and
+a distinguished exterior region.
+
+The preceding theorem establishes a necessary
+condition on such placement data. A classification
+of plane placements would additionally require a
+realization theorem and a precise equivalence relation
+on the resulting data.
+\end{remark}
+
+\subsection{Choosing the exterior face}
+
+A diagram on the sphere has no distinguished exterior
+region. Passing to the plane requires a choice.
+
+\begin{theorem}
+Every face of a diagram embedded in the oriented
+sphere can be chosen as the exterior face of a
+plane realization, preserving the cyclic order
+of the ports at every crossing.
+\end{theorem}
+
+\begin{proof}
+Let $F$ be the chosen face and select a point
+$p\in F$.
+
+There exists an orientation-preserving homeomorphism
+\[
+S^2\setminus\{p\}\longrightarrow\mathbb R^2.
+\]
+
+The image of the diagram under this homeomorphism
+has the image of $F\setminus\{p\}$ as its unbounded
+complementary region.
+
+Since the homeomorphism preserves orientation,
+it preserves every cyclic port order.
+\end{proof}
+
+\begin{corollary}
+A connected spherical universe with $n$ crossings
+admits $n+2$ choices of exterior face.
+\end{corollary}
+
+\begin{proof}
+The universe has $n+2$ faces by Euler's formula,
+and any one of them may be chosen as exterior.
+\end{proof}
+
+These are choices of marking. Symmetries of the
+diagram may identify some of them.
+
+More precisely, if we identify markings under
+orientation-preserving symmetries of the spherical
+diagram which preserve the specified diagram data,
+the inequivalent markings are the orbits of the
+faces under the action of those symmetries.
+
+\begin{remark}
+For a connected spherical map the cyclic port orders,
+together with the edge pairing, determine the
+embedding up to orientation-preserving homeomorphism.
+
+Indeed, thicken every vertex to a disc and every
+edge to a band, attaching the bands according to
+the prescribed cyclic orders. Capping the resulting
+boundary circles by discs recovers the sphere.
+
+For a disconnected diagram the individual rotation
+systems leave the relative placement of the components
+unspecified.
+\end{remark}
+
+\subsubsection{Inside, outside, and orientation}
+
+Choosing an exterior region distinguishes a root
+of the incidence tree.
+
+In a complete smoothing state every graph component
+is a free circle and therefore has degree two in
+the incidence tree.
+
+Of the two regions incident to a circle, precisely
+one lies in the direction of the root.
+
+\begin{definition}
+The side of a circle facing the root of the incidence
+tree is its \emph{outside}. The other side is its
+\emph{inside}.
+\end{definition}
+
+A coherently directed circle is counterclockwise
+when its inside lies to its left during traversal,
+and clockwise when its inside lies to its right.
+
+We must therefore distinguish three kinds of
+orientation information.
+\begin{enumerate}
+\item The original universe assigns arrows to its
+      edges.
+\item A smoothing determines whether the inherited
+      arrows agree at each joint.
+\item A choice of exterior determines the planar
+      sense of a coherently directed circle.
+\end{enumerate}
+
+The first two are independent of the choice of
+exterior. The third need not be.
+
+\subsection{Moving infinity across an edge}
+
+Changing the exterior face of a diagram can alter
+the nesting and planar sense of its state circles.
+
+The effect of moving the exterior across a single
+edge is particularly simple.
+
+\begin{theorem}[One edge, one circle]
+Let $F$ and $G$ be faces of a spherical universe
+meeting along an original edge $e$.
+
+For every complete smoothing state $\sigma$, changing
+the exterior from $F$ to $G$ exchanges the inside
+and outside of precisely one state circle, namely
+the circle $C_\sigma(e)$ containing the interior
+of $e$ away from the smoothing neighborhoods.
+
+All inherited arrows and orientation collisions
+remain unchanged.
+
+If $C_\sigma(e)$ is coherently directed, its
+clockwise or counterclockwise designation reverses.
+\end{theorem}
+
+\begin{proof}
+Choose an interior point of $e$ away from the
+crossing neighborhoods.
+
+Choose points $p_F\in F$ and $p_G\in G$ sufficiently
+close to this point that they may be joined by a
+short transverse arc meeting the universe exactly
+once, in the interior of $e$.
+
+Every smoothing leaves this transverse arc unchanged.
+
+In the complete state $\sigma$, the arc therefore
+meets $C_\sigma(e)$ exactly once and is disjoint
+from every other state circle.
+
+By the Jordan curve theorem, $C_\sigma(e)$ separates
+$p_F$ from $p_G$, while no other state circle
+separates them.
+
+Changing the point at infinity from $p_F$ to $p_G$
+therefore exchanges the inside and outside of
+precisely this circle.
+
+No inherited arrow or smoothing joint has changed.
+For a coherently directed circle, exchanging its
+inside and outside reverses its planar sense.
+\end{proof}
+
+The identity of $C_\sigma(e)$ may depend on $\sigma$.
+Thus a single change of exterior acts simultaneously
+on every leaf of the smoothing tree, with the original
+edge specifying which circle is affected in each leaf.
+
+\begin{example}
+Consider two side-by-side circles.
+
+Moving the point at infinity from the common exterior
+into the interior of one circle exchanges the inside
+and outside of that circle alone.
+
+In the resulting plane realization, that circle
+encloses the other.
+\end{example}
+
+\begin{remark}
+The same argument applies when the separating
+component is an original free circle. In this case
+one may choose a transverse arc across the circle
+itself, or equivalently insert an auxiliary vertex
+and regard the circle as a loop edge.
+\end{remark}
+
+\subsection{Changes under smoothing}
 
 \begin{theorem}
 \label{thm:smoothing-component-count}
@@ -158,6 +700,50 @@ or
     \Delta c=1,\qquad \Delta f=0.
 \]
 \end{proof}
+
+\begin{corollary}
+A local smoothing changes the number of local
+faces by exactly one.
+
+More precisely,
+\[
+\boxed{\Delta L=2\Delta c-1.}
+\]
+\end{corollary}
+
+\begin{proof}
+Since
+\[
+L=v+2c,
+\]
+we have
+\[
+\Delta L=\Delta v+2\Delta c.
+\]
+
+Every smoothing removes exactly one unsmoothed
+vertex, and hence
+\[
+\Delta L=2\Delta c-1.
+\]
+
+The result follows from $\Delta c\in\{0,1\}$.
+\end{proof}
+
+The two possible changes in connectivity therefore
+give the following changes in face counts:
+\[
+\begin{array}{l|rrr}
+ &\Delta c&\Delta L&\Delta f\\
+\hline
+\text{Component preserved}&0&-1&-1\\
+\text{Component split}&1&+1&0
+\end{array}
+\]
+
+Thus a smoothing which splits a graph component
+creates a local face while leaving the number of
+global regions unchanged.
 
 \begin{corollary}
 Along any path from the root to a leaf of a smoothing

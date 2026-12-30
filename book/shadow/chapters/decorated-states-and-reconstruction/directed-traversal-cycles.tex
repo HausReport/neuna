@@ -1,0 +1,44 @@
+% --------------------------------------------------
+% Research note: B.13.2 - Three relations, two walks; whole unit.
+% Source: book/appendices/notes/whale-18.tex lines 58-82.
+% Destination: Decorated States and Reconstruction / Directed Traversal Cycles.
+% Destination anchor: sec:decorated-states-and-reconstruction-directed-traversal-cycles.
+% Reason: Distinguishes the state traversal from the source passage traversal.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-18.tex lines 1-58. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/counting-joints-and-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/generated-and-inherited-circles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Different arrow-anchoring encodings have different exceptional leaves; Gauss
+% equivalence is weaker than literal labelled equality.
+% --------------------------------------------------
+
+\subsection{Three relations, two walks}
+
+The complete record has three different pairings:
+\[
+\begin{array}{c|l|l}
+ \text{Objects}&\text{Rule}&\text{Meaning}\\ \hline
+ \text{Darts}&a_i\leftrightarrow b_i&\text{Smoothing joint}\\
+ \text{Darts}&b_i\leftrightarrow a_{i+1}&\text{Original edge}\\
+ \text{Joints}&J\leftrightarrow J'&\text{Common crossing of origin}
+\end{array}
+\]
+The third pairing is determined by the crossing coordinates
+because each crossing supplies exactly two joints. Their hole
+marks can both be absent.
+
+Write $\delta(v,p)=(v,p+2\bmod 4)$ for the original passage.
+The two walks on entry darts differ in just one factor:
+\[
+          P_{\rm state}=\alpha\circ\pi_t,\qquad
+          P_{\rm source}=\alpha\circ\delta .
+\]
+The first reads a smoothing circle. The second reads the
+original strand. To change walks we keep every edge between
+joints and replace the local instruction at every crossing.
+
+
+% End research-note excerpt: book/appendices/notes/whale-18.tex lines 58-82.

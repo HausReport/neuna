@@ -1,0 +1,94 @@
+% --------------------------------------------------
+% Research note: A.26.3 - Choosing the face to the left of a departure; whole unit.
+% Source: book/appendices/notes/whale-6.tex lines 118-162.
+% Destination: Gauss Codes and Diagram Representations / Exterior Faces and Plane Diagrams.
+% Destination anchor: sec:gauss-codes-and-diagram-representations-exterior-faces-and-plane-diagrams.
+% Reason: Specifies the imported exterior-face convention and its limitations.
+% Dependencies: Original incoming/departing convention, port frame and local face permutation. Earlier
+% definitions and qualifications remain at book/appendices/notes/whale-6.tex lines 1-118. Earlier
+% principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/open-and-closed-strand-components.tex,
+% book/shadow/chapters/tangles-traces-and-locality/tangle-traces.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-smoothing-tree.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Boundary index order differs from printed clockwise labels; physical collision
+% colors survive traversal reversal.
+% --------------------------------------------------
+
+\subsection{Choosing the face to the left of a departure}
+
+Let $\alpha$ exchange the ends of an edge, $\sigma$ rotate the
+ports clockwise by one step, and $\delta=\sigma^2$ exchange
+opposite ports. With $\varphi=\sigma\circ\alpha$, a face walk
+starting on a departing dart follows the left side of the directed
+edge.
+
+A written Gauss encounter specifies an \emph{incoming} dart $d$.
+The departure through the crossing is $\delta d$. The face to the
+left of that departure is therefore
+$\operatorname{Orb}_{\varphi}(\delta d)$. The importer skips
+crossing-free components when locating the first written encounter.
+It saves this encounter before cyclic normalization and uses its
+original crossing label to locate the vertex in the normalized
+map. Otherwise normalization could silently change the starting
+point.
+
+\paragraph{A curl with two possible starts.}
+For $\mathtt{U1{+}O1{+}}$ the first incoming port is $3$, so the
+departure is $1$. Suppress the sole vertex index. The edge pairs
+are $(1\,0)$ and $(2\,3)$, whence
+\[
+ \varphi=(0\,1\,2\,3)\circ(1\,0)(2\,3)=(0\,2)(1)(3).
+\]
+The selected orbit is $\{1\}$. Start the same cyclic word at
+$\mathtt{O1{+}}$ instead. The incoming port is now $0$, the
+departure is $2$, and the selected orbit is $\{0,2\}$. Rotating
+the written word can change the default exterior while preserving
+the underlying diagram.
+
+Without written encounters the direct constructor uses the outgoing
+port on the $0,2$ passage at vertex zero, if a vertex exists.
+A crossing-free diagram has no dart to select. This absence says
+nothing about how many complementary regions it has.
+
+\paragraph{What is marked?}
+Two darts in the same orbit designate the same local face.
+Reassignment preserves the edge map, incoming bits and original
+circle list. A single orbit supplies neither a planarity certificate
+nor a relative placement of disconnected components. Ordinary
+Gauss syntax carries no independent exterior mark, so export and
+reimport need not preserve a reassignment. An isomorphism of marked
+maps must additionally transport the selected orbit.
+
+
+% End research-note excerpt: book/appendices/notes/whale-6.tex lines 118-162.
+
+
+% --------------------------------------------------
+% Research note A.21.1.
+% Source: book/appendices/notes/whale.tex lines 16-77.
+% Exterior-face independence of candidate evaluations.
+%
+% Editorial qualification:
+% Adjacency must include passage across original free
+% circles, which have no reduced edges under the
+% counting convention of Chapter VI.
+% --------------------------------------------------
+
+Write $F_f(D)$ for a plane evaluation. Any two faces can be joined
+by an arc transverse to edges and avoiding vertices. Consequently
+\[
+  F_f(D)=F_g(D)\ \text{for all }f,g
+  \quad\Longleftrightarrow\quad
+  F_f(D)=F_g(D)\ \text{whenever }f\sim g,
+\]
+where adjacency means sharing an edge. This tests the root value.
+Equality of corresponding leaves would be a stronger demand.
+
+\paragraph{An alternative worth keeping.}
+The multiset of all $F_f(D)$ forgets the initial marking. If the
+target has a commutative addition, one may also sum over faces.
+Neither construction automatically respects Reidemeister moves.
+Even the constant evaluation $1$ has face sum $n+2$ on a connected
+universe, and a curl increases that sum by one.
+

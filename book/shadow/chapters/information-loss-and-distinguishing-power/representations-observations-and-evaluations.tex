@@ -1,0 +1,211 @@
+% --------------------------------------------------
+% Research note: A - Mathematical Observations and Research Notes; whole unit.
+% Source: book/appendices/research-notes.tex lines 1-22.
+% Original labels: chap:research-notes.
+% Destination: Information Loss and Distinguishing Power / Representations, Observations and
+% Evaluations.
+% Destination anchor:
+% sec:information-loss-and-distinguishing-power-representations-observations-and-evaluations.
+% Reason: Separates diagram encoding, observation, primitive weight and final evaluation.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here.
+% --------------------------------------------------
+
+\chapter{Mathematical Observations and Research Notes}
+\label{chap:research-notes}
+
+This appendix collects observations arising during the development
+of the theory. Some are elementary consequences of the definitions,
+some record unsuccessful constructions, and others suggest directions
+for further investigation.
+
+The hypotheses of individual observations are local to those
+observations. Their inclusion here does not constitute their adoption
+as general axioms of the theory.
+
+Our recent reconstruction work and this early universal-algebra idea approach the same problem from opposite directions.
+
+Reconstruction asks:
+How much information can we preserve while dismantling a diagram?
+
+The universal quotient asks:
+How much information are we forced to surrender when we demand invariance?
+
+Somewhere between those two questions may lie the invariant we're looking for.
+
+
+% End research-note excerpt: book/appendices/research-notes.tex lines 1-22.
+% --------------------------------------------------
+% Research note: A.16 - Representation and Evaluation; whole unit.
+% Source: book/appendices/notes/rep-eval.tex lines 1-47.
+% Original labels: sec:notes-representation-evaluation.
+% Destination: Information Loss and Distinguishing Power / Representations, Observations and
+% Evaluations.
+% Destination anchor:
+% sec:information-loss-and-distinguishing-power-representations-observations-and-evaluations.
+% Reason: Separates diagram encoding, observation, primitive weight and final evaluation.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here.
+% --------------------------------------------------
+
+\section{Representation and Evaluation}
+\label{sec:notes-representation-evaluation}
+
+We distinguish three mathematical objects:
+\[
+    \mathcal D
+    \xrightarrow{\mathcal T}
+    \mathcal S
+    \xrightarrow{F}
+    X,
+\]
+where $\mathcal D$ is a collection of diagrams, $\mathcal S$
+is a collection of decorated smoothing trees, and $X$ is
+a space of evaluations.
+
+A further distinction arises when a tree is evaluated recursively.
+Let $\mathcal D_0$ denote the collection of crossing-free
+decorated traces, and let
+\[
+    f:\mathcal D_0\longrightarrow X
+\]
+be a primitive evaluation.
+
+Given a binary operation $\star:X\times X\to X$, we may define
+\[
+F(\mathcal T(D))=
+\begin{cases}
+f(D), & D\text{ is crossing-free},\\
+F(\mathcal T(D_A))\star F(\mathcal T(D_B)),
+    & \text{otherwise}.
+\end{cases}
+\]
+
+This construction requires only a magma.
+
+There are consequently several distinct opportunities for
+information loss:
+\begin{enumerate}
+    \item Construction of the decorated smoothing tree.
+    \item Selection of the primitive observations.
+    \item Evaluation of the resulting algebraic expression.
+    \item Normalization of the evaluation.
+\end{enumerate}
+
+An obstruction arising at any one of these stages cannot be
+remedied by a subsequent operation using only the information
+remaining at that stage.
+
+% End research-note excerpt: book/appendices/notes/rep-eval.tex lines 1-47.
+% --------------------------------------------------
+% Research note: B.1.3 - 3. Which additional data should a primitive retain?; whole unit.
+% Source: book/appendices/notes/whale-9.tex lines 93-127.
+% Destination: Information Loss and Distinguishing Power / Representations, Observations and
+% Evaluations.
+% Destination anchor:
+% sec:information-loss-and-distinguishing-power-representations-observations-and-evaluations.
+% Reason: Separates diagram encoding, observation, primitive weight and final evaluation.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-9.tex lines
+% 1-93. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. P0-P5 are observation levels, not established invariants; preserve restricted
+% cancellation and normalization assumptions. Retain the source-specific generated/inherited and
+% component conventions.
+% --------------------------------------------------
+
+\subsection{3. Which additional data should a primitive retain?}
+
+Use a cumulative hierarchy. Each row keeps the data above it.
+Here $m$ counts state circles at a complete leaf and $c(C)$ counts
+the generated collisions on circle $C$.
+\[
+\begin{array}{c|l}
+ P_0 & m\\
+ P_1 & m,\ \sum_C c(C)\\
+ P_2 & \text{Multiset of the }c(C)\text{, including zeros}\\
+ P_3 & \text{Cyclic collision orders and birth pairings}\\
+ P_4 & \text{Planar senses of coherently directed circles}\\
+ P_5 & \text{Nesting and relative placement}
+\end{array}
+\]
+At $P_2$ cardinality and sum recover $P_1$. At $P_3$ the bare
+cyclic word of sink and source types adds nothing to its length,
+since the letters alternate. The extra information lies in which
+letters were born together and where they occur. Birth labels may
+be renamed consistently. Their numerical values have no intrinsic
+significance.
+
+Draw a directed edge from the circle carrying a sink to the circle
+carrying its partner source. The resulting ghost graph is balanced
+and its edges decompose into directed cycles. If $s$ is the
+Seifert count and $j$ is the number of splits on a path that
+switches each required incompatible choice once, then
+\[
+                    \mu=m+g=s+2j .
+\]
+Indeed a merge leaves $\mu$ unchanged and a split adds two.
+This proves the minimum and parity statements and shows that $j$
+is independent of the chosen shortest path. Independent curls
+give the special case $j=0$.
+
+
+% End research-note excerpt: book/appendices/notes/whale-9.tex lines 93-127.
+% --------------------------------------------------
+% Research note: B.17.3 - Separate the observation from its value; opening.
+% Source: book/appendices/notes/whale-21.tex lines 57-87.
+% Destination: Information Loss and Distinguishing Power / Representations, Observations and
+% Evaluations.
+% Destination anchor:
+% sec:information-loss-and-distinguishing-power-representations-observations-and-evaluations.
+% Reason: Separates diagram encoding, observation, primitive weight and final evaluation.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-21.tex
+% lines 1-57. Earlier principal blocks from this note:
+% book/shadow/chapters/the-algebra-of-smoothing/primitive-discrimination-and-invariant-discrimination.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/primitive-evaluations.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. The primitive may conceal a diagram computation; family inclusion assumes
+% unrestricted weights and is not strict refinement.
+% --------------------------------------------------
+
+\subsection{Separate the observation from its value}
+
+Choose an observation $o$ of a leaf with values in $Y$, then a
+weight $h:Y\to X$. Our primitive is $p=h\circ o$. With addresses
+kept in the chosen order, the calculation factors as
+\[
+ D\longmapsto (E_s(D))_s
+ \longmapsto (o(E_s(D)))_s
+ \longmapsto (h(o(E_s(D))))_s
+ \xrightarrow{\ \operatorname{fold}_{\star}\ } X .
+\]
+The fold combines the ordered children at each node. It needs no
+associativity or commutativity. The first map decomposes, the second
+observes, and the remaining maps evaluate.
+
+\paragraph{Observation obstruction.}
+If two diagrams give the same ordered tree of observations, every
+choice of $h$ and $\star$ gives them the same root value. If the
+normalization parameters also agree, the normalized values agree.
+
+\paragraph{Proof.}
+Corresponding leaves agree after applying $h$. Equality propagates
+up each pair of corresponding subtrees by substitution. Applying
+the same normalization preserves equality. \hfill$\square$
+
+Equality of multisets would give a weaker premise. For example,
+interchanging two distinct leaves changes the answer under left
+projection. This explains why a collision-count obstruction for
+arbitrary magmas has to match addresses, even when the binomial
+distribution of counts is already known.
+
+
+% End research-note excerpt: book/appendices/notes/whale-21.tex lines 57-87.

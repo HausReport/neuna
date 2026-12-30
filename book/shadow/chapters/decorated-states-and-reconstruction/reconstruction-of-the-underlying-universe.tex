@@ -1,0 +1,272 @@
+% --------------------------------------------------
+% Research note: A.27 - Reconstructing a diagram from one smoothing leaf; whole unit.
+% Source: book/appendices/notes/whale-7.tex lines 1-16.
+% Original labels: sec:one-leaf-reconstruction.
+% Destination: Decorated States and Reconstruction / Reconstruction of the Underlying Universe.
+% Destination anchor:
+% sec:decorated-states-and-reconstruction-reconstruction-of-the-underlying-universe.
+% Reason: Recovers labelled wiring or studies partial inversion and certified local reductions.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Literal labelled map recovery and incoming-start decoding have separate hypotheses;
+% the initial-bit deduction is marked beyond the cited Lean work.
+% --------------------------------------------------
+
+% Book fragment. Requires amsmath and amssymb.
+% HausReport/neuna, 29 December 2026, midnight to noon EST.
+% a95714c, 37d46ef, 5214172. See Trace/Core.lean and Trace/Reconstruction.lean.
+\section{Reconstructing a diagram from one smoothing leaf}
+\label{sec:one-leaf-reconstruction}
+
+How many leaves of the smoothing tree must we keep to recover
+the original wiring? If we retain the original darts in their
+cyclic order on each circle, one leaf suffices. We may even choose
+which leaf to keep.
+
+The distinction is visible at a single joint. Its two darts tell
+us which ports the smoothing joined. The gap between this joint
+and the next tells us which ports the original edge joined. We
+shall read both pairings from the same list.
+
+
+% End research-note excerpt: book/appendices/notes/whale-7.tex lines 1-16.
+% --------------------------------------------------
+% Research note: A.27.3 - Every original edge occurs exactly once; whole unit.
+% Source: book/appendices/notes/whale-7.tex lines 78-135.
+% Destination: Decorated States and Reconstruction / Reconstruction of the Underlying Universe.
+% Destination anchor:
+% sec:decorated-states-and-reconstruction-reconstruction-of-the-underlying-universe.
+% Reason: Recovers labelled wiring or studies partial inversion and certified local reductions.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-7.tex lines 1-78. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/recovering-original-edges.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/rotation-and-reversal-of-traversal.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Literal labelled map recovery and incoming-start decoding have separate hypotheses;
+% the initial-bit deduction is marked beyond the cited Lean work. Retain the source-specific
+% generated/inherited and component conventions.
+% --------------------------------------------------
+
+\subsection{Every original edge occurs exactly once}
+
+\paragraph{Theorem.}
+Let $T$ be any complete smoothing of a four-valent combinatorial
+map on $D$. Choose one starting dart on each generated circle.
+For every original edge $e$,
+\[
+              \sum_C \operatorname{mult}_{E(J_C)}(e)=1,
+\]
+where endpoints are compared without regard to order. No other
+edge occurs.
+
+\paragraph{Proof.}
+On each component alternate the local and edge involutions.
+Their two matchings form an even alternating cycle, allowing the
+two matchings to join the same two darts. A step on entry darts
+is $P=\alpha\pi$. It advances two places around this cycle.
+The two $P$-orbits consist of the two alternating classes of
+darts. The local pairing exchanges the classes.
+
+Starting at any dart, one period therefore uses every dart of
+one class once as an entry and every dart of the other once as
+an exit. Each successive gap joins $b_i$ to
+$a_{i+1}=\alpha(b_i)$. Every edge has one endpoint in each class,
+so it occurs once. Different components have disjoint dart sets.
+Completeness ensures that every dart-bearing component is among
+the generated circles being read. \hfill$\square$
+
+The Lean proof also connects the bounded executable walk to the
+permutation cycle. It establishes that the local partner of the
+starting dart lies on the other traversal cycle and that the
+period is at most $4n$. Thus neither the stopping test nor the
+fuel bound truncates a valid traversal. The cardinality check is
+\[
+          2\sum_C |J_C|=\sum_C |C|=4n .
+\]
+The recovered edges are original edges, have no repetitions within
+a circle and are disjoint across circles. Their number $2n$
+therefore exhausts the original edge set.
+
+\paragraph{Corollary (exact map recovery).}
+For each dart $d$ take the other endpoint of the unique recovered
+edge containing $d$. This recovers $\alpha(d)$. The labelled ports
+already determine the rotation at every vertex, so the reconstructed
+four-valent map equals the original map:
+\[
+             \boxed{\operatorname{RecoverMap}(J_1,\ldots,J_q)=U.}
+\]
+Here $q$ counts generated circles only. The equality is literal
+because the labels are retained. No planarity hypothesis or
+exterior face enters the proof.
+
+The local pairs also give $\pi$ on every dart. Reading the partner
+of port $0$ tells us the choice at each vertex. In the fixed trace
+convention partner $3$ means A and partner $1$ means B. This
+recovers the final choice assignment. It cannot tell us which
+crossing was resolved first.
+
+
+% End research-note excerpt: book/appendices/notes/whale-7.tex lines 78-135.
+% --------------------------------------------------
+% Research note: B.14.1 - Which map is injective?; A partial inverse..
+% Source: book/appendices/notes/whale-19.tex lines 41-51.
+% Destination: Decorated States and Reconstruction / Reconstruction of the Underlying Universe.
+% Destination anchor:
+% sec:decorated-states-and-reconstruction-reconstruction-of-the-underlying-universe.
+% Reason: Recovers labelled wiring or studies partial inversion and certified local reductions.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-19.tex lines 1-41. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/injectivity-of-decorated-smoothing.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/what-survives-smoothing.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Full joint adjacency is not collision-word adjacency; a loop witness needs an
+% original empty move disk; erasure and primitive forgetting are distinct.
+% Suggested subsection within this destination: Partial inversion and certified curl
+% recognition/reduction.
+% --------------------------------------------------
+
+\paragraph{A partial inverse.}
+For a closed partial trace retain every passage in cyclic order,
+including opposite-port visits at unresolved crossings. Keep the
+source arrow bits on the segments. The gaps recover $\alpha$ as
+before. At a specified resolved crossing $v$ replace its adjacent
+pairs by opposite pairs and read the new circuits. The other
+pairings and all original arrows remain fixed. This undoes the
+resolution at $v$ up to starting points and reading directions.
+A record of only the circles already set aside would omit the
+joints on strands still meeting unresolved crossings.
+
+
+% End research-note excerpt: book/appendices/notes/whale-19.tex lines 41-51.
+% --------------------------------------------------
+% Research note: B.14.4 - Recognizing a curl in either child; whole unit.
+% Source: book/appendices/notes/whale-19.tex lines 129-165.
+% Destination: Decorated States and Reconstruction / Reconstruction of the Underlying Universe.
+% Destination anchor:
+% sec:decorated-states-and-reconstruction-reconstruction-of-the-underlying-universe.
+% Reason: Recovers labelled wiring or studies partial inversion and certified local reductions.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-19.tex lines 1-129. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/injectivity-of-decorated-smoothing.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/what-survives-smoothing.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Full joint adjacency is not collision-word adjacency; a loop witness needs an
+% original empty move disk; erasure and primitive forgetting are distinct.
+% Suggested subsection within this destination: Partial inversion and certified curl
+% recognition/reduction.
+% --------------------------------------------------
+
+\subsection{Recognizing a curl in either child}
+
+Let $e$ be an original edge joining adjacent ports at a crossing
+$v$. For a plane R1 deletion require that the monogon disk on
+the loop side be available in the plane and empty of the rest
+of the original drawing. This condition concerns the source.
+A region that looks empty after other resolutions is insufficient
+evidence.
+
+\paragraph{Proposition (two witnesses for one loop edge).}
+Fix all choices away from $v$. The compatible child has a
+singleton joint word at $v$ whose closing gap is $e$.
+The incompatible child has two consecutive companion joints at
+$v$, one a sink and the other a source, with $e$ as the gap
+between them. Conversely either pattern identifies the original
+loop edge, provided the ports of the indicated gap are adjacent
+at $v$.
+
+\paragraph{Proof.}
+The ends of $e$ carry opposite incoming bits. The adjacent
+pairing joining those ends is therefore compatible. It closes
+$e$ immediately, leaving the companion joint on the through
+strand. The alternative pairing joins each end of $e$ to one
+of the two remaining ports. Traversing $e$ now joins successive
+visits to $v$. The two incompatible joints are a sink and a
+source.
+
+Conversely a gap in the full joint word is an original edge.
+In the first pattern its ends lie at the same joint. In the
+second they lie at the two specified companion joints. The
+adjacency test gives the required loop edge. \hfill$\square$
+
+Consecutiveness refers to the full joint word. Two holes can
+be neighbors in the collision word while many compatible joints
+lie between them. Likewise two holes born together can later
+find themselves far apart on the same circle.
+
+
+% End research-note excerpt: book/appendices/notes/whale-19.tex lines 129-165.
+% --------------------------------------------------
+% Research note: B.14.5 - Erasing a certified curl; whole unit.
+% Source: book/appendices/notes/whale-19.tex lines 166-209.
+% Destination: Decorated States and Reconstruction / Reconstruction of the Underlying Universe.
+% Destination anchor:
+% sec:decorated-states-and-reconstruction-reconstruction-of-the-underlying-universe.
+% Reason: Recovers labelled wiring or studies partial inversion and certified local reductions.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-19.tex lines 1-166. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/injectivity-of-decorated-smoothing.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/what-survives-smoothing.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Full joint adjacency is not collision-word adjacency; a loop witness needs an
+% original empty move disk; erasure and primitive forgetting are distinct. Retain the source-specific
+% generated/inherited and component conventions.
+% Suggested subsection within this destination: Partial inversion and certified curl
+% recognition/reduction.
+% --------------------------------------------------
+
+\subsection{Erasing a certified curl}
+
+Suppose the empty-disk test succeeds. Let $D^v$ contain the
+curl and $D$ be the result of removing it. Identify the remaining
+crossings outside the move disk. Fix a complete choice $t$ there.
+Write $L_C(t)$ and $L_H(t)$ for the compatible and incompatible
+children after those exterior choices.
+
+\begin{enumerate}
+\item In $L_C(t)$ remove the singleton circle belonging to $e$.
+Erase its companion joint on the through strand and splice the
+two surviving segments.
+\item In $L_H(t)$ erase the two consecutive companion joints
+and their intervening edge $e$. Splice the surviving segments.
+\end{enumerate}
+
+If a surviving closed strand has no joints left, keep it as an
+ordinary crossing-free circle. The one-crossing unknot is the
+smallest example where losing that circle would give the empty
+diagram. Recompute any derived arc names after splicing. Removing
+an underpass can join two previously distinct color classes.
+
+\paragraph{Proposition (the common reduction).}
+With placement transported across the local move, both procedures
+give the same reduced state:
+\[
+            \operatorname{erase}_v L_C(t)
+            \ \cong\ E_t(D)\ \cong\
+            \operatorname{erase}_v L_H(t).
+\]
+Here equivalence allows renaming surviving crossings and choosing
+new reading starts. A distinguished dart erased by the move must
+be replaced or its mark treated separately.
+
+\paragraph{Proof.}
+Both procedures leave the same single directed arc between the
+two ends of the move disk. All pairings outside it are unchanged.
+Gluing to the common resolved exterior gives the claim.
+\hfill$\square$
+
+In a two-joint cyclic word there are two gaps between the same
+two visits. The specified loop edge or move disk tells us which
+gap to delete.
+
+
+% End research-note excerpt: book/appendices/notes/whale-19.tex lines 166-209.

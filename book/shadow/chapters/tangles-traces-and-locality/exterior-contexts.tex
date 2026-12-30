@@ -1,0 +1,107 @@
+% --------------------------------------------------
+% Research note: B.10 - Resolve the exterior first; whole unit.
+% Source: book/appendices/notes/whale-15.tex lines 1-13.
+% Original labels: sec:resolve-exterior-first.
+% Destination: Tangles, Traces and Locality / Exterior Contexts.
+% Destination anchor: sec:tangles-traces-and-locality-exterior-contexts.
+% Reason: Keeps realizable exterior context through local-to-global evaluation.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Exterior tests range over realizable decorated contexts; twist propagation needs an
+% additional homomorphism law.
+% --------------------------------------------------
+
+% Book fragment. Requires amsmath and amssymb.
+\section{Resolve the exterior first}
+\label{sec:resolve-exterior-first}
+
+A local Reidemeister calculation on a closed link has an exterior.
+It is tempting to evaluate the two open pictures in isolation.
+But the collisions on three arcs might end up on three circles,
+or all on one. Until the exterior has been attached, even the
+domain of a primitive defined on closed circles is missing.
+
+There is a way to keep the geometry until the last possible
+moment. Resolve all crossings outside the move disk first.
+
+
+% End research-note excerpt: book/appendices/notes/whale-15.tex lines 1-13.
+% --------------------------------------------------
+% Research note: B.10.5 - A sufficient local test for closed invariance; opening.
+% Source: book/appendices/notes/whale-15.tex lines 149-174.
+% Destination: Tangles, Traces and Locality / Exterior Contexts.
+% Destination anchor: sec:tangles-traces-and-locality-exterior-contexts.
+% Reason: Keeps realizable exterior context through local-to-global evaluation.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-15.tex lines
+% 1-149. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/boundary-matchings.tex,
+% book/shadow/chapters/tangles-traces-and-locality/closure.tex,
+% book/shadow/chapters/tangles-traces-and-locality/exterior-contexts.tex,
+% book/shadow/chapters/tangles-traces-and-locality/orientation-collisions-on-open-strands.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Exterior tests range over realizable decorated contexts; twist propagation needs an
+% additional homomorphism law. Check fixed-port versus overpass-relative addressing before using the
+% equations.
+% --------------------------------------------------
+
+\subsection{A sufficient local test for closed invariance}
+
+Let $U,V$ be the two interiors of a move. For a fully resolved
+decorated exterior $X$, write $P_X(U)$ for the following value.
+Resolve the interior crossings of $U$, glue each resulting leaf
+to $X$, evaluate the closed leaf by $p$, and combine these values
+in the prescribed branch order using $\star$. Define $P_X(V)$
+in the same way. No value of $p$ on an open strand is needed.
+
+\paragraph{Proposition.}
+Suppose the evaluation permits a common exterior-first order on
+both sides of the move. If $P_X(U)=P_X(V)$ for every realizable
+decorated exterior $X$, then the closed evaluations agree.
+
+\paragraph{Proof.}
+Use the same order on the common exterior. At every address of
+this exterior tree, the remaining calculations at its terminal
+nodes are the two local values above. They agree by hypothesis.
+Induct back up the common tree, combining equal ordered pairs at
+each parent. \hfill$\square$
+
+This proof requires no associativity or cancellation. Order
+independence is one way to justify the chosen schedule. Equality
+at the root need not imply equality at every exterior address,
+so the local test is initially a sufficient condition.
+
+
+% End research-note excerpt: book/appendices/notes/whale-15.tex lines 149-174.
+% --------------------------------------------------
+% Research note: B.10.5 - A sufficient local test for closed invariance; What to retain in a move
+% table..
+% Source: book/appendices/notes/whale-15.tex lines 188-196.
+% Destination: Tangles, Traces and Locality / Exterior Contexts.
+% Destination anchor: sec:tangles-traces-and-locality-exterior-contexts.
+% Reason: Keeps realizable exterior context through local-to-global evaluation.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-15.tex lines
+% 1-188. Earlier principal blocks from this note:
+% book/shadow/chapters/framing-writhe-and-normalization/twist-equivariance.tex,
+% book/shadow/chapters/tangles-traces-and-locality/boundary-matchings.tex,
+% book/shadow/chapters/tangles-traces-and-locality/closure.tex,
+% book/shadow/chapters/tangles-traces-and-locality/exterior-contexts.tex,
+% book/shadow/chapters/tangles-traces-and-locality/orientation-collisions-on-open-strands.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Exterior tests range over realizable decorated contexts; twist propagation needs an
+% additional homomorphism law.
+% --------------------------------------------------
+
+\paragraph{What to retain in a move table.}
+For a primitive depending on the collision distribution, keep
+the boundary matching, a collision count on each specific arc,
+and the multiset of counts on the closed circles. This suffices
+by the weighted-cycle rule. For a primitive using cyclic orders
+or birth pairs, retain the corresponding words and pairings until
+after gluing. The five columns above organize the exterior tests.
+They do not exhaust their decorations.
+
+
+% End research-note excerpt: book/appendices/notes/whale-15.tex lines 188-196.

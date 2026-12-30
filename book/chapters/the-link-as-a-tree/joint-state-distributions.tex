@@ -1,278 +1,495 @@
 \section{Joint Distributions of Smoothing States}
 \label{sec:joint-state-distributions}
 
-The preceding investigation establishes several
-universal constraints on the component counts
-and orientation collision counts of complete
-smoothing states.
+At distance $k$ from the Seifert state there are
+$\binom nk$ complete states. How many of them have exactly
+$j$ circles?
 
-We now consider the extent to which the actual
-distribution of these quantities depends on the
-structure of the original universe.
+For the trefoil, knowing $k$ was enough to tell us the number
+of circles. In the preceding section we saw how two switches
+could give different answers according to whether the two
+selected edges of the Seifert graph were parallel. We now
+count the states giving each answer.
+
+\subsection{The joint generating polynomial}
 
 \begin{definition}
-Let $U$ be an oriented universe.
-
-Define
+Let $U$ be an oriented universe with $n$ vertices. Put
 \[
-    N_U(k,j)
-    =
-    \left|
-        \left\{
-            \sigma:
-            o(\sigma)=2k,\;
-            c(\sigma)=j
-        \right\}
-    \right|,
+N_U(k,j)=
+\bigl|\{\sigma:o(\sigma)=2k,\ c(\sigma)=j\}\bigr|,
 \]
-where $\sigma$ ranges over all complete smoothing
-states of $U$.
+where $\sigma$ ranges over the complete smoothing states of $U$.
 \end{definition}
 
-Thus $N_U(k,j)$ counts complete smoothing states whose
-traces contain exactly $2k$ orientation collisions and
-$j$ components. Each function $\sigma:V\to\{s_L,s_U\}$
-is counted separately. We take no quotient by isotopy,
-graph isomorphism, or any other equivalence of resulting
-traces; equivalent traces arising from different states
-contribute with their state multiplicities.
+Each assignment $\sigma:V\to\{s_L,s_U\}$ contributes once.
+If several assignments give isotopic collections of circles,
+we count all of them.
+
+\begin{definition}
+The \emph{joint generating polynomial} of $U$ is
+\[
+\boxed{P_U(x,y)=\sum_{k,j}N_U(k,j)x^jy^k
+=\sum_\sigma x^{c(\sigma)}y^{g(\sigma)}.}
+\]
+Here $g(\sigma)=o(\sigma)/2$ counts incompatible smoothings,
+or equivalently ghost circles.
+\end{definition}
+
+Write $s=c(\sigma_S)$. The Seifert state is the only state
+with no ghosts, so $P_U(x,0)=x^s$. Summing over the possible
+circle counts at distance $k$ gives
+\[
+\sum_j N_U(k,j)=\binom nk,\qquad
+P_U(1,y)=(1+y)^n,\qquad P_U(1,1)=2^n.
+\]
+Thus setting $x=1$ loses all information about how the
+strands connect.
 
 \begin{theorem}[Checkerboard independence]
 \label{thm:joint-polynomial-checkerboard-independent}
-For a fixed oriented universe $U$, the joint counts $N_U(k,j)$
-and polynomial $P_U(x,y)$ are independent of checkerboard coloring.
+For a fixed oriented universe $U$, the counts $N_U(k,j)$ and
+the polynomial $P_U(x,y)$ are independent of the choice of
+checkerboard coloring whenever such a coloring is available.
 \end{theorem}
+
 \begin{proof}
-Complete states choose one of the two local pairings at each
-original vertex. Neither these pairings nor their inherited
-orientations depend on face colors. Changing the coloring can
-exchange the names black and white for the same pairings, but
-the identity correspondence on actual pairing assignments
-preserves both component counts and collision counts. It
-therefore preserves every $N_U(k,j)$ and the polynomial.
-The same argument applies to any choices of checkerboard colors
-available for a disconnected realization.
+Keep the actual pairing at each crossing fixed. Recoloring
+may change the names of the pairings, but it changes neither
+the pairing assignments nor the inherited arrows. The identity
+on assignments therefore preserves both counts, including
+their multiplicities. This argument also applies to
+disconnected realizations.
 \end{proof}
+
+\subsection{Which collisions count?}
+\label{sec:which-collisions-count}
+
+Suppose a program reports four closed strands with collision
+counts $[2,3,0,0]$. How many incompatible smoothings have
+been performed?
+
+The sum is odd. Moreover, the entry $3$ cannot be the number
+of generated collisions on a closed strand. Before dividing
+by two we need to know what the program recorded.
+
+Consider a representation in which the original circles
+without darts may carry words supplied with the input.
+Let $\mathcal I$ index those circles and let $\ell_i$ be the
+number of letters recorded on circle $i$, zero if there is
+no word. Let $\mathcal D$ be the current strand components
+represented by darts. For $C\in\mathcal D$ write $o(C)$ for
+the number of generated collisions on $C$.
+
+Use brackets for multisets and $\uplus$ for multiset sum.
+There are two distributions:
+\[
+\begin{aligned}
+M_{\rm gen}&=[o(C):C\in\mathcal D]\uplus[0:i\in\mathcal I],\\
+M_{\rm tot}&=[o(C):C\in\mathcal D]\uplus[\ell_i:i\in\mathcal I].
+\end{aligned}
+\]
+Both have $|\mathcal D|+|\mathcal I|$ entries. In particular,
+circles with no recorded letters still contribute entries.
+Writing $o_{\rm inh}=\sum_{i\in\mathcal I}\ell_i$, we have
+\[
+\sum M_{\rm gen}=o(T),\qquad
+\sum M_{\rm tot}=o(T)+o_{\rm inh}.
+\]
+The inherited summand stays fixed throughout the smoothing
+tree. The exponent of $y$ in $P_U$ uses only generated
+collisions. For the ordinary oriented universes of this
+chapter the two multisets coincide.
+
+\begin{example}[Recorded and generated collisions]
+These examples test the accounting convention. The final
+row also allows open strands.
+\[
+\begin{array}{l|rr|l}
+ &o(T)&o_{\rm inh}&M_{\rm tot}\\ \hline
+\text{Three original circles}&0&3&[3,0,0]\\
+\text{One generated circle}&2&0&[2]\\
+\text{Mixed closed trace}&2&3&[2,3,0,0]\\
+\text{Mixed open tangle}&2&3&[1,1,3,0,0]
+\end{array}
+\]
+The third row has $M_{\rm gen}=[2,0,0,0]$. One
+incompatible smoothing accounts for both generated joints.
+In the last row the two joints belong to different open
+strands.
+
+A supplied word of length three tests what the representation
+accepts. It cannot be the complete alternating record of a
+closed strand. Conversely, the input marker \texttt{collided []}
+records an unspecified conflict with no letters. Zero recorded
+letters alone cannot certify coherent orientation.
+\end{example}
+
+\subsubsection{Counting ghosts before the last smoothing}
+
+Recall that $K_v(T)$ is the set of collision joints at $v$,
+written as unordered pairs of ports. It has size zero or two.
+Lifting each port $p$ to $(v,p)$ identifies these local sets
+with disjoint families of joints. Counting by crossing and
+then by strand gives, for every closed trace,
+\[
+g(T)=\sum_{v\in V}\frac{|K_v(T)|}{2}
+=\frac{o(T)}{2}
+=\sum_C o_-(C)=\sum_C o_+(C).
+\]
+The two endpoints of a birth pair need not contribute to
+the same strand.
+
+In particular, the directed ghost graph can be drawn at
+any depth. Use the current strand components as vertices
+and draw each edge from the owner of its black hole to the
+owner of its white hole. Both directed degrees at $C$ equal
+$o(C)/2$ by Corollary~\ref{cor:equal-collision-types}.
+Later smoothings can redistribute the endpoints while
+preserving balance.
+
+\subsection{The support at a fixed distance}
+
+Throughout the next two subsections $U$ is an oriented
+plane universe.
 
 \begin{theorem}[No gaps at fixed collision count]
 \label{thm:fixed-collision-component-no-gaps}
-Let $U$ be an oriented plane universe with $n$ vertices. For
-$0\leq k\leq n$, put
+For $0\leq k\leq n$ let
 \[
- C_k=\{c(\sigma):o(\sigma)=2k\}.
+C_k=\{c(\sigma):o(\sigma)=2k\}.
 \]
 There are integers $a_k\leq b_k$ of the same parity such that
 \[
-    \boxed{C_k=\{a_k,a_k+2,\ldots,b_k\}.}
+\boxed{C_k=\{a_k,a_k+2,\ldots,b_k\}.}
 \]
 \end{theorem}
+
 \begin{proof}
-Each such state is specified uniquely by the $k$ vertices assigned
-the incompatible local smoothing. The graph of $k$-element subsets
-of $V$, with an edge for exchanging one selected vertex for one
-unselected vertex, is connected: repeatedly replace an element
-outside the target subset with one missing from it.
-For $k=0$ or $k=n$ there is only one subset and the conclusion
-is immediate.
+Each state in this layer is specified by its $k$ incompatible
+crossings. We can pass between any two $k$-element subsets
+by repeatedly exchanging a selected crossing outside the
+target subset for a missing crossing in it.
 
-An exchange changes two assignments, so
-Theorem~\ref{thm:component-count-hamming-bound} bounds the absolute
-component-count change by two. All states in this layer have
-parity $c(\sigma_S)+k$ by
-Corollary~\ref{cor:component-count-collision-parity}. Each exchange
-therefore changes the count by $-2$, $0$, or $2$.
+An exchange changes two assignments. By
+Theorem~\ref{thm:component-count-hamming-bound}, it changes
+the circle count by at most two. All counts in the layer
+have parity $s+k$ by
+Corollary~\ref{cor:component-count-collision-parity}.
+Each change is therefore $-2$, $0$, or $2$.
 
-The finite nonempty layer has minimum and maximum counts $a_k$
-and $b_k$. Along an exchange path connecting states attaining
-these extrema, steps of size at most two cannot skip an integer
-of their common parity. Thus every count between the extrema
-of that parity occurs, and no count outside them occurs.
+Take an exchange path from a state attaining the minimum
+$a_k$ to one attaining the maximum $b_k$. No step can skip
+an intermediate value of the same parity. This includes
+the singleton layers $k=0$ and $k=n$.
 \end{proof}
 
 \begin{corollary}
 \label{cor:joint-distribution-no-parity-gaps}
-For $0\leq k\leq n$, if $N_U(k,j)>0$ and $N_U(k,j+4)>0$,
-then $N_U(k,j+2)>0$. More generally the support of
-$[y^k]P_U(x,y)$ is an interval in the parity class
-$c(\sigma_S)+k$.
+If $N_U(k,j)>0$ and $N_U(k,j+4)>0$, then $N_U(k,j+2)>0$.
+The exponents of $x$ in
+$[y^k]P_U(x,y)$ form an interval in the parity class $s+k$.
 \end{corollary}
+
 \begin{proof}
-Apply Theorem~\ref{thm:fixed-collision-component-no-gaps} to the
-two realized counts.
+Apply Theorem~\ref{thm:fixed-collision-component-no-gaps}
+to the realized counts.
 \end{proof}
-The theorem constrains what each individual universe realizes.
-It does not determine the extrema $a_k,b_k$, nor assert that every
-count permitted by universal bounds is attained.
 
-The distribution of total orientation collisions
-gives
-\[
-    \sum_j N_U(k,j)=\binom{n}{k}.
-\]
+\subsection{Forests and the lowest degrees}
 
-Although this sum is independent of the topology
-of the original universe, the individual values
-of $N_U(k,j)$ need not be.
+A monomial $x^jy^k$ has total degree $j+k$. For a state
+contributing to it this is precisely
+$\mu(\sigma)=c(\sigma)+g(\sigma)$. Thus the forest criterion
+identifies a whole part of the polynomial.
 
-\begin{definition}
-The joint generating polynomial of component
-counts and orientation collision counts is
+\begin{theorem}[The lowest homogeneous part]
+\label{thm:joint-polynomial-forest-part}
+Let $G$ be the Seifert multigraph of $U$ and let $F_k$
+count its spanning forests with $k$ edges, including isolated
+vertices. The least total degree of $P_U$ is $s$, and
 \[
-    P_U(x,y)
-    =
-    \sum_{k,j}N_U(k,j)x^jy^k.
+\boxed{\sum_{j+k=s}N_U(k,j)x^jy^k
+=\sum_{k:F_k>0}F_k x^{s-k}y^k.}
 \]
+\end{theorem}
 
-Equivalently,
-\[
-    P_U(x,y)
-    =
-    \sum_{\sigma}
-    x^{c(\sigma)}y^{o(\sigma)/2}.
-\]
-\end{definition}
+\begin{proof}
+Every shortest path from $\sigma_S$ to a state contributing
+$x^jy^k$ has $(j+k-s)/2$ splits. In particular $j+k\geq s$,
+with equality at the Seifert state.
+By Theorem~\ref{thm:seifert-forest-criterion}, equality
+holds precisely for the edge sets that form forests.
+Each such set of size $k$ contributes $x^{s-k}y^k$.
+\end{proof}
 
-Immediately, we obtain
+\begin{corollary}
+Let $c_0$ be the number of graph components of $U$. Then
 \[
-    P_U(1,y)=(1+y)^n
+a_k=s-k\quad(0\leq k\leq s-c_0),\qquad
+a_k\geq s-k+2\quad(s-c_0<k\leq n).
 \]
-and
-\[
-    P_U(1,1)=2^n.
-\]
+\end{corollary}
+
+\begin{proof}
+Restoring the crossings gives the same connectivity as
+joining the Seifert circles along the edges of $G$.
+Thus $G$ has $c_0$ connected components. A spanning tree
+in each component gives a forest with $s-c_0$ edges.
+Deleting edges realizes every smaller size, and no forest
+has more edges. Apply the preceding theorem and parity.
+\end{proof}
 
 \begin{corollary}[The coefficient of one incompatible crossing]
 \label{cor:joint-polynomial-linear-collision-coefficient}
-For an oriented plane universe with $n>0$ unsmoothed vertices,
+If $n>0$, then
 \[
-    \boxed{[y]P_U(x,y)=n x^{c(\sigma_S)-1}.}
+\boxed{[y]P_U(x,y)=n x^{s-1}.}
 \]
 \end{corollary}
-\begin{proof}
-The exponent of $y$ counts incompatible assignments. There are
-exactly $n$ states with one such assignment, one for each vertex.
-By Theorem~\ref{thm:seifert-neighbor-merges}, all have
-$c(\sigma_S)-1$ components. Summing their monomials proves the
-formula. In particular $c(\sigma_S)\geq2$ when $n>0$.
-\end{proof}
-For $n=0$ there is no $y$ term; its coefficient is zero, without
-needing an expression involving a possibly negative exponent.
 
-\begin{example}[The oriented trefoil shadow]
-For the standard oriented three-crossing trefoil shadow, the
-Seifert state has two circles. Enumerating subsets of incompatible
-crossings gives
+\begin{proof}
+Each of the $n$ single-edge selections is a forest, since
+the Seifert graph has no loops.
+\end{proof}
+
+If $n=0$, the coefficient is zero. More generally, every
+layer below the girth of $G$ consists entirely of forests.
+For $k$ below the girth and $0\leq k\leq n$,
 \[
-\begin{array}{c|rrrr}
- m&0&1&2&3\\\hline
- \text{number of states}&1&3&3&1\\
- \text{circles per state}&2&1&2&3
-\end{array}
+[y^k]P_U(x,y)=\binom nk x^{s-k}.
 \]
-Hence
+
+\subsubsection{Two incompatible crossings}
+
+Let $p$ count unordered pairs of parallel edges in $G$.
+For $n\geq2$,
 \[
- P_U(x,y)=x^2+3xy+3x^2y^2+x^3y^3.
+[y^2]P_U(x,y)=
+\left(\binom n2-p\right)x^{s-2}+p x^s.
 \]
-In particular $P_U(1,y)=(1+y)^3$. The component counts differ
-from the Seifert count by at most $m$ and have parity $2+m$,
-as required by the Hamming-distance bounds and parity theorem.
+Indeed, the first switch merges two circles. The second
+splits the resulting circle precisely when the two edges
+are parallel. Every other pair is a forest.
+
+If $G$ is itself a forest, every state contributes to the
+lowest homogeneous part. Since $s=n+c_0$ in this case,
+\[
+P_U(x,y)=x^{c_0}(x+y)^n.
+\]
+Conversely, if $P_U$ is homogeneous then every state attains
+the minimum, so $G$ is a forest.
+
+\subsection{Examples with retained collisions}
+
+\begin{example}[Circles and a single curl]
+A crossing-free unknot has one state $O[0]$ and $P=x$.
+Two side-by-side circles and two nested circles both give
+$O[0]O[0]$ and $P=x^2$. Their placement differs.
+
+A single isolated curl on an unknot gives $O[0]O[0]$ and
+$O[2]$, hence $P=x^2+xy$. The second trace retains both
+collisions on its one circle.
 \end{example}
 
-\begin{remark}
-Let $U'$ be obtained from $U$ by introducing a
-Reidemeister I twist.
+\subsubsection{Independent curls and Pascal's triangle}
+\label{sec:notes-independent-curls}
 
-The orientation-compatible smoothing at the new
-crossing introduces one additional component and
-no additional orientation collisions.
-
-The orientation-incompatible smoothing introduces
-no additional component and precisely two
-orientation collisions.
-
-Consequently,
+Introduce $n$ curls on an oriented unknot in disjoint disks.
+For each compatible choice a small collision-free circle
+comes free. Each incompatible choice puts a birth pair on
+the remaining strand. With $k$ incompatible choices the
+annotation is
 \[
-    P_{U'}(x,y)=(x+y)P_U(x,y).
+O[2k]\,O[0]^{n-k}.
 \]
-\end{remark}
-
-This suggests the normalized expression
+The $n-k$ detached circles and the main circle give
+$c=n+1-k$, while $o=2k$. Thus $c+o/2=n+1$ and
 \[
-    \widehat{P}_U(x,y)
-    =
-    \frac{P_U(x,y)}{(x+y)^n},
+P_{U_n}(x,y)=\sum_{k=0}^n\binom nk x^{n+1-k}y^k
+=x(x+y)^n.
 \]
-which is unchanged by the introduction or removal
-of a Reidemeister I twist.
+The $2^n$ leaves realize just $n+1$ numerical pairs, including
+the case $n=0$. For two curls the four annotations are
+$O[0]^3$, two copies of $O[2]O[0]$, and $O[4]$.
+The counts omit the positions and crossing labels of the
+joints. The calculation assumes independent curls and does
+not apply to every diagram of the unknot.
 
-The behavior of this expression under other
-transformations remains to be investigated.
+\begin{example}[The Hopf shadow]
+For the coherently oriented standard Hopf diagram the
+Seifert graph has two parallel edges. The Seifert state
+has two circles. Each single switch gives $O[2]$ and
+switching both gives $O[2]O[2]$. Hence
+\[
+P_{\rm Hopf}(x,y)=x^2+2xy+x^2y^2.
+\]
+\end{example}
 
-\medskip
+\begin{example}[The oriented trefoil shadow]
+Grouping the eight states calculated earlier gives
+\[
+\begin{array}{c|rrrr}
+k&0&1&2&3\\ \hline
+\text{Number of states}&1&3&3&1\\
+\text{Circles per state}&2&1&2&3\\
+\text{Collision multiset}&[0,0]&[2]&[2,2]&[2,2,2]
+\end{array}
+\]
+Thus
+\[
+P_U(x,y)=x^2+3xy+3x^2y^2+x^3y^3.
+\]
+The terms $x^2+3xy$ count the forests. All three pairs of
+edges are parallel. The final state has two splits on every
+shortest path from the Seifert state.
+\end{example}
 
-\noindent
-\textit{Topics for further investigation:}
-\begin{itemize}
-    \item Determine the realized extrema $a_k,b_k$ at fixed $k$,
-          subject to the no-gaps theorem.
-    \item Multiplicities of realized pairs.
-    \item Relationships with the component collision
-          multisets.
-    \item Dependence on strand orientation.
-    \item Behavior under Reidemeister II and III.
-    \item Information lost by the generating
-          polynomial.
-    \item Extension to oriented knot and link diagrams.
-\end{itemize}
+\subsection{Orientation and curls}
 
+Reversing every strand preserves compatibility and hence
+$P_U$. In particular, reversing a knot has no effect.
+
+More generally, reverse a selection of original link
+components and let $B$ consist of the crossings at which
+exactly one passage was reversed. At each such crossing the
+two smoothing choices exchange their compatibility. At every
+other crossing compatibility stays fixed. If $X(\sigma)$
+was the original set of incompatible crossings, the same
+pairing assignment now has incompatible set
+$X(\sigma)\mathbin{\triangle}B$, the symmetric difference.
+Its circle count is unchanged. For the reoriented universe
+$U'$ this gives
+\[
+P_{U'}(x,y)=\sum_\sigma
+x^{c(\sigma)}y^{|X(\sigma)\mathbin{\triangle}B|}.
+\]
+
+\begin{theorem}[The first Reidemeister move]
+Let $U'$ be obtained from $U$ by introducing a curl. Then
+\[
+P_{U'}(x,y)=(x+y)P_U(x,y).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix the choices at every old crossing. The compatible choice
+at the curl adds a circle and no ghost, multiplying the old
+weight by $x$. The incompatible choice adds a ghost and no
+circle, multiplying it by $y$. Summing the two contributions
+over the old states gives the formula.
+\end{proof}
+
+Consequently the rational function
+\[
+\widehat P_U(x,y)=\frac{P_U(x,y)}{(x+y)^n}
+\]
+is unchanged by introducing or removing a curl. This identity
+concerns state weights. It does not erase the two marked
+joints of the incompatible resolution.
+
+\subsubsection{Failure under the second move}
+
+Start with two disjoint oriented circles and introduce a
+Reidemeister II pair between them. The resulting shadow is
+the standard two-crossing Hopf shadow. In the removable pair
+one strand passes over the other at both crossings. The
+shadow polynomial forgets that distinction.
+
+For either orientation of these two circles, the two
+compatible choices together give two circles. Indeed,
+reversing just one component exchanges compatibility at both
+crossings and interchanges the two extreme layers, which
+both have circle count two. Thus the normalized values
+before and after the move are
+\[
+x^2\qquad\text{and}\qquad
+\frac{x^2+2xy+x^2y^2}{(x+y)^2}.
+\]
+At $(x,y)=(2,1)$ these give $4$ and $4/3$, respectively.
+The first-move normalization therefore fails the second move.
+
+\subsection{Signed ghosts and the resolution cube}
+\label{sec:signed-ghosts-second-move}
+
+Restore the overpass assignment and call the oriented
+diagram $D$. A ghost has a crossing of origin and two
+endpoints. The sign of that crossing belongs to the birth
+pair, regardless of which circle carries its black hole.
+
+Write $n_+$ and $n_-$ for the numbers of positive and negative
+crossings, and $g_+(\sigma),g_-(\sigma)$ for the corresponding
+numbers of incompatible choices. A signed refinement is
+\[
+P_D(x;y_+,y_-)=\sum_\sigma x^{c(\sigma)}
+ y_+^{g_+(\sigma)}y_-^{g_-(\sigma)}.
+\]
+Setting $y_+=y_-=y$ recovers $P_U(x,y)$. For example, the
+positive Hopf diagram and the removable pair just considered
+give respectively
+\[
+\begin{aligned}
+&x^2+2xy_++x^2y_+^2,\\
+&x^2+x(y_++y_-)+x^2y_+y_- .
+\end{aligned}
+\]
+The signed refinement distinguishes these assignments before
+any specialization.
+
+\subsubsection{Two distances on the cube}
+
+Use the Khovanov convention in which the oriented resolution
+is $0$ at a positive crossing and $1$ at a negative crossing.
+Translate the actual pairings locally. A fixed port letter
+need not represent the same digit at every crossing.
+
+The cube height $r$ is the distance from the all-zero
+resolution in these coordinates. The Seifert state has
+height $n_-$. A $1$-resolution creates a ghost at a positive
+crossing and avoids one at a negative crossing. Hence
+\[
+r=g_++n_--g_-,\qquad
+\boxed{i=r-n_-=g_+-g_-}.
+\]
+Thus the homological degree $i$ is the signed ghost count.
+The distance from the Seifert state is $g=g_++g_-$. In
+particular,
+\[
+g_\pm=\frac{g\pm i}{2},\qquad |i|\leq g,\qquad i\equiv g\pmod2.
+\]
+On an all-positive diagram $i=g$. Switching one positive
+and one negative crossing away from the Seifert state
+increases the distance by two while leaving $i=0$.
+
+Weighting the two choices at each crossing independently gives
+\[
+\sum_\sigma u^{g(\sigma)}v^{i(\sigma)}
+=P_D(1;uv,uv^{-1})
+=(1+uv)^{n_+}(1+uv^{-1})^{n_-}.
+\]
+This specialization remembers only the two crossing counts.
+Retaining $x$ brings the connectivity of the circles back
+into the calculation.
 
 \begin{remark}[Toward diagram invariants]
-The state polynomial above uses an oriented shadow, without
-crossing signs or over/under information. To compare it with
-the Kauffman bracket, one should first refine the incompatible
-crossing weight into separate positive- and negative-crossing
-variables, explicitly fix which local smoothing carries the
-$A$ weight, and specify the normalization of a crossing-free
-circle. No bracket specialization or Reidemeister II/III
-invariance is asserted here. In particular, the Reidemeister I
-normalization alone does not establish a link invariant.
+To compare the signed sum with the Kauffman bracket we must
+specify which physical smoothing carries the bracket's $A$
+weight and how a crossing-free circle is normalized. We leave
+that specialization and the role of circle labels to the
+discussion of the Jones polynomial.
 \end{remark}
 
-\subsection{Regression examples with retained collisions}
-For an oriented crossing-free unknot, the unique state is $O[0]$
-and $P=x$. Two disjoint or two nested free circles both give
-$P=x^2$ and $O[0]O[0]$. Their plane nesting is different even
-though these statistics agree. Their trees each have one node.
+\subsection{Questions for further investigation}
 
-A single isolated R1 curl on an oriented unknot gives the states
-$O[0]O[0]$ and $O[2]$, hence $P=x^2+xy$. The incompatible branch
-has one strand component with two retained collisions; it is not
-equal to the undecorated unknot. The R1 factorization above is an
-identity of state statistics, not equality of decorated traces.
-
-For $n$ independent R1 curls inserted in disjoint small arcs of
-one oriented unknot, each compatible choice detaches one
-collision-free circle. Each incompatible choice leaves two
-collisions on the remaining main component. If $m$ choices are
-incompatible, the annotation is $O[2m]O[0]^{n-m}$, so
-\[
- c=n+1-m,\qquad o=2m,\qquad
- P_{U_n}(x,y)=x(x+y)^n,\qquad c+o/2=n+1.
-\]
-This includes $n=0$. For two independent curls the four states
-have annotations $O[0]^3$, $O[2]O[0]$ (twice), and $O[4]$.
-These identities require the specified independent-curl family;
-they do not describe arbitrary $n$-crossing unknot diagrams.
-
-For the coherently oriented standard two-crossing Hopf diagram,
-the compatible state has two circles, either single incompatible
-choice gives one circle with two collisions, and both incompatible
-choices give two circles with two collisions each. Thus
-\[
- P_{\mathrm{Hopf}}=x^2+2xy+x^2y^2.
-\]
-For the standard trefoil orientation used earlier, the collision
-multisets by incompatible count $m=0,1,2,3$ are respectively
-$\{0,0\}$, $\{2\}$, $\{2,2\}$, and $\{2,2,2\}$, with state
-multiplicities $1,3,3,1$. These are explicit diagram examples,
-not claims that the polynomial is invariant under Reidemeister moves.
+\begin{itemize}
+\item Determine the remaining minima $a_k$ and the maxima
+$b_k$ for a given universe.
+\item Which features of the diagram determine multiplicities
+above the lowest homogeneous part?
+\item How much more can we distinguish by retaining the
+component collision multiset or the directed ghost graph?
+\item When does reversing a proper subset of link components
+preserve the joint distribution?
+\item How do the unsigned and signed distributions change
+under the third Reidemeister move?
+\end{itemize}

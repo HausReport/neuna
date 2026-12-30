@@ -1,0 +1,71 @@
+% --------------------------------------------------
+% Research note: B.17.2 - A universal construction with very little to teach us; whole unit.
+% Source: book/appendices/notes/whale-21.tex lines 40-56.
+% Destination: The Algebra of Smoothing / Primitive Discrimination and Invariant Discrimination.
+% Destination anchor:
+% sec:the-algebra-of-smoothing-primitive-discrimination-and-invariant-discrimination.
+% Reason: Distinguishes encoded leaf data from gains at an invariant root.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-21.tex lines 1-40. Earlier principal blocks from this note:
+% book/shadow/chapters/the-algebra-of-smoothing/primitive-evaluations.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. The primitive may conceal a diagram computation; family inclusion assumes
+% unrestricted weights and is not strict refinement.
+% --------------------------------------------------
+
+\subsection{A universal construction with very little to teach us}
+
+Let $I$ be \emph{any} function on diagrams. Choose an idempotent
+binary operation on $X$ and put
+\[
+ p(L)=I(R(L)),\qquad x\star x=x.
+\]
+Every leaf over $D$ has value $I(D)$. Induction on subtree height
+gives the same value at every node. The left projection $x\star y=x$
+already suffices and is even medial, since both sides of the medial
+law return their first argument.
+
+This construction works just as well for crossing count as for a
+knot invariant. Any invariance in the answer was supplied by $I$.
+Even a very simple operation can hide an arbitrarily difficult
+calculation in the primitive.
+
+
+% End research-note excerpt: book/appendices/notes/whale-21.tex lines 40-56.
+% --------------------------------------------------
+% Research note: B.17.4 - What a finer observation buys us; whole unit.
+% Source: book/appendices/notes/whale-21.tex lines 104-118.
+% Destination: The Algebra of Smoothing / Primitive Discrimination and Invariant Discrimination.
+% Destination anchor:
+% sec:the-algebra-of-smoothing-primitive-discrimination-and-invariant-discrimination.
+% Reason: Distinguishes encoded leaf data from gains at an invariant root.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-21.tex lines 1-104. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/representations-observations-and-evaluations.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/primitive-discrimination-and-invariant-discrimination.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/primitive-evaluations.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. The primitive may conceal a diagram computation; family inclusion assumes
+% unrestricted weights and is not strict refinement.
+% --------------------------------------------------
+
+\subsection{What a finer observation buys us}
+
+Suppose $o_1=u\circ o_2$. Every computation using $o_1$ can be
+repeated using $o_2$ by replacing $h$ with $h\circ u$. This gives
+an inclusion of attainable invariants whenever the weight functions
+are unrestricted and the same operations and normalization rules
+are available. Strict inclusion requires a separate argument.
+
+There is a useful test before trying to solve any Reidemeister
+equations. Find two diagrams whose coarse observation trees agree
+and whose normalization data agree. Find a finer observation that
+separates those trees. Only then ask whether an admissible algebra
+can carry that difference to the normalized root. A difference
+between two leaves of a single diagram settles only the first,
+local question of what our observation can see.
+
+% End research-note excerpt: book/appendices/notes/whale-21.tex lines 104-118.

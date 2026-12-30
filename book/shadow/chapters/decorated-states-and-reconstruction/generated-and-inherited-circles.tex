@@ -1,0 +1,52 @@
+% --------------------------------------------------
+% Research note: B.13.1 - A circle can be set aside as soon as it closes; opening.
+% Source: book/appendices/notes/whale-18.tex lines 15-48.
+% Destination: Decorated States and Reconstruction / Generated and Inherited Circles.
+% Destination anchor: sec:decorated-states-and-reconstruction-generated-and-inherited-circles.
+% Reason: Records generated-circle persistence separately from inherited dart-free data.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-18.tex lines 1-15. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Different arrow-anchoring encodings have different exceptional leaves; Gauss
+% equivalence is weaker than literal labelled equality. Retain the source-specific generated/inherited
+% and component conventions.
+% --------------------------------------------------
+
+\subsection{A circle can be set aside as soon as it closes}
+
+Let $\alpha$ be the original edge involution and $\pi_t$ the
+local pairing at a partial state $t$. A generated free circle is
+a closed strand component all of whose darts belong to resolved
+crossings. Read such a circle as the cyclic list
+\[
+             W=((a_0,b_0,h_0),\ldots,(a_{r-1},b_{r-1},h_{r-1})),
+\]
+where $a_i$ and $b_i=\pi_t(a_i)$ are entry and exit darts and
+$h_i$ is a sink, a source or an ordinary compatible joint.
+Consecutive visits satisfy $a_{i+1}=\alpha(b_i)$, with indices
+taken modulo $r$. A dart retains its crossing and port number.
+
+\paragraph{Proposition (persistence).}
+If $t'$ extends $t$ by resolving previously unresolved crossings,
+a free circle of $t$ remains a free circle of $t'$ with exactly
+the same cyclic joint list for the same reading.
+
+\paragraph{Proof.}
+Its dart set is closed under $\alpha$ and $\pi_t$. No later
+choice changes $\pi_t$ on this set, and $\alpha$ is fixed.
+Hence the alternating walk on the set is unchanged. Both maps
+are involutions, so no outside dart can acquire a partner inside
+the set while the inside pairings stay fixed. The inherited
+arrows, and therefore the hole marks, are unchanged as well.
+\hfill$\square$
+
+A companion joint may still lie on an unresolved strand.
+The two joints at a crossing exist as soon as it is smoothed,
+even when only one has reached a free circle. A shared crossing
+name keeps the association intact until the other circle closes.
+No subsequent visit to the first circle is required.
+
+
+% End research-note excerpt: book/appendices/notes/whale-18.tex lines 15-48.

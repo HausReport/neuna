@@ -1,105 +1,467 @@
 \section{Orientation Collisions}
 
+At a smoothing joint the inherited arrows may agree on a
+direction of travel, meet head on, or point away from one
+another. The latter two possibilities give the orientation
+collisions introduced in the preceding section.
+
+\begin{definition}
+An \emph{incoming collision} occurs when two incoming darts
+are paired. Both arrows point into the joint, so we also
+call it a \emph{black hole}.
+
+An \emph{outgoing collision} occurs when two outgoing darts
+are paired. Both arrows point away from the joint, so we
+also call it a \emph{white hole}.
+\end{definition}
+
+Write $o_-(T)$ and $o_+(T)$ for the numbers of incoming
+and outgoing collisions of a trace $T$, respectively.
+Thus
+\[
+o(T)=o_-(T)+o_+(T).
+\]
+
+\subsection{Compatible and incompatible smoothings}
+
 Let
 \[
-    \varepsilon_v : \mathbb{Z}_4 \longrightarrow
-    \{-1,+1\}
+\varepsilon_v:\mathbb Z_4\longrightarrow\{-1,+1\}
 \]
-denote the orientation assignment at an unsmoothed
-vertex $v$, where $-1$ denotes an incoming dart and
-$+1$ denotes an outgoing dart.
+denote the inherited orientation assignment at an
+unsmoothed vertex $v$, where $-1$ denotes an incoming dart
+and $+1$ denotes an outgoing dart.
 
-Since opposite ports belong to the same strand,
+Recall that
 \[
-    \varepsilon_v(i+2) = -\varepsilon_v(i).
+\varepsilon_v(i+2)=-\varepsilon_v(i).
 \]
 
 \begin{definition}
-A local smoothing $s$ is orientation-compatible
+A local smoothing $s$ is \emph{orientation-compatible}
 at $v$ if
 \[
-    \varepsilon_v(s(i)) = -\varepsilon_v(i)
+\varepsilon_v(s(i))=-\varepsilon_v(i)
 \]
-for every $i \in \mathbb{Z}_4$.
+for every $i\in\mathbb Z_4$.
 
-Otherwise, the smoothing is orientation-incompatible.
+Otherwise, the smoothing is
+\emph{orientation-incompatible}.
 \end{definition}
 
 \begin{theorem}
 \label{thm:local-smoothing-orientation-collisions}
 At every unsmoothed vertex of a trace of an oriented
-universe, precisely one of the two local smoothings
-is orientation-compatible.
+universe, precisely one of the two local smoothings is
+orientation-compatible.
 
-The other local smoothing introduces precisely
-two orientation collisions.
+The other introduces precisely two orientation collisions,
+one black hole and one white hole.
 \end{theorem}
 
 \begin{proof}
 Let
 \[
-    a = \varepsilon_v(0),
-    \qquad
-    b = \varepsilon_v(1).
+a=\varepsilon_v(0),
+\qquad
+b=\varepsilon_v(1).
 \]
 The opposite-port orientation condition implies
 \[
-    \varepsilon_v(2)=-a,
-    \qquad
-    \varepsilon_v(3)=-b.
+\varepsilon_v(2)=-a,
+\qquad
+\varepsilon_v(3)=-b.
 \]
 
 There are two cases.
 
-If $a=b$, then the lower smoothing pairs darts
-having identical orientations:
+If $a=b$, the lower smoothing pairs darts having identical
+orientations:
 \[
-    (a,b), \qquad (-a,-b).
+(a,b),\qquad(-a,-b).
 \]
-It therefore introduces two orientation collisions.
+One pair consists of two incoming darts and the other of
+two outgoing darts.
 
 The upper smoothing pairs darts having opposite
 orientations:
 \[
-    (a,-b), \qquad (b,-a).
+(a,-b),\qquad(b,-a).
 \]
 It therefore introduces no orientation collisions.
 
-If $a=-b$, the situation is reversed: the lower
-smoothing introduces no orientation collisions,
-while the upper smoothing introduces exactly two.
+If $a=-b$, the situation is reversed. The lower smoothing
+is orientation-compatible, while the upper smoothing
+introduces one incoming and one outgoing collision.
 
 These two cases exhaust the possible orientation
 assignments.
 \end{proof}
 
-\begin{corollary}
-The number of orientation collisions in any trace
-of an oriented universe is even.
-\end{corollary}
+\begin{definition}
+At a vertex $v$, denote the orientation-compatible
+smoothing by $P_v$ and the orientation-incompatible
+smoothing by $R_v$.
+
+When the vertex is understood, we write simply $P$ and $R$.
+\end{definition}
+
+Unlike the designation of a smoothing as lower or upper,
+the designation of a smoothing as compatible or incompatible
+is independent of the initial port numbering.
+
+\begin{theorem}
+The distinction between $P$ and $R$ is preserved under
+cyclic reindexing of the ports.
+\end{theorem}
 
 \begin{proof}
-The original oriented universe contains no
-orientation collisions. Each smoothing introduces
-either zero or two orientation collisions and
-preserves all existing collisions.
+Let $r_k(i)=i+k$ be a cyclic reindexing. In the new
+numbering the smoothing and orientation assignment are
+\[
+s'=r_k\circ s\circ r_k^{-1},
+\qquad
+\varepsilon'_v=\varepsilon_v\circ r_k^{-1}.
+\]
 
-The result follows by induction on the number
-of smoothings performed.
+Consequently,
+\[
+\varepsilon'_v(s'(i))
+=
+\varepsilon_v(s(r_k^{-1}(i))).
+\]
+
+Thus
+\[
+\varepsilon'_v(s'(i))=-\varepsilon'_v(i)
+\]
+for every $i$ if and only if
+\[
+\varepsilon_v(s(j))=-\varepsilon_v(j)
+\]
+for every $j$.
 \end{proof}
 
+\begin{remark}
+Reversing all strand orientations also preserves the
+distinction between $P$ and $R$. It interchanges black
+holes and white holes.
+\end{remark}
 
+\subsection{Counting collisions by crossing}
+
+In the preceding section we counted collision joints
+according to the strand components containing them.
+We may also count them according to the crossings at
+which they were created.
+
+Let $T$ be a trace of an oriented universe with original
+vertex set $V$.
+
+At a smoothed vertex $v$, let $s_v$ be the chosen local
+smoothing and form the set
+\[
+K_v(T)=
+\bigl\{
+\{i,s_v(i)\}:
+i\in\mathbb Z_4,\,
+\varepsilon_v(i)=\varepsilon_v(s_v(i))
+\bigr\}.
+\]
+
+At an unsmoothed vertex put
+\[
+K_v(T)=\varnothing.
+\]
+
+Each local joint is an unordered pair of ports.
+The two occurrences of that pair therefore contribute
+only one element to $K_v(T)$.
+
+By the preceding classification,
+\[
+|K_v(T)|=
+\begin{cases}
+0 & \text{if $v$ is unsmoothed},\\
+0 & \text{if $s_v=P_v$},\\
+2 & \text{if $s_v=R_v$}.
+\end{cases}
+\]
+
+To recover the corresponding joints in the original dart
+set, define
+\[
+\lambda_v(K)=\{(v,i):i\in K\}.
+\]
+
+\begin{lemma}
+The collision joints of $T$ admit a disjoint decomposition
+according to their crossings of origin:
+\[
+J(T)=
+\bigsqcup_{v\in V}
+\{\lambda_v(K):K\in K_v(T)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Projection onto the port coordinate recovers $K$ from
+$\lambda_v(K)$, so each lift is injective.
+
+Every dart of a lifted joint has first coordinate $v$.
+Since each joint is nonempty, joints lifted from distinct
+vertices cannot coincide.
+
+Every collision joint of $T$ arises from exactly one of
+the prescribed local smoothings.
+\end{proof}
+
+\begin{definition}
+Let $N_R(T)$ denote the number of vertices at which an
+orientation-incompatible smoothing has been performed.
+\end{definition}
+
+\begin{theorem}[Global collision balance]
+Every trace $T$ of an oriented universe satisfies
+\[
+o_-(T)=o_+(T)=N_R(T).
+\]
+Consequently,
+\[
+o(T)=2N_R(T).
+\]
+\end{theorem}
+
+\begin{proof}
+Each orientation-incompatible smoothing contributes
+exactly one incoming and one outgoing collision.
+Orientation-compatible smoothings contribute neither.
+
+The disjoint decomposition by crossing ensures that every
+collision joint is counted exactly once.
+\end{proof}
+
+\begin{corollary}
+The number of orientation collisions in any trace of an
+oriented universe is even.
+\end{corollary}
+
+\begin{corollary}
+A trace of an oriented universe is collision-free if and
+only if every smoothing performed in its construction
+is orientation-compatible.
+\end{corollary}
+
+\begin{theorem}[Double counting of collision joints]
+Let $\mathcal C(T)$ denote the collection of strand
+components of $T$. Then
+\[
+\boxed{
+\sum_{C\in\mathcal C(T)}o(C)
+=
+\sum_{v\in V}|K_v(T)|
+=
+2N_R(T).
+}
+\]
+\end{theorem}
+
+\begin{proof}
+The first sum counts collision joints according to their
+strand components. The second counts the same joints
+according to their crossings of origin.
+
+Unique ownership establishes the first count, and the
+disjoint decomposition by crossing establishes the second.
+Global collision balance gives the final equality.
+\end{proof}
+
+\begin{remark}
+These identities count collisions generated by smoothing
+an originally oriented universe. If the initial object
+already carries collision marks, those inherited marks
+must be accounted for separately.
+\end{remark}
+
+\subsection{Compatibility and crossing signs}
+
+We now suppose that the original universe has been
+equipped with an overpass assignment.
+
+The distinction between compatible and incompatible
+smoothings depends only on the inherited arrows.
+The sign of a crossing also depends on which strand
+passes over the other.
+
+At a crossing $v$, put
+\[
+h=
+\begin{cases}
+1 & \text{if }\varepsilon_v(0)=\varepsilon_v(1),\\
+0 & \text{otherwise},
+\end{cases}
+\]
+and
+\[
+e=
+\begin{cases}
++1 & \text{if ports $0,2$ are over},\\
+-1 & \text{if ports $1,3$ are over}.
+\end{cases}
+\]
+
+We use the crossing-sign convention given by the sign
+of the determinant of the ordered over-strand and
+under-strand direction vectors in the oriented plane.
+
+\begin{theorem}
+With clockwise port numbering,
+\[
+\operatorname{sgn}(v)=e(1-2h).
+\]
+\end{theorem}
+
+\begin{proof}
+Choose local coordinates in which ports $0,1,2,3$
+lie respectively north, east, south and west of the
+crossing.
+
+Write
+\[
+a=\varepsilon_v(0),
+\qquad
+b=\varepsilon_v(1).
+\]
+
+The oriented direction vectors of the even and odd
+passages may then be represented by
+\[
+u=(0,a),
+\qquad
+w=(b,0).
+\]
+
+If the even passage is over, the crossing sign is
+\[
+\det(u,w)=-ab.
+\]
+If the odd passage is over, the order of the vectors
+is reversed and the sign is $ab$.
+
+In either case,
+\[
+\operatorname{sgn}(v)=-eab.
+\]
+
+Since $ab=1$ when $h=1$ and $ab=-1$ when $h=0$,
+the result follows.
+\end{proof}
+
+\begin{corollary}
+Interchanging the overpass and underpass reverses
+the crossing sign and preserves the compatibility
+of both fixed-port smoothings.
+\end{corollary}
+
+\subsubsection{Overpass-relative smoothing instructions}
+
+The smoothing instructions $A$ and $B$ introduced earlier
+refer to the fixed numbering of the ports.
+
+A different convention specifies the smoothing relative
+to the overpass. To distinguish these instructions, write
+$A_{\mathrm G}$ and $B_{\mathrm G}$ for the resolutions
+used by the signed Gauss-code smoother.
+
+\begin{definition}
+At an overport $p$, the smoothing $A_{\mathrm G}$ pairs
+$p$ with $p+1$, while $B_{\mathrm G}$ pairs $p$ with
+$p-1$.
+
+The remaining pair is forced in either case.
+\end{definition}
+
+The complete local correspondence is
+\[
+\begin{array}{cc|c|cc|cc}
+e & h & \operatorname{sgn}(v)
+  & A & B & A_{\mathrm G} & B_{\mathrm G}\\
+\hline
++1 & 0 & + & R & P & B & A\\
++1 & 1 & - & P & R & B & A\\
+-1 & 0 & - & R & P & A & B\\
+-1 & 1 & + & P & R & A & B
+\end{array}
+\]
+
+The middle two columns classify the fixed-port
+smoothings by compatibility. The final two express the
+overpass-relative smoothings in terms of the fixed-port
+instructions.
+
+\begin{theorem}
+At a positive crossing,
+\[
+A_{\mathrm G}=P,
+\qquad
+B_{\mathrm G}=R.
+\]
+At a negative crossing,
+\[
+A_{\mathrm G}=R,
+\qquad
+B_{\mathrm G}=P.
+\]
+\end{theorem}
+
+\begin{proof}
+If the even passage is over, then
+$A_{\mathrm G}=B$ and $B_{\mathrm G}=A$.
+If the odd passage is over, these assignments are
+reversed.
+
+Combining these assignments with the compatibility
+classification and the crossing-sign formula gives
+the four rows of the table.
+\end{proof}
+
+\begin{remark}[Gauss-code convention]
+The Gauss-code import convention takes the incoming
+overport as port zero. Consequently $e=+1$ at every
+imported crossing.
+
+Under this convention the fixed instruction $A$ is
+compatible at a negative crossing, and the fixed
+instruction $B$ is compatible at a positive crossing.
+\end{remark}
+
+\subsection{Collision annotations}
 
 \begin{definition}[Collision annotations]
-Write $T[n]$ to indicate that the decorated trace $T$ has exactly
-$n$ orientation collisions. For complete components, $O[n]$ denotes
-a circle carrying $n$ collisions; juxtaposition lists components.
-Thus $O[2]O[2]$ and $O[4]O[0]$ both have four total collisions,
-but different component collision multisets. These annotations
-omit the positions, dart labels, and arrow assignments and do not
-specify a decorated trace uniquely.
+Write $T[n]$ to indicate that the decorated trace $T$
+has exactly $n$ orientation collisions.
+
+For complete components, $O[n]$ denotes a circle carrying
+$n$ collisions. Juxtaposition lists components.
+
+Thus
+\[
+O[2]O[2]
+\qquad\text{and}\qquad
+O[4]O[0]
+\]
+both have four total collisions, but distribute them
+differently among their components.
 \end{definition}
-Every complete component is a topologically orientable circle.
-Its inherited arrows consistently orient it exactly when it has
-no collisions. A collision-bearing circle is not a nonorientable
-space: its retained arrow assignment is incompatible at marked joints.
+
+These annotations omit the positions of the joints,
+their dart labels, and their arrow assignments.
+They do not specify a decorated trace uniquely.
+
+Every complete component is a topologically orientable
+circle. Its inherited arrows consistently orient it
+exactly when it has no collisions.
+
+A collision-bearing circle remains an orientable space.
+The incompatibility lies in the inherited arrow
+assignment at its marked joints.

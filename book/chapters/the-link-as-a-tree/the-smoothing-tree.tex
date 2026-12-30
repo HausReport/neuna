@@ -28,8 +28,9 @@ to this rule, is constructed recursively as follows:
           unsmoothed vertices is a leaf.
 \end{enumerate}
 
-Nodes are retained separately even when they
-represent identical traces.
+Each node represents a decorated trace. Distinct nodes
+are retained separately even when their images under
+a forgetful representation are equivalent.
 \end{definition}
 
 \begin{theorem}
@@ -66,6 +67,35 @@ the Mersenne number
 \]
 \end{corollary}
 
+\begin{theorem}
+Distinct nodes of a smoothing tree represent distinct
+decorated traces.
+\end{theorem}
+
+\begin{proof}
+Nodes at different depths have different numbers of
+unsmoothed vertices and therefore represent distinct
+decorated traces.
+
+Suppose that two distinct nodes lie at the same depth.
+Consider their lowest common ancestor.
+
+The paths from this ancestor to the two nodes begin
+with different smoothings of the same vertex $v$.
+
+One path assigns $s_L$ to $v$ and the other assigns
+$s_U$. Subsequent smoothings preserve the pairing
+already assigned to $v$.
+
+The two decorated traces therefore differ at $v$.
+\end{proof}
+
+\begin{remark}
+The conclusion depends on retaining the smoothing
+assignments at the original vertices. Distinct nodes
+may have identical component counts, identical collision
+counts, or isotopic geometric realizations.
+\end{remark}
 
 
 \begin{theorem}[Collision distribution at every depth]
@@ -82,10 +112,203 @@ previous collisions persist. Thus
 $a_{k+1,j}=a_{k,j}+a_{k,j-1}$, independently of the selected vertex.
 Pascal's identity proves the claim by induction.
 \end{proof}
-The leaf distribution is the case $k=n$. For $n=0$, the root is
-also the unique leaf, regardless of the number or nesting of
-free circles. Different selection rules need not give the
-same decorated intermediate tree; order independence of a fixed
-complete state's result makes no such assertion. Distinct nodes
-are counted separately even if their images under a forgetful
-representation are equivalent.
+
+\begin{corollary}[Collision generating function]
+Let $\mathcal T_d$ denote the set of nodes at depth $d$
+in a smoothing tree of an oriented universe with $n$
+vertices.
+
+For every $0\leq d\leq n$,
+\[
+\boxed{
+\sum_{T\in\mathcal T_d}z^{o(T)}
+=
+(1+z^2)^d.
+}
+\]
+\end{corollary}
+
+\begin{proof}
+Grouping the nodes according to their collision counts
+gives
+\[
+\sum_{T\in\mathcal T_d}z^{o(T)}
+=
+\sum_{j=0}^{d}\binom{d}{j}z^{2j}
+=
+(1+z^2)^d
+\]
+by the binomial theorem.
+\end{proof}
+
+The first four tiers of any smoothing tree of height
+at least three therefore have the following collision
+multisets, displayed in increasing order.
+\[
+\begin{array}{c|l}
+d & \text{Orientation collisions across the tier}\\
+\hline
+0 & [0]\\
+1 & [0,2]\\
+2 & [0,2,2,4]\\
+3 & [0,2,2,2,4,4,4,6]
+\end{array}
+\]
+
+Each entry represents one node of the tree.
+The ordering of the entries in this display need not
+agree with their left-to-right ordering in the tree.
+
+\begin{remark}
+There are two different distributions to distinguish.
+
+The collision multiset of a tier contains one entry
+for each node at that depth.
+
+The component collision multiset of an individual
+trace contains one entry for each strand component
+of that trace.
+
+The former is determined entirely by the depth.
+The latter can depend on the connectivity of the
+original universe and the smoothings performed.
+\end{remark}
+
+
+The leaf distribution is obtained by taking $d=n$.
+When $n=0$, the root is also the unique leaf,
+regardless of the number or nesting of free circles.
+
+Different vertex-selection rules may produce different
+decorated intermediate trees. Nevertheless, their
+collision distributions agree at every depth.
+
+\subsection{The collision generating function of the entire tree}
+
+We may also count orientation collisions across all depths
+of the smoothing tree simultaneously.
+
+\begin{definition}
+Let $\mathcal T$ be a smoothing tree of an oriented universe
+with $n$ vertices. Its \emph{collision generating function}
+is the polynomial
+\[
+H_{\mathcal T}(z)
+=
+\sum_{T\in\mathcal T}z^{o(T)}.
+\]
+\end{definition}
+
+\begin{theorem}
+The collision generating function of a smoothing tree
+depends only on the number $n$ of vertices of the original
+universe and is given by
+\[
+\boxed{
+H_n(z)
+=
+\sum_{j=0}^{n}\binom{n+1}{j+1}z^{2j}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Summing the collision generating functions of the
+individual tiers gives
+\[
+\begin{aligned}
+H_{\mathcal T}(z)
+&=\sum_{d=0}^{n}(1+z^2)^d\\
+&=\frac{(1+z^2)^{n+1}-1}{z^2}.
+\end{aligned}
+\]
+
+By the binomial theorem,
+\[
+(1+z^2)^{n+1}-1
+=
+\sum_{k=1}^{n+1}\binom{n+1}{k}z^{2k}.
+\]
+
+Dividing by $z^2$ and reindexing gives
+\[
+H_{\mathcal T}(z)
+=
+\sum_{j=0}^{n}\binom{n+1}{j+1}z^{2j}.
+\]
+
+The resulting polynomial depends only on $n$.
+\end{proof}
+
+\begin{corollary}
+Among all nodes of a smoothing tree of an oriented
+$n$-vertex universe, exactly
+\[
+\binom{n+1}{j+1}
+\]
+have $2j$ orientation collisions, for $0\leq j\leq n$.
+\end{corollary}
+
+In particular,
+\begin{enumerate}
+\item Exactly $n+1$ nodes are collision-free.
+\item Exactly $\binom{n+1}{2}$ nodes have two collisions.
+\item Exactly one node has $2n$ collisions.
+\end{enumerate}
+
+The collision-free nodes form a single path from the
+root to a leaf, obtained by choosing the orientation-compatible
+smoothing at every step. The unique node with $2n$ collisions
+is the leaf obtained by making the opposite choice at
+every step.
+
+\begin{example}
+For a three-vertex universe,
+\[
+\begin{aligned}
+H_3(z)
+&=1+(1+z^2)+(1+z^2)^2+(1+z^2)^3\\
+&=4+6z^2+4z^4+z^6.
+\end{aligned}
+\]
+
+Of the fifteen nodes in the smoothing tree, four are
+collision-free, six have two collisions, four have four
+collisions, and one has six collisions.
+\end{example}
+
+\begin{remark}
+Evaluating the collision generating function at $z=1$
+recovers the Mersenne number counting the nodes of
+the smoothing tree:
+\[
+H_n(1)
+=
+\sum_{j=0}^{n}\binom{n+1}{j+1}
+=
+2^{n+1}-1.
+\]
+\end{remark}
+
+\subsection{What the collision histogram can certify}
+
+The collision distribution provides a simple consistency
+check for a computational implementation of the
+smoothing tree.
+
+At depth $d$ there must be exactly $\binom{d}{j}$
+nodes carrying $2j$ orientation collisions. Comparing
+the recorded node data with these expected multiplicities
+can reveal errors in depth assignment, branch construction,
+or collision accounting.
+
+The scope of this check is limited.
+
+Any two oriented universes with the same number of
+vertices produce identical collision histograms at every
+depth. In particular, agreement of these histograms
+on opposite sides of a Reidemeister III move is automatic.
+
+Such agreement establishes neither equality of the
+resulting strand connectivities nor equality of
+evaluations on the decorated traces.

@@ -1,0 +1,207 @@
+% --------------------------------------------------
+% Research note: A.27.4 - Recovering the arrows; opening.
+% Source: book/appendices/notes/whale-7.tex lines 136-152.
+% Destination: Decorated States and Reconstruction / Collision Indicators and Phase Propagation.
+% Destination anchor:
+% sec:decorated-states-and-reconstruction-collision-indicators-and-phase-propagation.
+% Reason: Propagates incoming-arrow phase with explicit starting or color anchors.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-7.tex lines 1-136. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/recovering-original-edges.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/rotation-and-reversal-of-traversal.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Literal labelled map recovery and incoming-start decoding have separate hypotheses;
+% the initial-bit deduction is marked beyond the cited Lean work.
+% --------------------------------------------------
+
+\subsection{Recovering the arrows}
+
+Traversal direction and source orientation can disagree. Write
+$x_i\in\mathbb F_2$ for the original incoming bit at $a_i$,
+$y_i$ for that at $b_i$, and $h_i=1$ for a collision, $0$ for
+a compatible joint. At a collision the two incoming bits agree.
+At a compatible joint they differ. Traversing an edge always
+changes the bit. Hence
+\[
+             y_i=x_i+1+h_i,\qquad
+             \boxed{x_{i+1}=x_i+h_i}.
+\]
+All additions here are modulo two. Thus
+$x_j=x_0+\sum_{i<j}h_i$. Returning to the initial entry requires
+an even number of collisions, recovering the parity condition
+directly from the reconstruction rule.
+
+
+% End research-note excerpt: book/appendices/notes/whale-7.tex lines 136-152.
+% --------------------------------------------------
+% Research note: B.6.3 - A relative orientation label on the sphere; An extension to investigate..
+% Source: book/appendices/notes/whale-11.tex lines 144-154.
+% Destination: Decorated States and Reconstruction / Collision Indicators and Phase Propagation.
+% Destination anchor:
+% sec:decorated-states-and-reconstruction-collision-indicators-and-phase-propagation.
+% Reason: Propagates incoming-arrow phase with explicit starting or color anchors.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-11.tex lines 1-144. Earlier principal blocks from this note:
+% book/shadow/chapters/state-sums-and-classical-invariants/the-jones-polynomial.tex,
+% book/shadow/chapters/the-link-as-a-tree/checkerboard-smoothings.tex,
+% book/shadow/chapters/the-link-as-a-tree/joint-state-distributions.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Khovanov/Jones resolution digits are not fixed-port letters; grading supplies no
+% differential; loop equality uses loss of open-arc decorations. Retain the source-specific
+% generated/inherited and component conventions.
+% --------------------------------------------------
+
+\paragraph{An extension to investigate.}
+On a collided state circle read the left color separately on
+each segment using its inherited arrow. Across a compatible joint
+the bit stays fixed. At either type of collision it changes.
+Consequently the cyclic bit sequence, up to complementation on
+one circle, can be recovered from the collision flags alone.
+What the spherical coloring supplies in addition is a consistent
+\emph{relative} choice of the bits on different circles, up to
+one simultaneous global flip. This observation does not by itself
+extend Lee homology or prove invariance under any move.
+
+
+% End research-note excerpt: book/appendices/notes/whale-11.tex lines 144-154.
+% --------------------------------------------------
+% Research note: B.13.6 - The exceptional leaf depends on the encoding; whole unit.
+% Source: book/appendices/notes/whale-18.tex lines 212-247.
+% Destination: Decorated States and Reconstruction / Collision Indicators and Phase Propagation.
+% Destination anchor:
+% sec:decorated-states-and-reconstruction-collision-indicators-and-phase-propagation.
+% Reason: Propagates incoming-arrow phase with explicit starting or color anchors.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-18.tex lines 1-212. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/counting-joints-and-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/directed-traversal-cycles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/generated-and-inherited-circles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-orientation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Different arrow-anchoring encodings have different exceptional leaves; Gauss
+% equivalence is weaker than literal labelled equality. Retain the source-specific generated/inherited
+% and component conventions.
+% --------------------------------------------------
+
+\subsection{The exceptional leaf depends on the encoding}
+
+Suppose instead that all circles may be read in either direction
+and that the record carries no inherited arrow on a compatible
+segment. Retain the distinction between compatible and collided
+joints and the colors of the latter. For a connected universe
+with at least one crossing, a single colored collision anywhere
+determines all the arrows.
+
+Indeed the edge equations, the opposite-port equations and the
+joint equations prescribe the difference of the bits at the two
+ends of every indicated pair. At a vertex the opposite and
+adjacent pairings together connect all four ports. Across the
+diagram the original edges connect these local systems. Any two
+solutions therefore differ by a constant bit on the entire
+universe. A colored collision fixes that bit. Without one, global
+arrow reversal supplies the second solution.
+
+Thus exactly $2^n-1$ states of a connected crossing-bearing
+diagram have a color anchor. The exceptional state is the Seifert
+state. This assertion concerns the arrow assignment on fixed
+darts. The two assignments need not give distinct knot types.
+
+\paragraph{Extension to disconnected universes.}
+If the dart-bearing universe components have crossing counts
+$n_1,\ldots,n_k$, a state has an anchor on every such component
+in exactly
+\[
+                         \prod_{j=1}^k(2^{n_j}-1)
+\]
+ways. Each component must avoid its own all-compatible choice,
+and the choices are independent. A state missing anchors on $u$
+components admits $2^u$ consistent arrow assignments under the
+weaker reporting convention. Reading collision-free circles in
+their inherited directions removes these ambiguities.
+
+
+% End research-note excerpt: book/appendices/notes/whale-18.tex lines 212-247.
+% --------------------------------------------------
+% Research note: B.15.1 - An arrow at the starting point; whole unit.
+% Source: book/appendices/notes/whale-20.tex lines 14-71.
+% Also from: B.16.1 - book/appendices/notes/whale-20.tex lines 184-241 (identical passage).
+% Destination: Decorated States and Reconstruction / Collision Indicators and Phase Propagation.
+% Destination anchor:
+% sec:decorated-states-and-reconstruction-collision-indicators-and-phase-propagation.
+% Reason: Propagates incoming-arrow phase with explicit starting or color anchors.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-20.tex lines 1-14. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/an-inventory-of-retained-information.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Keep original placed faces, quotient fibres and identified circles separate; exact
+% exterior recovery uses more than a rotation sum. Check fixed-port versus overpass-relative
+% addressing before using the equations. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\subsection{An arrow at the starting point}
+
+Write a generated circle as a cyclic list of ordered visits
+$(a_i,b_i)$, indexed from zero. At a visit we enter on $a_i$ and
+leave on $b_i$. These words describe our walk. The original arrow
+may point against us. With indices taken cyclically, the smoothing
+pairing $\mu$ and original edge involution $\alpha$ satisfy
+\[
+ \mu(a_i)=b_i,\qquad \alpha(b_i)=a_{i+1}.
+\]
+If the lists cover every dart exactly once, the unordered pairs
+$\{b_i,a_{i+1}\}$ recover every original edge exactly once. Rotating
+a list preserves these pairs. Reversing the walk reverses the list
+and swaps the entries of every visit, again preserving the pairs.
+The crossing identities and cyclic port numbers on the darts supply
+the rotation system. Original circles without darts require separate
+records.
+
+Let $\epsilon(d)$ be one for an incoming dart and zero for an outgoing
+dart. Write $c_i=1$ for a collision and $c_i=0$ for a compatible joint.
+In $\mathbb F_2$ we have
+\[
+ \epsilon(b_i)=\epsilon(a_i)+1+c_i,\qquad
+ \epsilon(a_{i+1})=\epsilon(b_i)+1.
+\]
+The two ones cancel. Hence
+\[
+ \boxed{\epsilon(a_i)=\epsilon(a_0)+\sum_{j<i}c_j.}
+\]
+An incoming start sets $\epsilon(a_0)=1$. At a collision the entry
+bit then tells us its colour. Two incoming darts give black and two
+outgoing darts give white. The first collision is black, and the
+colours alternate. After deleting the compatible visits, the cyclic
+word with $2k$ collisions is always $(\bullet\circ)^k$ up to rotation.
+The gaps between these symbols may still carry information.
+
+\paragraph{Where did the bit go?}
+An incoming start stores the bit in the choice of traversal. On a
+collided circle an arbitrary cyclic shift can move the start past
+an odd number of collisions. We must preserve the marked start,
+choose another incoming start, or transport the bit when we rotate
+the list. An unmarked cyclic list of indicators alone admits two
+local phase assignments whenever its sum is even.
+
+For a segment $u$ define $P_u(x)=x+\sum_{i\in u}c_i$. Then
+$P_{uv}=P_v\circ P_u$. A closed traversal returns to its initial
+phase, so its sum is even. On an open strand either parity occurs.
+A known boundary arrow supplies the initial phase even when it points
+out of the tangle.
+
+\paragraph{What the ports must say.}
+The opposite port is obtained by adding two modulo four. Recovering
+the overpass also requires a convention that distinguishes the over
+pair, or an explicit crossing assignment. A cyclic order alone admits
+both choices. With those data and the arrows restored, one may walk
+the original passages and read the signed Gauss words without
+choosing an exterior face.
+
+
+% End research-note excerpt: book/appendices/notes/whale-20.tex lines 14-71.

@@ -1,0 +1,173 @@
+% --------------------------------------------------
+% Research note: B.7.2 - One marked arc; opening.
+% Source: book/appendices/notes/whale-12.tex lines 29-62.
+% Destination: Tangles, Traces and Locality / Closure.
+% Destination anchor: sec:tangles-traces-and-locality-closure.
+% Reason: Computes marked closure or weighted alternating cycles after gluing.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-12.tex lines
+% 1-29. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/composition-and-gluing.tex,
+% book/shadow/chapters/tangles-traces-and-locality/tangles-and-boundary-data.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Distinguish marked diagram equivalence from knot-type closure and geometric unit
+% from smoothing unit.
+% --------------------------------------------------
+
+\subsection{One marked arc}
+
+The smallest useful cut leaves just two ends. Mark a short regular
+subarc of an oriented spherical knot diagram and remove a small
+disk meeting the diagram in that arc alone. The complementary
+disk contains one open strand and no closed strands. Record which
+end enters and which leaves.
+
+Conversely, attach a disk to a two-ended tangle of this kind and
+connect the ends by an embedded arc in the added disk. Mark an
+interior subarc of the new connection. Write these operations as
+$\operatorname{cut}$ and $\operatorname{cl}_*$.
+
+\paragraph{Proposition.}
+Up to orientation-preserving diagram equivalence respecting the
+mark or the specified boundary ends,
+\[
+ \operatorname{cl}_*(\operatorname{cut}(D,*))\cong(D,*),
+ \qquad
+ \operatorname{cut}(\operatorname{cl}_*(T))\cong T .
+\]
+
+\paragraph{Proof.}
+Any two embedded closing arcs in a disk with the same prescribed
+endpoints are isotopic relative to the boundary. In the other
+direction cutting the new connection leaves a collar carrying two
+short extensions of the original ends. Absorb the collar into the
+tangle disk. \hfill$\square$
+
+On a diagram with crossings the mark can slide in its edge.
+Using a regular subarc also covers the crossing-free unknot.
+Forgetting the mark before cutting would leave us with a choice
+of edge again.
+
+
+% End research-note excerpt: book/appendices/notes/whale-12.tex lines 29-62.
+% --------------------------------------------------
+% Research note: B.10.3 - A closure table for six ends; whole unit.
+% Source: book/appendices/notes/whale-15.tex lines 68-113.
+% Destination: Tangles, Traces and Locality / Closure.
+% Destination anchor: sec:tangles-traces-and-locality-closure.
+% Reason: Computes marked closure or weighted alternating cycles after gluing.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-15.tex lines
+% 1-68. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/boundary-matchings.tex,
+% book/shadow/chapters/tangles-traces-and-locality/exterior-contexts.tex,
+% book/shadow/chapters/tangles-traces-and-locality/orientation-collisions-on-open-strands.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Exterior tests range over realizable decorated contexts; twist propagation needs an
+% additional homomorphism law.
+% --------------------------------------------------
+
+\subsection{A closure table for six ends}
+
+Let $P$ be the interior matching and $Q$ the exterior matching.
+On the common boundary labels draw one edge of each matching
+at every vertex. Retain both copies when the matchings share
+a pair. The resulting two-regular multigraph is a disjoint union
+of alternating cycles. Each cycle is one circle formed by gluing.
+
+Equivalently, view $P,Q$ as fixed-point-free involutions. The
+product $QP$ advances two steps around each alternating cycle
+and has two orbits there. Hence the number of newly closed
+circles is
+\[
+                b(P,Q)=\tfrac12\#\operatorname{cycles}(QP),
+\]
+including fixed points among the permutation cycles. Circles
+already closed inside either disk are added separately.
+
+Write $12$ for the pair $\{1,2\}$. In the following order the
+five matchings and their closure counts are
+\[
+\begin{array}{c|c|ccccc}
+ &\text{Pairs}&M_1&M_2&M_3&M_4&M_5\\ \hline
+ M_1&12,\ 34,\ 56&3&2&2&1&2\\
+ M_2&12,\ 36,\ 45&2&3&1&2&1\\
+ M_3&14,\ 23,\ 56&2&1&3&2&1\\
+ M_4&16,\ 23,\ 45&1&2&2&3&2\\
+ M_5&16,\ 25,\ 34&2&1&1&2&3
+\end{array}
+\]
+There is a shortcut for six ends. Identical matchings give three
+circles. Distinct matchings sharing a pair give a two-edge cycle
+and a four-edge cycle. With no shared pair there must be a single
+six-edge cycle. This accounts for every entry.
+
+\paragraph{The exterior can recover the matching.}
+For $2k$ ends, $b(P,Q)\le k$ with equality precisely when
+$P=Q$, since equality requires every cycle to have length two.
+Thus testing all bare noncrossing exteriors distinguishes any
+two different interior matchings by the number of newly closed
+circles alone. If the numbers of pre-existing interior circles
+are unknown, the maximum of the total count over bare exteriors
+recovers that number plus $k$, and the unique maximizing pairing
+recovers $P$. This is a statement about individual resolved
+pictures, before any algebraic combination of their values.
+
+
+% End research-note excerpt: book/appendices/notes/whale-15.tex lines 68-113.
+% --------------------------------------------------
+% Research note: B.10.4 - Closing a distribution; whole unit.
+% Source: book/appendices/notes/whale-15.tex lines 114-148.
+% Destination: Tangles, Traces and Locality / Closure.
+% Destination anchor: sec:tangles-traces-and-locality-closure.
+% Reason: Computes marked closure or weighted alternating cycles after gluing.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-15.tex lines
+% 1-114. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/boundary-matchings.tex,
+% book/shadow/chapters/tangles-traces-and-locality/closure.tex,
+% book/shadow/chapters/tangles-traces-and-locality/exterior-contexts.tex,
+% book/shadow/chapters/tangles-traces-and-locality/orientation-collisions-on-open-strands.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Exterior tests range over realizable decorated contexts; twist propagation needs an
+% additional homomorphism law. Check fixed-port versus overpass-relative addressing before using the
+% equations. Retain the source-specific generated/inherited and component conventions.
+% --------------------------------------------------
+
+\subsection{Closing a distribution}
+
+Give each arc its number of collisions as an edge weight. On
+each alternating cycle add the weights. Together with the counts
+of the already closed circles, these sums are exactly the closed
+collision multiset, since gluing compatible boundary ends creates
+no new collision.
+
+For example, take three interior arcs each carrying a sink and
+a source. They can be obtained by resolving one independent curl
+incompatibly on each arc. Alternate the boundary arrows around
+the disk and take the collision-free exterior $Q=M_1$.
+Both $M_1$ and $M_4$ pair opposite boundary types. Before closure
+the two interior pictures both have distribution $[2,2,2]$.
+After closure we get
+\[
+\begin{array}{c|c|c}
+ \text{Interior}&\text{Exterior}&\text{Closed distribution}\\ \hline
+ M_1&M_1&[2,2,2]\\
+ M_4&M_1&[6]
+\end{array}
+\]
+Adding one isolated collision-free circle to each picture changes
+the circle counts from three and one to four and two. This
+illustrates the mechanism behind a discrepancy of two circles
+in an R3 comparison. It does not depend on any particular
+assignment of branch letters.
+
+Even the matching together with the unordered list of arc
+weights may be insufficient. Keep the interior $M_1$ and use
+$M_2$ outside. The pair $12$ closes separately. Put weights
+$(4,2,0)$ on $(12,34,56)$ and the result is $[4,2]$. Move the
+weight zero to $12$ and the result is $[0,6]$. The exterior
+needs to know which arc carries which weight.
+
+
+% End research-note excerpt: book/appendices/notes/whale-15.tex lines 114-148.

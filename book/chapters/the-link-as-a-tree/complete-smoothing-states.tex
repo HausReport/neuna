@@ -30,6 +30,22 @@ correspondence with the complete smoothing states
     \{s_L,s_U\}^{V}.
 \]
 \end{corollary}
+\begin{proof}
+Every leaf determines a complete smoothing state by
+recording the smoothing assigned to each original vertex
+along the path from the root.
+
+Conversely, let $\sigma$ be a complete smoothing state.
+Starting at the root, whenever the vertex-selection rule
+chooses a vertex $v$, follow the child corresponding to
+$\sigma(v)$.
+
+At each step exactly one child satisfies this requirement.
+After $n$ steps every vertex has received its prescribed
+smoothing, and the resulting node is a leaf.
+
+These constructions are inverse to one another.
+\end{proof}
 
 \begin{remark}
 For an $n$-vertex universe, the space of complete
@@ -52,21 +68,19 @@ orientation collisions is
 \end{theorem}
 
 \begin{proof}
-This is the case $k=n$ of Theorem~\ref{thm:depth-collision-distribution}.
-Equivalently, by Theorem~\ref{thm:local-smoothing-orientation-collisions},
-at each vertex exactly one local smoothing introduces
-no orientation collisions, while the other introduces
-precisely two.
+This is the leaf distribution of the smoothing tree,
+obtained by taking the depth to be $n$ in the collision
+distribution theorem of the preceding section.
 
-Since smoothings at distinct vertices act independently
-and preserve existing orientation collisions, a complete
-smoothing state contains exactly $2k$ collisions if and
-only if precisely $k$ vertices are assigned
-orientation-incompatible smoothings.
+Alternatively, a complete smoothing state contains
+exactly $2k$ orientation collisions if and only if
+precisely $k$ vertices receive orientation-incompatible
+smoothings.
 
 There are $\binom{n}{k}$ ways to select these vertices.
-Each such selection uniquely determines a complete
-smoothing state.
+Since each vertex admits exactly one compatible and
+one incompatible smoothing, each such selection
+determines a unique complete smoothing state.
 \end{proof}
 
 \begin{corollary}
@@ -118,4 +132,347 @@ The result follows by induction on the depth.
 The unique root-to-leaf path consisting entirely of
 collision-free traces is called the Seifert path.
 \end{definition}
+
+\subsection{Extreme states and the recovery of writhe}
+
+Among the complete smoothing states of a numbered
+universe, two have particularly simple descriptions.
+
+\begin{definition}
+The \emph{all-$A$ state} and the \emph{all-$B$ state}
+are the constant smoothing assignments
+\[
+\sigma_A(v)=s_U,
+\qquad
+\sigma_B(v)=s_L
+\]
+for every $v\in V$.
+
+We call these the \emph{extreme states} of the fixed
+smoothing convention.
+\end{definition}
+
+Write
+\[
+o_A=o(\sigma_A),
+\qquad
+o_B=o(\sigma_B)
+\]
+for their respective orientation collision counts.
+
+\begin{theorem}[Recovery of the crossing count]
+Let $U$ be an oriented universe with $n$ vertices.
+Then
+\[
+\boxed{
+n=\frac{o_A+o_B}{2}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+At each vertex exactly one of the two local smoothings
+is orientation-incompatible.
+
+Consequently, each vertex contributes two orientation
+collisions to exactly one of the two extreme states
+and none to the other.
+
+Summing over the original vertices gives
+\[
+o_A+o_B=2n.
+\]
+\end{proof}
+
+In fact, the same argument applies to any pair of
+complementary complete smoothing states.
+
+\begin{definition}
+The \emph{complement} of a complete smoothing state
+$\sigma$ is the state $\overline{\sigma}$ obtained by
+replacing the smoothing at every vertex by the other
+local smoothing.
+\end{definition}
+
+\begin{corollary}
+Every complete smoothing state $\sigma$ of an oriented
+$n$-vertex universe satisfies
+\[
+\boxed{
+o(\sigma)+o(\overline{\sigma})=2n.
+}
+\]
+\end{corollary}
+
+We now equip the universe with an overpass assignment.
+Let $n_+$ and $n_-$ denote the numbers of positive and
+negative crossings, respectively, and recall that the
+writhe of the diagram is
+\[
+w=n_+-n_-.
+\]
+
+\begin{theorem}[Recovery of writhe]
+Suppose that the overpass at every crossing occupies
+the even ports $0$ and $2$.
+
+Then
+\[
+o_A=2n_+,
+\qquad
+o_B=2n_-.
+\]
+
+Consequently,
+\[
+\boxed{
+n=\frac{o_A+o_B}{2},
+\qquad
+w=\frac{o_A-o_B}{2}.
+}
+\]
+\end{theorem}
+
+\begin{proof}
+Under the even-over convention, the fixed smoothing
+$A$ is orientation-incompatible at precisely the
+positive crossings, while $B$ is orientation-incompatible
+at precisely the negative crossings.
+
+Each incompatible smoothing contributes exactly two
+orientation collisions. Hence
+\[
+o_A=2n_+,\qquad o_B=2n_-.
+\]
+
+The result follows by addition and subtraction.
+\end{proof}
+
+\begin{remark}
+The hypothesis concerning the overpass assignment
+is essential to the stated writhe formula.
+
+With the port numbering and inherited arrows fixed,
+switching a single crossing reverses its sign without
+altering either fixed-port smoothing or either extreme
+collision count.
+
+Thus the fixed-port extreme collision counts alone
+cannot determine the writhe of an arbitrarily numbered
+link diagram.
+\end{remark}
+
+For the overpass-relative smoothing instructions
+introduced earlier, the corresponding formula has
+the opposite sign.
+
+\begin{corollary}
+Let $o_{A_{\mathrm G}}$ and $o_{B_{\mathrm G}}$
+denote the collision counts of the two extreme
+overpass-relative states.
+
+For any oriented link diagram,
+\[
+\boxed{
+w=\frac{o_{B_{\mathrm G}}-o_{A_{\mathrm G}}}{2}.
+}
+\]
+\end{corollary}
+
+\begin{proof}
+The smoothing $A_{\mathrm G}$ is incompatible at
+negative crossings, while $B_{\mathrm G}$ is
+incompatible at positive crossings.
+
+Thus
+\[
+o_{A_{\mathrm G}}=2n_-,
+\qquad
+o_{B_{\mathrm G}}=2n_+.
+\]
+\end{proof}
+
+\begin{remark}
+The crossing count and writhe recovered here are
+quantities associated with the original diagram.
+Neither is an ambient isotopy invariant of the link.
+\end{remark}
+
+\subsection{The eight complete states of the right trefoil}
+
+Consider the oriented right-handed trefoil represented
+by the positive Gauss word
+\[
+\mathtt{O1{+}\ U2{+}\ O3{+}\ U1{+}\ O2{+}\ U3{+}}.
+\]
+
+For the following calculation, number the crossings
+$0,1,2$ in the order of their labels in the Gauss word.
+Write $vp$ as an abbreviation for the dart $(v,p)$.
+
+Choose the incoming overport as port zero at each
+crossing. The incoming ports are then $0$ and $3$,
+and the outgoing ports are $1$ and $2$.
+
+Connecting each departure to the next arrival in
+the cyclic word gives the original edge pairing
+\[
+\begin{aligned}
+\alpha={}&(02\;13)(11\;20)(22\;03)\\
+         &{}(01\;10)(12\;23)(21\;00).
+\end{aligned}
+\]
+
+At every crossing the fixed smoothing instructions
+are
+\[
+\begin{aligned}
+A&=(0\;3)(1\;2),\\
+B&=(0\;1)(2\;3).
+\end{aligned}
+\]
+
+Consequently, $A$ produces one black hole and one
+white hole, while $B$ is orientation-compatible.
+
+There are $2^3=8$ complete smoothing states.
+We identify each state by a three-letter word whose
+successive letters specify the smoothings at vertices
+$0,1,2$, respectively.
+
+\subsubsection{Following a complete state}
+
+Consider the state $AAB$.
+
+Begin at dart $00$. The smoothing at vertex $0$
+pairs it with dart $03$. Following the original edge
+pairing takes us to dart $22$.
+
+The smoothing at vertex $2$ pairs $22$ with $23$,
+and the original edge pairing then takes us to $12$.
+
+Continuing in this manner until we return to the
+initial dart gives the cyclic list of smoothing joints
+\[
+[(00,03),(22,23),(12,11),(20,21)].
+\]
+
+Repeating the procedure with an unused dart gives
+the second cyclic list
+\[
+[(01,02),(13,10)].
+\]
+
+Together these account for all twelve original darts
+and all six smoothing joints.
+
+The first circle encounters four smoothing joints.
+Two are orientation collisions. The joint $(00,03)$
+is a black hole and $(12,11)$ is a white hole.
+
+The remaining two joints are both compatible and
+both belong to vertex $2$.
+
+The second circle encounters two smoothing joints,
+both of which are orientation collisions.
+The joint $(01,02)$ is a white hole and $(13,10)$
+is a black hole.
+
+Thus the complete trace has collision annotation
+\[
+O[2]O[2].
+\]
+
+\begin{remark}
+The two collisions created at vertex $0$ belong to
+different circles. The same is true of the two
+collisions created at vertex $1$.
+
+Counting collisions by crossing keeps each of these
+pairs together. Counting them by strand component
+separates them.
+
+Both procedures count the same four collision joints.
+\end{remark}
+
+Notice also that the first circle encounters vertex
+$2$ twice. A record containing only its collisions
+would omit both visits.
+
+\subsubsection{Enumerating the complete states}
+
+For each circle record the ordered pair $(r,c)$,
+where $r$ is the number of smoothing joints encountered
+during one traversal and $c$ is the number of
+orientation collisions among those joints.
+
+The order of the circles within a state is immaterial.
+
+Performing the preceding calculation for each of the
+eight complete states gives
+\[
+\begin{array}{c|l|c|c}
+\text{State}
+&\text{Circle data }(r,c)
+& q
+& o\\
+\hline
+AAA &(2,2),(2,2),(2,2)&3&6\\
+AAB &(4,2),(2,2)      &2&4\\
+ABA &(2,2),(4,2)      &2&4\\
+ABB &(6,2)            &1&2\\
+BAA &(4,2),(2,2)      &2&4\\
+BAB &(6,2)            &1&2\\
+BBA &(6,2)            &1&2\\
+BBB &(3,0),(3,0)      &2&0
+\end{array}
+\]
+
+Several features of the table admit immediate
+verification.
+
+\begin{enumerate}
+\item The visit counts in each row sum to six.
+      Each of the three original crossings contributes
+      exactly two smoothing joints.
+
+\item The total collision count is twice the number
+      of occurrences of $A$ in the state address.
+
+\item The unique collision-free state is $BBB$.
+      Its two circles are the Seifert circles of
+      the diagram.
+
+\item Complementary states have collision counts
+      summing to six.
+
+\item The multiplicities of the collision counts
+      $0,2,4,6$ are respectively $1,3,3,1$,
+      as predicted by the binomial distribution.
+\end{enumerate}
+
+Finally, the extreme states give
+\[
+o_A=6,\qquad o_B=0.
+\]
+
+Recovering the crossing count and writhe yields
+\[
+n=\frac{6+0}{2}=3,
+\qquad
+w=\frac{6-0}{2}=3.
+\]
+
+Both agree with the original positive Gauss word.
+
+\begin{remark}
+The particular addresses $AAA$ and $BBB$ depend on
+the chosen port numbering.
+
+The distinction between the compatible and incompatible
+smoothing at each crossing is intrinsic to the inherited
+orientation assignment.
+\end{remark}
+
+
 

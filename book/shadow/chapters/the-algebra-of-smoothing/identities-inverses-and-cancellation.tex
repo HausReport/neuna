@@ -1,0 +1,106 @@
+% --------------------------------------------------
+% Research note: A.1 - An Associativity Obstruction from R1; whole unit.
+% Source: book/appendices/notes/assoc.tex lines 1-44.
+% Original labels: sec:notes-associativity-r1.
+% Destination: The Algebra of Smoothing / Identities, Inverses and Cancellation.
+% Destination anchor: sec:the-algebra-of-smoothing-identities-inverses-and-cancellation.
+% Reason: Separates identity, associativity, cancellation and existence of division.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Check fixed-port versus overpass-relative addressing before using the equations.
+% --------------------------------------------------
+
+\section{An Associativity Obstruction from R1}
+\label{sec:notes-associativity-r1}
+
+Suppose that two oriented R1 configurations yield the equations
+\[
+    C\star P=I,
+    \qquad
+    N\star C=I,
+\]
+where $I$ is the evaluation of the original strand, $C$ is
+the common evaluation of the collision-bearing resolutions,
+and $P$ and $N$ are the evaluations of the respective
+circle-bearing resolutions.
+
+Assume further that
+\[
+    N\star I=N,
+    \qquad
+    I\star P=P.
+\]
+
+If $\star$ is associative at the particular triple $(N,C,P)$,
+then
+\[
+\begin{aligned}
+    N
+    &=N\star I\\
+    &=N\star(C\star P)\\
+    &=(N\star C)\star P\\
+    &=I\star P\\
+    &=P.
+\end{aligned}
+\]
+
+Consequently, under these hypotheses, distinguishing the two
+circle-bearing resolutions requires a failure of associativity.
+
+Global associativity and a global two-sided identity are
+unnecessary for this obstruction. Only the indicated instances
+of these laws are used.
+
+The applicability of the observation depends on the identification
+of the two collision-bearing evaluations and on the branch
+conventions of the R1 configurations.
+
+% End research-note excerpt: book/appendices/notes/assoc.tex lines 1-44.
+% --------------------------------------------------
+% Research note: A.23.1 - An operation and two independent questions; Can we recover a missing
+% sibling?.
+% Source: book/appendices/notes/whale-3.tex lines 41-60.
+% Destination: The Algebra of Smoothing / Identities, Inverses and Cancellation.
+% Destination anchor: sec:the-algebra-of-smoothing-identities-inverses-and-cancellation.
+% Reason: Separates identity, associativity, cancellation and existence of division.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-3.tex lines 1-41. Earlier principal blocks from this note:
+% book/shadow/chapters/the-algebra-of-smoothing/magmas-and-binary-tree-evaluations.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Preserve arbitrary lists with repetitions versus legal orders; attainable values or
+% sibling pairs do not determine realized squares. Check fixed-port versus overpass-relative
+% addressing before using the equations.
+% --------------------------------------------------
+
+\paragraph{Can we recover a missing sibling?}
+For a known child $a$ and a known parent $b$, either branch might
+be missing. The \emph{quasigroup property} asks for both
+\[
+    \forall a,b\in X,\quad
+    (\exists!\,x,\ a\star x=b)\quad\text{and}\quad
+    (\exists!\,y,\ y\star a=b).
+\]
+Cancellation alone gives at most one solution. Existence for
+arbitrary $a,b$ is an additional demand. Even unique recovery of
+the missing value need not recover the geometric trace that supplied
+it.
+
+The two laws are independent. On a set with at least two elements
+the projection $a\star b=a$ is medial and fails unique recovery.
+Multiplication in a nonabelian group allows both divisions, but
+substituting the identity for $a$ and $d$ in the medial law would
+give $bc=cb$ for all $b,c$. In Lean both laws are predicates on the
+same underlying operation. A proof can ask for either one alone.
+
+
+% End research-note excerpt: book/appendices/notes/whale-3.tex lines 41-60.
+
+% RELATED MATERIAL:
+% See book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex.
+% Research note B.1.2 - 2. What can total collisions tell us?; original source:
+% book/appendices/notes/whale-9.tex.
+% Relevant here because: The independent-curl argument requires cancellation only at actual compared
+% sibling values.

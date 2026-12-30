@@ -1,0 +1,59 @@
+% --------------------------------------------------
+% Research note: A.21.4 - What normalization forces on the leaves; opening.
+% Source: book/appendices/notes/whale.tex lines 171-204.
+% Destination: Framing, Writhe and Normalization / The Correspondence Between Invariants and
+% Equivariant Evaluations.
+% Destination anchor:
+% sec:framing-writhe-and-normalization-the-correspondence-between-invariants-and-equivariant-evaluations.
+% Reason: Relates invariants and equivariant completed functions without assuming recursion.
+% Dependencies: The specified plane/spherical data and action; recursion compatibility is not implied
+% by a bijection of values. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale.tex lines 1-171. Earlier principal blocks from this note:
+% book/shadow/chapters/framing-writhe-and-normalization/rotation-number-and-whitney-degree.tex,
+% book/shadow/chapters/requirements-for-link-invariants/r3-and-smoothing.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/resolution-operators.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/universal-order-independence.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Sign-based and curl-branch arguments need the stated frame convention; finite-list
+% orbit theorem is not a legal-complete-order converse.
+% --------------------------------------------------
+
+\subsection{What normalization forces on the leaves}
+
+Let $T$ be a bijection of $X$. Suppose $F$ respects plane isotopy
+and for every oriented Reidemeister move $D\to E$ satisfies
+\[
+ F(E)=T^{w(E)-w(D)}F(D).
+\]
+Then $I(D)=T^{-w(D)}F(D)$ is invariant, since
+$T^{-w(E)}T^{w(E)-w(D)}=T^{-w(D)}$. Conversely any invariant $I$
+gives such an $F$ by $F(D)=T^{w(D)}I(D)$. These assignments are
+inverse on functions. Whether the resulting function admits a
+particular smoothing recursion is a separate question.
+
+Changing the puncture preserves the oriented link type and the
+writhe. Indeed the same spherical diagram with its crossing heights
+represents the same link, and changing the puncture preserves local
+crossing signs. Reidemeister's theorem therefore gives equality of
+the normalized values, hence of the raw values in this writhe-only
+setting.
+
+Every crossing-free diagram of $r$ coherently directed circles
+represents the oriented unlink with $r$ components. One can separate
+the circles in height and turn individual circles over in space.
+All these diagrams have writhe zero and are already leaves. Thus,
+provided $p$ depends only on the resulting trace and retains no
+source marks,
+\[
+                     p(D)=a_r .
+\]
+We have recovered the initial sequence of the bracket magma from
+invariance. This argument says nothing about a circle with a source
+and a sink. Such a circle is outside the domain of ordinary oriented
+link diagrams.
+
+
+% End research-note excerpt: book/appendices/notes/whale.tex lines 171-204.

@@ -1,0 +1,266 @@
+% --------------------------------------------------
+% Research note: A.22.7 - Complementarity at a curl; opening.
+% Source: book/appendices/notes/whale-2.tex lines 306-329.
+% Destination: Requirements for Link Invariants / Analysis of R1.
+% Destination anchor: sec:analysis-of-r1.
+% Reason: States conditional curl equations or the limits of complementarity/erasure.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-2.tex lines 1-306. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/composition-and-gluing.tex,
+% book/shadow/chapters/the-link-as-a-tree/adjacent-states-and-component-count-parity.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/smoothing-and-the-dual.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex,
+% book/shadow/chapters/the-link-as-a-tree/traces-and-smoothings.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Here free circle means any completed closed strand, not only an original dart-free
+% circle; distinguish local faces and global regions. Check fixed-port versus overpass-relative
+% addressing before using the equations.
+% --------------------------------------------------
+
+\subsection{Complementarity at a curl}
+
+Choose a small disc meeting a trace $D$ in a regular arc. Let
+$C(D)$ adjoin the small directed circle produced by a compatible
+curl resolution. Let $H(D)$ insert the two collisions of the other
+resolution on the arc. Keep the placement and direction dictated by
+the chosen curl. Assume that changing the overpass exchanges the
+ordered children without altering the data used to evaluate them.
+Under strict R1 invariance both crossing assignments give
+\[
+ F(C(D))\star F(H(D))=F(H(D))\star F(C(D))=F(D).
+\]
+This is an equation for the evaluation obeying the recursion.
+Writhe normalization alone does not guarantee the same recursion
+for normalized values.
+
+If $F(D)=e$ is a two-sided smoothing unit in a medial magma,
+the two children are inverse elements of the resulting commutative
+monoid. They may have values $z$ and $z^{-1}$ without either being
+$e$. Identifying the collided arc with the ordinary arc would force
+both values to equal $e$. Even in the inverse case this calculation
+establishes a relation between two values in one context. It does
+not establish inverse operations on diagrams.
+
+
+% End research-note excerpt: book/appendices/notes/whale-2.tex lines 306-329.
+% --------------------------------------------------
+% Research note: A.22.7 - Complementarity at a curl; What remains for R1..
+% Source: book/appendices/notes/whale-2.tex lines 386-392.
+% Destination: Requirements for Link Invariants / Analysis of R1.
+% Destination anchor: sec:analysis-of-r1.
+% Reason: States conditional curl equations or the limits of complementarity/erasure.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-2.tex lines 1-386. Earlier principal blocks from this note:
+% book/shadow/chapters/requirements-for-link-invariants/analysis-of-r1.tex,
+% book/shadow/chapters/tangles-traces-and-locality/composition-and-gluing.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/mediality.tex,
+% book/shadow/chapters/the-link-as-a-tree/adjacent-states-and-component-count-parity.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/smoothing-and-the-dual.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex,
+% book/shadow/chapters/the-link-as-a-tree/traces-and-smoothings.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Here free circle means any completed closed strand, not only an original dart-free
+% circle; distinguish local faces and global regions.
+% --------------------------------------------------
+
+\paragraph{What remains for R1.}
+Identify the corresponding terminal traces in the three trees for
+$D,C(D),H(D)$, including any retained nesting or birth information.
+Verify primitive complementarity on those triples. Propagation then
+proves the curl equation for the order resolving the curl first.
+Passing to arbitrary orders requires a separate order argument.
+
+
+% End research-note excerpt: book/appendices/notes/whale-2.tex lines 386-392.
+% --------------------------------------------------
+% Research note: A.25.3 - Which smoothing is A?; A qualification to the curl argument..
+% Source: book/appendices/notes/whale-5.tex lines 154-162.
+% Destination: Requirements for Link Invariants / Analysis of R1.
+% Destination anchor: sec:analysis-of-r1.
+% Reason: States conditional curl equations or the limits of complementarity/erasure.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-5.tex lines 1-154. Earlier principal blocks from this note:
+% book/shadow/chapters/state-sums-and-classical-invariants/state-sums.tex,
+% book/shadow/chapters/the-link-as-a-tree/joint-state-distributions.tex,
+% book/shadow/chapters/the-link-as-a-tree/local-smoothings.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Fixed A/B is independent of the overpass; cap-map quotient is not a global
+% placement classification. Check fixed-port versus overpass-relative addressing before using the
+% equations.
+% --------------------------------------------------
+
+\paragraph{A qualification to the curl argument.}
+Suppose a curl has child values $a,b$ in branch order. In the
+fixed frame, changing its overpass alone does not supply the
+reversed term $b\star a$. To deduce both complementarity equations
+from strict R1 invariance we must exhibit two configurations with
+the same parent value and the same decorated children in opposite
+orders, or explicitly adopt a branch convention that supplies
+that reversal. The algebraic propagation lemma remains valid.
+
+
+% End research-note excerpt: book/appendices/notes/whale-5.tex lines 154-162.
+% --------------------------------------------------
+% Research note: B.7.3 - Three operations at one curl; The first Reidemeister equation..
+% Source: book/appendices/notes/whale-12.tex lines 117-148.
+% Destination: Requirements for Link Invariants / Analysis of R1.
+% Destination anchor: sec:analysis-of-r1.
+% Reason: States conditional curl equations or the limits of complementarity/erasure.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-12.tex lines 1-117. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/closure.tex,
+% book/shadow/chapters/tangles-traces-and-locality/composition-and-gluing.tex,
+% book/shadow/chapters/tangles-traces-and-locality/tangles-and-boundary-data.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Distinguish marked diagram equivalence from knot-type closure and geometric unit
+% from smoothing unit. Check fixed-port versus overpass-relative addressing before using the
+% equations.
+% --------------------------------------------------
+
+\paragraph{The first Reidemeister equation.}
+For a specified curl let $\delta$ be the value of the through arc
+with its detached circle, and let $H$ be the value of the through
+arc carrying a sink and a source. If the collided child comes
+first, strict R1 invariance gives
+\[
+                         H\star\delta=1.
+\]
+If the circle child comes first, the equation reads
+$\delta\star H=1$. Keep separate symbols when the two curls give
+different decorations. With a twist law the right side becomes
+the appropriate twist of $1$.
+
+For example, if the positive curl has the collided child first
+and the negative curl has it second, the equations are
+\[
+ H_+\star\delta_+=T_+(1),\qquad
+ \delta_-\star H_-=T_-(1).
+\]
+This display is conditional on the indicated branch orders.
+In a fixed numbered port frame changing the overpass alone
+does not exchange the two pairings. Moreover, either crossing
+sign can produce a black and a white hole. Their colors alone
+cannot supply the subscript on $H$.
+
+Even under strict invariance, obtaining $1\star1=1$ by this
+argument requires identifying the collided arc with the ordinary
+arc and assigning the detached-circle child value one. The
+latter follows, for instance, from an additional disjoint-union
+product law with the same unit. Idempotence at one element would
+still give no general identity law for $\star$.
+
+
+% End research-note excerpt: book/appendices/notes/whale-12.tex lines 117-148.
+% --------------------------------------------------
+% Research note: B.11.1 - The two readings of a curl; whole unit.
+% Source: book/appendices/notes/whale-16.tex lines 17-44.
+% Destination: Requirements for Link Invariants / Analysis of R1.
+% Destination anchor: sec:analysis-of-r1.
+% Reason: States conditional curl equations or the limits of complementarity/erasure.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-16.tex lines 1-17. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Port-free sufficiency assumes directed readings, segment arrows, signs and a
+% middle-passage bit; it is not minimality or arbitrary-word realizability. Check fixed-port versus
+% overpass-relative addressing before using the equations.
+% --------------------------------------------------
+
+\subsection{The two readings of a curl}
+
+Let $I$ be the through arc in a disk containing an R1 move. For a
+curl at $v$, the compatible child contains one joint on the arc
+and one on the detached circle. The incompatible child contains
+both on the arc. In abbreviated notation the alternatives are
+\[
+                    I_v\sqcup O_v,\qquad
+                    I_{\bullet_v\circ_v}.
+\]
+The order of the two holes along the arc depends on the chosen
+reading. In either picture the two subscripts designate one
+crossing, whose sign can also be retained.
+
+For a specified resolved exterior $X$, let $p_X$ mean glue to
+$X$ and then evaluate the resulting closed leaf. If the compatible
+branch comes first, a sufficient strict R1 equation in this
+context is
+\[
+       p_X(I_v\sqcup O_v)\star p_X(I_{\bullet_v\circ_v})
+                  =p_X(I).
+\]
+Reverse the operands when the actual branch order is reversed.
+This equation makes sense without a scalar evaluation of open
+arcs. It also shows where a supposedly universal circle factor
+could fail. The circle carries a reference to a place outside
+itself. Factoring it off requires a rule about that reference.
+
+
+% End research-note excerpt: book/appendices/notes/whale-16.tex lines 17-44.
+% --------------------------------------------------
+% Research note: B.14.6 - The algebraic price of forgetting; opening.
+% Source: book/appendices/notes/whale-19.tex lines 210-229.
+% Destination: Requirements for Link Invariants / Analysis of R1.
+% Destination anchor: sec:analysis-of-r1.
+% Reason: States conditional curl equations or the limits of complementarity/erasure.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-19.tex lines 1-210. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/injectivity-of-decorated-smoothing.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/what-survives-smoothing.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Full joint adjacency is not collision-word adjacency; a loop witness needs an
+% original empty move disk; erasure and primitive forgetting are distinct. Check fixed-port versus
+% overpass-relative addressing before using the equations.
+% --------------------------------------------------
+
+\subsection{The algebraic price of forgetting}
+
+Suppose a primitive deliberately forgets a certified curl in
+both children. Put $x_t=p(E_t(D))$. The local parent then has
+value $x_t\star x_t$. For this parent to agree with the reduced
+leaf we need
+\[
+                              x_t\star x_t=x_t .
+\]
+This asks for idempotence on the reduced values that actually
+occur. If it holds for every resolved exterior, strict R1
+invariance follows by combining the equal local values back up
+a common exterior-first tree.
+
+Keeping separate child values requires only $a_t\star b_t=x_t$
+in their actual branch order for the same local argument.
+Unequal values may solve the equation. Even strict invariance
+of the closed root need not force the local equation in each
+exterior when cancellation fails.
+
+
+% End research-note excerpt: book/appendices/notes/whale-19.tex lines 210-229.
+
+% RELATED MATERIAL:
+% See
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex.
+% Research note B.14.1 - Which map is injective?; original source: book/appendices/notes/whale-19.tex.
+% Relevant here because: Recognizing a loop and certifying its original move disk precede the
+% record-level erasure.
+
+% Research note A.22.
+% Source: book/appendices/notes/whale-2.tex lines 1-15.
+% The state-level ghost-circle calculation now appears
+% in VI.9. Retain the sibling evaluation question for R1.
+
+We can also ask what relation the two
+children must satisfy if their parent is to have the value of an
+ordinary unknot. The first question concerns individual states.
+The second concerns pairs of states that occur as siblings.

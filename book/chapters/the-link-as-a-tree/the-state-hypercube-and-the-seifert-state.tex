@@ -1,201 +1,386 @@
 \section{The State Hypercube and the Seifert State}
 \label{sec:state-hypercube-and-seifert-state}
 
-We pause to summarize the notation and several
-consequences of the preceding results.
+Smooth a curl compatibly and a small circle comes free.
+Smooth it incompatibly and the through strand acquires a
+black hole and a white hole. If we count this pair as one
+ghost circle, the two choices give the same total.
 
+How far does this observation extend beyond curls?
+We shall find that the answer depends on which crossings
+we switch, and that we can recognize the minimum states
+without tracing any of their circles.
+
+\subsection{Coordinates on the state hypercube}
+
+We use the following notation for an oriented universe $U$.
 \begin{center}
 \begin{tabular}{cl}
-    \hline
-    Symbol & Meaning\\
-    \hline
-    $U$ & Original oriented universe\\
-    $T$ & Trace of $U$\\
-    $n$ & Number of vertices of $U$\\
-    $\sigma$ & Complete smoothing state\\
-    $\sigma_S$ & Seifert state\\
-    $c(\sigma)$ & Component count of $\sigma$\\
-    $o(\sigma)$ & Orientation collision count of $\sigma$\\
-    $d_H(\sigma,\rho)$ & Hamming distance between states\\
-    \hline
+\hline
+Symbol & Meaning\\ \hline
+$T$ & A trace of $U$\\
+$n$ & Number of crossings of $U$\\
+$\sigma$ & A complete smoothing state\\
+$\sigma_S$ & The Seifert state\\
+$c(\sigma)$ & Number of circles in $\sigma$\\
+$s$ & Number $c(\sigma_S)$ of Seifert circles\\
+$o(\sigma)$ & Number of generated orientation collisions\\
+$g(\sigma)$ & Number $o(\sigma)/2$ of ghost circles\\
+$d_H(\sigma,\rho)$ & Hamming distance between states\\
+\hline
 \end{tabular}
 \end{center}
 
-The leaves of the smoothing tree are in bijective
-correspondence with the vertices of the hypercube
+Fix an ordering of the crossings. At each crossing record
+a zero for the compatible smoothing and a one for the
+incompatible smoothing. The leaves of the smoothing tree
+then correspond to the vertices of the hypercube
 \[
-    Q_n=\{0,1\}^{n}.
+Q_n=\{0,1\}^n,\qquad \sigma_S\longleftrightarrow(0,\ldots,0).
 \]
+The meaning of a bit is independent of the initial port
+numbering. Its translation into an $A$ or a $B$ may vary
+from crossing to crossing.
 
-Rather than assigning $0$ and $1$ to the lower and
-upper smoothings, respectively, we may assign them
-according to orientation compatibility:
-
-\[
-\begin{aligned}
-    0 &\longleftrightarrow
-    \text{orientation-compatible smoothing},\\
-    1 &\longleftrightarrow
-    \text{orientation-incompatible smoothing}.
-\end{aligned}
-\]
-
-Under this correspondence, the Seifert state becomes
-the distinguished origin of the state hypercube:
-\[
-    \sigma_S \longleftrightarrow (0,0,\ldots,0).
-\]
-
-Two vertices of the hypercube are joined by an edge
-precisely when their corresponding smoothing states
-differ at one vertex of the original universe.
-
-The Hamming distance between two states is therefore
-their distance in the graph of the hypercube.
-
-In particular,
-\[
-    d_H(\sigma,\sigma_S)=\frac{o(\sigma)}{2}.
-\]
-
-Thus the orientation collision count of a complete
-trace is twice its distance from the origin of the
-state hypercube.
+Two vertices are adjacent when their words differ in one
+position. The distance in the cube is therefore the Hamming
+distance. Every leaf has depth $n$ in the tree, but its
+distance from the origin in the cube counts just the
+incompatible choices.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[scale=1.3]
-
-    % Front vertices
-    \coordinate (000) at (0,0);
-    \coordinate (100) at (2,0);
-    \coordinate (010) at (0,2);
-    \coordinate (110) at (2,2);
-
-    % Rear vertices
-    \coordinate (001) at (0.8,0.8);
-    \coordinate (101) at (2.8,0.8);
-    \coordinate (011) at (0.8,2.8);
-    \coordinate (111) at (2.8,2.8);
-
-    % Front and rear faces
-    \draw (000)--(100)--(110)--(010)--cycle;
-    \draw (001)--(101)--(111)--(011)--cycle;
-
-    % Connecting edges
-    \draw (000)--(001);
-    \draw (100)--(101);
-    \draw (010)--(011);
-    \draw (110)--(111);
-
-    % Vertices
-    \foreach \v in {000,100,010,110,001,101,011,111}
-        \fill (\v) circle (2pt);
-
-    % Distinguished origin
-    \draw[thick] (000) circle (5pt);
-
-    % Labels
-    \node[below left]  at (000) {$000$};
-    \node[below right] at (100) {$100$};
-    \node[left]        at (010) {$010$};
-    \node[right]       at (110) {$110$};
-
-    \node[above left]  at (001) {$001$};
-    \node[right]       at (101) {$101$};
-    \node[above left]  at (011) {$011$};
-    \node[above right] at (111) {$111$};
-
-    \node[below=12pt] at (000) {$\sigma_S$};
-
+\coordinate (000) at (0,0);
+\coordinate (100) at (2,0);
+\coordinate (010) at (0,2);
+\coordinate (110) at (2,2);
+\coordinate (001) at (0.8,0.8);
+\coordinate (101) at (2.8,0.8);
+\coordinate (011) at (0.8,2.8);
+\coordinate (111) at (2.8,2.8);
+\draw (000)--(100)--(110)--(010)--cycle;
+\draw (001)--(101)--(111)--(011)--cycle;
+\draw (000)--(001) (100)--(101) (010)--(011) (110)--(111);
+\foreach \v in {000,100,010,110,001,101,011,111}
+  \fill (\v) circle (2pt);
+\draw[thick] (000) circle (5pt);
+\node[below left] at (000) {$000$};
+\node[below right] at (100) {$100$};
+\node[left] at (010) {$010$};
+\node[right] at (110) {$110$};
+\node[above left] at (001) {$001$};
+\node[right] at (101) {$101$};
+\node[above left] at (011) {$011$};
+\node[above right] at (111) {$111$};
+\node[below=13pt] at (000) {$\sigma_S$};
 \end{tikzpicture}
-\caption{The state hypercube of a three-crossing universe,
-with the Seifert state as its distinguished origin.}
+\caption{The three-crossing state hypercube. The circled
+vertex is the Seifert state. Each coordinate records
+compatibility at one crossing.}
 \label{fig:seifert-state-hypercube}
 \end{figure}
 
-\begin{remark}
-The component count and the orientation collision
-count of a complete trace are not independent.
-
-By Corollaries~\ref{cor:component-count-seifert-bound}
-and~\ref{cor:component-count-collision-parity},
+Let $X(\sigma)$ be the set of crossings at which $\sigma$
+is incompatible. By
+Theorem~\ref{thm:collisions-and-seifert-distance},
 \[
-    |c(\sigma)-c(\sigma_S)|
-    \leq \frac{o(\sigma)}{2}
-\]
-and
-\[
-    c(\sigma)
-    \equiv
-    c(\sigma_S)+\frac{o(\sigma)}{2}
-    \pmod{2}.
+k=d_H(\sigma,\sigma_S)=|X(\sigma)|=g(\sigma)=\frac{o(\sigma)}2.
 \]
 
-Thus knowledge of the component count of the Seifert
-state, together with the collision count of another
-state, imposes both bounds and parity restrictions
-on the component count of that state.
-\end{remark}
+\subsection{Counting circles at a fixed distance}
+
+For a plane universe, Corollaries~\ref{cor:component-count-seifert-bound}
+and~\ref{cor:component-count-collision-parity} give
+\[
+|c(\sigma)-s|\leq k,\qquad c(\sigma)\equiv s+k\pmod 2.
+\]
+For $k>0$ the first switch merges two Seifert circles.
+Corollary~\ref{cor:sharpened-seifert-bound} therefore gives
+\[
+s-k\leq c(\sigma)\leq s+k-2.
+\]
 
 \begin{example}
-Suppose an oriented plane universe with $n$ crossings has a
-Seifert state containing three components. The rows below apply
-only when their distance $k$ satisfies $k\leq n$.
+Suppose $s=3$. At distance zero there are three circles,
+and at distance one there are two. At each subsequent step
+the upper bound increases by one. Once the lower bound
+$3-k$ reaches one, positivity and parity make the least
+permitted count alternate between one and two.
 
-Corollary~\ref{cor:sharpened-seifert-bound}, together with
-positivity and the component-count parity theorem, gives the following necessary
-conditions on the component count of any complete
-trace:
+The table lists the counts allowed by these tests alone.
+Use only rows with $k\leq n$.
 \begin{center}
 \begin{tabular}{ccc}
-    \hline
-    Collisions &
-    Distance from $\sigma_S$ &
-    Permitted component counts\\
-    \hline
-    $0$ & $0$ & $3$\\
-    $2$ & $1$ & $2$\\
-    $4$ & $2$ & $1,3$\\
-    $6$ & $3$ & $2,4$\\
-    $8$ & $4$ & $1,3,5$\\
-    $10$ & $5$ & $2,4,6$\\
-    $12$ & $6$ & $1,3,5,7$\\
-    $14$ & $7$ & $2,4,6,8$\\
-    $16$ & $8$ & $1,3,5,7,9$\\
-    $18$ & $9$ & $2,4,6,8,10$\\
-    $20$ & $10$ & $1,3,5,7,9,11$\\
-    \hline
+\hline
+Collisions & Distance $k$ & Permitted circle counts\\ \hline
+$0$  & $0$  & $3$\\
+$2$  & $1$  & $2$\\
+$4$  & $2$  & $1,3$\\
+$6$  & $3$  & $2,4$\\
+$8$  & $4$  & $1,3,5$\\
+$10$ & $5$  & $2,4,6$\\
+$12$ & $6$  & $1,3,5,7$\\
+$14$ & $7$  & $2,4,6,8$\\
+$16$ & $8$  & $1,3,5,7,9$\\
+$18$ & $9$  & $2,4,6,8,10$\\
+$20$ & $10$ & $1,3,5,7,9,11$\\ \hline
 \end{tabular}
 \end{center}
-
-For $k>0$, the sharpened bounds read
-\[
-    3-k\leq c(\sigma)\leq k+1,
-    \qquad c(\sigma)\equiv3+k\pmod2.
-\]
-The first change merges two Seifert circles, reducing the count
-from three to two. Each later change alters the count by one,
-so the permitted upper bound then increases by one at each step.
-Once the lower bound reaches positivity, parity makes the least
-permitted count alternate between one and two. The pattern
-continues subject to $k\leq n$.
-
-These are universal restrictions rather than a
-description of the actual distribution for a
-particular universe.
-
-Additional restrictions may arise from the
-structure of the original universe.
+Which entries does a particular universe realize? Even the
+row at distance two has something to tell us about the
+arrangement of the crossings.
 \end{example}
 
-The distinction between permitted combinations
-of component counts and orientation collision
-counts, and those combinations actually realized
-by a particular universe, suggests a further line
-of investigation.
+\subsection{Which ghosts replace circles?}
+\label{sec:ghost-forest}
 
-We return to this question in
+For a complete state of a plane universe put
+\[
+\mu(\sigma)=c(\sigma)+g(\sigma).
+\]
+This is the number of vertices plus the number of edges of
+the directed ghost graph. Along a shortest path from
+$\sigma_S$ to $\sigma$, every switch adds one ghost.
+A merge leaves $\mu$ unchanged and a split increases it by two.
+Thus, as we saw in the preceding section, if $j$ switches split
+a circle, then
+\[
+\boxed{\mu(\sigma)=s+2j}.
+\]
+In particular, the minimum is $s$ and every value has the
+parity of $s$. A state attains the minimum precisely when
+every switch along a shortest path is a merge.
+
+\begin{example}[Independent curls]
+Place $n$ curls in disjoint disks on a round unknot.
+Each compatible choice detaches a small circle containing
+no other crossing. Each incompatible choice keeps the
+through strand intact and adds a ghost.
+
+Even at depth $d$ in the smoothing tree, the number of
+current strand components plus the number of ghosts is
+$d+1$. The initial strand contributes one, and each decision
+adds one to the sum. At a leaf this gives $\mu=n+1=s$.
+
+For two curls with compatible instructions $A$ and $B$,
+respectively, the four leaves give
+\[
+\begin{array}{c|rrrr}
+\sigma&AA&AB&BA&BB\\ \hline
+c(\sigma)&2&3&1&2\\
+g(\sigma)&1&0&2&1\\
+\mu(\sigma)&3&3&3&3
+\end{array}
+\]
+Here every state is a minimum.
+\end{example}
+
+\subsection{The forest criterion}
+
+\begin{definition}
+The \emph{Seifert multigraph} $G$ has one vertex for each
+Seifert circle and one edge for each original crossing.
+The two compatible joints at a crossing specify the two
+circles joined by its edge.
+\end{definition}
+
+The first switch away from the Seifert state always merges
+two circles, so $G$ has no loops. We retain parallel edges
+and isolated vertices. Two parallel edges form a cycle of
+length two.
+
+The Seifert graph is fixed throughout the cube. The directed
+ghost graph changes with the state, since its vertices are
+the circles of the current state and its edges record birth
+pairs.
+
+Identify crossings with edges of $G$. For $X\subseteq E(G)$
+write $G[X]$ for the spanning subgraph with edge set $X$,
+including all isolated vertices. Let $\sigma_X$ denote the
+state obtained from $\sigma_S$ by switching exactly the
+edges in $X$.
+
+\begin{theorem}[Forest criterion]
+\label{thm:seifert-forest-criterion}
+For every complete state of an oriented plane universe,
+\[
+\boxed{\mu(\sigma_X)=s
+\quad\Longleftrightarrow\quad G[X]\text{ is a forest}.}
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose $G[X]$ is a forest. Switch its edges in any order.
+We claim that after each switch every component of the
+forest built so far corresponds to one current circle.
+That circle carries all the as yet unswitched joints of
+the Seifert circles in the component.
+
+Initially each vertex stands alone and the claim holds.
+The next edge joins two different components, since
+otherwise it would close a cycle. Its two joints therefore
+lie on different current circles. Switching merges those
+circles and retains every other unswitched joint. This
+proves the claim by induction. Every switch is a merge,
+so $\mu(\sigma_X)=s$.
+
+Conversely, suppose $G[X]$ contains a cycle. Set aside
+one edge of the cycle and switch the other edges of the
+cycle first. These form a path, so the preceding argument
+places both joints of the reserved edge on the same circle.
+Switch that edge next. By planarity the switch splits the
+circle, increasing $\mu$ by two. No remaining switch on
+this shortest path can decrease $\mu$. Thus
+$\mu(\sigma_X)>s$.
+\end{proof}
+
+The order in the second half of the proof matters. We
+arranged for a cycle to close before making any other
+switches. Once a split has occurred, a connected component
+of the selected graph may supply several state circles.
+
+Return to the row $s=3$, $k=2$. Two parallel edges form
+a cycle and give three circles. Any other pair forms a
+forest and gives one circle. We can now decide which entries
+of that row occur by inspecting pairs of edges of $G$.
+
+\subsection{Counting minimum states}
+
+\begin{corollary}
+The polynomial counting minimum states by distance from
+the Seifert state is the spanning-forest enumerator
+\[
+\sum_{\mu(\sigma)=s}t^{g(\sigma)}
+=\sum_{\substack{X\subseteq E(G)\\G[X]\text{ a forest}}}
+t^{|X|}.
+\]
+If $G$ is connected, the coefficient of $t^{s-1}$ counts
+its spanning trees.
+\end{corollary}
+
+\begin{proof}
+Each subset specifies a unique state at distance $|X|$.
+Apply Theorem~\ref{thm:seifert-forest-criterion}. A forest
+on $s$ vertices with $s-1$ edges is a tree.
+\end{proof}
+
+\begin{corollary}
+The first distance at which a state exceeds the minimum is
+the girth of $G$:
+\[
+\min\{g(\sigma):\mu(\sigma)>s\}=\operatorname{girth}(G).
+\]
+Both sides are taken to be infinite if $G$ is a forest.
+\end{corollary}
+
+\begin{proof}
+An edge set giving a value above the minimum must contain
+a cycle. A shortest cycle suffices, and no edge set of
+that size containing a cycle can contain any extra edges.
+\end{proof}
+
+\begin{example}[The trefoil]
+The standard trefoil has two Seifert circles joined by
+three parallel edges. Its minimum states are the empty
+selection and the three single-edge selections, giving
+the polynomial $1+3t$. Every pair of edges is a shortest
+cycle. Thus all three states at distance two exceed the
+minimum. Switching all three crossings gives three circles
+and three ghosts, so $\mu=6$.
+\end{example}
+
+\subsection{When is the count constant?}
+
+Let $\overline{\sigma_S}$ be the state incompatible at
+every crossing. The selected graph at this single vertex
+of the cube is $G$ itself. By the forest criterion,
+\[
+\mu(\overline{\sigma_S})=s
+\quad\Longleftrightarrow\quad G\text{ is a forest}
+\quad\Longleftrightarrow\quad \mu\text{ is constant}.
+\]
+Indeed, every subgraph of a forest is a forest.
+
+If the universe is connected, so is $G$. Restoring the
+crossings joins the Seifert circles according to the edges
+of $G$ and recovers the connectivity of the universe.
+Since $G$ has $s$ vertices and $n$ edges, we obtain
+\[
+\boxed{\mu\text{ is constant}
+\quad\Longleftrightarrow\quad G\text{ is a tree}
+\quad\Longleftrightarrow\quad s=n+1.}
+\]
+This includes the crossing-free unknot.
+
+\subsubsection{The surface of the diagram}
+
+Let $D$ be an oriented plane link diagram with connected
+universe and $m$ link components. Seifert's construction
+fills the $s$ circles with disks at suitable heights and
+attaches one half-twisted band per crossing. The resulting
+connected orientable surface has $m$ boundary components.
+If its genus is $h_D$, then
+\[
+s-n=2-2h_D-m,\qquad
+\beta_1(G)=n-s+1=2h_D+m-1.
+\]
+Here $\beta_1(G)$ is the cycle rank of the abstract Seifert
+multigraph. For the related ribbon-graph construction see
+S.~Huggett, I.~Moffatt and N.~Virdee,
+\emph{On the Seifert graphs of a link diagram and its
+parallels}, arXiv:1106.4197.
+
+For a knot diagram, constancy is equivalent to $h_D=0$.
+The constructed surface is then an embedded disk, so its
+boundary is an unknot. The converse for a given diagram
+fails because $h_D$ need not be the minimum genus of the knot.
+
+For example, close the two-strand braid $\sigma_1$ and
+insert a cancelling pair $\sigma_1\sigma_1^{-1}$ on its
+parallel oriented strands. The closure is still an unknot.
+The three oriented smoothings give two through strands,
+so $s=2$, $n=3$, and $h_D=1$. The Reidemeister II move
+has introduced cycles into the Seifert graph.
+
+\subsection{Rotation and parity}
+
+Write $w$ for the writhe of an oriented plane diagram
+and $\rho$ for the sum of the turning numbers of its
+$m$ oriented components. Count counterclockwise turns
+positively. Let $s_+$ and $s_-$ count the counterclockwise
+and clockwise Seifert circles, respectively.
+
+\begin{theorem}
+\label{thm:rotation-writhe-parity}
+For an oriented plane diagram,
+\[
+\rho=s_+-s_-,\qquad |\rho|\leq s\leq m+n,
+\qquad \boxed{w+\rho\equiv m\pmod 2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Straighten the two passages locally at a crossing. Rounding
+the two corners of the compatible smoothing introduces
+opposite turns of equal magnitude. Thus the total turning
+number is preserved. Each directed Seifert circle contributes
+$+1$ or $-1$, giving $\rho=s_+-s_-$ and $|\rho|\leq s$.
+
+At each compatible smoothing we exchange the outgoing
+continuations of the two incoming strands. This splits one
+oriented strand component or joins two. After $n$ smoothings
+we have $s\leq m+n$ and $s\equiv m+n\pmod 2$.
+Since $\rho\equiv s$ and $w\equiv n$ modulo two, the
+congruence follows.
+\end{proof}
+
+Moving infinity across an edge reverses the planar sense of
+exactly one Seifert circle. Thus $\rho$ changes by $2$ or
+$-2$, and its parity is independent of the exterior.
+
+The forest criterion identifies the states with
+$c(\sigma)+g(\sigma)=s$. How are the remaining states
+distributed among the possible circle counts at each
+distance? We take up this question in
 Section~\ref{sec:joint-state-distributions}.
-
-

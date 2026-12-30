@@ -1,0 +1,329 @@
+% --------------------------------------------------
+% Research note: A.21.2 - Rotation and the parity constraint; whole unit.
+% Source: book/appendices/notes/whale.tex lines 78-104.
+% Destination: The Link as a Tree / The State Hypercube and the Seifert State.
+% Destination anchor: sec:state-hypercube-and-seifert-state.
+% Reason: Uses the Seifert state as cube origin and relates switches to forests and splits.
+% Dependencies: Oriented source, original dart pairing and note-local component/ghost definitions.
+% Earlier definitions and qualifications remain at book/appendices/notes/whale.tex lines 1-78. Earlier
+% principal blocks from this note:
+% book/shadow/chapters/framing-writhe-and-normalization/rotation-number-and-whitney-degree.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Sign-based and curl-branch arguments need the stated frame convention; finite-list
+% orbit theorem is not a legal-complete-order converse. Check fixed-port versus overpass-relative
+% addressing before using the equations.
+% --------------------------------------------------
+
+\subsection{Rotation and the parity constraint}
+
+Let $m$ count the original link components, $n$ the crossings,
+$w$ the writhe, and $\rho$ the total turning number in the oriented
+plane. Count counterclockwise turns positively. At each crossing
+one smoothing joins incoming ends to outgoing ends. The other
+creates a source and a sink. Keeping all these joints gives a unique
+collision-free complete state, the Seifert state.
+
+The two turns introduced by an oriented smoothing cancel locally
+(straighten the crossing and round the two opposite corners).
+Thus if $s_+$ and $s_-$ count counterclockwise and clockwise
+Seifert circles, respectively,
+\[
+ \rho=s_+-s_-,\qquad s=s_++s_-.
+\]
+Moving infinity across an edge flips one Seifert circle, changing
+$\rho$ by $2$ or $-2$. In particular $\rho\bmod 2$ is independent
+of the exterior. There is a more precise identity:
+\[
+ \boxed{w+\rho\equiv m\pmod 2.}
+\]
+Indeed each oriented smoothing joins two strands from different
+components or splits one component in two. Hence $s\equiv m+n$
+modulo two, while $\rho\equiv s$ and $w\equiv n$. The same argument
+gives $|\rho|\le s\le m+n$.
+
+
+% End research-note excerpt: book/appendices/notes/whale.tex lines 78-104.
+% --------------------------------------------------
+% Research note: A.22.5 - How much of a missing circle does a ghost replace?; Proposition (a minimum
+% at the Seifert state)..
+% Source: book/appendices/notes/whale-2.tex lines 234-273.
+% Destination: The Link as a Tree / The State Hypercube and the Seifert State.
+% Destination anchor: sec:state-hypercube-and-seifert-state.
+% Reason: Uses the Seifert state as cube origin and relates switches to forests and splits.
+% Dependencies: Oriented source, original dart pairing and note-local component/ghost definitions.
+% Earlier definitions and qualifications remain at book/appendices/notes/whale-2.tex lines 1-234.
+% Earlier principal blocks from this note:
+% book/shadow/chapters/the-link-as-a-tree/adjacent-states-and-component-count-parity.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/smoothing-and-the-dual.tex,
+% book/shadow/chapters/the-link-as-a-tree/traces-and-smoothings.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Here free circle means any completed closed strand, not only an original dart-free
+% circle; distinguish local faces and global regions. Check fixed-port versus overpass-relative
+% addressing before using the equations.
+% --------------------------------------------------
+
+\paragraph{Proposition (a minimum at the Seifert state).}
+Let $s$ be the number of Seifert circles. For a complete planar
+state $S$ put
+\[
+ \mu(S)=m(S)+g(S)=|V(G_S)|+|E(G_S)|,
+\]
+where $G_S$ is the ghost graph. Then
+\[
+             \boxed{\mu(S)\ge s,\qquad \mu(S)\equiv s\pmod 2.}
+\]
+
+\paragraph{Proof.}
+Start at the Seifert state and switch just the incompatible choices
+of $S$, once each, in any order. Every switch adds one ghost.
+A merge decreases $m$ by one and a split increases it by one.
+If $j$ switches split a circle, then
+\[
+                    m=s-(g-j)+j,\qquad \mu=s+2j .
+\]
+Thus even the number of splits on such a path is determined by its
+endpoints. \hfill$\square$
+
+The minimum need not be unique. On a round unknot with $n$ curls
+in disjoint discs, every partial state at depth $d$ satisfies
+$\mu=d+1$. Indeed each compatible choice detaches the small circle,
+and each incompatible choice leaves the through strand intact and
+adds a ghost. No other curl lies on the detached piece. For two curls
+with opposite compatible branch labels the complete counts are
+\[
+\begin{array}{c|rrrr}
+ &AA&AB&BA&BB\\ \hline
+ m&2&3&1&2\\
+ g&1&0&2&1\\
+ \mu&3&3&3&3
+\end{array}
+\]
+Here a ghost replaces exactly one missing circle. A split in the
+general proof explains why the same interpretation cannot be imposed
+on every state.
+
+
+% End research-note excerpt: book/appendices/notes/whale-2.tex lines 234-273.
+% --------------------------------------------------
+% Research note: B.5 - Which ghosts replace circles?; whole unit.
+% Source: book/appendices/notes/whale-10.tex lines 1-16.
+% Original labels: sec:ghost-forest.
+% Destination: The Link as a Tree / The State Hypercube and the Seifert State.
+% Destination anchor: sec:state-hypercube-and-seifert-state.
+% Reason: Uses the Seifert state as cube origin and relates switches to forests and splits.
+% Dependencies: Oriented source, original dart pairing and note-local component/ghost definitions.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Use the Seifert multigraph, not a Tait or ghost graph; diagram Seifert genus is not
+% minimum knot genus. Retain the source-specific generated/inherited and component conventions.
+% --------------------------------------------------
+
+% Book fragment. Requires amsmath and amssymb.
+\section{Which ghosts replace circles?}
+\label{sec:ghost-forest}
+
+Smooth a curl compatibly and a little circle comes free. Smooth
+it incompatibly and the through strand acquires a sink and a
+source. If we give this pair the weight of one missing circle,
+the two children have the same count. How far does that
+observation extend beyond curls?
+
+Throughout this section $D$ is a classical oriented plane link
+diagram with $n$ crossings. For a complete state $L$ write $p(L)$
+for its number of circles, $c(L)$ for its number of generated
+collision joints and $g(L)=c(L)/2$ for its number of ghosts.
+We reserve $q$ for the Jones variable.
+
+
+% End research-note excerpt: book/appendices/notes/whale-10.tex lines 1-16.
+% --------------------------------------------------
+% Research note: B.5.2 - Distance from the Seifert state; whole unit.
+% Source: book/appendices/notes/whale-10.tex lines 54-81.
+% Destination: The Link as a Tree / The State Hypercube and the Seifert State.
+% Destination anchor: sec:state-hypercube-and-seifert-state.
+% Reason: Uses the Seifert state as cube origin and relates switches to forests and splits.
+% Dependencies: Oriented source, original dart pairing and note-local component/ghost definitions.
+% Earlier definitions and qualifications remain at book/appendices/notes/whale-10.tex lines 1-54.
+% Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/orientation-collisions-on-open-strands.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Use the Seifert multigraph, not a Tait or ghost graph; diagram Seifert genus is not
+% minimum knot genus.
+% --------------------------------------------------
+
+\subsection{Distance from the Seifert state}
+
+The leaves of a smoothing tree are naturally the vertices of a
+cube. Tree depth counts decisions already made. Distance in the
+cube counts decisions on which two complete states disagree.
+Every leaf has depth $n$, but only the Seifert state $S_0$ has
+distance zero from $S_0$.
+
+Let $A(L)$ be the set of crossings resolved incompatibly in $L$.
+Each contributes two collision joints, so
+\[
+            d_H(L,S_0)=|A(L)|=g(L).
+\]
+Write $s=p(S_0)$ and $\mu(L)=p(L)+g(L)$. Switch just the crossings
+in $A(L)$, once each, in any order. At a switch the arcs outside
+the crossing disc give a noncrossing pairing of its four ports.
+One local choice closes two circles through the disc and the other
+closes one. Thus the switch either merges two circles or splits one.
+
+If $j$ switches split a circle, the other $g-j$ merge circles.
+Consequently
+\[
+       p=s-(g-j)+j,\qquad \boxed{\mu=s+2j}.
+\]
+The number of splits is independent of the chosen shortest path.
+A merge exchanges one physical circle for one ghost. A split
+adds both a physical circle and a ghost.
+
+
+% End research-note excerpt: book/appendices/notes/whale-10.tex lines 54-81.
+% --------------------------------------------------
+% Research note: B.5.3 - The forest criterion; whole unit.
+% Source: book/appendices/notes/whale-10.tex lines 82-141.
+% Destination: The Link as a Tree / The State Hypercube and the Seifert State.
+% Destination anchor: sec:state-hypercube-and-seifert-state.
+% Reason: Uses the Seifert state as cube origin and relates switches to forests and splits.
+% Dependencies: Oriented source, original dart pairing and note-local component/ghost definitions.
+% Earlier definitions and qualifications remain at book/appendices/notes/whale-10.tex lines 1-82.
+% Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/orientation-collisions-on-open-strands.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Use the Seifert multigraph, not a Tait or ghost graph; diagram Seifert genus is not
+% minimum knot genus.
+% --------------------------------------------------
+
+\subsection{The forest criterion}
+
+Form the Seifert multigraph $G$ with one vertex per Seifert circle
+and one edge per crossing. Its endpoints are the circles carrying
+the two compatible joints at that crossing. Retain parallel edges.
+For $A\subseteq E(G)$ let $G[A]$ have all the vertices and just
+the edges of $A$. Write $L_A$ for the state obtained by switching
+those crossings.
+
+\paragraph{Theorem.}
+For every complete state of a classical plane diagram,
+\[
+ \boxed{\mu(L_A)=s\quad\Longleftrightarrow\quad
+                          G[A]\text{ is a forest}.}
+\]
+
+\paragraph{Proof.}
+Suppose we have switched a forest of edges. We claim that each
+component of that forest supplies precisely one current circle,
+carrying the remaining unaltered arcs of its constituent Seifert
+circles. Initially this is true of each isolated vertex. Adding
+an edge while retaining a forest joins distinct components. Its
+two local joints therefore lie on distinct current circles. The
+switch merges them, proving the claim by induction. Every step
+is a merge, so $\mu=s$.
+
+Conversely, suppose $A$ contains a cycle. Choose a spanning tree
+of that cycle by omitting one edge. Switch these tree edges first.
+By the claim the two joints at the omitted edge now lie on the
+same circle. Switch that edge next. Planarity forces a split, so
+$\mu$ rises by two. All subsequent switches leave $\mu$ fixed or
+increase it. This also covers a two-edge cycle of parallel edges.
+\hfill$\square$
+
+The proof orders the edges of one cycle first. It does not assume
+that every edge closing a graph cycle must split a state circle
+after arbitrary earlier switches.
+
+\paragraph{Corollaries.}
+The minimum leaves, counted by distance, give the spanning-forest
+enumerator, with isolated vertices allowed:
+\[
+       \sum_{\mu(L)=s}t^{g(L)}
+          =\sum_{A:\,G[A]\ {\rm acyclic}}t^{|A|}.
+\]
+If $G$ is connected, the coefficient of $t^{s-1}$ counts its
+spanning trees. More particularly,
+\[
+       \min\{g(L):\mu(L)>s\}=\operatorname{girth}(G),
+\]
+taking both sides to be infinite for a forest. At this first
+exceptional distance, every exceptional edge set is exactly a
+shortest cycle.
+
+For the standard trefoil $G$ has two vertices and three parallel
+edges. The minimum leaves have enumerator $1+3t$. At distance
+two all three pairs of edges give a split. Switching the third
+edge as well gives $p=3$, $g=3$, hence $\mu=6$. The minimum
+was $s=2$.
+
+
+% End research-note excerpt: book/appendices/notes/whale-10.tex lines 82-141.
+% --------------------------------------------------
+% Research note: B.5.4 - When is the count constant?; whole unit.
+% Source: book/appendices/notes/whale-10.tex lines 142-185.
+% Destination: The Link as a Tree / The State Hypercube and the Seifert State.
+% Destination anchor: sec:state-hypercube-and-seifert-state.
+% Reason: Uses the Seifert state as cube origin and relates switches to forests and splits.
+% Dependencies: Oriented source, original dart pairing and note-local component/ghost definitions.
+% Earlier definitions and qualifications remain at book/appendices/notes/whale-10.tex lines 1-142.
+% Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/orientation-collisions-on-open-strands.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Use the Seifert multigraph, not a Tait or ghost graph; diagram Seifert genus is not
+% minimum knot genus.
+% --------------------------------------------------
+
+\subsection{When is the count constant?}
+
+For a connected universe the Seifert graph is connected because
+restoring the crossings joins the Seifert circles according to
+its edges. The forest criterion gives
+\[
+ \mu\text{ constant on the cube}
+ \quad\Longleftrightarrow\quad G\text{ is a tree}
+ \quad\Longleftrightarrow\quad s=n+1 .
+\]
+In particular the constant is $n+1$, including the crossing-free
+unknot. For a connected diagram the single state switching
+\emph{all} crossings already tests constancy, since its selected
+graph is $G$ itself.
+
+Seifert's construction fills the $s$ circles with disks at suitable
+heights and adds $n$ half-twisted bands. For a connected surface
+with $\ell$ boundary components its genus $h_D$ satisfies
+\[
+       s-n=2-2h_D-\ell,\qquad
+       \beta_1(G)=n-s+1=2h_D+\ell-1 .
+\]
+For a knot, constancy is therefore equivalent to $h_D=0$.
+The resulting embedded disk certifies the unknot. The genus here
+belongs to the surface produced by this diagram. It need not be
+the minimum genus of the knot.
+
+For a concrete failure of the converse, take the closed two-strand
+braid $\sigma_1$ and insert the cancelling pair
+$\sigma_1\sigma_1^{-1}$ on its parallel oriented strands. The
+closure remains an unknot. Its three crossings give $s=2$ since
+the oriented resolutions are through strands. Thus $h_D=1$.
+The added R2 pair has introduced cycles into the Seifert graph
+without changing the knot.
+
+\paragraph{Graph conventions.}
+The graph here is the abstract Seifert multigraph. The ghost
+graph instead has the circles of $L_A$ as vertices and the
+incompatible choices as directed edges. The disk-and-band genus
+above refers to the oriented Seifert surface. For the separate
+ribbon-graph construction see S.~Huggett, I.~Moffatt and
+N.~Virdee, \emph{On the Seifert graphs of a link diagram and its
+parallels}, arXiv:1106.4197.
+
+
+% End research-note excerpt: book/appendices/notes/whale-10.tex lines 142-185.

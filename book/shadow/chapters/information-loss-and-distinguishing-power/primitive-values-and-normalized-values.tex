@@ -1,0 +1,100 @@
+% --------------------------------------------------
+% Research note: A.21.5 - A collision can survive and still tell us nothing; opening.
+% Source: book/appendices/notes/whale.tex lines 214-236.
+% Destination: Information Loss and Distinguishing Power / Primitive Values and Normalized Values.
+% Destination anchor:
+% sec:information-loss-and-distinguishing-power-primitive-values-and-normalized-values.
+% Reason: Gives a control example separating primitive values from invariant answers.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale.tex lines
+% 1-214. Earlier principal blocks from this note:
+% book/shadow/chapters/framing-writhe-and-normalization/rotation-number-and-whitney-degree.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/the-correspondence-between-invariants-and-equivariant-evaluations.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/writhe-and-rotation-equivariance.tex,
+% book/shadow/chapters/requirements-for-link-invariants/r3-and-smoothing.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/resolution-operators.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/universal-order-independence.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Sign-based and curl-branch arguments need the stated frame convention; finite-list
+% orbit theorem is not a legal-complete-order converse. Check fixed-port versus overpass-relative
+% addressing before using the equations.
+% --------------------------------------------------
+
+\subsection{A collision can survive and still tell us nothing}
+
+Let $O$ be a directed circle and $C_2$ a circle with one source
+and one sink. Write $b_1=p(C_2)$. Assume both collision-bearing
+curl leaves have this value. With the positive curl's Seifert
+smoothing on branch $A$, the writhe-only law gives
+\[
+ T(a_1)=a_2\star b_1,\qquad
+ T^{-1}(a_1)=b_1\star a_2.
+\]
+Must $b_1=a_1$? The following example answers the question even
+when $\star$ is a medial quasigroup operation.
+
+Take $(X,\star)=(\mathbb Z,+)$ and let $c(S)$ count all collisions.
+Put $p(S)=(-2)^{c(S)/2}$. Exactly $\binom nk$ states have $k$
+incompatible choices, each contributing two collisions. Hence
+\[
+ F(D)=\sum_{k=0}^n\binom nk(-2)^k=(-1)^n=(-1)^{w(D)}.
+\]
+With $T(x)=-x$, all move laws hold and $I(D)=1$. Nevertheless
+$p(O)=1$ and $p(C_2)=-2$. Distinct primitive values alone give no
+evidence of distinguishing power.
+
+
+% End research-note excerpt: book/appendices/notes/whale.tex lines 214-236.
+% --------------------------------------------------
+% Research note: B.4 - Where to resume; opening.
+% Source: book/appendices/notes/whale-9.tex lines 324-340.
+% Destination: Information Loss and Distinguishing Power / Primitive Values and Normalized Values.
+% Destination anchor:
+% sec:information-loss-and-distinguishing-power-primitive-values-and-normalized-values.
+% Reason: Gives a control example separating primitive values from invariant answers.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-9.tex lines
+% 1-324. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/computational-comparisons.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/representations-observations-and-evaluations.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex,
+% book/shadow/chapters/requirements-for-link-invariants/what-an-invariant-must-satisfy.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/realizable-quadruples.tex,
+% book/shadow/chapters/the-link-as-a-tree/smoothing-and-the-dual.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. P0-P5 are observation levels, not established invariants; preserve restricted
+% cancellation and normalization assumptions.
+% --------------------------------------------------
+
+\section{Where to resume}
+
+\paragraph{A noncancellative control example.}
+Take $X=\{0,1,2\}$ with $x\star y=\max(x,y)$. Assign value
+$2$ to an all-zero distribution, $1$ to a distribution with
+exactly one positive entry, and $0$ to all others. Then
+\[
+                p([4,0])=1,\qquad p([2,2])=0.
+\]
+The operation is medial since both sides take the maximum of
+the same four entries. It fails cancellation where
+our example needs it, since $\max(1,1)=\max(1,0)$.
+Every ordinary oriented diagram has a collision-free Seifert
+state. Thus every complete tree evaluates to $2$. This example
+satisfies strict invariance and separates the two primitive
+values while distinguishing no links at all.
+
+
+% End research-note excerpt: book/appendices/notes/whale-9.tex lines 324-340.
+
+% RELATED MATERIAL:
+% See
+% book/shadow/chapters/the-algebra-of-smoothing/primitive-discrimination-and-invariant-discrimination.tex.
+% Research note B.17.2 - A universal construction with very little to teach us; original source:
+% book/appendices/notes/whale-21.tex.
+% Relevant here because: A lossless primitive can conceal an arbitrary diagram computation without
+% giving new invariant information.

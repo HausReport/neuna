@@ -1,0 +1,199 @@
+% --------------------------------------------------
+% Research note: A.24.3 - A calculation at every node of the tree; whole unit.
+% Source: book/appendices/notes/whale-4.tex lines 138-198.
+% Destination: State Sums and Classical Invariants / State Sums.
+% Destination anchor: sec:state-sums-and-classical-invariants-state-sums.
+% Reason: Derives a product, affine or tensor state-sum calculation and its information limits.
+% Dependencies: The stated coefficients, circle factor, resolution convention and explicit forgetting
+% operation. Earlier definitions and qualifications remain at book/appendices/notes/whale-4.tex lines
+% 1-138. Earlier principal blocks from this note:
+% book/shadow/chapters/the-link-as-a-tree/complete-smoothing-states.tex,
+% book/shadow/chapters/the-link-as-a-tree/joint-state-distributions.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions.tex,
+% book/shadow/chapters/the-link-as-a-tree/traces-and-smoothings.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Generated and inherited counts are different; historical formalization boundaries
+% must not be upgraded.
+% --------------------------------------------------
+
+\subsection{A calculation at every node of the tree}
+
+Extend the primitive to partial choices $t$. At crossing $v$ put
+\[
+ u_v(t)=
+ \begin{cases}
+  1 & \text{unresolved or compatibly resolved},\\
+  -2 & \text{incompatibly resolved}.
+ \end{cases}
+ \qquad
+ P(t)=\prod_v u_v(t).
+\]
+By the crossing count, $u_v(t)=(-2)^{|K_v|/2}$ and hence
+$P(t)=(-2)^{c_{\rm gen}(t)/2}$. In particular the unresolved root
+has weight one, whatever decorations its original circles carry.
+
+The partial weight $P(t)$ and the evaluation of the subtree rooted
+at $t$ play different roles. Let $E_L(t)$ sum the terminal weights
+after resolving the list $L$ of crossings starting at $t$. Thus
+$E_{\varnothing}(t)=P(t)$ and
+\[
+ E_{vL}(t)=E_L(t[v\gets A])+E_L(t[v\gets B]).
+\]
+
+\paragraph{Theorem (partial resolution).}
+If the entries of $L$ are distinct and unresolved in $t$, then
+\[
+                    \boxed{E_L(t)=(-1)^{|L|}P(t).}
+\]
+The list may leave other crossings unresolved.
+
+\paragraph{Proof.}
+At an unresolved crossing the factor being replaced is one.
+The two new factors are $1$ and $-2$ in some order, so
+\[
+                   P(t[v\gets A])+P(t[v\gets B])=-P(t).
+\]
+For the empty list the assertion is immediate. For $vL$ the
+remaining indices are still unresolved in either child. Apply
+induction to both summands and factor out $(-1)^{|L|}$. The
+displayed local identity supplies the last minus sign. \hfill$\square$
+
+For instance, a trace with one incompatible choice and three
+crossings left has weight $-2$ and complete subtree value $2$.
+The proof never inspects which strands those crossings connect.
+It also explains why arbitrary lists in the abstract order theorem
+require care here. Resolving the same coordinate twice overwrites
+a factor that may already be $-2$.
+
+\paragraph{A generalization of the calculation.}
+Over any commutative ring give an unresolved crossing weight one
+and its alternatives fixed weights $a_v,b_v$. For their product
+primitive the same induction gives
+\[
+                    E_L(t)=P(t)\prod_{v\in L}(a_v+b_v).
+\]
+Thus a constant local sum $\lambda$ forces root value $\lambda^n$
+for $n$ crossings. With addition at the parents and independent
+local factors at the leaves, the connectivity has already dropped
+out before any Reidemeister equation is tested.
+
+
+% End research-note excerpt: book/appendices/notes/whale-4.tex lines 138-198.
+% --------------------------------------------------
+% Research note: A.25.2 - The ghost count in two coordinate systems; From abstract weights to actual
+% traces..
+% Source: book/appendices/notes/whale-5.tex lines 102-122.
+% Destination: State Sums and Classical Invariants / State Sums.
+% Destination anchor: sec:state-sums-and-classical-invariants-state-sums.
+% Reason: Derives a product, affine or tensor state-sum calculation and its information limits.
+% Dependencies: The stated coefficients, circle factor, resolution convention and explicit forgetting
+% operation. Earlier definitions and qualifications remain at book/appendices/notes/whale-5.tex lines
+% 1-102. Earlier principal blocks from this note:
+% book/shadow/chapters/the-link-as-a-tree/joint-state-distributions.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Fixed A/B is independent of the overpass; cap-map quotient is not a global
+% placement classification.
+% --------------------------------------------------
+
+\paragraph{From abstract weights to actual traces.}
+Take the product primitive with local weight $1$ at unresolved
+or compatible choices and $-2$ at incompatible choices. The local
+weight equals $(-2)^{|K_v|/2}$. The disjoint union above supplies
+the missing identification with the geometric count:
+\[
+ P(T)=\prod_v(-2)^{|K_v|/2}
+     =(-2)^{g(T)}
+     =(-2)^{c_{\rm gen}(T)/2}.
+\]
+For the two-collision child $C_2$ of a curl and a crossing-free
+directed unknot $O$, this gives
+\[
+                       P(C_2)=-2\ne 1=P(O).
+\]
+Here $C_2$ and $O$ have different sources and different numbers
+of original crossings. The comparison makes sense because both
+trace evaluations land in $\mathbb Z$. The Lean test
+\texttt{C2\_ne\_O} uses these two concrete traces. Their unequal
+primitive values coexist with a constant normalized invariant.
+
+
+% End research-note excerpt: book/appendices/notes/whale-5.tex lines 102-122.
+% --------------------------------------------------
+% Research note: B.12.4 - A first tensor experiment; whole unit.
+% Source: book/appendices/notes/whale-17.tex lines 157-212.
+% Destination: State Sums and Classical Invariants / State Sums.
+% Destination anchor: sec:state-sums-and-classical-invariants-state-sums.
+% Reason: Derives a product, affine or tensor state-sum calculation and its information limits.
+% Dependencies: The stated coefficients, circle factor, resolution convention and explicit forgetting
+% operation. Earlier definitions and qualifications remain at book/appendices/notes/whale-17.tex lines
+% 1-157. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/an-inventory-of-retained-information.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/framing.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Keep edge, Wirtinger and component colors distinct; twist handedness is optional;
+% tensor experiment is not an established invariant. Retain the source-specific generated/inherited
+% and component conventions.
+% Suggested subsection within this destination: Tensor contractions on decorated leaves.
+% --------------------------------------------------
+
+\subsection{A first tensor experiment}
+
+A sink has two incoming ends and a source two outgoing ends.
+Take a finite-dimensional vector space $V$ over a field and try
+a symmetric bilinear form $B\in V^*\otimes V^*$ at each sink
+and a symmetric tensor $W\in V\otimes V$ at each source.
+Contract along the inherited arrows. Compatible joints carry
+the identity. Symmetry here removes the need to order the two
+slots at a hole.
+
+\paragraph{Proposition.}
+If all sinks use the same $B$ and all sources the same $W$, a
+circle with $2k$ collisions contributes
+\[
+                      \operatorname{tr}((WB)^k),
+\]
+viewing $B:V\to V^*$ and $W:V^*\to V$. For $k=0$ the value
+is $\dim V$.
+
+\paragraph{Proof.}
+Read around the circle from a sink. After each sink comes a
+source. Contracting each successive pair gives the endomorphism
+$WB$. Closing the chain takes its trace. With no collisions
+the endomorphism is the identity. \hfill$\square$
+
+For a whole leaf this experiment therefore gives
+\[
+                 \prod_C\operatorname{tr}((WB)^{c(C)/2}).
+\]
+However large $V$ is, the result factors through the collision
+multiset. If $W=B^{-1}$ even that dependence disappears and each
+circle contributes only $\dim V$. This is a limitation of this
+particular contraction, not of tensor methods in general.
+
+To retain crossing provenance one can give the two joints born
+at $v$ a common auxiliary index and sum it once over the pair.
+There are then contractions along the surviving segments and
+across the vanished crossings. The latter can also couple two
+compatible joints. The question is whether a choice of tensors
+using these extra contractions satisfies the move equations and
+retains information absent from the Jones summand.
+
+\paragraph{Where the move equations would enter.}
+In a braid model with crossing operator $\check R$ on
+$V\otimes V$, the inverse crossing must undo $\check R$.
+The braid form of R3 asks for
+\[
+ \check R_{12}\check R_{23}\check R_{12}
+       =\check R_{23}\check R_{12}\check R_{23}
+           \quad\text{on }V^{\otimes3}.
+\]
+These are tests for a proposed crossing operator. A closed
+oriented invariant also needs consistent cups, caps, closure
+and treatment of twists. The trace calculation above by itself
+supplies none of these move identities.
+
+
+% End research-note excerpt: book/appendices/notes/whale-17.tex lines 157-212.

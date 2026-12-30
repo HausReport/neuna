@@ -1,0 +1,120 @@
+% --------------------------------------------------
+% Research note: A.21.3 - How much mediality do we need?; fixed-primitive orbit theorem.
+% Source: book/appendices/notes/whale.tex lines 129-154.
+% Destination: The Algebra of Smoothing / Orbits and Restricted Mediality.
+% Destination anchor: sec:the-algebra-of-smoothing-orbits-and-restricted-mediality.
+% Reason: Characterizes order independence on an orbit of evaluation functions.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale.tex lines 1-129. Earlier principal blocks from this note:
+% book/shadow/chapters/framing-writhe-and-normalization/rotation-number-and-whitney-degree.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/resolution-operators.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/universal-order-independence.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Sign-based and curl-branch arguments need the stated frame convention; finite-list
+% orbit theorem is not a legal-complete-order converse.
+% --------------------------------------------------
+
+\paragraph{Theorem (a fixed primitive).}
+Let $R_i:Y\to Y$ be any family of maps and fix $y\in Y$.
+Write $R_L$ for composition along a finite list $L$, taking the
+empty list to the identity. Put
+$\mathcal O(y)=\{R_L(y)\mid L\text{ finite}\}$.
+Then the following statements are equivalent.
+\begin{enumerate}
+\item $R_L(y)=R_M(y)$ whenever $L$ and $M$ are permutations of
+one another.
+\item $R_iR_j(z)=R_jR_i(z)$ for every $i,j$ and $z\in\mathcal O(y)$.
+\end{enumerate}
+
+\paragraph{Proof.}
+Prefix an arbitrary list $L$ by $i,j$ in either order to obtain
+the second statement from the first. Conversely, in an adjacent
+swap the suffix produces a point in the orbit. The second statement
+allows the swap there, and applying the common prefix preserves the
+equality. Adjacent swaps generate all permutations. \hfill$\square$
+
+Take $Y=X^S$ and $y=p$. The exact condition for this list problem
+is mediality on the quadruples occurring in functions in the orbit.
+The theorem quantifies over partial lists and permits repetitions.
+Equality only at the roots of complete legal orders need not imply
+the intermediate equalities used here. A common prefix can erase a
+difference.
+
+
+% End research-note excerpt: book/appendices/notes/whale.tex lines 129-154.
+% --------------------------------------------------
+% Research note: A.23 - What does the smoothing algebra require?; whole unit.
+% Source: book/appendices/notes/whale-3.tex lines 1-14.
+% Original labels: sec:smoothing-algebra-requires.
+% Destination: The Algebra of Smoothing / Orbits and Restricted Mediality.
+% Destination anchor: sec:the-algebra-of-smoothing-orbits-and-restricted-mediality.
+% Reason: Characterizes order independence on an orbit of evaluation functions.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Preserve arbitrary lists with repetitions versus legal orders; attainable values or
+% sibling pairs do not determine realized squares.
+% --------------------------------------------------
+
+% Book fragment. Requires amsmath and amssymb.
+% Historical anchor: HausReport/neuna, 9ffaf6d543d278e8c4cdfd86053ae5f3510d76ac
+% 2026-12-27, 08:50 Eastern. Only the three definitions below belong
+% to this window. The operator results and NAND example come later.
+\section{What does the smoothing algebra require?}
+\label{sec:smoothing-algebra-requires}
+
+Suppose we knew every value that could occur anywhere in a
+smoothing tree. Could we decide whether the order of the crossings
+matters? Even with only two crossings and two possible values,
+the answer is no. We shall give two primitive evaluations with
+exactly the same set of attainable values. One permits every change
+of order. The other fails at the first interchange.
+
+
+% End research-note excerpt: book/appendices/notes/whale-3.tex lines 1-14.
+% --------------------------------------------------
+% Research note: B.1.1 - 1. Which identities make the computation well defined?; whole unit.
+% Source: book/appendices/notes/whale-9.tex lines 27-51.
+% Destination: The Algebra of Smoothing / Orbits and Restricted Mediality.
+% Destination anchor: sec:the-algebra-of-smoothing-orbits-and-restricted-mediality.
+% Reason: Characterizes order independence on an orbit of evaluation functions.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-9.tex lines 1-27. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. P0-P5 are observation levels, not established invariants; preserve restricted
+% cancellation and normalization assumptions. Check fixed-port versus overpass-relative addressing
+% before using the equations.
+% --------------------------------------------------
+
+\subsection{1. Which identities make the computation well defined?}
+
+Fix a binary operation $\star$ on $X$, a primitive $p:S\to X$
+and branch transformations $A_i,B_i$. Write
+\[
+ (R_iF)(s)=F(A_i s)\star F(B_i s),\qquad
+ \mathcal O(p)=\{R_Lp:L\text{ a finite list}\}.
+\]
+For arbitrary finite lists, permutation independence at $p$ is
+equivalent to pairwise commutation of the $R_i$ on $\mathcal O(p)$.
+When choices at distinct indices commute geometrically, this asks
+for mediality precisely on the quadruples occurring under a common
+remaining computation. Allowing every primitive on a binary
+two-coordinate cube forces the full identity
+\[
+ (a\star b)\star(c\star d)=(a\star c)\star(b\star d).
+\]
+Boolean NAND with the two-coordinate XOR primitive separates the
+restricted requirement from the universal one.
+
+The next restriction worth examining is equality only at the roots
+of legal complete orders. A difference deep in a tree can disappear
+when combined with its siblings. Whether it can disappear depends
+on cancellation, a point that will recur in the two-curl example.
+
+
+% End research-note excerpt: book/appendices/notes/whale-9.tex lines 27-51.

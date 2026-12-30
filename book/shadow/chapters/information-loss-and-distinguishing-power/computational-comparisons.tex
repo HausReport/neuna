@@ -1,0 +1,171 @@
+% --------------------------------------------------
+% Research note: A.6 - Complex Evaluations and Mirror Conjugation; whole unit.
+% Source: book/appendices/notes/complex-evals.tex lines 1-38.
+% Original labels: sec:notes-mirror-conjugation.
+% Destination: Information Loss and Distinguishing Power / Computational Comparisons.
+% Destination anchor: sec:information-loss-and-distinguishing-power-computational-comparisons.
+% Reason: Records a conditional numerical test or a proposed comparison protocol.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here.
+% --------------------------------------------------
+
+\section{Complex Evaluations and Mirror Conjugation}
+\label{sec:notes-mirror-conjugation}
+
+Let $\zeta\in\mathbb C$ satisfy $|\zeta|=1$, and define
+\[
+    x\star y=\zeta x+\zeta^{-1}y.
+\]
+
+This operation is medial and defines an affine quasigroup.
+
+The resulting recursive evaluation is
+\[
+    F(D)=
+    \sum_s \zeta^{a(s)-b(s)}f(s).
+\]
+
+Suppose that corresponding mirror states exchange the
+two resolution types and have equal real-valued primitive
+evaluations.
+
+Since
+\[
+    \zeta^{-1}=\overline{\zeta},
+\]
+we obtain
+\[
+    F(\overline D)=\overline{F(D)}.
+\]
+
+Consequently, a nonzero imaginary part distinguishes a
+diagram from its mirror.
+
+Whether such a distinction survives Reidemeister invariance
+and normalization depends on the choice of $\zeta$ and the
+primitive evaluation.
+
+Roots of unity provide a particularly accessible family
+of experimental parameters.
+
+% End research-note excerpt: book/appendices/notes/complex-evals.tex lines 1-38.
+% --------------------------------------------------
+% Research note: B.1.6 - 6. What would count as a gain?; whole unit.
+% Source: book/appendices/notes/whale-9.tex lines 175-195.
+% Destination: Information Loss and Distinguishing Power / Computational Comparisons.
+% Destination anchor: sec:information-loss-and-distinguishing-power-computational-comparisons.
+% Reason: Records a conditional numerical test or a proposed comparison protocol.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-9.tex lines
+% 1-175. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/representations-observations-and-evaluations.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex,
+% book/shadow/chapters/requirements-for-link-invariants/what-an-invariant-must-satisfy.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/realizable-quadruples.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. P0-P5 are observation levels, not established invariants; preserve restricted
+% cancellation and normalization assumptions.
+% --------------------------------------------------
+
+\subsection{6. What would count as a gain?}
+
+Specify the ordinary comparator, normalization and class of links
+before testing examples. For two invariants $I,J$ on the same
+domain, $J$ distinguishes a pair missed by $I$ precisely when
+\[
+              I(K)=I(K'),\qquad J(K)\ne J(K').
+\]
+One such pair does not establish that $J$ preserves all the
+distinctions made by $I$. For strict refinement we also require
+$J(K)=J(K')\Rightarrow I(K)=I(K')$ for every pair. Equivalently,
+$I$ factors through $J$ on its image and the reverse factorization
+fails. A claim about an entire family of ordinary evaluations
+requires agreement for every member of that family.
+
+Begin with expanded unknots, mirror trefoils, the two signs of
+the oriented Hopf link and orientation reversal. After verifying
+the move laws, investigate mutation and eventually the Conway
+and Kinoshita--Terasaka pair. Record the first stage at which each
+distinction appears and whether normalization removes it.
+
+
+% End research-note excerpt: book/appendices/notes/whale-9.tex lines 175-195.
+% --------------------------------------------------
+% Research note: B.4 - Where to resume; The next experiment..
+% Source: book/appendices/notes/whale-9.tex lines 341-357.
+% Destination: Information Loss and Distinguishing Power / Computational Comparisons.
+% Destination anchor: sec:information-loss-and-distinguishing-power-computational-comparisons.
+% Reason: Records a conditional numerical test or a proposed comparison protocol.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-9.tex lines
+% 1-341. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/computational-comparisons.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/primitive-values-and-normalized-values.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/representations-observations-and-evaluations.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex,
+% book/shadow/chapters/requirements-for-link-invariants/what-an-invariant-must-satisfy.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/realizable-quadruples.tex,
+% book/shadow/chapters/the-link-as-a-tree/smoothing-and-the-dual.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. P0-P5 are observation levels, not established invariants; preserve restricted
+% cancellation and normalization assumptions. Check fixed-port versus overpass-relative addressing
+% before using the equations.
+% --------------------------------------------------
+
+\paragraph{The next experiment.}
+
+The local-to-global collision count and the explicit counterexample
+$p(C_2)\ne p(O)$ are complete. The immediate mathematical question
+is now whether the two-curl obstruction can be escaped. First
+check the branch conventions and normalization hypotheses for
+each candidate. Then search for a failure of cancellation on
+the actual sibling values along the all-incompatible path.
+A failure elsewhere in the magma cannot help with this example.
+
+Seek a candidate with
+$p([4,0])\ne p([2,2])$ that still equates the two displayed
+roots and takes different values on some links. If it survives the remaining move equations,
+ask whether the same distinction survives in a different context
+on two distinct links. That final comparison is what turns a
+difference between leaves into a difference between invariants.
+
+
+% End research-note excerpt: book/appendices/notes/whale-9.tex lines 341-357.
+% --------------------------------------------------
+% Research note: B.15.3 - Would the other leaves help?; A normalization experiment..
+% Source: book/appendices/notes/whale-20.tex lines 160-170.
+% Also from: B.16.3 - book/appendices/notes/whale-20.tex lines 330-340 (identical passage).
+% Destination: Information Loss and Distinguishing Power / Computational Comparisons.
+% Destination anchor: sec:information-loss-and-distinguishing-power-computational-comparisons.
+% Reason: Records a conditional numerical test or a proposed comparison protocol.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-20.tex
+% lines 1-160. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/an-inventory-of-retained-information.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/writhe-and-rotation-equivariance.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Keep original placed faces, quotient fibres and identified circles separate; exact
+% exterior recovery uses more than a rotation sum.
+% --------------------------------------------------
+
+\paragraph{A normalization experiment.}
+Changing infinity cannot change the succession of original opposite
+passages. With fixed starts and labels, exact decoding therefore
+returns the same Gauss words. Any improvement in aligning two words
+must come from another operation. One experiment is to match their
+decorated Seifert circles first, then choose corresponding starts
+and number crossings by first encounter. Compare the resulting edit
+distance with the median over independent cyclic starts, using the same
+renumbering rule. Include single moves of each Reidemeister type.
+Stability under a move is a separate question from independence of
+the input labels.
+
+% End research-note excerpt: book/appendices/notes/whale-20.tex lines 160-170.

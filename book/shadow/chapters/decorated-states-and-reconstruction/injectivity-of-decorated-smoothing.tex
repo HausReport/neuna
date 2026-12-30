@@ -1,0 +1,113 @@
+% --------------------------------------------------
+% Research note: A.28.4 - Can two leaves have the same detached record?; whole unit.
+% Source: book/appendices/notes/whale-8.tex lines 158-208.
+% Destination: Decorated States and Reconstruction / Injectivity of Decorated Smoothing.
+% Destination anchor: sec:decorated-states-and-reconstruction-injectivity-of-decorated-smoothing.
+% Reason: Distinguishes injectivity in diagram and choice from recovery of chronology.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-8.tex lines 1-158. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/detached-leaves.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Only encoder-image records are certified; keep incoming starts, ordered inherited
+% circles and the copied exterior representative.
+% --------------------------------------------------
+
+\subsection{Can two leaves have the same detached record?}
+
+There is more information in each pair than the edge decoder uses.
+The gaps between pairs give the old wiring. The pairs themselves
+give the new local pairing $\pi$. At every crossing $v$ read
+\[
+ s_L(v)=
+ \begin{cases}
+ A & \pi(v,0)=(v,3),\\
+ B & \pi(v,0)=(v,1).
+ \end{cases}
+\]
+Every dart occurs in one joint, and these are the only two
+possibilities in a complete trace. Since each joint is read as
+an unordered pair for this purpose, port zero may be either the
+entry or the exit.
+
+\paragraph{Proposition (joint injectivity).}
+Fix the labelled port convention and let $\mathcal D$ be the
+oriented diagrams with $n$ crossings. Write
+$\operatorname{Enc}(D,s)$ for the detached record obtained from
+$D\in\mathcal D$ with complete choice function
+$s\in\{A,B\}^n$. Then
+\[
+ \operatorname{Enc}(D,s)=\operatorname{Enc}(D',s')
+       \quad\Longrightarrow\quad D=D'\ \text{and}\ s=s'.
+\]
+
+\paragraph{Proof.}
+Apply detached reconstruction to the common record to recover
+the same diagram on both sides. Read the partner of port zero at
+each crossing to recover the same choice function. \hfill$\square$
+
+Consequently a fixed labelled diagram has exactly $2^n$ distinct
+detached records as its choices vary. Records from distinct
+labelled diagrams cannot overlap. This assertion concerns choices
+indexed by crossing, not the chronological order of operations.
+For instance, resolving crossing $0$ by A and crossing $1$ by B
+produces the same record in either order. The respective tree
+addresses in those two schedules are $AB$ and $BA$.
+
+\paragraph{Example.}
+In the right trefoil's $AAB$ record the joints containing port
+zero, written with that port first, are
+\[
+                 (00,03),\qquad(10,13),\qquad(20,21).
+\]
+Thus the record itself identifies $AAB$ even if the printed leaf
+address has been erased. If the decoder must also recover the
+chronological address, it needs the schedule.
+
+
+% End research-note excerpt: book/appendices/notes/whale-8.tex lines 158-208.
+% --------------------------------------------------
+% Research note: B.14.1 - Which map is injective?; opening.
+% Source: book/appendices/notes/whale-19.tex lines 14-40.
+% Destination: Decorated States and Reconstruction / Injectivity of Decorated Smoothing.
+% Destination anchor: sec:decorated-states-and-reconstruction-injectivity-of-decorated-smoothing.
+% Reason: Distinguishes injectivity in diagram and choice from recovery of chronology.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-19.tex lines 1-14. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/what-survives-smoothing.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Full joint adjacency is not collision-word adjacency; a loop witness needs an
+% original empty move disk; erasure and primitive forgetting are distinct.
+% --------------------------------------------------
+
+\subsection{Which map is injective?}
+
+Fix the crossing labels and port frames. Include in the diagram
+record $D$ any additional data whose literal recovery is required.
+For example, when two faces merge, knowing the resulting exterior
+region need not tell us which original face was marked. Keep
+the original representative. For a disconnected plane drawing
+also retain its relative placement.
+
+Write $E_s(D)$ for a lossless detached encoding of the complete
+state $s\in\{A,B\}^n$, including sufficient arrow information
+and the indicated extra fields. Within each ordered dart pair
+we read the smoothing pairing $\mu_s$. Between consecutive pairs
+we read the edge involution $\alpha$. The original passage
+$\delta(v,p)=(v,p+2\bmod4)$ is arithmetic.
+
+One decoder $R$ works for every $s$. Hence
+\[
+                   R\circ E_s=\operatorname{id}.
+\]
+For each fixed $s$ the encoder is injective. The decoder has many
+preimages of a single diagram. Indeed the partner of port zero
+at each crossing distinguishes A from B, so with fixed encoding
+conventions the map $(D,s)\mapsto E_s(D)$ is itself injective.
+The $2^n$ records of $D$ differ even though $R$ sends them all
+to $D$. No chronological schedule is recovered.
+
+
+% End research-note excerpt: book/appendices/notes/whale-19.tex lines 14-40.

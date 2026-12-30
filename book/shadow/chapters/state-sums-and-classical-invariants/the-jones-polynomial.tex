@@ -1,0 +1,92 @@
+% --------------------------------------------------
+% Research note: B.6.1 - Two distances on the resolution cube; What the cube supplies..
+% Source: book/appendices/notes/whale-11.tex lines 50-58.
+% Destination: State Sums and Classical Invariants / The Jones Polynomial.
+% Destination anchor: sec:state-sums-and-classical-invariants-the-jones-polynomial.
+% Reason: Translates signed ghost counts into a specified Jones/Khovanov normalization.
+% Dependencies: The stated coefficients, circle factor, resolution convention and explicit forgetting
+% operation. Earlier definitions and qualifications remain at book/appendices/notes/whale-11.tex lines
+% 1-50. Earlier principal blocks from this note:
+% book/shadow/chapters/the-link-as-a-tree/joint-state-distributions.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Khovanov/Jones resolution digits are not fixed-port letters; grading supplies no
+% differential; loop equality uses loss of open-arc decorations.
+% --------------------------------------------------
+
+\paragraph{What the cube supplies.}
+A smoothing tree evaluates competing children at a parent. The
+Khovanov complex instead assigns a tensor factor to each circle
+and maps along cube edges, using multiplication for merges and
+comultiplication for splits. Signs make the two composites around
+a square cancel in the differential squared. The medial law also
+concerns squares, but identifies two evaluations of a binary
+term. The grading calculation above constructs no differential.
+
+
+% End research-note excerpt: book/appendices/notes/whale-11.tex lines 50-58.
+% --------------------------------------------------
+% Research note: B.6.2 - The Jones state sum in ghost coordinates; whole unit.
+% Source: book/appendices/notes/whale-11.tex lines 59-106.
+% Destination: State Sums and Classical Invariants / The Jones Polynomial.
+% Destination anchor: sec:state-sums-and-classical-invariants-the-jones-polynomial.
+% Reason: Translates signed ghost counts into a specified Jones/Khovanov normalization.
+% Dependencies: The stated coefficients, circle factor, resolution convention and explicit forgetting
+% operation. Earlier definitions and qualifications remain at book/appendices/notes/whale-11.tex lines
+% 1-59. Earlier principal blocks from this note:
+% book/shadow/chapters/state-sums-and-classical-invariants/the-jones-polynomial.tex,
+% book/shadow/chapters/the-link-as-a-tree/joint-state-distributions.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Khovanov/Jones resolution digits are not fixed-port letters; grading supplies no
+% differential; loop equality uses loss of open-arc decorations.
+% --------------------------------------------------
+
+\subsection{The Jones state sum in ghost coordinates}
+
+In Bar-Natan's convention the unnormalized polynomial, with
+$\widehat J(O)=q+q^{-1}$, is
+\[
+ \widehat J(D)=(-1)^{n_-}q^{n_+-2n_-}
+          \sum_L(-q)^{r(L)}(q+q^{-1})^{p(L)} .
+\]
+Put $\delta=q+q^{-1}$. Substituting $r=i+n_-$ cancels the two
+factors of $(-1)^{n_-}$ and gives
+\[
+ \boxed{\widehat J(D)=q^w\sum_L(-q)^{i(L)}\delta^{p(L)}}
+\]
+or equivalently
+\[
+ \widehat J(D)=q^w
+     \sum_L G_+^{g_+(L)}G_-^{g_-(L)}\delta^{p(L)},
+ \qquad G_+=-q,\quad G_-=-q^{-1}.
+\]
+Thus $G_+G_-=1$ and $\delta+G_++G_-=0$. The two terms of
+$\delta$ represent algebraic degrees of circle labels. They do
+not count clockwise and counterclockwise circles.
+
+\paragraph{Two leaves in the same diagram.}
+Put two independent positive curls on each of two disjoint
+unknots. In state $X$ choose both ghosts on the first component.
+In state $Y$ choose one on each. Resolve the remaining curls
+compatibly.
+\[
+\begin{array}{c|ccc|l}
+ &p&g_+&g_-&\text{Collisions per circle}\\ \hline
+ X&4&2&0&[4,0,0,0]\\
+ Y&4&2&0&[2,2,0,0]
+\end{array}
+\]
+Both weights before the common writhe factor are $q^2\delta^4$.
+The individual weight therefore cannot recover the collision
+distribution. Whether the distribution can give a new distinction
+between links after imposing the move equations is a separate
+question.
+
+For a signed ghost graph keep the earlier convention of drawing
+each edge from the circle carrying its black sink to the circle
+carrying its white source. Reversing all edges gives the opposite
+convention without changing balance. Vertex degrees give the
+collision multiset. The Jones summand uses just the vertex count
+and the sum of edge signs. It ignores the incidence relation.
+
+
+% End research-note excerpt: book/appendices/notes/whale-11.tex lines 59-106.

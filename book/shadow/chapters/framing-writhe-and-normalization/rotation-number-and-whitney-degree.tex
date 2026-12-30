@@ -1,0 +1,127 @@
+% --------------------------------------------------
+% Research note: A.12 - Orientation and Planar Sense; whole unit.
+% Source: book/appendices/notes/orientation-planar-sense.tex lines 1-40.
+% Original labels: sec:notes-orientation-planar-sense.
+% Destination: Framing, Writhe and Normalization / Rotation Number and Whitney Degree.
+% Destination anchor: sec:framing-writhe-and-normalization-rotation-number-and-whitney-degree.
+% Reason: Separates plane sense, exterior marking, rotation and spherical information.
+% Dependencies: The specified plane/spherical data and action; recursion compatibility is not implied
+% by a bijection of values.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Retain the source-specific generated/inherited and component conventions.
+% --------------------------------------------------
+
+\section{Orientation and Planar Sense}
+\label{sec:notes-orientation-planar-sense}
+
+An orientation of a simple closed curve specifies a
+direction of traversal.
+
+Its clockwise or counterclockwise sense additionally
+depends on the choice of exterior region.
+
+Consider an oriented simple closed curve on the sphere.
+Its complement consists of two regions.
+
+Choosing a point in one region as the point at infinity
+produces a planar realization in which the curve has
+one sense. Choosing a point in the other region produces
+a realization with the opposite sense.
+
+The inherited orientation of the curve has remained
+unchanged throughout.
+
+Consequently, even the complete oriented combinatorial
+data of a spherical diagram cannot, in general, determine
+absolute planar sense without additional exterior data.
+
+In particular, none of the following individually
+resolves the ambiguity:
+\begin{enumerate}
+    \item The crossing signs.
+    \item The selected smoothing types.
+    \item The local port transitions.
+    \item The direction of traversal.
+\end{enumerate}
+
+For a tangle embedded in a disk, the boundary supplies
+a distinguished exterior side for every interior simple
+closed curve.
+
+For a closed diagram, the corresponding information
+must be supplied separately or eliminated from the
+final evaluation.
+
+% End research-note excerpt: book/appendices/notes/orientation-planar-sense.tex lines 1-40.
+% --------------------------------------------------
+% Research note: A.21 - What does a smoothing tree remember?; whole unit.
+% Source: book/appendices/notes/whale.tex lines 1-15.
+% Original labels: sec:exterior-smoothing-order.
+% Destination: Framing, Writhe and Normalization / Rotation Number and Whitney Degree.
+% Destination anchor: sec:framing-writhe-and-normalization-rotation-number-and-whitney-degree.
+% Reason: Separates plane sense, exterior marking, rotation and spherical information.
+% Dependencies: The specified plane/spherical data and action; recursion compatibility is not implied
+% by a bijection of values.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Sign-based and curl-branch arguments need the stated frame convention; finite-list
+% orbit theorem is not a legal-complete-order converse.
+% --------------------------------------------------
+
+% Book fragment. Requires amsmath and amssymb. No theorem environments needed.
+\section{What does a smoothing tree remember?}
+\label{sec:exterior-smoothing-order}
+
+A clockwise circle poses an awkward question. Which side of the
+circle contains infinity? The crossing data of a connected spherical
+diagram give us no reason to prefer one face over another. Yet a single
+choice of infinity controls the sense of every directed circle in
+every leaf of the smoothing tree.
+
+We shall separate three choices. Moving infinity changes the plane
+picture. Reordering the crossings changes the computation. A
+Reidemeister move changes the diagram itself. Each calls for its own
+argument.
+
+
+% End research-note excerpt: book/appendices/notes/whale.tex lines 1-15.
+% --------------------------------------------------
+% Research note: B.13.7 - Recovering plane rotation; opening.
+% Source: book/appendices/notes/whale-18.tex lines 248-266.
+% Destination: Framing, Writhe and Normalization / Rotation Number and Whitney Degree.
+% Destination anchor: sec:framing-writhe-and-normalization-rotation-number-and-whitney-degree.
+% Reason: Separates plane sense, exterior marking, rotation and spherical information.
+% Dependencies: The specified plane/spherical data and action; recursion compatibility is not implied
+% by a bijection of values. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-18.tex lines 1-248. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/collision-indicators-and-phase-propagation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/counting-joints-and-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/directed-traversal-cycles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/generated-and-inherited-circles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-orientation.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Different arrow-anchoring encodings have different exceptional leaves; Gauss
+% equivalence is weaker than literal labelled equality.
+% --------------------------------------------------
+
+\subsection{Recovering plane rotation}
+
+Signed Gauss words alone need not identify the intended exterior.
+If the original spherical placement and exterior are retained,
+recover the source, form its Seifert state and root its region
+tree at the class of the original exterior. At any oriented
+Seifert circle the side farther from the root is the inside.
+Count $+1$ when that side is on the left and $-1$ otherwise.
+The sum is
+\[
+             \rho(D)=\#\operatorname{CCW}(S_0)
+                      -\#\operatorname{CW}(S_0).
+\]
+The oriented smoothing preserves total turning because the two
+local turns cancel. Thus this computation may start from any
+leaf, even a leaf without a single coherently directed circle.
+For disconnected input, a single marked local face cannot
+replace the missing relative placement of the components.
+
+
+% End research-note excerpt: book/appendices/notes/whale-18.tex lines 248-266.

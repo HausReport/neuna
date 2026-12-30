@@ -1,0 +1,100 @@
+% --------------------------------------------------
+% Research note: B.12.3 - Two colors on the sides of a ribbon; whole unit.
+% Source: book/appendices/notes/whale-17.tex lines 78-156.
+% Destination: Framing, Writhe and Normalization / Framing.
+% Destination anchor: sec:framing-writhe-and-normalization-framing.
+% Reason: Studies ribbon-side parity and optional signed endpoint/framing statistics.
+% Dependencies: The specified plane/spherical data and action; recursion compatibility is not implied
+% by a bijection of values. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-17.tex lines 1-78. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/an-inventory-of-retained-information.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Keep edge, Wirtinger and component colors distinct; twist handedness is optional;
+% tensor experiment is not an established invariant. Check fixed-port versus overpass-relative
+% addressing before using the equations. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\subsection{Two colors on the sides of a ribbon}
+
+Use red on the left of each inherited arrow and blue on its
+right in the oriented plane. This is a transverse marking,
+independent of the choice of exterior. At a compatible joint
+the markings agree across a flat join. At a sink or source
+they disagree. If red must continue to red, the gluing must
+exchange the two sides relative to the flat join.
+
+Model each exchange by a half-twist. A trip around a closed
+circle $C$ exchanges the sides $c(C)$ times, where $c(C)$
+counts generated collisions. Sinks and sources alternate, so
+$c(C)$ is even. Consequently every closed strip in this model
+is an annulus. A M\"obius strip cannot arise from these
+collision exchanges alone.
+
+The color rule determines the parity of the twists. It cannot
+decide between $+\pi$ and $-\pi$. Those choices require a
+framing convention. This strip along a state circle also serves
+a different purpose from a band joining two sites in a ribbon
+graph.
+
+\paragraph{Choosing handedness.}
+If sinks and sources twist oppositely, we get zero net
+twist on every closed circle by balance. Alternatively give
+each collision the sign $\varepsilon_v$ of its crossing of
+origin. Relative to the flat strip define the twist in full turns
+by
+\[
+             \tau(C)=\frac12\sum_{j\text{ on }C}
+                           \varepsilon_{v(j)},
+\]
+where the sum is over collision joints. The even number of
+summands makes $\tau(C)$ an integer. Each incompatible crossing
+contributes twice to the total, even when its two joints lie
+on different circles. Hence
+\[
+                \boxed{\sum_C\tau(C)=g_+-g_-.}
+\]
+With the usual oriented-resolution convention the right side
+is the Khovanov homological degree of the state. This equality
+uses our chosen twist signs. It gives no Reidemeister law for
+the individual framings.
+
+\paragraph{A refinement at each circle.}
+Let $d_+(C)$ and $d_-(C)$ count collision endpoints born at
+positive and negative crossings, respectively. Then
+\[
+       d_\pm(C)=\frac{c(C)}2\pm\tau(C),\qquad
+       |\tau(C)|\le\frac{c(C)}2 .
+\]
+Thus the multiset of \emph{pairs} $(c(C),\tau(C))$ recovers both
+signed endpoint counts circle by circle. Separate multisets can
+lose the association. Twist alone cannot distinguish an untouched
+circle from a circle receiving one positive and one negative
+endpoint.
+
+\paragraph{Example.}
+Put four independent curls on each of two disjoint circles,
+two positive and two negative on each. Choose two incompatible
+resolutions on each original circle. The four remaining curls
+each detach a collision-free circle. Suppress their four common
+$(0,0)$ entries in the table.
+\[
+\begin{array}{c|c|c}
+ \text{Ghost signs on first circle}&
+ \text{On second circle}&\text{Pairs }(c,\tau)\\ \hline
+ ++ & -- & [(4,2),(4,-2)]\\
+ +- & +- & [(4,0),(4,0)]
+\end{array}
+\]
+Both leaves have six physical circles, two ghosts of each sign
+and the very same collision multiset $[4,4,0,0,0,0]$. Their
+ordinary Jones summands agree. Even the unsigned ghost graphs
+agree, with two loops at each of the two occupied vertices.
+The twist distributions separate these leaves of the same
+diagram. Whether the distinction survives evaluation of an
+entire tree remains open.
+
+
+% End research-note excerpt: book/appendices/notes/whale-17.tex lines 78-156.

@@ -1,0 +1,264 @@
+% --------------------------------------------------
+% Research note: A.9 - Geometric Composition and Algebraic Identity; whole unit.
+% Source: book/appendices/notes/geo-alg.tex lines 1-39.
+% Original labels: sec:notes-geometric-identity.
+% Destination: Tangles, Traces and Locality / Composition and Gluing.
+% Destination anchor: sec:tangles-traces-and-locality-composition-and-gluing.
+% Reason: Separates geometric composition from recursive combination and disjoint union.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Retain the source-specific generated/inherited and component conventions.
+% --------------------------------------------------
+
+\section{Geometric Composition and Algebraic Identity}
+\label{sec:notes-geometric-identity}
+
+There are at least two binary operations of interest in the
+study of tangles:
+\begin{enumerate}
+    \item Geometric composition of compatible tangles.
+    \item Algebraic combination of the two children of a
+          smoothing-tree node.
+\end{enumerate}
+
+The trivial strand is an identity for an appropriate geometric
+composition. It does not follow that its evaluation is an identity
+for the smoothing operation $\star$.
+
+These operations should be distinguished until a compatibility
+condition between them has been established.
+
+Traversal reversal suggests additional algebraic structure.
+For example, two descriptions of the same decorated strand may
+satisfy
+\[
+    [a,b]\sim[b',a'].
+\]
+
+If reversal induces a well-defined operation $\tau$ on evaluations
+and composition induces an operation $\circ$, the natural
+compatibility conditions are
+\[
+    \tau^2=\operatorname{id},
+    \qquad
+    \tau(x\circ y)=\tau(y)\circ\tau(x).
+\]
+
+Thus traversal reversal suggests an anti-involution, and more
+generally a possible dagger structure on a category of tangles.
+
+Reversal of a traversal convention must be distinguished from
+reversal of the inherited orientation of a strand.
+
+% End research-note excerpt: book/appendices/notes/geo-alg.tex lines 1-39.
+% --------------------------------------------------
+% Research note: A.22.6 - Which operation has the trivial arc as its identity?; whole unit.
+% Source: book/appendices/notes/whale-2.tex lines 274-305.
+% Destination: Tangles, Traces and Locality / Composition and Gluing.
+% Destination anchor: sec:tangles-traces-and-locality-composition-and-gluing.
+% Reason: Separates geometric composition from recursive combination and disjoint union.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-2.tex lines
+% 1-274. Earlier principal blocks from this note:
+% book/shadow/chapters/the-link-as-a-tree/adjacent-states-and-component-count-parity.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/smoothing-and-the-dual.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex,
+% book/shadow/chapters/the-link-as-a-tree/traces-and-smoothings.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Here free circle means any completed closed strand, not only an original dart-free
+% circle; distinguish local faces and global regions.
+% --------------------------------------------------
+
+\subsection{Which operation has the trivial arc as its identity?}
+
+Write $x\star y$ for combining alternative resolutions. Write
+$x\cdot z$ for composing tangles along matching boundaries whenever
+the operation is well defined on values. A trivial through strand
+is naturally a unit for composition on one strand. If evaluation
+respects composition and smoothing, resolving a crossing before or
+after gluing gives
+\[
+\begin{aligned}
+ (x\star y)\cdot z&=(x\cdot z)\star(y\cdot z),\\
+ z\cdot(x\star y)&=(z\cdot x)\star(z\cdot y).
+\end{aligned}
+\]
+These equations initially concern only triples realized by the
+indicated gluings. They give no unit law for $\star$.
+
+Indeed, suppose $\star$ is medial and has a two-sided unit $e$.
+Then
+\[
+\begin{aligned}
+ x\star y&=(e\star x)\star(y\star e)
+          =(e\star y)\star(x\star e)=y\star x,\\
+ (x\star y)\star z&=(x\star y)\star(e\star z)
+          =(x\star e)\star(y\star z)=x\star(y\star z).
+\end{aligned}
+\]
+The value of a tree now depends only on the multiset of leaf values.
+If a crossing change merely permutes these values, the evaluation
+cannot detect that crossing change. This is a substantial price to
+pay for identifying the two units.
+
+
+% End research-note excerpt: book/appendices/notes/whale-2.tex lines 274-305.
+% --------------------------------------------------
+% Research note: B.7 - Cutting a knot and finding the unit; whole unit.
+% Source: book/appendices/notes/whale-12.tex lines 1-8.
+% Original labels: sec:cutting-a-knot.
+% Destination: Tangles, Traces and Locality / Composition and Gluing.
+% Destination anchor: sec:tangles-traces-and-locality-composition-and-gluing.
+% Reason: Separates geometric composition from recursive combination and disjoint union.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Distinguish marked diagram equivalence from knot-type closure and geometric unit
+% from smoothing unit.
+% --------------------------------------------------
+
+% Book fragment. Requires amsmath and amssymb.
+\section{Cutting a knot and finding the unit}
+\label{sec:cutting-a-knot}
+
+A plane knot diagram is compact. Put it inside a disk. The
+diagram is now a tangle with no boundary ends. To see a useful
+composition law, move the boundary until it cuts the diagram.
+
+
+% End research-note excerpt: book/appendices/notes/whale-12.tex lines 1-8.
+% --------------------------------------------------
+% Research note: B.7.2 - One marked arc; Passing to knot types..
+% Source: book/appendices/notes/whale-12.tex lines 63-79.
+% Destination: Tangles, Traces and Locality / Composition and Gluing.
+% Destination anchor: sec:tangles-traces-and-locality-composition-and-gluing.
+% Reason: Separates geometric composition from recursive combination and disjoint union.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-12.tex lines
+% 1-63. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/closure.tex,
+% book/shadow/chapters/tangles-traces-and-locality/composition-and-gluing.tex,
+% book/shadow/chapters/tangles-traces-and-locality/tangles-and-boundary-data.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Distinguish marked diagram equivalence from knot-type closure and geometric unit
+% from smoothing unit.
+% --------------------------------------------------
+
+\paragraph{Passing to knot types.}
+A classical long knot agrees with a fixed oriented straight line
+outside a compact set in three-space. Its one-point compactification
+is an oriented knot. On ambient isotopy classes closure gives the
+usual bijection with oriented classical knot types. Concatenating
+two long knots places them in successive balls along the line.
+After closure a separating sphere meets the knot twice and
+exhibits the connected sum. Thus
+\[
+ \operatorname{cl}(T_1\circ T_2)
+     =\operatorname{cl}(T_1)\mathbin{\#}\operatorname{cl}(T_2).
+\]
+Closure is a monoid isomorphism on these classes. The straight
+line maps to the unknot. The diagram-level statement retained a
+mark, whereas at the level of classical knot types the cutting
+point is immaterial.
+
+
+% End research-note excerpt: book/appendices/notes/whale-12.tex lines 63-79.
+% --------------------------------------------------
+% Research note: B.7.3 - Three operations at one curl; opening.
+% Source: book/appendices/notes/whale-12.tex lines 80-116.
+% Destination: Tangles, Traces and Locality / Composition and Gluing.
+% Destination anchor: sec:tangles-traces-and-locality-composition-and-gluing.
+% Reason: Separates geometric composition from recursive combination and disjoint union.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-12.tex lines
+% 1-80. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/closure.tex,
+% book/shadow/chapters/tangles-traces-and-locality/composition-and-gluing.tex,
+% book/shadow/chapters/tangles-traces-and-locality/tangles-and-boundary-data.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Distinguish marked diagram equivalence from knot-type closure and geometric unit
+% from smoothing unit.
+% --------------------------------------------------
+
+\subsection{Three operations at one curl}
+
+Let $I$ denote the straight one-strand tangle and $O$ a free
+oriented circle. Three operations occur even in the simplest
+curl calculation:
+\[
+\begin{array}{c|l}
+ T\circ U&\text{Join matching boundary ends}\\
+ T\sqcup O&\text{Adjoin a separate circle}\\
+ x\star y&\text{Combine the values of alternative smoothings}
+\end{array}
+\]
+Composition is defined only for matching boundaries. The two
+children of a smoothing have the same boundary. Disjoint union
+with a circle preserves that boundary but changes the number
+of strands.
+
+Suppose a long-knot evaluation is a unital homomorphism into a
+monoid $(X,\cdot,1)$ and the knot evaluation is induced by
+closure. Then
+\[
+ F(I)=F(O)=1,\qquad F(K_1\#K_2)=F(K_1)\cdot F(K_2).
+\]
+These are optional hypotheses on the evaluation. They do not yet
+assign a value to $I\sqcup O$, which has a closed component and
+lies outside the long-knot monoid. To evaluate the children of a
+curl we must extend our domain to include such tangles and also
+traces with collisions.
+
+A concrete example of the freedom is the function
+$L\mapsto t^{m(L)-1}$ on nonempty links, where $m$ counts link
+components. It takes value one on knots and is multiplicative
+under connected sum along chosen components, since the sum has
+$m_1+m_2-1$ components. Adjoining an unknot multiplies its value
+by $t$. This example isolates the two product laws without
+postulating any smoothing recursion.
+
+
+% End research-note excerpt: book/appendices/notes/whale-12.tex lines 80-116.
+% --------------------------------------------------
+% Research note: B.7.3 - Three operations at one curl; What composition does force..
+% Source: book/appendices/notes/whale-12.tex lines 149-168.
+% Destination: Tangles, Traces and Locality / Composition and Gluing.
+% Destination anchor: sec:tangles-traces-and-locality-composition-and-gluing.
+% Reason: Separates geometric composition from recursive combination and disjoint union.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-12.tex lines
+% 1-149. Earlier principal blocks from this note:
+% book/shadow/chapters/requirements-for-link-invariants/analysis-of-r1.tex,
+% book/shadow/chapters/tangles-traces-and-locality/closure.tex,
+% book/shadow/chapters/tangles-traces-and-locality/composition-and-gluing.tex,
+% book/shadow/chapters/tangles-traces-and-locality/tangles-and-boundary-data.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Distinguish marked diagram equivalence from knot-type closure and geometric unit
+% from smoothing unit.
+% --------------------------------------------------
+
+\paragraph{What composition does force.}
+If the extended evaluation respects composition and the smoothing
+recursion, resolving a crossing before or after gluing gives
+\[
+ \begin{aligned}
+ (x\star y)\cdot z&=(x\cdot z)\star(y\cdot z),\\
+ z\cdot(x\star y)&=(z\cdot x)\star(z\cdot y).
+ \end{aligned}
+\]
+These equations hold on triples for which the indicated geometric
+operations are realized. In particular an equation verified for a
+curl on $I$ can be transported into a composable context by these
+laws. The straight strand has supplied a unit in exactly the
+operation for which the geometry provides one.
+
+\paragraph{Reading note.}
+For classical long knots and closure see S.~Chmutov, S.~Duzhin
+and J.~Mostovoy, \emph{Introduction to Vassiliev Knot Invariants},
+the discussion of long knots and their diagram spaces.
+
+
+% End research-note excerpt: book/appendices/notes/whale-12.tex lines 149-168.

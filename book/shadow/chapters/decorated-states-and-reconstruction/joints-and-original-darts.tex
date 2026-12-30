@@ -1,0 +1,263 @@
+% --------------------------------------------------
+% Research note: B.11 - A crossing becomes a pair of places; whole unit.
+% Source: book/appendices/notes/whale-16.tex lines 1-16.
+% Original labels: sec:paired-places.
+% Destination: Decorated States and Reconstruction / Joints and Original Darts.
+% Destination anchor: sec:decorated-states-and-reconstruction-joints-and-original-darts.
+% Reason: Relates original darts, companion occurrences and the information carried by colors.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Port-free sufficiency assumes directed readings, segment arrows, signs and a
+% middle-passage bit; it is not minimality or arbitrary-word realizability.
+% --------------------------------------------------
+
+% Book fragment. Requires amsmath and amssymb.
+\section{A crossing becomes a pair of places}
+\label{sec:paired-places}
+
+A crossing occurs twice in a Gauss word because the original
+strand visits it twice. Smooth the crossing. It still occurs
+twice, provided we write its name on both new joints. What has
+changed is the circuit along which we read the word.
+
+The numerical name of the crossing is immaterial. The fact that
+the same name occurs in two places is indispensable to this
+description. Those places may be on different circles. A list
+of circles can carry the information perfectly well if its labels
+are shared across the entire list. Renaming labels independently
+on each circle can destroy it.
+
+
+% End research-note excerpt: book/appendices/notes/whale-16.tex lines 1-16.
+% --------------------------------------------------
+% Research note: B.11.2 - Two kinds of adjacency; whole unit.
+% Source: book/appendices/notes/whale-16.tex lines 45-71.
+% Destination: Decorated States and Reconstruction / Joints and Original Darts.
+% Destination anchor: sec:decorated-states-and-reconstruction-joints-and-original-darts.
+% Reason: Relates original darts, companion occurrences and the information carried by colors.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-16.tex lines 1-45. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/requirements-for-link-invariants/analysis-of-r1.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Port-free sufficiency assumes directed readings, segment arrows, signs and a
+% middle-passage bit; it is not minimality or arbitrary-word realizability. Retain the source-specific
+% generated/inherited and component conventions.
+% --------------------------------------------------
+
+\subsection{Two kinds of adjacency}
+
+At a complete state retain every joint, including compatible ones.
+There are $2n$ occurrences for $n$ crossings. Choosing a reading
+direction on each generated circle gives a successor permutation
+$\sigma$ on the occurrences. A fixed-point-free involution
+$\beta$ exchanges the two occurrences of each crossing.
+\[
+ \begin{array}{c|l}
+ \sigma & \text{Move along a state circle to the next joint}\\
+ \beta  & \text{Move across the vanished crossing to its other joint}
+ \end{array}
+\]
+Cycles of $\sigma$ are the generated circles. Cycles of $\beta$
+are the crossing labels. A circle carrying no joint must be
+recorded separately. The full incidence graph has one vertex per
+circle and one edge per crossing. Retaining only edges from
+incompatible choices and directing them by the colors of their
+holes gives the ghost graph.
+
+The two permutations also describe the cyclic incidence data
+of a ribbon graph. Their abstract graph forgets the cyclic orders.
+A further distinction matters here. Knowing a cyclic order
+around each \emph{state circle} is different from knowing the
+cyclic order of the four ends at each \emph{original crossing}.
+We now give a way to recover the latter.
+
+
+% End research-note excerpt: book/appendices/notes/whale-16.tex lines 45-71.
+% --------------------------------------------------
+% Research note: B.12.1 - One color per original edge; whole unit.
+% Source: book/appendices/notes/whale-17.tex lines 9-53.
+% Destination: Decorated States and Reconstruction / Joints and Original Darts.
+% Destination anchor: sec:decorated-states-and-reconstruction-joints-and-original-darts.
+% Reason: Relates original darts, companion occurrences and the information carried by colors.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-17.tex lines 1-9. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Keep edge, Wirtinger and component colors distinct; twist handedness is optional;
+% tensor experiment is not an established invariant. Check fixed-port versus overpass-relative
+% addressing before using the equations.
+% Suggested subsection within this destination: Edge colors and loop-edge witnesses.
+% --------------------------------------------------
+
+\subsection{One color per original edge}
+
+First assign a distinct color to every edge from port to port.
+Only equality of colors matters. We may permute the palette
+globally. Each color occurs at exactly two ends, which are mates
+under the edge involution $\alpha$.
+
+\paragraph{Proposition (the monochromatic joint).}
+At a crossing $v$ the following are equivalent:
+\begin{enumerate}
+\item An edge joins two adjacent ports of $v$.
+\item One of the adjacent smoothings at $v$ joins equal colors.
+\item One smoothing detaches a circle consisting of a single
+original edge and a single joint at $v$.
+\end{enumerate}
+Every such joint is compatible.
+
+\paragraph{Proof.}
+An adjacent pair belongs to one of the two smoothings. Its colors
+agree precisely when its ends belong to the same original edge.
+Following that edge and then the joint closes a one-edge circle.
+Conversely such a circle uses both ends of one edge at the same
+joint. Edge mates have opposite incoming bits, so the joint joins
+an incoming end to an outgoing end. \hfill$\square$
+
+The test detects a loop edge. For a connected spherical universe
+the other two ports lie on the same side of that loop. The other
+side is an empty monogon. For a plane R1 deletion check that the
+disk used for the move is available in the plane and contains no
+other part of the diagram. Disconnected components can occupy an
+otherwise empty side.
+
+Even when the source curl can be removed, the equation
+$p(X\sqcup O_{\rm red})=p(X)$ is a further choice. R1 compares
+the evaluation of the whole curl with the straight arc. It does
+not separately prescribe the value of the monochromatic child.
+
+\paragraph{Two-edge circles.}
+A state circle with two distinct edge colors and joints at two
+distinct crossings witnesses two edges joining the same pair
+of vertices, adjacent at both ends. To recognize an R2 move one
+must still check the empty bigon and the overpasses. The same
+strand must pass over the other at both crossings. Merely finding
+two parallel graph edges does not test either condition.
+
+
+% End research-note excerpt: book/appendices/notes/whale-17.tex lines 9-53.
+% --------------------------------------------------
+% Research note: B.14.2 - Which circles are monochromatic?; whole unit.
+% Source: book/appendices/notes/whale-19.tex lines 52-103.
+% Destination: Decorated States and Reconstruction / Joints and Original Darts.
+% Destination anchor: sec:decorated-states-and-reconstruction-joints-and-original-darts.
+% Reason: Relates original darts, companion occurrences and the information carried by colors.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-19.tex lines 1-52. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/injectivity-of-decorated-smoothing.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/what-survives-smoothing.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Full joint adjacency is not collision-word adjacency; a loop witness needs an
+% original empty move disk; erasure and primitive forgetting are distinct. Check fixed-port versus
+% overpass-relative addressing before using the equations. Retain the source-specific
+% generated/inherited and component conventions.
+% Suggested subsection within this destination: Wirtinger monochromatic circles and false positives.
+% --------------------------------------------------
+
+\subsection{Which circles are monochromatic?}
+
+Give each original Wirtinger arc a distinct name. Continue its
+color through overpasses and interrupt it at underpasses. An arc
+runs from one underpass to the next in the oriented traversal.
+With just one underpass both ends are at that crossing. Give a
+component with no underpass its own name. The palette may be
+permuted globally. Distinct arcs may not share a name.
+
+Each original edge between successive crossings carries the
+color of its arc. In a generated circle each such segment is
+followed by one joint, including the segment closing the word.
+Thus the number of segments equals the number of joints.
+Counting maximal runs of constant color would be different.
+
+\paragraph{Lemma (two ends of a color).}
+A monochromatic generated circle contains at most two joints.
+
+\paragraph{Proof.}
+Each adjacent pair uses one over-port and one under-port.
+Each joint therefore consumes one under-port of its color.
+A Wirtinger arc has at most two under-ports, its two ends.
+No port occurs twice. \hfill$\square$
+
+\paragraph{Theorem (one seam).}
+A generated circle is monochromatic and collision-free if and
+only if it consists of one edge and one joint. A monochromatic
+two-joint circle necessarily has one sink and one source.
+
+\paragraph{Proof.}
+An edge returning to its own joint has opposite incoming bits
+at its ends. It gives a compatible one-joint circle of one color.
+
+Conversely, suppose a monochromatic circle with two joints is
+collision-free. Read it in the direction of its inherited arrows.
+It uses both ends of a single Wirtinger arc. Exactly one of the
+two under-ports is outgoing. Start there and follow the first
+edge to the second joint.
+
+If the arrival is at an over-port, the second joint must depart
+by an outgoing under-port. The only such port was already used.
+If the arrival is at the incoming under-port, the first edge
+has traversed the entire Wirtinger arc from beginning to end
+without an intervening crossing. There is no second edge of that
+color. Both cases are impossible. The lemma leaves only one
+joint. Finally, a closed two-joint circle with a collision must
+have a sink and a source by balance. \hfill$\square$
+
+The exclusion of inherited dart-free circles is essential. So is
+the use of distinct arc names. With a distinct color on every
+\emph{edge}, monochromaticity alone would force one edge.
+
+
+% End research-note excerpt: book/appendices/notes/whale-19.tex lines 52-103.
+% --------------------------------------------------
+% Research note: B.14.3 - A false positive with three crossings; whole unit.
+% Source: book/appendices/notes/whale-19.tex lines 104-128.
+% Destination: Decorated States and Reconstruction / Joints and Original Darts.
+% Destination anchor: sec:decorated-states-and-reconstruction-joints-and-original-darts.
+% Reason: Relates original darts, companion occurrences and the information carried by colors.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-19.tex lines 1-104. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/injectivity-of-decorated-smoothing.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/what-survives-smoothing.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Full joint adjacency is not collision-word adjacency; a loop witness needs an
+% original empty move disk; erasure and primitive forgetting are distinct. Check fixed-port versus
+% overpass-relative addressing before using the equations.
+% Suggested subsection within this destination: Wirtinger monochromatic circles and false positives.
+% --------------------------------------------------
+
+\subsection{A false positive with three crossings}
+
+Start with the alternating trefoil word
+$\mathtt{O1{+}\ U2{+}\ O3{+}\ U1{+}\ O2{+}\ U3{+}}$.
+Change the overpass at crossing $3$ and begin the cyclic reading
+at the underpass of crossing $1$. This gives
+\[
+               \mathtt{U1{+}\ O2{+}\ O3{-}\ O1{+}\ U2{+}\ U3{-}}.
+\]
+The shadow has not changed. No consecutive crossing names agree,
+even across the cyclic return, so there is no loop edge anywhere.
+
+Paint the Wirtinger arc from $U1$ to $U2$ red. In particular
+the edges $U1\to O2$ and $O1\to U2$ are red. At crossing $1$
+join their two departing ends, and at crossing $2$ join their
+two arriving ends. Both are legal adjacent pairings since each
+joins an over-port to an under-port. The two edges now form a
+red circle with a white source at $1$ and a black sink at $2$.
+Either choice at crossing $3$ leaves it intact.
+
+Thus monochromaticity alone can report a curl in a diagram
+without a single candidate curl. The two joints have different
+origins. Their unlabelled collision word is identical to the
+one on a circle with a single birth pair.
+
+
+% End research-note excerpt: book/appendices/notes/whale-19.tex lines 104-128.

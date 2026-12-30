@@ -1,0 +1,85 @@
+% --------------------------------------------------
+% Research note: A.26.1 - One word per open strand; whole unit.
+% Source: book/appendices/notes/whale-6.tex lines 16-83.
+% Destination: Tangles, Traces and Locality / Open and Closed Strand Components.
+% Destination anchor: sec:tangles-traces-and-locality-open-and-closed-strand-components.
+% Reason: Chooses one representative per boundary component and tests endpoint coverage.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-6.tex lines 1-16.
+% Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/tangle-traces.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Boundary index order differs from printed clockwise labels; physical collision
+% colors survive traversal reversal.
+% --------------------------------------------------
+
+\subsection{One word per open strand}
+
+Following the strands pairs the $2m$ boundary ends of a tangle
+trace by a fixed-point-free involution $\beta$. Its unordered
+pairs are the boundary blocks. A collision changes our agreement
+with the arrows but never interrupts the walk.
+
+Write $\epsilon(b)=1$ if the original arrow at $b$ enters the
+disc and $0$ otherwise. Starting at every entering end reports
+the block $\{b,b'\}$ exactly $\epsilon(b)+\epsilon(b')$ times.
+Two entering ends give a duplicate. Two departing ends give an
+omission.
+
+\paragraph{Why a count can miss the error.}
+Suppose there are $m$ entering ends and $m$ departing ends.
+Let $u,v,w$ count blocks with two, one and zero entering ends.
+Then
+\[
+                 2u+v=m=v+2w,\qquad u=w .
+\]
+Every duplicate is compensated by an omission. The faulty reader
+returns exactly $m$ words on \emph{every} such input, however many
+blocks it mishandles.
+
+\paragraph{A choice of representative.}
+For $b'=\beta(b)$ start at $b$ precisely when
+\[
+ \begin{cases}
+ \epsilon(b)=1,&\epsilon(b)\ne\epsilon(b'),\\
+ b<b',&\epsilon(b)=\epsilon(b').
+ \end{cases}
+\]
+Here $<$ is the fixed boundary index order. In the first case
+exactly one end enters. In the second exactly one index is smaller.
+This chooses one representative per block without assigning a
+coherent orientation to a collided arc.
+
+The one-crossing B state in the marked-code tests reads
+\[
+             [[a\,\bullet\,d'],[c'\,\circ\,b]] .
+\]
+The sink and source lie on different arcs. Primes carry endpoint
+information. Ignoring primes when comparing boundary identities
+gives $\{a,d\}$ and $\{b,c\}$. Reversing a walk reverses the order
+of the encounters and leaves a physical sink a sink.
+
+\paragraph{A stronger check.}
+Require the emitted endpoint list to be a permutation of the
+boundary labels, the unordered pairs to equal the blocks found by
+independent component search, and the arc count to equal the number
+of open components. The first condition detects duplication. The
+second detects incorrect pairings even if each label appears once.
+
+The catalog tests apply these checks to both sides of $\omega_{3a}$
+in orders $(0,1,2)$ and $(0,2,1)$. Each tree has $1+2+4+8=15$
+nodes, giving $60$ node checks, including partial states. For the
+left side in the second order the marked words give
+\[
+\begin{array}{c|ccc}
+ \text{Address}&\multicolumn{3}{c}{\text{Boundary blocks}}\\ \hline
+ \text{root}&ad&be&cf\\
+ A&ae&bd&cf\\
+ AA&ac&ef&bd
+\end{array}
+\]
+Here $ad$ abbreviates $\{a,d\}$. A count of three arcs at each
+row would conceal every one of these changes.
+
+
+% End research-note excerpt: book/appendices/notes/whale-6.tex lines 16-83.

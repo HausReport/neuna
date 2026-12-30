@@ -92,125 +92,306 @@ In cycle notation,
 \]
 \end{definition}
 
-\begin{remark}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    strand/.style={
+        line width=1pt,
+        line cap=round
+    },
+    smoothed/.style={
+        strand,
+        draw=orange!80!black
+    }
+]
+
+% Common disk boundaries and port labels
+\foreach \x in {0,3.4,6.8}{
+    \begin{scope}[xshift=\x cm]
+        \draw[gray,dashed,thin] (0,0) circle (1);
+
+        \foreach \p in {0,1,2,3}{
+            \fill ({90-90*\p}:1) circle (1.4pt);
+            \node at ({90-90*\p}:1.26) {$\p$};
+        }
+    \end{scope}
+}
+
+% Original vertex
+\draw[strand]
+    (0,1) -- (0,-1)
+    (-1,0) -- (1,0);
+\fill (0,0) circle (2pt);
+
+\node at (0,-1.9)
+    {$\tau=(0\;2)(1\;3)$};
+
+% Lower smoothing
+\begin{scope}[xshift=3.4cm]
+    \draw[smoothed]
+        (0,1)
+        .. controls (0,.32) and (.32,0) ..
+        (1,0);
+
+    \draw[smoothed]
+        (0,-1)
+        .. controls (0,-.32) and (-.32,0) ..
+        (-1,0);
+
+    \node at (0,-1.9)
+        {$s_L=(0\;1)(2\;3)$};
+\end{scope}
+
+% Upper smoothing
+\begin{scope}[xshift=6.8cm]
+    \draw[smoothed]
+        (0,1)
+        .. controls (0,.32) and (-.32,0) ..
+        (-1,0);
+
+    \draw[smoothed]
+        (0,-1)
+        .. controls (0,-.32) and (.32,0) ..
+        (1,0);
+
+    \node at (0,-1.9)
+        {$s_U=(0\;3)(1\;2)$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{The original opposite-port pairing (left),
+the lower smoothing (center), and the upper smoothing
+(right). The dashed circle marks the boundary of the
+disk in which we reconnect the strands.}
+\label{fig:local-smoothings}
+\end{figure}
+
+\begin{theorem}
+\label{thm:local-smoothing-klein-group}
 The opposite-port involution $\tau$, together with
 $s_L$ and $s_U$, exhausts the fixed-point-free
 involutions on $\mathbb{Z}_4$.
-\end{remark}
 
-\subsection{Fixed instructions, arrows and bracket resolutions}
-\label{subsec:local-smoothing-conventions}
+Together with the identity permutation, these
+involutions form a group isomorphic to the
+Klein four-group.
+\end{theorem}
 
-Unqualified $A$ and $B$ name the fixed instructions of the trace
-implementation, not the suffixes of its geometric constructors:
-\begin{center}
-\begin{tabular}{@{}llll@{}}
-\toprule
-instruction & Lean pairing & port pairs & earlier notation \\
-\midrule
-$A$ & \texttt{adjacentB} & $(0,3),(1,2)$ & $s_U$ \\
-$B$ & \texttt{adjacentA} & $(0,1),(2,3)$ & $s_L$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-The definitions are \texttt{TraceSmoothing.a} and
-\texttt{TraceSmoothing.b}. Neither reads an overpass bit or a crossing sign.
-In the picture frame
-$(n_0,n_1,s_1,s_0)=(0,1,2,3)$, $A$ is the through pairing $I$
-and $B$ the cup--cap pairing $E$. The printing order
-$n_0,n_1,s_0,s_1$ is not cyclic port order.
-
-Write $P$ for the orientation-compatible choice and $R$ for the
-incompatible choice, which creates two collisions. Put $h=1$ when
-$\varepsilon_v(0)=\varepsilon_v(1)$, and $h=0$ otherwise.
-Let $e=+1$ when ports $0,2$ are over and $e=-1$ when ports $1,3$
-are over. The sign convention is the determinant of the ordered
-over- and under-strand directions. The complete local correspondence is:
-\begin{center}
-\begin{tabular}{@{}cccllll@{}}
-\toprule
-$e$ & $h$ & crossing sign & $A$ & $B$ & $A_{\mathrm G}$ & $B_{\mathrm G}$ \\
-\midrule
-$+1$ & $0$ & $+$ & $R$ & $P$ & $B$ & $A$ \\
-$+1$ & $1$ & $-$ & $P$ & $R$ & $B$ & $A$ \\
-$-1$ & $0$ & $-$ & $R$ & $P$ & $A$ & $B$ \\
-$-1$ & $1$ & $+$ & $P$ & $R$ & $A$ & $B$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-Thus $\operatorname{sgn}(v)=e(1-2h)$. Compatibility depends on
-the arrows and fixed pairing; sign also depends on which passage is over.
-Gauss-code import chooses the incoming overport as port zero, so its
-sources have $e=+1$: fixed $A$ is compatible at a negative crossing,
-and fixed $B$ at a positive one.
-
-The explicitly different symbols $A_{\mathrm G},B_{\mathrm G}$ denote
-the overpass-relative bracket resolutions used by the legacy signed
-Gauss-code smoother. At an overport $p$, $A_{\mathrm G}$ pairs $p$
-with $p+1$, and $B_{\mathrm G}$ pairs it with $p-1$; the other
-pair is forced. Equivalently, $A_{\mathrm G}=P$ at a positive
-crossing and $A_{\mathrm G}=R$ at a negative one. The legacy
-\texttt{preservesTraversal} test implements this sign-dependent choice.
-This local dictionary does not identify its recursively reoriented,
-crossing-deleting outputs with source-retaining decorated traces.
-
-With bracket variable $z$ (usually printed $A$ in bracket formulas),
-the weights are $z$ on $A_{\mathrm G}$ and $z^{-1}$ on
-$B_{\mathrm G}$. In fixed trace order they are
+\begin{proof}
+A fixed-point-free involution on a four-element
+set partitions that set into two unordered pairs.
+There are precisely three such partitions, given by
 \[
- \begin{array}{c|cc}
- & A&B\\ \hline
- e=+1&z^{-1}&z\\
- e=-1&z&z^{-1}
- \end{array}
- \qquad \delta=-z^2-z^{-2}.
+    \tau=(0\;2)(1\;3),\qquad
+    s_L=(0\;1)(2\;3),\qquad
+    s_U=(0\;3)(1\;2).
 \]
-The reduced nonempty closed state has circle factor $\delta^{c-1}$;
-an open matching has factor $\delta^q$ for its $q$ closed circles.
-Assigning $z,z^{-1}$ indiscriminately to the fixed children is therefore
-not the legacy bracket convention. Its positive curl factor remains
-$-z^3$, and its writhe normalization remains $(-z^3)^{-w}$.
 
-For an even-over source with no inherited collisions, fixed extreme-leaf
-counts obey $q_A=2N_+$ and $q_B=2N_-$; hence
+Direct computation gives
 \[
- N=\frac{q_A+q_B}{2},\qquad w=\frac{q_A-q_B}{2}.
+    s_L\circ s_U(i)
+    =1-(3-i)
+    =i+2
+    =\tau(i).
 \]
-The sign is reversed for the explicitly labelled legacy extremes
-$q_{A_{\mathrm G}},q_{B_{\mathrm G}}$. If the over assignment varies
-by crossing, unweighted extreme totals alone do not recover writhe:
-switching an overpass changes sign without changing either fixed pairing
-or its collisions. One must retain the over assignment as well.
+Similarly,
+\[
+    s_U\circ s_L=\tau.
+\]
 
-\paragraph{Changing frames is not switching crossings.}
-Under a cyclic reindexing $p'=p+k$, an odd $k$ exchanges fixed $A,B$
-and the overpass parity; an even $k$ preserves both. The physical
-crossing sign and compatibility are unchanged. A planar reflection
-with labels $p'=-p$ exchanges fixed $A,B$ and reverses sign, whereas
-the reflection $p'=1-p$ preserves the fixed names and exchanges
-overpass parity. Thus a claim about reflected addresses must state
-its port-frame convention. Switching only over/under in an unchanged
-frame preserves fixed $A,B$ and $P/R$, reverses crossing sign, and
-exchanges $A_{\mathrm G},B_{\mathrm G}$. Restoring an even-over
-frame after that switch requires an odd shift, exchanging the fixed
-names too. These are different comparisons, not one global exchange
-applicable to every representation.
-
-Checkerboard channels are another naming system. With sector $(0,1)$
-black, fixed $A=s_U$ opens the black channel and fixed $B=s_L$
-the white channel, as in \cref{sec:checkerboard-smoothings}.
-Changing that reference colouring or the port-zero parity changes
-this dictionary; it does not change the two physical pairings.
-
-
+Since each of the three permutations is an
+involution, we obtain the following composition
+table.
+\[
+\begin{array}{c|cccc}
+\circ & \mathrm{id} & \tau & s_L & s_U\\
+\hline
+\mathrm{id} & \mathrm{id} & \tau & s_L & s_U\\
+\tau & \tau & \mathrm{id} & s_U & s_L\\
+s_L & s_L & s_U & \mathrm{id} & \tau\\
+s_U & s_U & s_L & \tau & \mathrm{id}
+\end{array}
+\]
+Consequently,
+\[
+    \{\mathrm{id},\tau,s_L,s_U\}
+    \cong \mathbb{Z}_2\times\mathbb{Z}_2.
+\]
+\end{proof}
 
 \begin{remark}
-The names lower and upper refer to the chosen port numbering,
-not to intrinsic features of a crossing. A cyclic shift by
-one interchanges them, while a shift by two preserves them.
-Orientation-compatible and orientation-incompatible name the
-two choices intrinsically once the strand orientations are fixed.
-We use $\sigma$ for a smoothing state in this chapter; when
-comparing with the Lean \texttt{Map4} convention, its rotation
-permutation (also named $\sigma$ there) will be written $r$ here.
+The composition in the preceding theorem is
+composition of permutations of the ports.
+It should not be interpreted as performing
+two successive smoothings at the same vertex.
 \end{remark}
+
+\subsection{Dependence on Port Numbering}
+\label{subsec:smoothing-port-numbering}
+
+We have required that the ports be numbered
+clockwise. We have not specified which port
+should receive the number zero.
+
+Does it matter?
+
+Suppose that we change the numbering at a vertex
+by applying the cyclic permutation
+\[
+    r_k(i)=i+k.
+\]
+If a port previously numbered $i$ is now numbered
+$j=r_k(i)$, its partner under a pairing $s$ is
+now numbered
+\[
+    r_k(s(i))=r_k(s(r_k^{-1}(j))).
+\]
+Thus the same physical pairing is represented
+in the new numbering by
+\[
+    r_k\circ s\circ r_k^{-1}.
+\]
+
+\begin{theorem}
+\label{thm:smoothing-cyclic-reindexing}
+A cyclic reindexing of the ports preserves the
+opposite-port involution.
+
+A cyclic reindexing by an even number of positions
+preserves both local smoothings, while a cyclic
+reindexing by an odd number of positions
+interchanges them.
+\end{theorem}
+
+\begin{proof}
+For the opposite-port involution,
+\[
+    r_k\circ\tau\circ r_k^{-1}(i)
+    =(i-k)+2+k
+    =i+2
+    =\tau(i).
+\]
+
+For the lower smoothing,
+\begin{align*}
+    r_k\circ s_L\circ r_k^{-1}(i)
+        &=1-(i-k)+k\\
+        &=1-i+2k.
+\end{align*}
+Since
+\[
+    2k\equiv
+    \begin{cases}
+        0 & \text{if $k$ is even},\\
+        2 & \text{if $k$ is odd}
+    \end{cases}
+    \pmod{4},
+\]
+we obtain
+\[
+    r_k\circ s_L\circ r_k^{-1}
+    =
+    \begin{cases}
+        s_L & \text{if $k$ is even},\\
+        s_U & \text{if $k$ is odd}.
+    \end{cases}
+\]
+
+The corresponding calculation for $s_U$ gives
+\[
+    r_k\circ s_U\circ r_k^{-1}
+    =
+    \begin{cases}
+        s_U & \text{if $k$ is even},\\
+        s_L & \text{if $k$ is odd}.
+    \end{cases}
+\]
+\end{proof}
+
+\begin{remark}
+The unordered pair $\{s_L,s_U\}$ is independent
+of the choice of the initial port.
+
+The designation of a particular smoothing as
+lower or upper depends only on which of the
+two pairs of opposite ports receives the even
+indices.
+\end{remark}
+
+\subsection{Implementation Conventions}
+\label{subsec:local-smoothing-conventions}
+
+In the Lean implementation, the two local
+smoothings are represented by the constructors
+of the type \texttt{TraceSmoothing}.
+
+We shall use the letters $A$ and $B$ to denote
+the two smoothing instructions employed in the
+construction of a smoothing tree.
+
+The correspondence between these instructions,
+our mathematical notation and the Lean
+implementation is given below.
+
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Instruction & Smoothing & Port pairs & Lean constructor\\
+\midrule
+$A$ & $s_U$ & $(0,3),(1,2)$ & \texttt{adjacentB}\\
+$B$ & $s_L$ & $(0,1),(2,3)$ & \texttt{adjacentA}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The corresponding Lean definitions are
+\texttt{TraceSmoothing.a} and
+\texttt{TraceSmoothing.b}.
+
+Notice that the letter appearing at the end
+of each constructor name differs from the
+letter of the corresponding smoothing instruction.
+
+Once the ports have been numbered, neither
+instruction requires knowledge of the strand
+orientations, the crossing sign or the
+overpass assignment.
+
+\begin{remark}
+Throughout this chapter we reserve $\sigma$
+for a smoothing state. When referring to the
+rotation permutation of a combinatorial map,
+denoted by $\sigma$ in the Lean implementation
+of \texttt{Map4}, we shall write $r$.
+\end{remark}
+
+\subsection{Which smoothing is A?}
+
+Fix cyclic ports $0,1,2,3$ in $\mathbb Z/4\mathbb Z$. The trace
+convention assigns letters to pairings in this numbered frame.
+Let $F_p$ be the original face at port $p$ of the crossing under
+consideration. A face step crosses an edge and rotates forward
+one port, so $F_p$ occupies the sector from $p-1$ to $p$.
+
+\[
+\begin{array}{c|c|c|c|c}
+ \text{Branch}&\text{Lean constructor}&p\mapsto&
+ \text{Port pairs}&\text{Faces joined}\\ \hline
+ A&\texttt{adjacentB}&3-p&03,\ 12&F_1,\ F_3\\
+ B&\texttt{adjacentA}&1-p&01,\ 23&F_0,\ F_2
+\end{array}
+\]
+For instance, the arcs $03$ and $12$ cut off the sectors at
+$0$ and $2$, leaving a passage between the sectors at $1$ and $3$.
+The constructor suffix alone would give the wrong branch letter.
+
+\paragraph{Two different changes of data.}
+With the ports and arrows fixed, switching the overpass
+preserves both pairings and their compatibility. Renumbering by
+$r(p)=p+1$, on the other hand, transports the old A pairing to
+the new B pairing:
+\[
+             r\circ A\circ r^{-1}(p)=5-p\equiv 1-p\pmod4 .
+\]
+A half-turn preserves both pairings. Thus the letters require more
+than a cyclic order with no distinguished parity of ports.

@@ -1,0 +1,111 @@
+% --------------------------------------------------
+% Research note: B.1.4 - 4. Which identities do the moves impose?; whole unit.
+% Source: book/appendices/notes/whale-9.tex lines 128-158.
+% Destination: Requirements for Link Invariants / What an Invariant Must Satisfy.
+% Destination anchor: sec:invariance-requirements.
+% Reason: Formulates move requirements with their context and equivalence hypotheses.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-9.tex lines 1-128. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/representations-observations-and-evaluations.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. P0-P5 are observation levels, not established invariants; preserve restricted
+% cancellation and normalization assumptions. Retain the source-specific generated/inherited and
+% component conventions.
+% --------------------------------------------------
+
+\subsection{4. Which identities do the moves impose?}
+
+For R1 distinguish strict invariance from a twist law. If an
+abelian group acts by $T_a$ and the diagram statistic is $\omega$,
+then
+\[
+ F(E)=T_{\omega(E)-\omega(D)}F(D)
+ \quad\Longleftrightarrow\quad
+ T_{-\omega(E)}F(E)=T_{-\omega(D)}F(D).
+\]
+For writhe and rotation the four oriented curls generate the
+subgroup of pairs of equal parity. Investigate its two generators
+directly. An action of this subgroup need not extend to the
+ambient integer lattice.
+
+With strict R1 invariance the proposed complementarity equation is
+\[
+       F(C(X))\star F(H(X))=F(H(X))\star F(C(X))=F(X),
+\]
+where $C$ introduces a small free circle and $H$ a collision pair.
+Both orders require geometric justification. Mediality propagates
+complementarity through three matching resolution trees once it
+holds at their corresponding leaves.
+
+For R2 first recover the undecorated equations, then retain the
+inherited arrows and joints in the same calculation. For R3
+resolve a corresponding crossing first on both sides. Check
+whether the isotopy and the two R2 moves used in the ordinary
+argument still identify the decorated children. Where that check
+fails, record the residual equation with its boundary matching.
+
+
+% End research-note excerpt: book/appendices/notes/whale-9.tex lines 128-158.
+% --------------------------------------------------
+% Research note: B.14.7 - Which equivalence remains to be found?; whole unit.
+% Source: book/appendices/notes/whale-19.tex lines 246-275.
+% Destination: Requirements for Link Invariants / What an Invariant Must Satisfy.
+% Destination anchor: sec:invariance-requirements.
+% Reason: Formulates move requirements with their context and equivalence hypotheses.
+% Dependencies: Actual ordered children, admissible sources/exteriors and the stated
+% evaluation-identification hypotheses. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-19.tex lines 1-246. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/injectivity-of-decorated-smoothing.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/what-survives-smoothing.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex,
+% book/shadow/chapters/requirements-for-link-invariants/analysis-of-r1.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Full joint adjacency is not collision-word adjacency; a loop witness needs an
+% original empty move disk; erasure and primitive forgetting are distinct.
+% --------------------------------------------------
+
+\subsection{Which equivalence remains to be found?}
+
+Let $\mathcal L$ consist of valid detached records. Forget
+auxiliary marks after decoding when comparing ordinary link
+types. Define
+\[
+       L\sim L'\quad\Longleftrightarrow\quad R(L)\sim_R R(L'),
+\]
+where $\sim_R$ includes diagram isotopy and the Reidemeister
+moves. This is an equivalence relation. The same construction
+works on valid smoothing trees by reading any one leaf.
+
+There is a preliminary identification in a description using
+leaves alone. All records of a fixed diagram must agree in the
+quotient, even before a Reidemeister move is performed. Switch
+one adjacent pairing to the other and reread the affected
+circles, transporting the arrows and recomputing the two local
+hole marks. These switches connect all states of the diagram
+because the choice cube is connected.
+
+The remaining problem is to generate the equivalence by operations
+on the records themselves. A certified curl supplies one such
+operation. The pullback definition alone supplies neither a
+sufficient list of local replacements nor a decision procedure.
+
+A lossless encoding separates diagrams. An invariant is constant
+on each Reidemeister class. A complete invariant additionally
+separates distinct classes. Our question has changed from how
+much smoothing destroys to how much we can afford to forget.
+
+
+% End research-note excerpt: book/appendices/notes/whale-19.tex lines 246-275.
+
+% RELATED MATERIAL:
+% See book/shadow/chapters/the-algebra-of-smoothing/magmas-and-binary-tree-evaluations.tex.
+% Research note A.19 - A Universal Recursive Evaluation; original source:
+% book/appendices/notes/univ-alg.tex.
+% Relevant here because: The free-magma quotient is relative to explicitly chosen admissible
+% equations.

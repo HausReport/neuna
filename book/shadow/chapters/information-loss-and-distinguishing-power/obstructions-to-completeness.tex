@@ -1,0 +1,585 @@
+% --------------------------------------------------
+% Research note: A.21.5 - A collision can survive and still tell us nothing; Theorem (total collisions
+% alone)..
+% Source: book/appendices/notes/whale.tex lines 237-265.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale.tex lines
+% 1-237. Earlier principal blocks from this note:
+% book/shadow/chapters/framing-writhe-and-normalization/rotation-number-and-whitney-degree.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/the-correspondence-between-invariants-and-equivariant-evaluations.tex,
+% book/shadow/chapters/framing-writhe-and-normalization/writhe-and-rotation-equivariance.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/primitive-values-and-normalized-values.tex,
+% book/shadow/chapters/requirements-for-link-invariants/r3-and-smoothing.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/resolution-operators.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/universal-order-independence.tex,
+% book/shadow/chapters/the-link-as-a-tree/planarity-and-euler-characteristic.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-state-hypercube-and-the-seifert-state.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Sign-based and curl-branch arguments need the stated frame convention; finite-list
+% orbit theorem is not a legal-complete-order converse. Check fixed-port versus overpass-relative
+% addressing before using the equations.
+% --------------------------------------------------
+
+\paragraph{Theorem (total collisions alone).}
+Suppose $p(S)=g(c(S))$, each internal node uses the same binary
+operation, and crossing order is immaterial. Assume that the sign
+of a crossing determines which branch contributes two collisions,
+with the other contributing zero. If writhe normalization produces
+a knot invariant, it is constant on knots.
+
+\paragraph{Proof.}
+Choose an order with the positive crossings first. The resulting
+sequence of signs determines the value at every binary address
+in the tree, hence the root, even for a nonassociative,
+noncommutative operation. On a round unknot insert exactly $n_+$
+positive and $n_-$ negative curls. The two trees now agree at every
+address and the diagrams have equal writhe. Normalization therefore
+gives the unknot value. \hfill$\square$
+
+% Extension supplied during the editorial pass.
+\paragraph{Extension to joint writhe and rotation normalization.}
+For a knot, $|\rho|\le n+1$ and $\rho\equiv n+1\pmod2$.
+Consequently $\rho$ is a sum of $n+1$ signs, of which exactly
+$(n+1+\rho)/2$ are positive. Use the first sign for the orientation
+of the initial round circle. Use the remaining $n$ signs for the
+turning increments of the curls. Each small loop may turn either
+way, and interchanging its overpass and underpass reverses its
+crossing sign without changing the plane curve. We can therefore
+prescribe the required $n_+$ and $n_-$ independently. The unknot
+now matches both normalization parameters as well as the entire
+evaluated tree. The conclusion holds unchanged. \hfill$\square$
+
+
+% End research-note excerpt: book/appendices/notes/whale.tex lines 237-265.
+% --------------------------------------------------
+% Research note: A.25.3 - Which smoothing is A?; More generally, if the primitive ignores the over
+% assignment and.
+% Source: book/appendices/notes/whale-5.tex lines 163-169.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-5.tex lines
+% 1-163. Earlier principal blocks from this note:
+% book/shadow/chapters/requirements-for-link-invariants/analysis-of-r1.tex,
+% book/shadow/chapters/state-sums-and-classical-invariants/state-sums.tex,
+% book/shadow/chapters/the-link-as-a-tree/joint-state-distributions.tex,
+% book/shadow/chapters/the-link-as-a-tree/local-smoothings.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions-on-individual-components.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Fixed A/B is independent of the overpass; cap-map quotient is not a global
+% placement classification. Check fixed-port versus overpass-relative addressing before using the
+% equations.
+% --------------------------------------------------
+
+More generally, if the primitive ignores the over assignment and
+the same operation combines the fixed branches everywhere, changing
+only the over assignment leaves every leaf at its original address
+with its original value. Induction up the tree gives equal roots,
+even for a noncommutative magma. Crossing-sensitive information
+must enter somewhere if the raw evaluation is to detect this change.
+
+
+% End research-note excerpt: book/appendices/notes/whale-5.tex lines 163-169.
+% --------------------------------------------------
+% Research note: B.1.2 - 2. What can total collisions tell us?; whole unit.
+% Source: book/appendices/notes/whale-9.tex lines 52-92.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-9.tex lines
+% 1-52. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. P0-P5 are observation levels, not established invariants; preserve restricted
+% cancellation and normalization assumptions. Check fixed-port versus overpass-relative addressing
+% before using the equations. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\subsection{2. What can total collisions tell us?}
+
+Throughout this appendix $c$ counts generated collision joints.
+On a closed strand the numbers of sinks and sources agree, even
+in a partial trace. At each incompatible resolution exactly one
+of each is born. Thus $g=c/2$ counts incompatible resolutions.
+An inherited word on an original dart-free circle is separate
+input and contributes nothing to $c$.
+
+With integer addition at internal nodes and $p=(-2)^g$ at the
+leaves, the two local weights sum to $-1$. Therefore
+\[
+                 F(D)=(-1)^n=(-1)^{w(D)},\qquad
+                 \widehat F(D)=1.
+\]
+In particular $p(C_2)=-2$ and $p(O)=1$ coexist with all the
+required move laws. This counterexample and componentwise evenness
+have been established in the formal development.
+
+A broader obstruction has a mathematical proof. Suppose the
+primitive depends only on $c$, the operation is uniform, order
+is immaterial and the crossing sign determines which branch is
+compatible in the convention being used. The sign sequence then
+determines the entire tree of values. An unknot with appropriately
+chosen curls reproduces any knot's positive and negative crossing
+counts, and hence its writhe. Writhe normalization cannot distinguish
+knots in this class.
+
+The same comparison works for joint writhe and rotation
+normalization. For a knot with $n$ crossings the Seifert count
+gives $|\rho|\le n+1$ and $\rho\equiv n+1\pmod2$. Write $\rho$
+as a sum of $n+1$ signs. Use one for the initial circle and the
+others for the turning increments of the curls. The overpass of
+each curl independently sets its crossing sign. This matches
+both normalization parameters.
+
+The branch hypothesis deserves attention. In a fixed numbered
+port frame an overpass change alone leaves both local pairings
+unchanged. Before applying a sign-based argument one must check
+how the input convention assigns port numbers.
+
+
+% End research-note excerpt: book/appendices/notes/whale-9.tex lines 52-92.
+% --------------------------------------------------
+% Research note: B.2 - A test case for the passage from $P_1$ to $P_2$; whole unit.
+% Source: book/appendices/notes/whale-9.tex lines 196-235.
+% Original labels: sec:curl-distribution-obstruction.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-9.tex lines
+% 1-196. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/computational-comparisons.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/representations-observations-and-evaluations.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex,
+% book/shadow/chapters/requirements-for-link-invariants/what-an-invariant-must-satisfy.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/realizable-quadruples.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. P0-P5 are observation levels, not established invariants; preserve restricted
+% cancellation and normalization assumptions. Check fixed-port versus overpass-relative addressing
+% before using the equations.
+% --------------------------------------------------
+
+\section{A test case for the passage from $P_1$ to $P_2$}
+\label{sec:curl-distribution-obstruction}
+
+% New mathematical deduction in this editorial pass. Not formalized in Lean.
+Take two disjoint directed circles. In diagram $D$ put two
+identical curls on the first circle. In diagram $E$ put one on
+each. Use disjoint curl discs and the same local branch convention
+at both sites. Denote the compatible choice by $C$ and the
+incompatible choice by $H$. The letters refer to the effect
+of smoothing, independently of the printed branch names.
+
+\[
+\begin{array}{c|c|c|c}
+ \text{Choices}&P_1=(m,c)&P_2(D)&P_2(E)\\ \hline
+ CC&(4,0)&[0,0,0,0]&[0,0,0,0]\\
+ CH&(3,2)&[2,0,0]&[2,0,0]\\
+ HC&(3,2)&[2,0,0]&[2,0,0]\\
+ HH&(2,4)&[4,0]&[2,2]
+\end{array}
+\]
+Every address has the same $P_1$ data in both trees. Exactly
+one address has different $P_2$ data. We have isolated the
+potential gain from remembering the distribution. We have also
+chosen two diagrams of the same unlink, so invariance requires
+the gain to disappear at the root.
+
+Suppose $C$ is always the left branch. Write $a,b$ for the common
+primitive values in the first and the two middle rows, and $u,v$
+for the two values in the last row. Equality at the roots says
+\[
+             (a\star b)\star(b\star u)
+             =(a\star b)\star(b\star v).
+\]
+If $x\star y=x\star z$ implies $y=z$, cancel first $a\star b$
+and then $b$. It follows that
+\[
+                        p([4,0])=p([2,2]).
+\]
+This example extends to every distribution of even counts.
+
+
+% End research-note excerpt: book/appendices/notes/whale-9.tex lines 196-235.
+% --------------------------------------------------
+% Research note: B.2.1 - A cancellation obstruction; whole unit.
+% Source: book/appendices/notes/whale-9.tex lines 236-299.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-9.tex lines
+% 1-236. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/computational-comparisons.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/representations-observations-and-evaluations.tex,
+% book/shadow/chapters/information-loss-and-distinguishing-power/research-directions.tex,
+% book/shadow/chapters/requirements-for-link-invariants/what-an-invariant-must-satisfy.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/realizable-quadruples.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. P0-P5 are observation levels, not established invariants; preserve restricted
+% cancellation and normalization assumptions. Check fixed-port versus overpass-relative addressing
+% before using the equations. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\subsection{A cancellation obstruction}
+
+\paragraph{Proposition.}
+Suppose the following conditions hold.
+\begin{enumerate}
+\item The same operation $\star$ combines ordered children
+throughout the tree. The primitive $p$ depends only on the
+multiset of generated collision counts on the state circles.
+\item On an unlink of any positive size we may insert any number
+of identical independent curls, distributed arbitrarily among
+the components. The compatible branch is always on the left.
+The raw root values agree for all distributions of a fixed
+number of these curls on the same unlink.
+\item For each common sibling value $x$ encountered below,
+$y\mapsto x\star y$ is injective on the compared child values.
+\end{enumerate}
+Then $p$ factors through $P_1$. For any two multisets of even
+nonnegative integers with equal cardinality and sum, their
+primitive values agree.
+
+\paragraph{Proof.}
+Induct on $g$, half the sum, simultaneously for all positive
+cardinalities $m$. For $g=0$ the multiset consists of $m$ zeros.
+For $g>0$ write the two proposed multisets as
+\[
+          [2g_1,\ldots,2g_m],\qquad [2g'_1,\ldots,2g'_m],
+          \qquad \sum_i g_i=\sum_i g'_i=g .
+\]
+Put $g_i$ curls on circle $i$ of one unlink and $g'_i$ on
+circle $i$ of the other. Resolve all $g$ curls in matching
+ordered trees.
+
+At an address with $h<g$ incompatible choices, each compatible
+choice detaches one small collision-free circle. Each incompatible
+choice contributes two collisions to its original through strand.
+Both states therefore have $m+g-h$ circles and $2h$ collisions.
+Their primitive values agree by induction. The simultaneous
+induction over all $m$ is essential because the compatible choices
+have increased the circle count.
+
+Only the all-incompatible address remains. Along the path to
+that address every left sibling subtree has identical leaf values
+in the two trees and therefore identical root value. The two
+whole trees agree at the root by hypothesis. Cancel the common
+left sibling at each successive level. At the bottom we obtain
+the desired equality of primitive values. The empty multiset
+needs no comparison. \hfill$\square$
+
+\paragraph{Scope.}
+Strict R1 invariance supplies the root equality. So does
+invariance after an invertible writhe or writhe--rotation
+normalization when the matched curls have identical increments
+and the starting unlink is the same. If the compatible choice is
+always on the right, use right cancellation. Mixed branch
+positions require the corresponding cancellation at each step.
+
+Neither mediality nor associativity enters the proof. A quasigroup
+supplies both cancellation laws. Consequently a search restricted
+to quasigroups cannot extract an extra distinction from $P_2$
+under these hypotheses. This leaves open what $P_1$ itself can
+distinguish and what noncancellative operations can do. The argument
+also stops if the primitive remembers which joints were born
+together or where circles lie.
+
+
+% End research-note excerpt: book/appendices/notes/whale-9.tex lines 236-299.
+% --------------------------------------------------
+% Research note: B.9 - Throw away the wiring; whole unit.
+% Source: book/appendices/notes/whale-14.tex lines 1-12.
+% Original labels: sec:discard-wiring.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Rewiring preserves local data and writhe, not circle count, distribution or
+% rotation; this is not a fixed-point deletion. Check fixed-port versus overpass-relative addressing
+% before using the equations. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+% Book fragment. Requires amsmath and amssymb.
+\section{Throw away the wiring}
+\label{sec:discard-wiring}
+
+Put one positive curl on each of three disjoint circles. Compare
+this diagram with a positive trefoil. Both have three crossings
+and writhe three. With matching local port conventions, both give
+the same number of generated collisions at every address of the
+smoothing tree. One diagram represents a knot and the other a
+three-component unlink. What part of the calculation ever asked
+which crossing came next?
+
+
+% End research-note excerpt: book/appendices/notes/whale-14.tex lines 1-12.
+% --------------------------------------------------
+% Research note: B.9.1 - A local statistic on the entire tree; whole unit.
+% Source: book/appendices/notes/whale-14.tex lines 13-39.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-14.tex
+% lines 1-13. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Rewiring preserves local data and writhe, not circle count, distribution or
+% rotation; this is not a fixed-point deletion. Retain the source-specific generated/inherited and
+% component conventions.
+% --------------------------------------------------
+
+\subsection{A local statistic on the entire tree}
+
+Let $D$ be an oriented classical link diagram with numbered
+crossings and cyclically numbered ports at each crossing. Denote
+the edge involution by $\alpha$, the opposite-port involution by
+$\delta$, and the incoming bit at a dart $d$ by $\iota(d)$.
+Both $\alpha$ and $\delta$ interchange incoming and outgoing bits.
+
+At crossing $v$ exactly one of the two adjacent pairings connects
+unlike bits at both joints. Call it $\kappa_v$. The other pairs
+the two incoming ports together and the two outgoing ports together.
+For a partial choice $t$, let $c_D(t)$ count generated collision
+joints. Then
+\[
+ c_D(t)=2\sum_{v\in\operatorname{dom}t}
+                      [\,t(v)\ne\kappa_v\,].
+\]
+An unresolved crossing contributes zero. Inherited decorations
+on dart-free circles are excluded. No occurrence of $\alpha$
+appears on the right.
+
+For a complete $n$-crossing tree this gives
+$\sum_L z^{c_D(L)}=(1+z^2)^n$. Equal histograms alone would be
+too weak for a general magma. The displayed local formula gives
+equality at corresponding addresses whenever the local data and
+the schedule agree.
+
+
+% End research-note excerpt: book/appendices/notes/whale-14.tex lines 13-39.
+% --------------------------------------------------
+% Research note: B.9.2 - A comparison diagram built from the source; whole unit.
+% Source: book/appendices/notes/whale-14.tex lines 40-74.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-14.tex
+% lines 1-40. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Rewiring preserves local data and writhe, not circle count, distribution or
+% rotation; this is not a fixed-point deletion. Check fixed-port versus overpass-relative addressing
+% before using the equations.
+% --------------------------------------------------
+
+\subsection{A comparison diagram built from the source}
+
+\paragraph{Rewiring lemma.}
+Keep every crossing, its port frame, arrows and overpass. Replace
+the edge involution by
+\[
+                  \boxed{\alpha'(v,p)=(v,\kappa_v(p)).}
+\]
+Retain any original crossing-free components separately. The new
+diagram $D'$ can be drawn as a split union of one-crossing unknots
+and the original crossing-free components. It satisfies
+\[
+                w(D')=w(D),\qquad c_{D'}(t)=c_D(t)
+\]
+for every partial choice $t$.
+
+\paragraph{Proof.}
+Each $\kappa_v$ is a fixed-point-free involution pairing opposite
+arrow types. Thus $\alpha'$ is a valid oriented edge pairing.
+Draw each crossing in a separate disk, joining its paired adjacent
+ports outside a small crossing neighborhood by two disjoint arcs.
+The opposite pairing through the crossing and the adjacent pairing
+outside it form one alternating four-cycle on the ports. Hence
+the disk contains one strand component, with a removable curl.
+The disks may be placed side by side.
+
+A crossing sign depends on the oriented local passages and the
+overpass. These are unchanged. The same local formula for
+$c_D(t)$ now applies to $D'$. \hfill$\square$
+
+Here $\kappa_v$ is used as the new \emph{edge} pairing. The
+opposite ports still form the passages through the unresolved
+crossing. Replacing those passages instead would already have
+performed a smoothing.
+
+
+% End research-note excerpt: book/appendices/notes/whale-14.tex lines 40-74.
+% --------------------------------------------------
+% Research note: B.9.3 - The obstruction for all classical links; whole unit.
+% Source: book/appendices/notes/whale-14.tex lines 75-127.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-14.tex
+% lines 1-75. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/obstructions-to-completeness.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Rewiring preserves local data and writhe, not circle count, distribution or
+% rotation; this is not a fixed-point deletion. Check fixed-port versus overpass-relative addressing
+% before using the equations. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\subsection{The obstruction for all classical links}
+
+\paragraph{Theorem.}
+Suppose a primitive has the form $p(L)=f(c_D(L))$ with a single
+function $f$ for all diagrams. Evaluate every internal node by
+the same ordered binary operation $\star$. Suppose the two
+comparison diagrams can be evaluated in a common crossing order,
+for example because order independence holds. If
+\[
+                 \widehat F(D)=T^{-w(D)}F(D)
+\]
+is an oriented link invariant for a bijection $T$ of the target,
+then $\widehat F(D)=f(0)$ for every classical oriented link.
+
+\paragraph{Proof.}
+Use the rewiring lemma. In the common order, both trees have the
+same primitive at each binary address. Induction from the leaves
+gives equal values at corresponding nodes, including the roots.
+The writhes agree, so the normalized values agree as well.
+
+Remove the curls of $D'$ by R1 moves. The result is a
+crossing-free unlink. Its tree has a single node, its writhe is
+zero and its generated collision count is zero, regardless of
+the number of circles. Its normalized value is $f(0)$. This
+also handles a crossing-free source directly. \hfill$\square$
+
+The common order can simply be the given order on crossing
+labels. Comparing two such ordered trees uses no commutation law.
+A scheduler that inspects connectivity could choose different
+orders after rewiring. In that setting one must justify changing
+the order. The proof does not require that crossing sign determine
+the compatible branch. It copies the compatible branch itself.
+
+\paragraph{Exactly where the proof stops.}
+Rewiring can change the number of state circles, the distribution
+of collisions and the rotation number. Consequently the proof
+does not apply without further argument to a primitive that sees
+the circle count or to normalization by rotation. It does preserve
+much more local information than the total collision count.
+
+\paragraph{Corollary (local data).}
+Suppose a tree calculation is unchanged under the rewiring above,
+and its writhe-normalized value is a link invariant taking a common
+value on all crossing-free unlinks. Then it is constant.
+In particular the same obstruction holds for a primitive depending
+only on the two counts of incompatible resolutions at positive
+and negative crossings. Rewiring preserves both counts at every
+address, and both vanish on every crossing-free unlink.
+
+This explains the importance of the physical circle factor in the
+Jones state sum. The two signed ghost counts alone survive the
+rewiring unchanged. The number of physical circles need not.
+
+
+% End research-note excerpt: book/appendices/notes/whale-14.tex lines 75-127.
+% --------------------------------------------------
+% Research note: B.14.6 - The algebraic price of forgetting; Proposition (collapse under premature
+% erasure)..
+% Source: book/appendices/notes/whale-19.tex lines 230-245.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-19.tex
+% lines 1-230. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/injectivity-of-decorated-smoothing.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/joints-and-original-darts.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-the-underlying-universe.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/what-survives-smoothing.tex,
+% book/shadow/chapters/requirements-for-link-invariants/analysis-of-r1.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Full joint adjacency is not collision-word adjacency; a loop witness needs an
+% original empty move disk; erasure and primitive forgetting are distinct.
+% --------------------------------------------------
+
+\paragraph{Proposition (collapse under premature erasure).}
+Suppose $\star$ has a right unit $e$ and admits left cancellation.
+If both children are assigned the reduced primitive value and
+the local strict R1 equation holds, then that value is $e$.
+
+\paragraph{Proof.}
+From $x_t\star x_t=x_t=x_t\star e$, cancel $x_t$ on the left.
+\hfill$\square$
+
+If every leaf can occur as such a reduced exterior, every
+primitive value is forced to be $e$. Neither associativity nor
+mediality enters this proof. The straight strand being a unit
+for tangle composition would not justify a right unit for
+$\star$. The geometric reduction remains valid even when the
+primitive must distinguish the two children.
+
+
+% End research-note excerpt: book/appendices/notes/whale-19.tex lines 230-245.
+% --------------------------------------------------
+% Research note: B.17.3 - Separate the observation from its value; Example..
+% Source: book/appendices/notes/whale-21.tex lines 88-103.
+% Destination: Information Loss and Distinguishing Power / Obstructions to Completeness.
+% Destination anchor: sec:information-loss-and-distinguishing-power-obstructions-to-completeness.
+% Reason: States an information-loss or cancellation obstruction with its actual hypotheses.
+% Dependencies: The specified observation, schedules, class of diagrams and normalization/cancellation
+% hypotheses. Earlier definitions and qualifications remain at book/appendices/notes/whale-21.tex
+% lines 1-88. Earlier principal blocks from this note:
+% book/shadow/chapters/information-loss-and-distinguishing-power/representations-observations-and-evaluations.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/primitive-discrimination-and-invariant-discrimination.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/primitive-evaluations.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. The primitive may conceal a diagram computation; family inclusion assumes
+% unrestricted weights and is not strict refinement. Check fixed-port versus overpass-relative
+% addressing before using the equations. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\paragraph{Example.}
+Observe only the number of generated collisions. At crossing $i$
+write $b_i$ for its compatible branch. Then the observed leaf at
+address $s$ is
+\[
+ 2\,\#\{i:s_i\ne b_i\}.
+\]
+A diagram and a collection of separate one-crossing curls with the
+same local crossing data therefore agree at every address and have
+the same writhe. Under order independence we may align their
+schedules. If writhe normalization gives a link invariant, remove
+the curls. Every crossing-free unlink evaluates to $h(0)$, so this
+whole class of normalized evaluations is constant on nonempty
+classical links. For a theory defined only on knots, put the curls
+on separate short arcs of one unknot instead.
+
+
+% End research-note excerpt: book/appendices/notes/whale-21.tex lines 88-103.
+
+% RELATED MATERIAL:
+% See
+% book/shadow/chapters/the-algebra-of-smoothing/primitive-discrimination-and-invariant-discrimination.tex.
+% Research note B.17.2 - A universal construction with very little to teach us; original source:
+% book/appendices/notes/whale-21.tex.
+% Relevant here because: A finer observation gives family inclusion under unrestricted weights, not
+% automatically strict improvement.

@@ -1,0 +1,68 @@
+% --------------------------------------------------
+% Research note: A.23.3 - The same values, opposite answers; whole unit.
+% Source: book/appendices/notes/whale-3.tex lines 114-161.
+% Destination: The Algebra of Smoothing / A Strictly Nonmedial Example.
+% Destination anchor: sec:the-algebra-of-smoothing-a-strictly-nonmedial-example.
+% Reason: Provides the NAND counterexample and its primitive-dependent behavior.
+% Dependencies: The stated primitive, operation and state transformations; retain the exact
+% quantifiers on lists and realized inputs. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-3.tex lines 1-114. Earlier principal blocks from this note:
+% book/shadow/chapters/the-algebra-of-smoothing/identities-inverses-and-cancellation.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/magmas-and-binary-tree-evaluations.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/orbits-and-restricted-mediality.tex,
+% book/shadow/chapters/the-algebra-of-smoothing/realizable-quadruples.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Preserve arbitrary lists with repetitions versus legal orders; attainable values or
+% sibling pairs do not determine realized squares.
+% --------------------------------------------------
+
+\subsection{The same values, opposite answers}
+
+Let $S=\{0,1\}^2$, with $A_i$ setting coordinate $i$ to zero
+and $B_i$ setting it to one. Take $X=\{0,1\}$ and combine by
+Boolean NAND, so $a\star b=1-ab$. Consider
+\[
+        p(x,y)=x\mathbin{\mathrm{XOR}}y,\qquad
+        q(x,y)=1-x .
+\]
+Each primitive already attains both Boolean values. Thus
+$\mathcal V(p)=\mathcal V(q)=X$, the largest possible value set.
+
+\paragraph{The XOR primitive.}
+The square of $p$, with $x$ indexing rows, is
+\[
+                  \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Every row and every column combines to one. Write $\mathbf b$
+for the constant function with value $b$. For either index $i$,
+\[
+ R_i p=\mathbf 1,\qquad R_i\mathbf 1=\mathbf 0,\qquad
+ R_i\mathbf 0=\mathbf 1 .
+\]
+This exhausts the orbit. The two operators agree everywhere on
+it, so even lists with repetitions are order independent.
+
+\paragraph{The second primitive.}
+Here the square is
+\[
+                  \begin{pmatrix}1&1\\0&0\end{pmatrix}.
+\]
+The rows give $0,1$, whose NAND is $1$. The columns give $1,1$,
+whose NAND is $0$. Thus $R_1R_2q\ne R_2R_1q$. The same calculation
+witnesses failure of universal mediality.
+
+\paragraph{Even the sibling pairs can be misleading.}
+For the XOR primitive the two rows realize $(0,1)$ and $(1,0)$.
+The constant functions in its orbit supply $(0,0)$ and $(1,1)$.
+Hence \emph{every} ordered Boolean sibling pair occurs somewhere
+in this computation. Yet the offending square cannot occur.
+Its two rows are individually realizable but cannot occur together
+as rows of a common square in the orbit of $p$.
+
+This suggests a sharper question for decorated knot diagrams.
+Which pairs of realizable sibling pairs can arise under two
+specified crossings with the same remaining resolution order?
+Answering that question would tell us exactly where the local
+interchange argument needs an algebraic identity.
+
+% End research-note excerpt: book/appendices/notes/whale-3.tex lines 114-161.

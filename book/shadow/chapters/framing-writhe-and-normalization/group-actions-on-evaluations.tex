@@ -1,0 +1,50 @@
+% --------------------------------------------------
+% Research note: A.24.4 - Why every move relation works in this example; whole unit.
+% Source: book/appendices/notes/whale-4.tex lines 199-226.
+% Destination: Framing, Writhe and Normalization / Group Actions on Evaluations.
+% Destination anchor: sec:framing-writhe-and-normalization-group-actions-on-evaluations.
+% Reason: States an action-based normalization argument and its control example.
+% Dependencies: The specified plane/spherical data and action; recursion compatibility is not implied
+% by a bijection of values. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-4.tex lines 1-199. Earlier principal blocks from this note:
+% book/shadow/chapters/state-sums-and-classical-invariants/state-sums.tex,
+% book/shadow/chapters/the-link-as-a-tree/complete-smoothing-states.tex,
+% book/shadow/chapters/the-link-as-a-tree/joint-state-distributions.tex,
+% book/shadow/chapters/the-link-as-a-tree/orientation-collisions.tex,
+% book/shadow/chapters/the-link-as-a-tree/traces-and-smoothings.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Generated and inherited counts are different; historical formalization boundaries
+% must not be upgraded. Check fixed-port versus overpass-relative addressing before using the
+% equations.
+% --------------------------------------------------
+
+\subsection{Why every move relation works in this example}
+
+Let an additive abelian group $G$ act on a set $X$, writing the
+action as $T_g$. Choose any statistic $w:D\to G$ and any relation
+on $D$. If each step $d\to e$ satisfies
+\[
+                       F(e)=T_{w(e)-w(d)}F(d),
+\]
+then along a finite path $d_0\to\cdots\to d_r$ the increments
+telescope to $w(d_r)-w(d_0)$. Equal endpoint statistics therefore
+give equal values along such a path. No action on the smoothing
+operation itself is required.
+
+For the complete collision calculation take $G=X=\mathbb Z$,
+$T_k(x)=(-1)^k x$ and $w$ the writhe. With $n_-$ negative crossings
+we have $w=n-2n_-$, and the partial resolution theorem at the root
+gives
+\[
+                F(D)=(-1)^n=T_{w(D)}(1).
+\]
+It follows for \emph{every pair} of diagrams $D,E$ that
+$F(E)=T_{w(E)-w(D)}F(D)$. Any move relation whatsoever inherits
+the twist law. Normalization sends every diagram to one.
+
+The unusually strong quantifier explains the weakness of the
+invariant. This calculation would still pass if we declared a
+trefoil and an unknot to be related by a single move.
+
+
+% End research-note excerpt: book/appendices/notes/whale-4.tex lines 199-226.

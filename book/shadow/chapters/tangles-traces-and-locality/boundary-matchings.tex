@@ -1,0 +1,57 @@
+% --------------------------------------------------
+% Research note: B.10.1 - A finite list of boundary matchings; whole unit.
+% Source: book/appendices/notes/whale-15.tex lines 14-45.
+% Destination: Tangles, Traces and Locality / Boundary Matchings.
+% Destination anchor: sec:tangles-traces-and-locality-boundary-matchings.
+% Reason: Enumerates realizable noncrossing exterior matching types.
+% Dependencies: Specified boundary ends and arrows, source-retaining traces and realizable exterior
+% data. Earlier definitions and qualifications remain at book/appendices/notes/whale-15.tex lines
+% 1-14. Earlier principal blocks from this note:
+% book/shadow/chapters/tangles-traces-and-locality/exterior-contexts.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Exterior tests range over realizable decorated contexts; twist propagation needs an
+% additional homomorphism law. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\subsection{A finite list of boundary matchings}
+
+Cut the sphere along the boundary of a Reidemeister disk. After
+the exterior crossings have been resolved, the complementary
+disk contains disjoint arcs pairing its boundary ends and possibly
+some closed circles. The arcs carry inherited arrows, collisions
+and whatever further decorations the primitive needs. The pairing
+is noncrossing.
+
+Number the boundary ends in cyclic order. If $C_k$ counts
+noncrossing matchings on $2k$ ends, the partner of end $1$
+must be $2j$ for some $1\le j\le k$. The two sides of this arc
+can be matched independently. Thus
+\[
+              C_0=1,\qquad C_k=\sum_{j=1}^k C_{j-1}C_{k-j}.
+\]
+The first three cases give the entire list of underlying exterior
+pairings needed for the three moves.
+\[
+\begin{array}{c|r|r|c}
+ \text{Move}&\text{Ends}&\text{Pairings}&
+      \text{Interior leaves on the two sides}\\ \hline
+ R1&2&1&2,\ 1\\
+ R2&4&2&4,\ 1\\
+ R3&6&5&8,\ 8
+\end{array}
+\]
+Only the pairing types have been counted. Exterior circles,
+nesting, collision words and relations between joints can still
+vary. For prescribed boundary arrows an undecorated oriented
+exterior need not realize every pairing.
+
+
+% End research-note excerpt: book/appendices/notes/whale-15.tex lines 14-45.
+
+% RELATED MATERIAL:
+% See book/shadow/chapters/information-loss-and-distinguishing-power/mutation.tex.
+% Research note A.11 - Mutation and the Distribution of Collisions; original source:
+% book/appendices/notes/mutations-and-dist-collisions.tex.
+% Relevant here because: Four-end matching preservation does not preserve attached collision
+% distributions.

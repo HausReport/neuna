@@ -1,0 +1,73 @@
+% --------------------------------------------------
+% Research note: A.26.5 - Eight readings of the right trefoil; A check independent of the collision
+% count..
+% Source: book/appendices/notes/whale-6.tex lines 241-252.
+% Destination: Decorated States and Reconstruction / Counting Joints and Darts.
+% Destination anchor: sec:decorated-states-and-reconstruction-counting-joints-and-darts.
+% Reason: Counts all generated joints and darts, including compatible joints.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-6.tex lines 1-241. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/cyclic-joint-lists.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/rotation-and-reversal-of-traversal.tex,
+% book/shadow/chapters/gauss-codes-and-diagram-representations/exterior-faces-and-plane-diagrams.tex,
+% book/shadow/chapters/tangles-traces-and-locality/open-and-closed-strand-components.tex,
+% book/shadow/chapters/tangles-traces-and-locality/tangle-traces.tex,
+% book/shadow/chapters/the-link-as-a-tree/complete-smoothing-states.tex,
+% book/shadow/chapters/the-link-as-a-tree/the-smoothing-tree.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Boundary index order differs from printed clockwise labels; physical collision
+% colors survive traversal reversal. Retain the source-specific generated/inherited and component
+% conventions.
+% --------------------------------------------------
+
+\paragraph{A check independent of the collision count.}
+Every fully smoothed crossing supplies two joints. Each is visited
+once when each generated circle is read once. Consequently for a
+complete link state with $n$ original crossings,
+\[
+                           \sum_C r(C)=2n .
+\]
+Equivalently the $4n$ darts are exhausted in pairs. Every row of
+the trefoil table therefore has six visits, even the last row,
+whose collision words are both empty. An empty collision word can
+hide an entire traversal.
+
+
+% End research-note excerpt: book/appendices/notes/whale-6.tex lines 241-252.
+% --------------------------------------------------
+% Research note: B.13.1 - A circle can be set aside as soon as it closes; After $d$ resolutions there
+% are exactly $2d$ generated joints..
+% Source: book/appendices/notes/whale-18.tex lines 49-57.
+% Destination: Decorated States and Reconstruction / Counting Joints and Darts.
+% Destination anchor: sec:decorated-states-and-reconstruction-counting-joints-and-darts.
+% Reason: Counts all generated joints and darts, including compatible joints.
+% Dependencies: Valid joint records, crossing/port identities and the precise reporting convention;
+% retained circles/exterior are separate data. Earlier definitions and qualifications remain at
+% book/appendices/notes/whale-18.tex lines 1-49. Earlier principal blocks from this note:
+% book/shadow/chapters/decorated-states-and-reconstruction/generated-and-inherited-circles.tex,
+% book/shadow/chapters/decorated-states-and-reconstruction/reconstruction-of-oriented-diagrams.tex.
+% Editorial flags: Copied verbatim; mathematical correctness and formalization status are not
+% reverified here. Different arrow-anchoring encodings have different exceptional leaves; Gauss
+% equivalence is weaker than literal labelled equality. Retain the source-specific generated/inherited
+% and component conventions.
+% --------------------------------------------------
+
+After $d$ resolutions there are exactly $2d$ generated joints.
+If the circles already set aside have lengths $r_1,\ldots,r_k$,
+the strands still being processed carry
+\[
+                           2d-\sum_{i=1}^k r_i
+\]
+resolved joints. At a complete closed leaf this remainder is
+zero. Original dart-free circles are carried separately.
+
+
+% End research-note excerpt: book/appendices/notes/whale-18.tex lines 49-57.
+
+% RELATED MATERIAL:
+% See book/shadow/chapters/the-link-as-a-tree/complete-smoothing-states.tex.
+% Research note A.26.5 - Eight readings of the right trefoil; original source:
+% book/appendices/notes/whale-6.tex.
+% Relevant here because: The full trefoil circle table preserves compatible visits as well as
+% collisions.
